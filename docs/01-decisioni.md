@@ -6,6 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Si copiano le meccaniche di Impossible Mission, ma niente di protetto da copyright** ([03](03-licenze-e-marchi.md#3-impossible-mission-cosa-è-tutelato)) | Regola del maintainer |
 | 2026-12-23 | **Codice semplice e pulito, ma il gioco deve essere fluido**, perché è un action | Requisito del maintainer; gli obiettivi misurabili proposti sono in [Architettura](10-architettura.md#5-fluidità) |
 | 2026-12-23 | **Agente tutto rosso**, cappello e impermeabile compresi | Scelta del maintainer tra le due varianti della tavola 02; l'altra era il solo contorno rosso |
 | 2026-12-23 | **Bunker in blu** | Scelta del maintainer: è un bunker; l'agente rosso si stacca bene dallo sfondo |

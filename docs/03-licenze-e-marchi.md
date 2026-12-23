@@ -16,6 +16,8 @@ Zero Agent è distribuito sotto **GPL-3.0-or-later**, come gli altri progetti de
 
 ## 3. Impossible Mission: cosa è tutelato
 
+> **Regola del progetto**, fissata dal maintainer il 23 dicembre 2026: si copiano le meccaniche, ma non le cose protette da copyright.
+
 Codice originale, grafica, audio, testi, nomi (per esempio *Elvin Atombender*), la frase *"Stay a while... stay forever!"* e il marchio *Impossible Mission* non si usano.
 
 **Chi ha i diritti oggi.** Il documento base indica System 3, dopo il fallimento di Epyx. Le fonti non concordano:
