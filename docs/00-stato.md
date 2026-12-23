@@ -1,18 +1,19 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 23 dicembre 2026
-**Fase attuale:** fase 1, [sessione 1](19-sessione-1-scheletro.md). Il blocco 1-1 è scritto e va provato dal maintainer.
+**Fase attuale:** [prototipo giocabile](20-prototipo.md) scritto, da provare sul telefono.
 
 Questo documento dice a che punto è il progetto e si aggiorna a ogni passo. I dettagli stanno nei documenti elencati nell'[indice](README.md).
 
 ## In breve
 
-Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccaniche di Impossible Mission (Epyx, 1984) e ambientato nell'aprile 1961, prima dello sbarco della Baia dei Porci. Lo [studio di fattibilità](05-studio-di-fattibilita.md) conclude che si può fare. Le regole principali sono decise e il codice è iniziato.
+Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccaniche di Impossible Mission (Epyx, 1984) e ambientato nell'aprile 1961, prima dello sbarco della Baia dei Porci. Lo [studio di fattibilità](05-studio-di-fattibilita.md) conclude che si può fare. Le regole principali sono decise e c'è un primo prototipo da giocare.
 
 ## Fatto
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-23 | Prototipo giocabile: 7 stanze, agente, robot, montacarichi, ricerca, tempo, cinque lingue. Da provare sul telefono | [Prototipo](20-prototipo.md) |
 | 2026-12-23 | Documentazione numerata, studio di fattibilità, README e licenza GPLv3 | [Indice](README.md) |
 | 2026-12-23 | Analisi di Impossible Mission e confronto con Zero Agent | [Il vecchio gioco e il nuovo](04-vecchio-e-nuovo-gioco.md) |
 | 2026-12-23 | Colori decisi: bunker blu, agente rosso con contorno blu, rivale in blu. Bozza con i due agenti, il robot e i mobili, visibile nel README | [Grafica](09-grafica-interfaccia-e-audio.md) |
@@ -32,13 +33,13 @@ Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccan
 
 ## In corso
 
-- Revisione di questi documenti da parte del maintainer.
+- Prova del prototipo sul telefono e revisione di codice e documenti, da parte del maintainer.
 
 ## Prossimi passi
 
 1. Il maintainer guarda le [piante delle stanze](13-stanze-dell-mvp.md), gli [strumenti](14-abilita-e-strumenti.md), la [seconda modalità](15-modalita-e-progressione.md), i [testi del dossier](16-trama-e-dossier.md) il [cifrario](17-cifrario.md) e il [bilanciamento](18-bilanciamento.md) e dice cosa cambiare.
-2. Il maintainer prova il blocco 1-1 in Android Studio e sul telefono, e rivede il codice.
-3. Blocchi 1-2, 1-3 e 1-4 della sessione 1, uno alla volta.
+2. Il maintainer [gioca il prototipo](20-prototipo.md#7-cosa-guardare-giocando) e dice cosa non va in salto, comandi, fluidità e robot.
+3. Si corregge il movimento finché convince; poi percorso casuale e mappa (fase 4).
 
 Le [scelte ancora aperte](01-decisioni.md#scelte-aperte) non bloccano questi passi.
 

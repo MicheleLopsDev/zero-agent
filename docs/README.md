@@ -23,6 +23,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 17. [Il cifrario](17-cifrario.md): come si trovano e si uniscono i 12 frammenti.
 18. [Bilanciamento](18-bilanciamento.md): tempi, penalità, contenuto dei mobili e durata delle partite.
 19. [Sessione 1](19-sessione-1-scheletro.md): scheletro del progetto e prima stanza sul telefono, prima del codice.
+20. [Prototipo](20-prototipo.md): cosa si può giocare adesso, comandi, cosa manca e cosa provare.
 
 ## Da dove vengono i contenuti
 

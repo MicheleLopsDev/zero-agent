@@ -90,4 +90,4 @@ Audio sintetico originale o con [licenza aperta](03-licenze-e-marchi.md#musiche-
 
 ## 8. Lingue
 
-**Proposta:** italiano e inglese dalla prima versione pubblica. Nel mock le scritte dell'interfaccia sono in inglese.
+**Deciso:** inglese, spagnolo, francese, tedesco e italiano, già nel [prototipo](20-prototipo.md#4-schermo-e-lingue). L'app segue la lingua del telefono e usa l'inglese per tutte le altre.

@@ -6,6 +6,9 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Schermo sempre in orizzontale** ([20](20-prototipo.md#4-schermo-e-lingue)) | Scelta del maintainer |
+| 2026-12-23 | **Cinque lingue: inglese, spagnolo, francese, tedesco e italiano** ([20](20-prototipo.md#4-schermo-e-lingue)) | Scelta del maintainer. Proposta dell'assistente: si segue la lingua del telefono, con l'inglese per tutte le altre |
+| 2026-12-23 | **Subito un prototipo giocabile**, senza fermarsi a ogni blocco ([20](20-prototipo.md)) | Richiesta del maintainer: vuole giocarlo. Le stanze in fila e i frammenti senza cifrario sono semplificazioni provvisorie dell'assistente |
 | 2026-12-23 | **Tutto su `main`, senza pull request**, per documenti e codice; un ramo `experimental` per le prove | Scelta del maintainer: lavora da solo |
 | 2026-12-23 | **Via al codice della sessione 1**: lo scrive tutto l'assistente, il maintainer lo rivede e fa le sue correzioni ([19](19-sessione-1-scheletro.md)) | Scelta del maintainer |
 | 2026-12-23 | **Il cifrario si ricompone ruotando dischi**: 4 dischi con 3 anelli ciascuno ([17](17-cifrario.md)) | Scelta del maintainer: rompicapo originale, adatto al touch e con una sola soluzione. Scartate l'unione automatica e le tessere |

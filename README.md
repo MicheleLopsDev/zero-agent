@@ -4,11 +4,15 @@ Gioco action-puzzle originale per **Android**, gratuito e open source: un agente
 
 *An original, free and open source action-puzzle game for Android, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
 
-> **Stato del progetto:** l'analisi della prima versione è completa ed è iniziata la sessione 1. C'è lo scheletro dell'app, non ancora il gioco. A che punto siamo: [Stato del progetto](docs/00-stato.md).
+> **Stato del progetto:** c'è un [primo prototipo giocabile](docs/20-prototipo.md), con 7 stanze, robot e ricerca dei frammenti. Mancano percorso casuale, cifrario, strumenti, storia e suoni. A che punto siamo: [Stato del progetto](docs/00-stato.md).
 
 ![Bozza grafica: l'Agente Zero in rosso con contorno azzurro, l'Agente X in blu con contorno rosso, il robot e i mobili del bunker blu](docs/immagini/bozza-grafica.png)
 
 *Bozza grafica: Zero, la rivale Agente X, il robot e i mobili. Non è una schermata del gioco.*
+
+![Il prototipo: l'agente rosso cerca in uno schedario mentre due robot pattugliano](docs/immagini/prototipo.png)
+
+*Il prototipo, in una schermata simulata al computer.*
 
 ## Il gioco
 
@@ -37,9 +41,10 @@ Riportare su telefono la tensione dei giochi a stanze degli anni '80, come *Impo
 | Build | Gradle 9.8.1 con Kotlin DSL e version catalog, Android Gradle Plugin 9.4.1 |
 | Interfaccia e disegno | Jetpack Compose con `Canvas` (BOM 2026.12.00) |
 | Dati | kotlinx.serialization e Jetpack DataStore |
-| Android | target API 37; minimo proposto Android 8.0 (API 26) |
+| Android | target API 37; minimo proposto Android 8.0 (API 26); sempre in orizzontale |
+| Lingue | Inglese, spagnolo, francese, tedesco, italiano |
 
-Sono le versioni previste, verificate il 23 dicembre 2026. Il progetto avrà tre moduli:
+Versioni verificate il 23 dicembre 2026. Il progetto ha tre moduli:
 
 | Modulo | Ruolo |
 | --- | --- |
@@ -54,7 +59,7 @@ L'obiettivo è tenere insieme codice semplice e 60 fotogrammi al secondo stabili
 | Fase | Cosa |
 | --- | --- |
 | 0 | Analisi e documenti (fatta) |
-| 1-3 | **In corso.** Una stanza giocabile: movimento, robot, ricerca |
+| 1-3 | **Prototipo scritto, da provare:** movimento, robot, ricerca |
 | 4-6 | MVP: sei stanze, mappa, cifrario, due strumenti, storia |
 | 7 | Gioco completo: altre stanze, robot, strumenti, seconda modalità e duello finale |
 | 8 | Versioni di prova su GitHub e pubblicazione su Google Play |
@@ -85,6 +90,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 17 | [Il cifrario](docs/17-cifrario.md) | Il rompicapo dei 12 frammenti |
 | 18 | [Bilanciamento](docs/18-bilanciamento.md) | Tempi, penalità, contenuto dei mobili |
 | 19 | [Sessione 1](docs/19-sessione-1-scheletro.md) | Scheletro del progetto e prima stanza |
+| 20 | [Prototipo](docs/20-prototipo.md) | Cosa si gioca adesso, comandi, cosa manca |
 | | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 
 ## Compilare

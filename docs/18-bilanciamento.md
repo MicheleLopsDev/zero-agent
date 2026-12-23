@@ -147,7 +147,7 @@ Un solo valore alla volta, in quest'ordine:
 | Gli strumenti restano inutilizzati | Due batterie in più nei mobili | EMP a 1 tacca |
 | Gli strumenti risolvono tutto | Due batterie in meno | EMP da 5 a 4 secondi |
 
-**Un solo posto per i numeri.** Tutti questi valori stanno in un unico file di dati in `:data`, accanto alle tabelle dei contenuti ([Architettura](10-architettura.md#6-dati-e-salvataggi)). Per correggere il bilanciamento si cambia un numero, non il codice.
+**Un solo posto per i numeri.** I valori già in uso nel [prototipo](20-prototipo.md) stanno tutti in `Tuning.kt`, in `:core`: per correggere il bilanciamento si cambia un numero lì. Un file di dati separato servirà solo se arriveranno più livelli di difficoltà.
 
 ## 8. Come si misura
 

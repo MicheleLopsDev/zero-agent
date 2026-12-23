@@ -21,6 +21,9 @@ Per la musica servono **due licenze**: una per la composizione e una per la regi
 
 | File | Titolo e autore | Origine | Licenza | Verificata il | Modifiche |
 | --- | --- | --- | --- | --- | --- |
+| `app/src/main/res/drawable-nodpi/*.webp` | Agente, robot, terminale e mobili, progetto Zero Agent; realizzati con l'aiuto dell'IA | Originale | GPL-3.0-or-later | 2026-12-23 | Nessuna |
+| `app/src/main/res/drawable/ic_launcher_foreground.xml` | Icona provvisoria, progetto Zero Agent; realizzata con l'aiuto dell'IA | Originale | GPL-3.0-or-later | 2026-12-23 | Nessuna |
+| `docs/immagini/prototipo.png` | Schermata simulata del prototipo, progetto Zero Agent | Originale | GPL-3.0-or-later | 2026-12-23 | Nessuna |
 | `docs/immagini/bozza-grafica.png` | Bozza grafica, progetto Zero Agent; realizzata con l'aiuto dell'IA | Originale | GPL-3.0-or-later | 2026-12-23 | Nessuna |
 
 ## Musiche

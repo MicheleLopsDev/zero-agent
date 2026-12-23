@@ -4,6 +4,8 @@
 
 Qui sotto ci sono la lista di file e classi e il piano in blocchi brevi. **Le scrive tutte l'assistente**, per scelta del maintainer, che rivede il codice e fa le sue correzioni. Prima di ogni blocco l'assistente riparte dal codice corretto dal maintainer.
 
+> **Aggiornamento, stesso giorno.** I blocchi 1-3 e 1-4 sono confluiti nel [prototipo giocabile](20-prototipo.md), dove si trova l'elenco aggiornato delle classi. Qui resta il progetto iniziale: il visore di stanze con il tocco per passare alla successiva non è stato scritto, perché le stanze si visitano giocando.
+
 ## 1. Cosa deve succedere
 
 1. Il progetto si apre in Android Studio e si compila.
@@ -66,7 +68,7 @@ DataStore, coroutines e Lifecycle non servono ancora: si aggiungono quando servo
 | # | Classe | Modulo | Cosa fa | Difficoltà |
 | --- | --- | --- | --- | --- |
 | 1 | `Cell` | `:core` | Le caselle possibili, ognuna con il suo simbolo: vuoto, parete, piattaforma, montacarichi, fermata, mobile, terminale, robot, ingresso, console | Facile |
-| 2 | `RoomPlan` | `:core` | Una stanza immutabile: identificativo, nome, 32x18 caselle. `cellAt(column, row)` e `RoomPlan.parse(...)` | Facile |
+| 2 | `RoomPlan` | `:core` | Una stanza immutabile: identificativo, 32x18 caselle. `cellAt(column, row)` e `RoomPlan.parse(...)` | Facile |
 | 3 | `RoomFormatException` | `:core` | Errore per una pianta sbagliata; il messaggio dice stanza, riga e colonna | Facile |
 | 4 | `RoomLibrary` | `:data` | Legge `rooms.json` e restituisce le stanze nell'ordine del file | Facile |
 | 5 | `RoomViewport` | `:app` | Calcola dove e quanto grande disegnare la stanza su uno schermo qualsiasi | Facile |
@@ -83,13 +85,12 @@ Niente framework e niente `ViewModel`: per ora c'è un solo dato che cambia, il 
 ```
 class RoomPlan
     val id: String
-    val name: String
     fun cellAt(column: Int, row: Int): Cell
 
     companion object
         const val COLUMNS = 32
         const val ROWS = 18
-        fun parse(id: String, name: String, rows: List<String>): RoomPlan   // lancia RoomFormatException
+        fun parse(id: String, rows: List<String>): RoomPlan   // lancia RoomFormatException
 ```
 
 `parse` controlla solo la **forma**:
@@ -126,12 +127,12 @@ Se la stanza si può **completare** lo dirà il controllo di risolvibilità, che
 {
   "version": 1,
   "rooms": [
-    { "id": "protocollo", "name": "Protocollo", "rows": ["################################", "..."] }
+    { "id": "protocollo", "rows": ["################################", "..."] }
   ]
 }
 ```
 
-Da quando esiste `rooms.json`, è lui la versione che vale: una pianta si corregge lì. Il documento 13 resta la spiegazione e si aggiorna insieme al file.
+I nomi delle stanze stanno nei testi tradotti dell'app, non qui. Da quando esiste `rooms.json`, è lui la versione che vale: una pianta si corregge lì. Il documento 13 resta la spiegazione e si aggiorna insieme al file.
 
 ## 7. Test
 
@@ -163,8 +164,8 @@ Tutti girano sul PC, senza telefono né emulatore. Il disegno si controlla a occ
 | --- | --- | --- |
 | 1-1 | File di build, wrapper, `.gitignore`, tre moduli con il minimo indispensabile | Il progetto si apre in Android Studio, `.\gradlew.bat build` passa e l'app vuota parte sul telefono. **Scritto, da provare** (vedi sotto) |
 | 1-2 | `Cell`, `RoomPlan`, `RoomFormatException` e i loro test | Test di `:core` verdi. **Fatto** (vedi sotto) |
-| 1-3 | `RoomLibrary`, `rooms.json` e i loro test | Test di `:data` verdi |
-| 1-4 | `RoomViewport`, `RoomColors`, `RoomScreen`, `MainActivity`, icona provvisoria | **Il maintainer vede le 7 stanze sul suo telefono** |
+| 1-3 | `RoomLibrary`, `rooms.json` e i loro test | Test di `:data` verdi. **Fatto** |
+| 1-4 | `RoomViewport`, `RoomColors`, `RoomScreen`, `MainActivity`, icona provvisoria | **Il maintainer vede le 7 stanze sul suo telefono.** Confluito nel [prototipo](20-prototipo.md), da provare |
 
 Alla fine di ogni blocco l'assistente si ferma, manda un resoconto breve e aspetta il via. La sessione è finita solo dopo la prova sul telefono.
 

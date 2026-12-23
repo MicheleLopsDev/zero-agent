@@ -25,7 +25,7 @@
 | Strumenti | EMP e Scanner | Decoy, Override, schermo ottico |
 | Modalità | Solo la prima; si salva già il numero di vittorie | [Seconda modalità](15-modalita-e-progressione.md) in 4 missioni |
 | Storia | 4 schermate iniziali e 2 finali | Piani speciali, duello con l'Agente X e vero finale |
-| Lingue | Italiano | Inglese, prima della versione pubblica |
+| Lingue | Inglese, spagnolo, francese, tedesco e italiano | Rilettura delle traduzioni, prima della versione pubblica |
 
 ## 3. Il piano, passo passo
 
@@ -42,6 +42,8 @@ Ogni fase parte da un documento e finisce con una prova del maintainer.
 | 6 | Schermate iniziali, finali, caricamento, audio, grafica definitiva | L'MVP completo; intanto registrazione al Play Store e ricerca dei volontari |
 | 7 | Altre 16 stanze, robot e strumenti, seconda modalità, duello con l'Agente X | Il gioco completo |
 | 8 | Versioni di prova su GitHub, prova chiusa, Google Play | Il gioco pubblicato ([requisiti](12-pubblicazione-play-store.md)) |
+
+**A che punto siamo:** il [prototipo](20-prototipo.md) copre le fasi 1, 2 e 3 e parte della 4 (montacarichi e tutte le stanze). La prova del maintainer dice se si può andare avanti.
 
 La fase 2 usa grafica provvisoria: se il salto non convince o gli [obiettivi di fluidità](10-architettura.md#5-fluidità) non sono raggiunti, si corregge prima di andare avanti.
 

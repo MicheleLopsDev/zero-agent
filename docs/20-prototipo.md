@@ -1,0 +1,81 @@
+# Prototipo giocabile
+
+*Scritto il 23 dicembre 2026.* Il maintainer ha chiesto di arrivare a un prototipo da giocare, senza fermarsi a ogni blocco. Unisce i blocchi 1-3 e 1-4 della [sessione 1](19-sessione-1-scheletro.md) e le parti delle fasi 2, 3 e 4 del [piano](11-mvp-e-piano.md#3-il-piano-passo-passo) che servono per giocare.
+
+![Il prototipo: l'agente rosso cerca in uno schedario della stanza Protocollo](immagini/prototipo.png)
+
+*Schermata simulata al computer, non presa da un telefono.*
+
+## 1. La partita
+
+1. Si parte dalla prima stanza, *Protocollo*, con 25 minuti.
+2. Le 7 stanze sono **in fila**, da sinistra a destra. Dalle porte si passa a quella accanto.
+3. Nei mobili delle prime 6 stanze ci sono 12 frammenti, da 1 a 3 per stanza, in posti diversi a ogni partita.
+4. Toccare un robot o cadere nel vuoto costa un minuto e riporta all'ingresso della stanza. Le ricerche già fatte restano.
+5. Con tutti i frammenti si apre la porta della sala trasmissioni. Lì si usa la console e si vince.
+6. Si perde solo a tempo scaduto.
+
+## 2. Comandi
+
+| Comando | Cosa fa |
+| --- | --- |
+| Frecce a sinistra dello schermo | Correre |
+| **SALTA** | Saltare: un tocco breve fa un salto basso, uno lungo un salto alto |
+| **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console |
+| Frecce su e giù, solo sul montacarichi | Salire e scendere |
+| **II**, o il tasto Indietro | Pausa |
+
+I terminali riportano i montacarichi alla posizione iniziale. Il cono di luce del robot diventa rosso quando vede l'agente: per ora è solo un avviso.
+
+## 3. Cosa manca
+
+| Manca | Arriva in |
+| --- | --- |
+| Percorso casuale, mappa, corridoi e ascensori | Fase 4 |
+| Cifrario da ruotare: qui basta trovare i frammenti | Fase 5 |
+| EMP, Scanner e batterie | Fase 5 |
+| Salvataggio: se Android chiude l'app, la partita si perde | Fase 5 |
+| Suoni, storia, grafica definitiva | Fase 6 |
+
+## 4. Schermo e lingue
+
+- **Sempre in orizzontale**, in entrambi i versi. Da Android 16 il sistema ignora questa richiesta sugli schermi grandi, [tranne per i giochi](https://developer.android.com/about/versions/17/changes/ff-restrictions-ignored): per questo il manifest dichiara `appCategory="game"`. Se la finestra è comunque verticale, la stanza resta intera, con i comandi sotto.
+- **Cinque lingue**: inglese, spagnolo, francese, tedesco e italiano, nomi delle stanze compresi. L'app segue la lingua del telefono; per tutte le altre usa l'inglese. Dalle impostazioni di Android 13 o successivo si può scegliere una lingua solo per il gioco.
+- **Nessun testo nel codice**: sono tutti in `app/src/main/res/values*/strings.xml`. Le traduzioni sono dell'assistente e vanno rilette da chi parla la lingua.
+
+## 5. Il codice
+
+| Modulo | Classi | Cosa fanno |
+| --- | --- | --- |
+| `:core` | `Cell`, `RoomPlan`, `RoomPlanParser`, `RoomFormatException` | Leggono la pianta di una stanza |
+| `:core` | `RoomMap`, `Room` | La stanza pronta per giocare: piani, robot, montacarichi, mobili, porte |
+| `:core` | `Agent`, `AgentMovement`, `Box`, `Lift`, `Robot`, `RoomSimulation` | Movimento e contatti, un passo alla volta |
+| `:core` | `Game`, `GameState`, `GameInput`, `Fragments` | La partita: ricerca, cattura, tempo, passaggio tra le stanze |
+| `:core` | `Tuning` | **Tutti i numeri del bilanciamento** |
+| `:data` | `RoomLibrary`, `rooms.json` | Le 7 stanze |
+| `:app` | `GameLoop`, `GameViewModel` | Passi fissi, 60 al secondo, e partita conservata quando la schermata si ricrea |
+| `:app` | `TouchControls`, `Hud`, `GameTexts` | Pulsanti, barra in alto, messaggi |
+| `:app` | `RoomViewport`, `BunkerPainter`, `ActorPainter`, `Sprites`, `BunkerColors` | Disegno |
+| `:app` | `GameScreen`, `MainActivity` | Mettono insieme il tutto |
+
+Per provare un salto più alto o un robot più lento si cambia un numero in `core/src/main/kotlin/io/github/michelelopsdev/zeroagent/core/Tuning.kt`.
+
+## 6. Verifiche
+
+- **38 test verdi**, lint senza segnalazioni.
+- Un test usa la fisica vera e controlla che, da entrambi gli ingressi di ogni stanza, si raggiungano tutti i mobili, i terminali e le due porte, senza punti in cui restare bloccati. **I robot non sono considerati.**
+- Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
+- Schermate simulate: le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.
+
+**Da provare sul telefono**, perché l'assistente non ne ha uno: fluidità, prontezza dei comandi, comodità dei pulsanti, difficoltà dei robot.
+
+Difetto noto: sugli schermi 16:9 non ci sono fasce laterali, quindi i pulsanti, trasparenti, coprono gli angoli bassi della stanza.
+
+## 7. Cosa guardare giocando
+
+- **Salto**: altezza e distanza sono giuste? Si atterra dove ci si aspetta?
+- **Comandi**: rispondono subito? I pulsanti sono dove cadono i pollici?
+- **Fluidità**: ci sono scatti? Si misura con la configurazione **installa release**.
+- **Robot**: troppo facili, troppo difficili, troppo veloci?
+- **Tempo**: 25 minuti sono pochi o troppi?
+- **Stanze**: ce n'è una confusa o noiosa?
