@@ -76,7 +76,7 @@ Schermo in orizzontale. Dal documento base:
 - **controlli semitrasparenti in basso**: `<` e `>` a sinistra, `SEARCH` e `JUMP` a destra, più uno slot gadget contestuale;
 - pulsanti agli angoli inferiori con deadzone, feedback aptico leggero e gamepad opzionale.
 
-Il funzionamento di ogni pulsante, con la scelta dello strumento e le frecce per i montacarichi, è proposto in [Abilità e strumenti](14-abilita-e-strumenti.md#5-comandi).
+Il funzionamento di ogni pulsante, con la scelta dello strumento e le frecce per i montacarichi, è proposto in [Abilità e poteri](14-abilita-e-strumenti.md#5-comandi).
 
 **Da risolvere:** con questi pulsanti non c'è modo di accovacciarsi, fare la capriola separata dal salto o scendere nei condotti. Consigliato: capriola dentro il salto e le altre due azioni dopo l'MVP.
 

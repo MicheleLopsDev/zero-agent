@@ -28,7 +28,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 | 2026-12-23 | Regole su fatti storici e immagini d'epoca candidate | [Fatti e immagini](16-fatti-e-immagini.md) |
 | 2026-12-23 | Regola sul materiale aperto e registro dei crediti | [Licenze](03-licenze-e-marchi.md#6-solo-materiale-aperto) |
 | 2026-12-23 | Due modalità e progressione, poi sostituite dai 4 livelli | [Livelli e progressione](15-livelli-e-progressione.md) |
-| 2026-12-23 | Movimenti, strumenti, energia e combinazioni | [Abilità e strumenti](14-abilita-e-strumenti.md) |
+| 2026-12-23 | Movimenti, strumenti, energia e combinazioni | [Abilità e poteri](14-abilita-e-strumenti.md) |
 | 2026-12-23 | Piante delle sei stanze dell'MVP e della stanza finale, controllate in automatico | [Stanze dell'MVP](13-stanze-dell-mvp.md) |
 | 2026-12-23 | Decise mappa, sconfitta, durata e strumenti | [Decisioni](01-decisioni.md) |
 | 2026-12-23 | Stanze decise: piante fisse, contenuti e percorso casuali | [Stanze](08-stanze-mappa-e-robot.md) |

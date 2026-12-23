@@ -22,7 +22,7 @@ Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo 
 - **Nessuna violenza:** la pistola a impulsi spegne le macchine e non ha effetto sulle persone.
 - **Robot che inseguono:** se ti vedono accelerano. Si scappa, si spegne o ci si appende a un bordo.
 - **Ogni partita è diversa:** le piante delle stanze sono fisse, il percorso e i contenuti cambiano.
-- **Pochi strumenti, una sola batteria:** si parte con la pistola a impulsi, gli altri si trovano uno per livello.
+- **Tre tasti:** salta, cerca, potere. La pistola a impulsi va a batteria; gli altri poteri si trovano e si usano una volta sola.
 - **Un cifrario da ruotare:** i frammenti sono anelli di quattro dischi, da girare finché le linee combaciano.
 - **Quattro livelli:** dopo il primo scegli con quale agente continuare. Si muovono e giocano in modo diverso.
 - **Una rivale:** l'Agente X, che corre a richiudere i terminali che sblocchi.
@@ -87,7 +87,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 11 | [MVP e piano](docs/11-mvp-e-piano.md) | Prima versione giocabile e fasi |
 | 12 | [Pubblicazione sul Play Store](docs/12-pubblicazione-play-store.md) | Requisiti, prove, privacy, firma e scheda |
 | 13 | [Stanze dell'MVP](docs/13-stanze-dell-mvp.md) | Le piante delle prime sei stanze |
-| 14 | [Abilità e strumenti](docs/14-abilita-e-strumenti.md) | Movimenti, strumenti, batteria |
+| 14 | [Abilità e poteri](docs/14-abilita-e-strumenti.md) | Movimenti, poteri, comandi, batteria |
 | 15 | [Livelli e progressione](docs/15-livelli-e-progressione.md) | Livelli, scelta dell'agente, difficoltà, salvataggi |
 | 16 | [Fatti e immagini](docs/16-fatti-e-immagini.md) | Vero e inventato, immagini d'epoca |
 | 17 | [Il cifrario](docs/17-cifrario.md) | Il rompicapo dei 12 frammenti |

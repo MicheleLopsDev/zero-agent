@@ -245,7 +245,7 @@ La pianta resta uguale. Cambiano:
 - **la posizione nel bunker** e gli ascensori, con le regole del [percorso casuale](08-stanze-mappa-e-robot.md#2-percorso-casuale). Nell'MVP il bunker ha 4 piani e un pozzo solo: 7 caselle occupate e una di roccia;
 - **l'ingresso usato**, a destra o a sinistra, secondo il lato dell'ascensore. Si esce dalla stessa porta;
 - **il contenuto dei mobili**: i 12 frammenti si distribuiscono sui 30 mobili, da 1 a 3 per stanza. Così nessuna stanza è inutile e nessuna li ha quasi tutti. Gli altri mobili contengono [batterie](14-abilita-e-strumenti.md#2-energia), lasciapassare, allarmi o niente, nelle quantità indicate in [Bilanciamento](18-bilanciamento.md#3-cosa-cè-nei-mobili);
-- **i terminali mappa**: ogni terminale riporta a posto i montacarichi; la prima volta dà anche un contenuto a caso: 1 su 6 lo Scanner, 2 la mappa, 3 una batteria ([dettagli](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti)).
+- **i terminali mappa**: ogni terminale riporta a posto i montacarichi e ferma i robot. Sbloccandoli tutti si ottengono i pezzi del cifrario ([regole](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)).
 
 I robot dell'MVP fanno tutti la pattuglia: posizione e percorso sono fissi, cambia solo la direzione iniziale.
 
@@ -261,7 +261,7 @@ Per ogni stanza, partendo da ciascuno dei due ingressi e con i montacarichi in o
 
 Tutte e sette passano. È stato usato uno script di prova, che non fa parte del progetto; quando ci sarà il codice, gli stessi controlli diventano test automatici in `:core`.
 
-Il tempo per cercare vicino ai robot è controllato a parte, con velocità di partenza ancora da provare ([Abilità e strumenti](14-abilita-e-strumenti.md#7-nessuno-strumento-è-obbligatorio)).
+Il tempo per cercare vicino ai robot è controllato a parte, con velocità di partenza ancora da provare ([Abilità e poteri](14-abilita-e-strumenti.md#7-nessun-bonus-è-obbligatorio)).
 
 **Non controllato:** difficoltà reale, precisione del salto con il touch.
 

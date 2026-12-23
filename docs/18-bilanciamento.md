@@ -107,8 +107,7 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 | **Tempo** | 12, **sempre 2 per stanza** | 75 secondi in più |
 | Batteria | 6, al massimo 2 per stanza | 2 tacche |
 | Mappa | 2 | Mostra in ascensore e nelle stanze i mobili che contengono ancora un bonus |
-| Disturbo radio | 2 | Nella stanza in cui si trova, il rivale arriva 60 secondi più tardi |
-| Codice | 2 | Sblocca subito il prossimo terminale, senza attesa |
+| [Bonus](14-abilita-e-strumenti.md#4-i-poteri) da usare con `POWER` | 4: 2 Scudi e 2 Disturbi radio | Uno alla volta, una volta sola |
 | Allarme | 3 | 30 secondi in meno |
 | Vuoto | 3 | |
 
@@ -132,8 +131,9 @@ Che cosa se ne ricava:
 1. **Cercare alla cieca non conviene mai molto.** Aprire un mobile costa al giocatore medio circa 25 secondi, tra strada, ricerca e catture. Se non si sa dov'è il tempo, cercare ne consuma quanto ne dà.
 2. **Serve quindi un indizio.** Proposta: in ogni stanza **uno dei due mobili con il tempo ha una spia accesa**, sempre visibile. L'altro si trova con la mappa, con lo Scanner o per intuito.
 3. **La garanzia è nella distribuzione**: 2 bonus di tempo in ogni stanza, per qualunque *seed*. Un test controlla che il totale non scenda mai sotto i 15 minuti.
-4. **Un esperto vince comunque**, anche con i soli terminali: per lui la sfida sono il punteggio e i livelli successivi.
-5. **La prima partita si perde quasi sempre**, più di prima. Vale l'aiuto dopo tre sconfitte del [punto 6](#6-aiuti-per-chi-è-in-difficoltà); se nelle prove scoraggia, si parte da 12 minuti.
+4. **I bonus non sono nel conto.** Due Scudi usati bene evitano due catture, circa 3 minuti: aiutano, ma non sostituiscono la ricerca del tempo.
+5. **Un esperto vince comunque**, anche con i soli terminali: per lui la sfida sono il punteggio e i livelli successivi.
+6. **La prima partita si perde quasi sempre**, più di prima. Vale l'aiuto dopo tre sconfitte del [punto 6](#6-aiuti-per-chi-è-in-difficoltà); se nelle prove scoraggia, si parte da 12 minuti.
 
 **Come si distribuiscono**, dal *seed*: prima i 2 bonus di tempo di ogni stanza, poi le batterie, poi tutto il resto a caso nei mobili rimasti.
 
@@ -171,9 +171,9 @@ Un solo valore alla volta, in quest'ordine:
 | Si perde troppo spesso | Cattura da 60 a 45 secondi | 5 minuti in più |
 | Si vince senza tensione | 5 minuti in meno | Robot più veloci, [mai oltre 3 caselle al secondo](15-livelli-e-progressione.md#4-difficile-mai-impossibile) |
 | Cercare annoia | Ricerca da 3 a 2,5 secondi | Meno mobili vuoti |
-| Gli strumenti restano inutilizzati | Due batterie in più nei mobili | Batteria piena a inizio livello |
+| La pistola resta inutilizzata | Due batterie in più nei mobili | Batteria piena a inizio livello |
 | Si viene catturati sempre dopo essere stati visti | Inseguimento da 4,5 a 4 caselle al secondo | Mezzo secondo di avviso in più |
-| Gli strumenti risolvono tutto | Due batterie in meno | EMP da 5 a 4 secondi |
+| La pistola risolve tutto | Due batterie in meno | EMP da 5 a 4 secondi |
 
 **Un solo posto per i numeri.** I valori già in uso nel [prototipo](20-prototipo.md) stanno tutti in `Tuning.kt`, in `:core`: per correggere il bilanciamento si cambia un numero lì. Un file di dati separato servirà solo se arriveranno più livelli di difficoltà.
 
@@ -189,4 +189,4 @@ Con **10 partite vere** si sostituiscono le ipotesi del punto 1 e si ricalcolano
 - I robot entrano solo nel numero di catture, non sono simulati uno per uno.
 - Le 16 stanze nuove possono essere più lente delle 6 note.
 - L'inseguimento e l'arrampicata non sono nei calcoli: il primo allunga la partita, la seconda la accorcia.
-- L'effetto degli strumenti non è calcolato.
+- L'effetto dei poteri non è calcolato.

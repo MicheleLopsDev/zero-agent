@@ -108,7 +108,7 @@ La guida di Android consiglia di [seguire il tempo dello schermo](https://develo
 | --- | --- | --- |
 | Stanze, mobili, terminali, tabelle dei contenuti | Dentro l'app | JSON versionato; la pianta è una griglia di caratteri nel JSON |
 | Partita in corso | DataStore | JSON con numero di versione |
-| Progressi: livelli finiti, agente scelto, strumenti trovati | DataStore | JSON con numero di versione; nell'MVP si usa solo il numero di livelli finiti ([dettagli](15-livelli-e-progressione.md#7-cosa-si-salva)) |
+| Progressi: livelli finiti, agente scelto | DataStore | JSON con numero di versione; nell'MVP si usa solo il numero di livelli finiti ([dettagli](15-livelli-e-progressione.md#7-cosa-si-salva)) |
 | Record, impostazioni, seed | DataStore | JSON |
 
 **Proposta:** salvataggio automatico a ogni uscita da una stanza e quando l'app va in secondo piano.

@@ -1,24 +1,26 @@
-# Abilità e strumenti
+# Abilità e poteri
 
 *Scritto il 23 dicembre 2026.* Cosa sa fare l'Agente Zero, con quali comandi e con quali limiti. Approfondisce [Gameplay, abilità e gadget](07-gameplay-e-gadget.md), dove resta l'elenco completo del documento base.
 
-**Aggiornato il 23 dicembre 2026:** correre e usare il montacarichi si fa con il tocco o con il joystick, [come nel prototipo](20-prototipo.md#2-comandi). Dove questo documento parla di `<`, `>` e frecce vale quella scelta.
+**Aggiornato il 23 dicembre 2026:** correre e usare il montacarichi si fa con il tocco o con il joystick, [come nel prototipo](20-prototipo.md#2-comandi). Dove questo documento parla di `<`, `>` e frecce vale quella scelta. Gli "strumenti" di prima sono diventati poteri personali e bonus.
 
 ## In breve
 
 - Zero Agent è un **action-puzzle con elementi roguelite**: percorso e contenuti cambiano a ogni tentativo, ma non c'è la morte definitiva. Si perde solo a tempo scaduto.
-- I **movimenti** ci sono sempre. Gli **strumenti** sono uno personale, che Zero ha da subito, e tre da trovare, uno per [livello](15-livelli-e-progressione.md).
-- **Nessuna stanza richiede uno strumento da trovare.** Uno strumento fa guadagnare tempo o sicurezza.
+- **Tre tasti:** `JUMP` salta, `SEARCH` cerca e aziona, `POWER` usa un potere.
+- I poteri sono di due tipi: quello **personale**, sempre disponibile finché c'è batteria, e i **bonus**, uguali per i due agenti, da trovare e usare una volta sola.
+- **Nessuna stanza richiede un bonus.** Fa guadagnare tempo o sicurezza.
 - Questo documento descrive Zero. Dal livello 2 si può scegliere un [secondo agente](15-livelli-e-progressione.md#2-i-due-agenti), con doti diverse.
 
 | Cosa | Stato |
 | --- | --- |
 | Zero ha una **pistola EMP** e una **doppia capriola** che lo porta più in alto | Deciso |
 | Saltando si aggrappa ai bordi, può restare sospeso e arrampicarsi. Solo lui può farlo | Deciso |
-| Scanner, Decoy e Override si trovano nei livelli 2, 3 e 4, e poi restano | Deciso |
-| Lo Schermo ottico non si trova più: è una dotazione del secondo agente | Deciso |
-| Una sola batteria per tutti gli strumenti | Deciso |
-| Valori, comandi, effetti e combinazioni descritti qui | Proposta, da provare giocando |
+| Tre tasti: salto, cerca/aziona, potere | Deciso |
+| Esistono bonus comuni ai due agenti, usati con il terzo tasto | Deciso |
+| Quali sono, quanto durano, come si passa dall'uno all'altro | Proposta |
+| Una sola batteria | Deciso |
+| Valori ed effetti descritti qui | Proposta, da provare giocando |
 
 ## 1. Movimenti
 
@@ -53,7 +55,7 @@ La posizione accovacciata e la discesa nei condotti restano dopo l'MVP ([scelta 
 
 ## 2. Energia
 
-**Deciso il 23 dicembre 2026:** una sola **batteria** per tutti gli strumenti, divisa in tacche. I valori sono di partenza.
+**Deciso il 23 dicembre 2026:** una sola **batteria** per i poteri personali, divisa in tacche. I valori sono di partenza.
 
 | Regola | Valore di partenza |
 | --- | --- |
@@ -64,28 +66,30 @@ La posizione accovacciata e la discesa nei condotti restano dopo l'MVP ([scelta 
 | Dopo una cattura | Resta quella che c'era |
 | Batteria piena | La batteria trovata resta nel mobile, segnata sulla mappa |
 
-Perché una sola: è un numero solo da guardare, e usare l'EMP adesso significa avere meno Decoy dopo. La scelta diventa parte del rompicapo.
+La batteria alimenta **solo i poteri personali**; i bonus non ne consumano. È un numero solo da guardare.
 
-Scartate le cariche separate per ogni strumento, che danno 5 numeri da seguire, e la ricarica a tempo, che spinge ad aspettare.
+## 3. Come si trovano i bonus
 
-## 3. Come si trovano gli strumenti
+**Proposta:**
 
-**Deciso:** la pistola EMP c'è dall'inizio. Gli altri tre strumenti si trovano uno per livello, in un terminale: **Scanner** nel 2, **Decoy** nel 3, **Override** nel 4. Poi restano ([progressione](15-livelli-e-progressione.md#6-quando-si-perde)).
+- stanno nei [mobili](18-bilanciamento.md#3-cosa-cè-nei-mobili), a caso;
+- se ne tiene **uno solo alla volta**;
+- trovandone un altro con le mani piene, quello nuovo **resta nel mobile**, aperto e ben visibile: cercando di nuovo lì, i due si scambiano. Nessuna finestra di domanda e il gioco non si ferma;
+- dopo una cattura resta; finito il livello si perde;
+- ogni livello aggiunge un tipo nuovo, che da lì in poi si può trovare sempre. È lo "strumento nuovo per livello" della [progressione](15-livelli-e-progressione.md).
 
-**Proposta.** Ogni terminale rimette a posto i montacarichi e ferma i robot; [sbloccandoli tutti](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze) si ottengono i pezzi del cifrario. Lo strumento nuovo è il premio della prima stanza finita del livello. Mappa e batterie si trovano [nei mobili](18-bilanciamento.md#3-cosa-cè-nei-mobili).
+La prima volta che se ne trova uno, una frase e un'immagine lo spiegano con il tempo fermo.
 
-Ogni strumento trovato si presenta con una sola frase e un'immagine, mentre il tempo è fermo.
+## 4. I poteri
 
-## 4. Gli strumenti
-
-| Strumento | In una frase | Costo | Durata | Agisce su |
+| Potere | Dal livello | In una frase | Costo | Durata |
 | --- | --- | --- | --- | --- |
-| **Pistola EMP**, personale | Spegne un robot da lontano | 1 | 5 s | Il primo robot davanti, sullo stesso piano |
-| **Scanner** | Dice dove vale la pena andare | 1 | 8 s | Mobili e robot della stanza |
-| **Decoy** | Sposta i robot dove vuoi tu | 1 | 6 s | I robot di una piattaforma |
-| **Override** | Rende innocuo un robot o richiama un montacarichi | 1 | 10 s | Un solo bersaglio |
-
-Non c'è tempo di ricarica: il limite è la batteria. Lo stesso strumento non si può riattivare finché il suo effetto è in corso; con la pistola si può invece spegnere un secondo robot.
+| **Pistola EMP**, personale | 1 | Spegne un robot da lontano | 1 tacca | 5 s |
+| **Scudo** | 1 | Annulla una cattura | Il bonus | 10 s, o fino al primo contatto |
+| **Disturbo radio** | 1 | Tiene lontano il rivale | Il bonus | 60 s |
+| **Scanner** | 2 | Mostra che cosa c'è nei mobili della stanza | Il bonus | Finché si resta nella stanza |
+| **Esca** | 3 | Attira i robot dove vuoi tu | Il bonus | 6 s |
+| **Passe-partout** | 4 | Sblocca subito un terminale | Il bonus | Immediato |
 
 ### 4.1 Pistola EMP
 
@@ -93,67 +97,68 @@ Non c'è tempo di ricarica: il limite è la batteria. Lo stesso strumento non si
 - **Effetto:** l'impulso parte in orizzontale nella direzione in cui guarda Zero, fino a 8 caselle, e si ferma al primo robot o muro. Il robot si spegne per 5 secondi e si può attraversare. Un raggio colpito si spegne allo stesso modo.
 - **Limiti:** ogni colpo costa una tacca, anche se va a vuoto. Non si spara da sospesi. Il robot lampeggia nell'ultimo secondo.
 - **Nessuna violenza:** agisce solo sulle macchine e non ha effetto sulle persone.
-- **Cosa cambia:** prima l'EMP era un impulso che spegneva tutta la stanza e costava 2 tacche. Fermare tutti i robot insieme resta compito del **terminale**.
+- **Cosa cambia:** prima l'EMP era un impulso che spegneva tutta la stanza. Fermare tutti i robot insieme resta compito del **terminale**.
 
-### 4.2 Scanner
+### 4.2 Scudo
 
-- **Serve a:** risparmiare tempo prima di muoversi.
-- **Effetto:** per 8 secondi si vedono quali mobili contengono qualcosa, senza dire cosa, il percorso di ogni robot e il momento del prossimo raggio.
-- **Limiti:** non ferma nulla e vale solo per la stanza in cui ci si trova.
-- **Esempio:** in *Deposito microfilm* evita di prendere tre montacarichi per arrivare a un mobile vuoto.
+- **Effetto:** si accende un contorno chiaro. Il primo robot o raggio che tocca l'agente si spegne per 2 secondi invece di catturarlo, e lo scudo finisce.
+- **Limiti:** non salva dalle cadute nel vuoto.
 
-I mobili già cercati restano segnati sempre, anche senza Scanner.
+### 4.3 Disturbo radio
 
-### 4.3 Decoy
+- **Effetto:** ritarda di 60 secondi l'arrivo del [rivale](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze) in quella stanza. Se è già dentro, se ne va.
+- **Esempio:** si usa quando resta un solo terminale da sbloccare, dall'altra parte della stanza.
 
-- **Serve a:** liberare un tratto di piattaforma.
-- **Effetto:** si lancia in avanti fino a 5 caselle e cade sulla prima piattaforma che incontra. Per 6 secondi i robot di quella piattaforma lo raggiungono e ci restano accanto.
-- **Limiti:** i robot delle altre piattaforme non lo sentono. Se finisce nel vuoto è perso.
-- **Esempio:** in *Centrale elettrica*, nel lungo corridoio in basso, si lancia da una parte e si passa dall'altra.
+### 4.4 Scanner
 
-### 4.4 Override
+- **Effetto:** sopra ogni mobile compare l'icona di ciò che contiene, allarmi compresi.
+- **Differenza dalla mappa:** la mappa dice **dove** ci sono bonus, in tutto il livello; lo Scanner dice **quali**, in una stanza.
 
-- **Serve a:** togliere di mezzo un robot preciso, o recuperare un montacarichi lontano.
-- **Effetto sul robot:** si usa alle sue spalle, entro 4 caselle. Il robot si gira, riparte dalla parte opposta e per 10 secondi non cattura.
-- **Effetto sul montacarichi:** se accanto non c'è un robot adatto, richiama al proprio piano il montacarichi più vicino, se ha una fermata lì.
-- **Limiti:** un bersaglio alla volta; il bersaglio si illumina prima dell'uso, così non ci sono sorprese.
-- **Esempio:** in *Archivio verticale* richiama il montacarichi rimasto in alto, invece di fare il giro dai gradini.
+### 4.5 Esca
 
-Se il robot riparte verso l'agente non è un problema: durante l'effetto è innocuo.
+- **Effetto:** si lancia in avanti fino a 5 caselle e cade sulla prima piattaforma. Per 6 secondi i robot di quella piattaforma la raggiungono e ci restano accanto, anche se stavano inseguendo.
+- **Limiti:** i robot delle altre piattaforme non la sentono. Se finisce nel vuoto è persa.
 
+### 4.6 Passe-partout
 
+- **Effetto:** davanti a un terminale, lo sblocca senza attesa, anche se il rivale lo aveva richiuso.
+- **Limiti:** solo entro la distanza in cui si potrebbe usare `SEARCH`. Altrove il tasto non fa nulla e il bonus non si consuma.
+
+**Tolto l'Override** del documento base, che girava un robot: faceva quasi le stesse cose di pistola ed Esca.
 
 ## 5. Comandi
 
-| Pulsante | Dove | Cosa fa |
-| --- | --- | --- |
-| `<` `>` | In basso a sinistra | Corsa |
-| `JUMP` | In basso a destra | Salto |
-| `SEARCH` | In basso a destra | Mobili e terminali; è spento quando non c'è nulla da usare |
-| Strumento | In basso a destra | **Tocco:** usa lo strumento scelto. **Pressione lunga:** apre la scelta tra quelli trovati, con il tempo fermo |
-| Su e giù | Con il tocco o il joystick | Montacarichi; da sospesi, salire o lasciarsi cadere |
+| Azione | Telefono | Tastiera | Gamepad, in seguito |
+| --- | --- | --- | --- |
+| Muoversi, montacarichi, bordi | Tocco a sinistra o joystick | Frecce o WASD | Croce o levetta |
+| `JUMP`, salto | Tasto in basso a destra | Spazio | A |
+| `SEARCH`, cerca e aziona | Sopra al salto | E o Invio | X |
+| `POWER`, potere | A sinistra del salto | Q o Maiusc | Y |
+| Cambiare potere | `POWER` tenuto premuto | Q o Maiusc tenuti premuti | Y tenuto premuto |
 
-- Il pulsante dello strumento mostra la sua icona e le tacche di batteria. Se non bastano, è spento e non parte.
-- Con un solo strumento la pressione lunga non fa nulla: la scelta compare quando se ne trova un secondo.
-- Se si tiene premuto il pulsante, lo strumento non parte: scatta solo quando si alza il dito dopo un tocco breve.
-- Con il gamepad: croce per muoversi, quattro tasti per salto, ricerca, strumento e strumento successivo.
+**Come funziona `POWER`:**
+
+- con un bonus in mano, un tocco usa **il bonus**; senza, usa il potere personale;
+- tenuto premuto mezzo secondo passa dall'uno all'altro, senza usare nulla;
+- mostra l'icona del potere pronto e, per quello personale, le tacche di batteria. Se non si può usare è spento.
+
+**Un punto da provare:** per distinguere il tocco dalla pressione lunga, il potere parte quando si **alza** il dito. È un ritardo di circa un decimo di secondo, che in fuga si può sentire. Se dà fastidio, il potere parte subito e per cambiare si usa un piccolo tasto accanto.
+
+**Spostare i tasti:** il lucchetto vale anche per `POWER`, che si trascina come gli altri. Chi ha già spostato i suoi tasti li ritrova dove sono, e `POWER` compare nella posizione iniziale.
 
 ## 6. Combinazioni
 
-Si usa uno strumento alla volta, ma gli effetti si sommano. Per Zero le coppie sono 6.
+Un potere alla volta, ma gli effetti si sommano. Con un solo bonus in mano le coppie sono sempre **personale più bonus**.
 
-| Coppia | Cosa permette | Costo |
-| --- | --- | --- |
-| EMP + Scanner | Prima si vede quale mobile è pieno, poi si spegne il robot che lo sorveglia | 2 |
-| EMP + Decoy | Si radunano i robot in un angolo; quello che resta si spegne | 2 |
-| EMP + Override | Con due robot sulla stessa piattaforma, uno si spegne e l'altro si rende innocuo | 2 |
-| Scanner + Decoy | Si vede il percorso dei robot e si lancia il Decoy nel punto migliore | 2 |
-| Scanner + Override | Si sceglie il robot che sorveglia l'unico mobile pieno e lo si rende innocuo | 2 |
-| Decoy + Override | Si attira il robot di spalle, poi si usa l'Override | 2 |
+| Coppia, per Zero | Cosa permette |
+| --- | --- |
+| EMP + Scudo | Si spegne il primo robot e si passa accanto al secondo |
+| EMP + Disturbo radio | Il tempo per finire i terminali senza fretta, spegnendo chi sorveglia |
+| EMP + Scanner | Si vede quale mobile vale la pena e si spegne il robot che lo sorveglia |
+| EMP + Esca | Si radunano i robot in un angolo; quello che resta si spegne |
+| EMP + Passe-partout | Si spegne il robot e si sblocca il terminale in un attimo |
 
-Il secondo agente ne ha altrettante, con il proprio strumento personale. Poiché gli strumenti arrivano in ordine fisso, ogni livello può avere stanze pensate per quelli già disponibili.
-
-## 7. Nessuno strumento è obbligatorio
+## 7. Nessun bonus è obbligatorio
 
 Regole per disegnare ogni stanza:
 
@@ -161,9 +166,9 @@ Regole per disegnare ogni stanza:
 2. dove passa un robot c'è spazio per saltarlo;
 3. ogni mobile sulla piattaforma di un robot si può cercare senza essere visti, anche in due volte: il progresso resta;
 4. un raggio lascia sempre un intervallo per passare;
-5. nessun frammento sta dietro uno strumento.
+5. nessun terminale sta dietro un bonus.
 
-**Controllo sulle [stanze dell'MVP](13-stanze-dell-mvp.md), senza strumenti:**
+**Controllo sulle [stanze dell'MVP](13-stanze-dell-mvp.md), senza poteri:**
 
 | Verifica | Esito |
 | --- | --- |
@@ -173,19 +178,19 @@ Regole per disegnare ogni stanza:
 
 Per rispettare la regola 3 è stato spostato un mobile in *Archivio verticale*, che lasciava solo 2,8 secondi.
 
-**Con l'inseguimento i conti cambiano.** I tempi della tabella valgono per il contatto. Per non essere **visti**, con uno sguardo di 5 caselle, il tempo libero più lungo va da 2,5 a 6,5 secondi. Cinque mobili sorvegliati su undici restano a 2,5, sotto i 3 di una ricerca: uno in *Archivio verticale*, uno in *Telescriventi*, uno in *Centrale elettrica*, due in *Sala cartografica*. Restano completabili, perché la ricerca si riprende da dove era arrivata, ma chiedono due passaggi, la pistola o il terminale.
+**Con l'inseguimento i conti cambiano.** I tempi della tabella valgono per il contatto. Per non essere **visti**, con uno sguardo di 5 caselle, il tempo libero più lungo va da 2,5 a 6,5 secondi. Cinque mobili sorvegliati su undici restano a 2,5, sotto i 3 di una ricerca: uno in *Archivio verticale*, uno in *Telescriventi*, uno in *Centrale elettrica*, due in *Sala cartografica*. Restano completabili, perché la ricerca si riprende da dove era arrivata, ma chiedono due passaggi, un potere o il terminale.
 
 Il calcolo conta un robot alla volta. La difficoltà reale si scopre solo giocando.
 
 ## 8. Quando arriva cosa
 
-| Versione | Movimenti | Strumenti |
+| Versione | Movimenti | Poteri |
 | --- | --- | --- |
-| Fase 2 | Corsa, salto, aggancio | Nessuno |
-| Fase 5, MVP | Tutti quelli del punto 1, arrampicata compresa | Pistola EMP, insieme all'inseguimento dei robot |
-| Fase 7 | Secondo agente | Scanner, Decoy, Override |
+| Prototipo | Corsa, salto, bordo quasi preso | Nessuno |
+| Fase 5, livello 1 | Tutti quelli del punto 1 | Tasto `POWER`, pistola EMP, Scudo, Disturbo radio |
+| Fase 7 | Secondo agente | Scanner, Esca, Passe-partout |
 
-Se nelle prove uno strumento non cambia il modo di affrontare le stanze, si toglie ([regola 5](04-vecchio-e-nuovo-gioco.md#15-seguiti-e-riedizioni-gli-errori-da-non-ripetere)).
+Se nelle prove un bonus non cambia il modo di affrontare le stanze, si toglie ([regola 5](04-vecchio-e-nuovo-gioco.md#15-seguiti-e-riedizioni-gli-errori-da-non-ripetere)).
 
 ## 9. Da provare
 
@@ -193,5 +198,7 @@ Se nelle prove uno strumento non cambia il modo di affrontare le stanze, si togl
 - Tre secondi di ricerca creano tensione o noia?
 - La pistola a una tacca viene usata sempre, o si tiene da parte?
 - Un bordo a 4 caselle rende inutili i montacarichi?
-- La pressione lunga per cambiare strumento è comoda durante la fuga?
+- Il potere che parte alzando il dito è abbastanza pronto?
+- Un solo bonus in mano è una scelta interessante o una seccatura?
+- Quattro comandi per il pollice destro, contando la pressione lunga, sono troppi?
 - Con quante tacche si finisce in media una partita?

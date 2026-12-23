@@ -13,7 +13,7 @@
 | Dopo il primo si sceglie se continuare con Zero o con un secondo agente | Deciso |
 | 22 stanze divise in 6, 5, 5 e 6, più quella finale | Deciso |
 | Circa 20 minuti a livello | Deciso, numeri da provare |
-| Uno strumento nuovo per livello, che poi resta | Deciso |
+| Un potere nuovo per livello, che poi si può trovare sempre | Deciso; quali sono è una proposta |
 | Se si perde si ripete solo quel livello | Deciso |
 | I due agenti hanno abilità diverse. Zero è il più facile | Deciso |
 | Valori e dettagli descritti qui | Proposta |
@@ -26,7 +26,7 @@ L'**MVP è il livello 1**. Gli altri arrivano nella fase 7.
 | --- | --- | --- | --- | --- |
 | Agente | Zero | A scelta | Quello scelto | Quello scelto |
 | Stanze nuove | 6, già disegnate | 5 | 5 | 6 |
-| Strumento nuovo | Quello personale | Scanner | Decoy | Override |
+| Bonus nuovo | Scudo e Disturbo radio | Scanner | Esca | Passe-partout |
 | Si chiude con | Cifrario e sala trasmissioni | Cifrario e sala finale | Cifrario e sala finale | Conclusione della storia |
 
 - **Il ciclo è sempre lo stesso:** ascensore, stanze, 12 frammenti, cifrario, stanza finale. Cambiano stanze, robot e numeri.
@@ -47,7 +47,7 @@ Durata totale: circa 80 minuti senza errori, da 2 a 3 ore con i tentativi fallit
 - **Non sono equilibrati, ed è voluto.** Evitare e aspettare costa tempo.
 - **Stesse stanze per entrambi**, con due percorsi dove serve. Il livello 1 è solo di Zero, quindi le stanze già disegnate non cambiano.
 - **Il controllo automatico si fa due volte**, una per agente: nessuno dei due può fare tutto ciò che fa l'altro.
-- Le abilità di Zero sono in [Abilità e strumenti](14-abilita-e-strumenti.md). Quelle del secondo agente si scoprono giocando.
+- Le abilità di Zero sono in [Abilità e poteri](14-abilita-e-strumenti.md). Quelle del secondo agente si scoprono giocando.
 
 ## 3. Come cresce la difficoltà
 
@@ -67,7 +67,7 @@ L'agente corre a 6 caselle al secondo: scappare resta sempre possibile.
 ## 4. Difficile, mai impossibile
 
 1. **Ronda mai oltre 3 caselle al secondo, inseguimento mai oltre 5.**
-2. **Ogni stanza si completa senza strumenti da trovare**, con le sole doti dell'agente che si usa.
+2. **Ogni stanza si completa senza bonus**, con le sole doti dell'agente che si usa.
 3. **Il tempo si misura.** Il limite di un livello deve lasciare almeno un quarto di tempo in più rispetto a una partita vinta media.
 4. **Il [controllo di completabilità](08-stanze-mappa-e-robot.md#7-controllo-di-risolvibilità)** vale per ogni livello e per ogni agente.
 
@@ -75,8 +75,8 @@ Dopo 3 sconfitte nello stesso livello si possono accettare **5 minuti in più**.
 
 ## 5. Perché non diventa troppo facile
 
-- **Gli strumenti restano, la batteria no.** Ogni livello riparte da 3 o 4 tacche.
-- **Un solo strumento nuovo per livello**, sempre nello stesso ordine: ogni livello può insegnarlo e poi metterlo alla prova.
+- **I bonus si usano una volta** e se ne tiene uno solo. La batteria riparte da 3 o 4 tacche a ogni livello.
+- **Un solo tipo nuovo per livello**, sempre nello stesso ordine: ogni livello può insegnarlo e poi metterlo alla prova.
 - **Le stanze sono più complesse** e i robot cambiano.
 
 ## 6. Quando si perde
@@ -84,10 +84,9 @@ Dopo 3 sconfitte nello stesso livello si possono accettare **5 minuti in più**.
 | Cosa | Dopo una sconfitta |
 | --- | --- |
 | Livelli già finiti, agente scelto | Restano |
-| Strumenti dei livelli precedenti | Restano |
-| Strumento trovato nel livello in corso | Resta, anche se poi si perde |
+| Tipi di bonus già visti | Si possono ancora trovare |
 | Livello in corso | Si ripete, con posizioni e contenuti nuovi |
-| Frammenti e batteria | Si perdono |
+| Frammenti, batteria e bonus in mano | Si perdono |
 
 ## 7. Cosa si salva
 
@@ -95,8 +94,8 @@ Tre blocchi piccoli e separati, nello stesso DataStore ([Architettura](10-archit
 
 | Blocco | Contenuto | Nell'MVP |
 | --- | --- | --- |
-| **Livello in corso** | Versione, livello, agente, seed, tempo, posizione, frammenti, energia, mobili e terminali usati | Sì, sempre livello 1 con Zero |
-| **Progressi** | Versione, livelli finiti, agente scelto, strumenti trovati | Sì, ma si usa solo il numero di livelli finiti |
+| **Livello in corso** | Versione, livello, agente, seed, tempo, posizione, frammenti, energia, bonus in mano, mobili e terminali usati | Sì, sempre livello 1 con Zero |
+| **Progressi** | Versione, livelli finiti, agente scelto | Sì, ma si usa solo il numero di livelli finiti |
 | **Record e impostazioni** | Miglior punteggio per livello e agente, volume, comandi | Sì |
 
 - Si salva da solo tra un livello e l'altro, all'uscita da ogni stanza e quando l'app va in secondo piano.
@@ -114,5 +113,5 @@ Tre blocchi piccoli e separati, nello stesso DataStore ([Architettura](10-archit
 ## 9. Da provare
 
 - Venti minuti a livello sono giusti con 5 stanze invece di 6?
-- Un solo strumento nuovo per livello dà abbastanza soddisfazione?
+- Un solo bonus nuovo per livello dà abbastanza soddisfazione?
 - Chi sceglie il secondo agente riesce a finire il livello 2 in pochi tentativi?

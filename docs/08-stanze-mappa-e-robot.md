@@ -34,8 +34,8 @@ Il confronto da cui nasce la scelta:
 | --- | --- | --- |
 | 1 | Le 6 dell'MVP | Imparare movimenti, robot, terminali e pistola EMP |
 | 2 | 5 | Due percorsi, uno per agente; imparare lo Scanner |
-| 3 | 5 | Raggi e Decoy |
-| 4 | 6 | Override e combinazioni |
+| 3 | 5 | Raggi ed Esca |
+| 4 | 6 | Passe-partout e combinazioni |
 
 - **Nel livello si visitano tutte le sue stanze**: posizione e contenuti cambiano a ogni tentativo. È superata l'estrazione di 12 stanze per partita.
 - **Nessuna stanza è impossibile senza uno strumento da trovare.**
@@ -102,7 +102,7 @@ Il problema: anche i controlli touch stanno in basso, e su un telefono in orizzo
 
 Violare un terminale mappa illumina i riquadri della griglia e rivela:
 
-- le posizioni dei terminali USA (invisibilità parziale e pistola EMP nel documento base; ora tutti gli [strumenti da trovare](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti));
+- le posizioni dei terminali USA (invisibilità parziale e pistola EMP nel documento base; ora tutti gli [strumenti da trovare](14-abilita-e-strumenti.md#3-come-si-trovano-i-bonus));
 - i frammenti mancanti del cifrario;
 - l'accesso alla sala trasmissioni.
 
@@ -136,7 +136,7 @@ Robot cingolati con cono visivo, rosso nel documento base e giallo ambra nella [
 
 **Nessuna doppia punizione.** L'allarme che toglie 30 secondi scatta aprendo certi mobili e non fa partire i robot. Rientrando dopo una cattura, i robot sono tutti in ronda e non inseguono per 2 secondi.
 
-Si realizza **insieme alla pistola EMP**: da solo renderebbe troppo difficili le stanze attuali ([conti](14-abilita-e-strumenti.md#7-nessuno-strumento-è-obbligatorio)).
+Si realizza **insieme alla pistola EMP**: da solo renderebbe troppo difficili le stanze attuali ([conti](14-abilita-e-strumenti.md#7-nessun-bonus-è-obbligatorio)).
 
 ## 7. Controllo di risolvibilità
 
@@ -144,7 +144,7 @@ Percorso e contenuti nascono da un numero, il *seed*: dallo stesso seed nasce se
 
 1. ogni stanza, compresa quella finale, sia raggiungibile dalla partenza con ascensori e corridoi;
 2. ogni terminale e ogni mobile sia raggiungibile dall'ingresso della stanza;
-3. nessun terminale richieda uno strumento da trovare;
+3. nessun terminale richieda un bonus;
 4. le stanze del livello diano in tutto i 12 frammenti del cifrario, e i mobili **almeno i bonus di tempo garantiti**;
 5. la stanza finale si apra solo a cifrario completo.
 

@@ -6,6 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Tre tasti: salto, cerca/aziona, potere.** Il terzo usa il potere personale o un bonus comune ai due agenti ([14](14-abilita-e-strumenti.md#5-comandi)) | Scelta del maintainer. Quali bonus, e uno solo in mano alla volta, sono proposte. Supera gli strumenti fissi |
 | 2026-12-23 | **I mobili danno bonus**: tempo, che serve per forza a finire, mappa, carica per i poteri. I pezzi del cifrario arrivano dai terminali ([18](18-bilanciamento.md#3-cosa-cè-nei-mobili)) | Scelta del maintainer. Quantità, 9 minuti iniziali e altri bonus sono proposte |
 | 2026-12-23 | **Per finire una stanza si sbloccano tutti i terminali**, e si ottiene un pezzo del cifrario ([08](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)) | Scelta del maintainer. Numero di terminali e di pezzi per stanza sono proposte |
 | 2026-12-23 | **Il rivale è sempre l'altro agente e arriva dopo un certo tempo nella stanza** ([08](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)) | Scelta del maintainer. Supera la comparsa a caso dalla terza stanza |
@@ -40,7 +41,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 | 2026-12-23 | **Solo materiale aperto** per immagini, musiche e suoni, con un [registro dei crediti](../CREDITI.md) ([03](03-licenze-e-marchi.md#6-solo-materiale-aperto)) | Regola del maintainer; il progetto è open source |
 | 2026-12-23 | **La storia si lega a eventi storici e operazioni CIA plausibili**, raccontati con testo e immagini statiche dell'epoca ([16](16-fatti-e-immagini.md)) | Scelta del maintainer |
 | 2026-12-23 | **Due modalità**, la seconda sbloccata dopo la prima partita. *Superata lo stesso giorno dai 4 livelli* | Scelta del maintainer. "Finire" è interpretato come vincere |
-| 2026-12-23 | **Gli strumenti si trovano giocando**: si parte con l'EMP. *Aggiornata lo stesso giorno: uno per livello, in ordine fisso, e poi restano* ([14](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti)) | Scelta del maintainer; ogni partita chiede una strategia diversa. Il gioco è un action-puzzle con elementi roguelite |
+| 2026-12-23 | **Gli strumenti si trovano giocando**: si parte con l'EMP. *Aggiornata lo stesso giorno: uno per livello, in ordine fisso, e poi restano* ([14](14-abilita-e-strumenti.md#3-come-si-trovano-i-bonus)) | Scelta del maintainer; ogni partita chiede una strategia diversa. Il gioco è un action-puzzle con elementi roguelite |
 | 2026-12-23 | **Circa 22 stanze nel gioco completo**, più quella finale ([08](08-stanze-mappa-e-robot.md#quante-stanze)) | Scelta del maintainer. L'MVP resta a 6. Superata l'estrazione di 12 stanze per partita |
 | 2026-12-23 | **Console mappa solo in corridoi, ascensori e terminali mappa** ([08](08-stanze-mappa-e-robot.md#4-console-mappa)) | Scelta del maintainer; dentro le stanze lo schermo resta libero per i comandi. Scartata la console fissa in basso |
 | 2026-12-23 | **Si perde solo a tempo scaduto**; ogni cattura riporta all'ingresso e toglie tempo ([07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta)) | Scelta del maintainer; la tensione viene dal tempo. Superata la sconfitta per agente neutralizzato |

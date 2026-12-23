@@ -22,7 +22,7 @@
 | Partita | Percorso e contenuti casuali; un seed fisso e validato per sviluppo e test | Più stanze, quindi più varietà |
 | Cifrario | 12 frammenti in 4 parti | Eventuali livelli di difficoltà |
 | Robot | Ronda e inseguimento | Sentinella, raggio |
-| Strumenti | Pistola EMP. Zero si arrampica sui bordi | Scanner, Decoy, Override |
+| Poteri | Pistola EMP, Scudo, Disturbo radio. Zero si arrampica sui bordi | Scanner, Esca, Passe-partout |
 | Livelli | Il primo, con Zero; si salva già il numero di livelli finiti | Altri tre, con [scelta dell'agente](15-livelli-e-progressione.md) |
 | Storia | 4 schermate iniziali, vittoria e sconfitta | Una pagina di dossier per livello |
 | Lingue | Inglese, spagnolo, francese, tedesco e italiano | Rilettura delle traduzioni, prima della versione pubblica |
@@ -57,7 +57,7 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 
 1. ~~scegliere tra piante fisse e stanze generate~~: deciso, [piante fisse e percorso casuale](08-stanze-mappa-e-robot.md#1-stanze-fisse-contenuti-casuali);
 2. [Stanze dell'MVP](13-stanze-dell-mvp.md), scritto: le piante, i robot, i mobili e la griglia del bunker;
-3. [Abilità e strumenti](14-abilita-e-strumenti.md), scritto: movimenti, strumenti, energia e combinazioni;
+3. [Abilità e poteri](14-abilita-e-strumenti.md), scritto: movimenti, strumenti, energia e combinazioni;
 4. [Livelli e progressione](15-livelli-e-progressione.md), scritto: livelli, agenti, difficoltà e salvataggi;
 5. [Fatti e immagini](16-fatti-e-immagini.md), scritto: fatti storici e immagini d'epoca;
 6. [Il cifrario](17-cifrario.md), scritto: come si trovano e si uniscono i frammenti;

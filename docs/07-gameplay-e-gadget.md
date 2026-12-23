@@ -79,8 +79,8 @@ In tutto sono 16 voci: 4 movimenti, 4 abilità tattiche, 2 upgrade e 6 gadget. M
 | --- | --- | --- |
 | **EMP** | Pistola EMP, impulso EMP tascabile | MVP |
 | **Scanner** | Scanner termico, *Sync Scan*, *Blueprint Peek* | Livello 2 |
-| **Decoy** | Distrattore audio, decoy acustico / ologramma | Livello 3 |
-| **Override** | Riprogrammazione temporanea, grimaldello criptografico | Livello 4 |
+| **Esca** (*Decoy*) | Distrattore audio, decoy acustico / ologramma | Livello 3 |
+| **Passe-partout** | Grimaldello criptografico | Livello 4 |
 | **Schermo ottico** | Invisibilità statica, schermo ottico | Dotazione personale del secondo agente |
 
 I movimenti sono ancora una proposta:
@@ -92,4 +92,4 @@ I movimenti sono ancora una proposta:
 | Accovacciata, discesa nei condotti | Dopo l'MVP |
 | Rampino / stabilizzatore di caduta | Da scartare o rivalutare: cambierebbe il disegno di tutte le stanze |
 
-**Deciso il 23 dicembre 2026:** Zero ha da subito la **pistola EMP**, che spegne i robot e non ha effetto sulle persone. Scanner, Decoy e Override si trovano uno per livello e poi restano. Effetti, energia, comandi e combinazioni sono in [Abilità e strumenti](14-abilita-e-strumenti.md).
+**Deciso il 23 dicembre 2026:** Zero ha da subito la **pistola EMP**, che spegne i robot e non ha effetto sulle persone. Scanner, Esca e Passe-partout sono diventati **bonus comuni**, insieme a Scudo e Disturbo radio: si trovano, si usano una volta con il terzo tasto. Effetti, energia, comandi e combinazioni sono in [Abilità e poteri](14-abilita-e-strumenti.md).
