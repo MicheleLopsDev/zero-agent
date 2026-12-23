@@ -40,13 +40,13 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.Content
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.app_name
-import io.github.michelelopsdev.zeroagent.resources.button_search
 import io.github.michelelopsdev.zeroagent.resources.buttons_lock
 import io.github.michelelopsdev.zeroagent.resources.buttons_unlock
 import io.github.michelelopsdev.zeroagent.resources.elevator
@@ -116,7 +116,7 @@ fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
             isInElevator -> Unit
             hasTouch -> TouchLayer(model, controls, hud)
             // Gli avvisi compaiono nello stesso punto.
-            hud.canSearch && hud.notice == null -> SearchHint(Modifier.align(Alignment.TopCenter).padding(top = viewport.topDp + 40.dp))
+            hud.notice == null -> SearchHint(hud.reachable, Modifier.align(Alignment.TopCenter).padding(top = viewport.topDp + 40.dp))
         }
         CornerIcons(model, viewport, hasTouch)
         Messages(model, hud, hasTouch)
@@ -185,7 +185,7 @@ private fun TouchLayer(model: GameViewModel, controls: TouchControls, hud: HudSt
                 }
             },
         )
-        GameControls(layout, controls, hud.canSearch, hud.readyBonus, hasEnergy = hud.energy > 0)
+        GameControls(layout, controls, canSearch = hud.reachable != null, hud.readyBonus, hasEnergy = hud.energy > 0)
     }
 }
 
@@ -227,9 +227,10 @@ private val RoomViewport.topDp: Dp
     @Composable get() = with(LocalDensity.current) { top.toDp() }
 
 @Composable
-private fun SearchHint(modifier: Modifier) {
+private fun SearchHint(reachable: Cell?, modifier: Modifier) {
+    if (reachable == null) return
     GameText(
-        "E · " + stringResource(Res.string.button_search),
+        "E · " + stringResource(searchLabel(reachable)),
         modifier.background(BunkerColors.Outline.copy(alpha = 0.85f)).padding(horizontal = 14.dp, vertical = 6.dp),
         color = BunkerColors.Light,
     )
@@ -266,9 +267,12 @@ private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
             onTap = model::confirm,
         )
         hud.phase == Phase.WON ->
-            MessageScreen(stringResource(Res.string.won_title), stringResource(Res.string.won_text, hud.score), stringResource(restart), model::confirm)
+            MessageScreen(
+                stringResource(Res.string.won_title), stringResource(Res.string.won_text, hud.score), stringResource(restart),
+                titleColor = BunkerColors.Light, onTap = model::confirm,
+            )
         hud.phase == Phase.TIME_OVER ->
-            MessageScreen(stringResource(Res.string.lost_title), stringResource(Res.string.lost_text, hud.fragmentsFound), stringResource(restart), model::confirm)
+            MessageScreen(stringResource(Res.string.lost_title), stringResource(Res.string.lost_text, hud.fragmentsFound), stringResource(restart), onTap = model::confirm)
         model.isPaused && !model.areControlsUnlocked -> MessageScreen(
             stringResource(Res.string.pause),
             listOfNotNull(

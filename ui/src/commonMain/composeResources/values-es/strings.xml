@@ -62,4 +62,6 @@
     <string name="map_bonuses">Bonus %1$d</string>
     <string name="map_done">Completada</string>
     <string name="help_more">Colgado de un borde: arriba para subir, abajo para soltarte.\nAl cabo de un rato la Agente X viene a cerrar los terminales: si te quedas delante, se rinde.\nCon la interferencia de radio en la mano, mantén %1$s para volver a la pistola EMP.</string>
+    <string name="action_unlock">DESBLOQUEAR</string>
+    <string name="action_transmit">TRANSMITIR</string>
 </resources>

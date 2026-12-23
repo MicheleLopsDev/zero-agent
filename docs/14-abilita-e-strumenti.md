@@ -107,7 +107,7 @@ Trovandone uno, una frase dice a cosa serve. Fermare il tempo con un'immagine la
 
 ### 4.2 Scudo
 
-- **Effetto:** è automatico. Finché lo si ha in mano, l'agente ha un contorno chiaro. Il primo robot o raggio che lo tocca si spegne per 2 secondi invece di catturarlo, e lo Scudo è consumato.
+- **Effetto:** è automatico. Finché lo si ha in mano, l'agente ha un contorno chiaro. Il primo robot o raggio che lo tocca si spegne per 4 secondi invece di catturarlo, e lo Scudo è consumato.
 - **Limiti:** non salva dalle cadute nel vuoto: per quelle c'è il Rampino.
 
 ### 4.3 Rampino

@@ -39,7 +39,7 @@ class BonusTest {
     }
 
     @Test
-    fun `lo scudo annulla una cattura e spegne il robot per due secondi`() {
+    fun `lo scudo annulla una cattura e lascia il tempo di allontanarsi`() {
         val withRobot = room(16 to "..........R")
         val touching = start.copy(room = withRobot.copy(agent = Agent(withRobot.robots.single().x, 17f)), bonus = Bonus.SHIELD)
         assertTrue(touching.room.isAgentCaught)

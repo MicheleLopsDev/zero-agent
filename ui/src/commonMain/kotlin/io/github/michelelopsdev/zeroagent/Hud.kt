@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.michelelopsdev.zeroagent.core.Bonus
+import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Notice
 import io.github.michelelopsdev.zeroagent.core.Phase
@@ -50,7 +51,8 @@ data class HudState(
     val timeChange: Int,
     val phase: Phase,
     val score: Int,
-    val canSearch: Boolean,
+    /** Cosa si può usare da qui: un mobile, un terminale o la console. */
+    val reachable: Cell?,
     val energy: Int,
     val bonus: Bonus?,
     val readyBonus: Bonus?,
@@ -65,7 +67,7 @@ fun GameState.toHud() = HudState(
     timeChange = timeChange,
     phase = phase,
     score = score,
-    canSearch = reachableSpot != null,
+    reachable = reachableSpot?.kind,
     energy = energy,
     bonus = bonus,
     readyBonus = readyBonus,
@@ -115,14 +117,14 @@ fun NoticeText(notice: Notice, timeChange: Int, modifier: Modifier = Modifier) {
 
 /** Un messaggio a tutto schermo; un tocco qualsiasi va avanti. */
 @Composable
-fun MessageScreen(title: String, text: String, action: String, onTap: () -> Unit) {
+fun MessageScreen(title: String, text: String, action: String, titleColor: Color = BunkerColors.Alarm, onTap: () -> Unit) {
     Column(
         Modifier.fillMaxSize().background(BunkerColors.Background.copy(alpha = 0.9f)).clickable(onClick = onTap)
             .verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        GameText(title, color = BunkerColors.Alarm, size = 28.sp, maxLines = 2)
+        GameText(title, color = titleColor, size = 28.sp, maxLines = 2)
         GameText(text, Modifier.widthIn(max = 760.dp), size = 16.sp, maxLines = Int.MAX_VALUE)
         GameText(action, color = BunkerColors.Light, size = 16.sp, maxLines = 2)
     }

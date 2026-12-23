@@ -74,7 +74,7 @@ object Tuning {
     // Bonus. Tenendo premuto POWER si passa dal bonus al potere personale e viceversa
     const val SWITCH_POWER_SECONDS = 0.5f
     const val SWAP_SECONDS = 1f
-    const val SHIELD_ROBOT_OFF_SECONDS = 2f
+    const val SHIELD_ROBOT_OFF_SECONDS = 4f
     const val GRAPPLE_SAFE_SECONDS = 1f
     const val JAMMER_SECONDS = 60f
 

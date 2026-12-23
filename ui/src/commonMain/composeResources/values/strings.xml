@@ -64,4 +64,6 @@
     <string name="map_bonuses">Bonus %1$d</string>
     <string name="map_done">Complete</string>
     <string name="help_more">Hanging from a ledge: up to climb, down to let go.\nAfter a while Agent X comes to lock the terminals: stand in front of one and Agent X gives up.\nWhile holding the radio jammer, hold %1$s to switch back to the EMP gun.</string>
+    <string name="action_unlock">UNLOCK</string>
+    <string name="action_transmit">TRANSMIT</string>
 </resources>

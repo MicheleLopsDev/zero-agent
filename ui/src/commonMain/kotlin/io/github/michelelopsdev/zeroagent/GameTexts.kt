@@ -1,9 +1,13 @@
 package io.github.michelelopsdev.zeroagent
 
 import io.github.michelelopsdev.zeroagent.core.Bonus
+import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.Content
 import io.github.michelelopsdev.zeroagent.core.Notice
 import io.github.michelelopsdev.zeroagent.resources.Res
+import io.github.michelelopsdev.zeroagent.resources.action_transmit
+import io.github.michelelopsdev.zeroagent.resources.action_unlock
+import io.github.michelelopsdev.zeroagent.resources.button_search
 import io.github.michelelopsdev.zeroagent.resources.ic_battery
 import io.github.michelelopsdev.zeroagent.resources.ic_grapple
 import io.github.michelelopsdev.zeroagent.resources.ic_jammer
@@ -74,6 +78,13 @@ fun noticeText(notice: Notice): StringResource = when (notice) {
     Notice.RIVAL_COMING -> Res.string.notice_rival_coming
     Notice.DOOR_LOCKED -> Res.string.notice_door_locked
     Notice.CAUGHT -> Res.string.notice_caught
+}
+
+/** Cosa si fa tenendo premuto il tasto di ricerca. */
+fun searchLabel(reachable: Cell): StringResource = when (reachable) {
+    Cell.TERMINAL -> Res.string.action_unlock
+    Cell.CONSOLE -> Res.string.action_transmit
+    else -> Res.string.button_search
 }
 
 fun bonusIcon(bonus: Bonus): DrawableResource = when (bonus) {
