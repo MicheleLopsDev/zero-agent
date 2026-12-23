@@ -45,6 +45,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.Room
+import io.github.michelelopsdev.zeroagent.core.RoomMap
+import io.github.michelelopsdev.zeroagent.core.Side
 
 @Composable
 fun GameScreen(model: GameViewModel) {
@@ -71,7 +73,7 @@ fun GameScreen(model: GameViewModel) {
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val viewport = RoomViewport.fit(constraints.maxWidth, constraints.maxHeight)
-        RoomCanvas(loop, hud, viewport) { frame }
+        RoomCanvas(loop, loop.current.room.map, hud.openSides, viewport) { frame }
         Hud(loop.current.room, hud, viewport)
         if (model.areButtonsUnlocked) MoveButtonsLayer(model) else TouchLayer(model, controls, hud)
         CornerIcons(model)
@@ -79,13 +81,14 @@ fun GameScreen(model: GameViewModel) {
     }
 }
 
+/** Lo sfondo si ridisegna solo quando cambiano la stanza o le porte: è la parte più lenta. */
 @Composable
-private fun RoomCanvas(loop: GameLoop, hud: HudState, viewport: RoomViewport, readFrame: () -> Long) {
+private fun RoomCanvas(loop: GameLoop, map: RoomMap, openSides: Set<Side>, viewport: RoomViewport, readFrame: () -> Long) {
     val resources = LocalResources.current
     val sprites = remember(resources) { Sprites(resources) }
     Box(
         Modifier.fillMaxSize().drawWithCache {
-            val background = drawToImage(loop.current.room, hud, viewport)
+            val background = drawToImage(map, openSides, viewport)
             onDrawBehind {
                 drawImage(background)
                 drawActors(loop, sprites, viewport, frameNanos = readFrame())
@@ -94,9 +97,9 @@ private fun RoomCanvas(loop: GameLoop, hud: HudState, viewport: RoomViewport, re
     )
 }
 
-private fun CacheDrawScope.drawToImage(room: Room, hud: HudState, viewport: RoomViewport): ImageBitmap {
+private fun CacheDrawScope.drawToImage(map: RoomMap, openSides: Set<Side>, viewport: RoomViewport): ImageBitmap {
     val image = ImageBitmap(size.width.toInt(), size.height.toInt())
-    CanvasDrawScope().draw(this, layoutDirection, Canvas(image), size) { drawBunker(room.map, hud.openSides, viewport) }
+    CanvasDrawScope().draw(this, layoutDirection, Canvas(image), size) { drawBunker(map, openSides, viewport) }
     return image
 }
 
