@@ -6,6 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Circa 22 stanze nel gioco completo**, più quella finale ([08](08-stanze-mappa-e-robot.md#quante-stanze)) | Scelta del maintainer. L'MVP resta a 6; ripartizione ed estrazione di 12 stanze per partita sono proposte da provare |
 | 2026-12-23 | **Console mappa solo in corridoi, ascensori e terminali mappa** ([08](08-stanze-mappa-e-robot.md#4-console-mappa)) | Scelta del maintainer; dentro le stanze lo schermo resta libero per i comandi. Scartata la console fissa in basso |
 | 2026-12-23 | **Si perde solo a tempo scaduto**; ogni cattura riporta all'ingresso e toglie tempo ([07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta)) | Scelta del maintainer; la tensione viene dal tempo. Superata la sconfitta per agente neutralizzato |
 | 2026-12-23 | **12 frammenti e partite di circa 40 minuti** ([07](07-gameplay-e-gadget.md#3-il-cifrario)) | Scelta del maintainer; durata adatta al telefono. Scartati i 36 frammenti in 6 ore del mock |

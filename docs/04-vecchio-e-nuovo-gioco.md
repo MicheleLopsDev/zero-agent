@@ -80,7 +80,7 @@ L'*Operatore Zero*, agente del KGB, entra in un archivio americano nei giorni pr
 | --- | --- | --- | --- |
 | Storia | Scienziato pazzo | Guerra Fredda, aprile 1961, finale storico o ucronico | Come il documento base |
 | Protagonista | Agente disarmato | Operatore Zero, non violento | Come il documento base |
-| Stanze | 32, piante preparate | Generazione procedurale di mappa, mobili e frammenti | Piante preparate, contenuti e percorso casuali (deciso); 6 nell'MVP, poi 16-20 |
+| Stanze | 32, piante preparate | Generazione procedurale di mappa, mobili e frammenti | Piante preparate, contenuti e percorso casuali (deciso); 6 nell'MVP, poi circa 22 |
 | Tempo | 6 ore | Limite globale, durata non indicata | Circa 40 minuti, con salvataggio automatico |
 | Cattura | Meno 10 minuti | "Agente neutralizzato" porta alla sconfitta | Si riparte dall'ingresso e si perde circa 1 minuto |
 | Puzzle | 36 pezzi da ruotare e colorare | Cifrario a frammenti, regole non definite | 12 frammenti, 3 per ognuna di 4 parti, senza combinazioni ingannevoli |

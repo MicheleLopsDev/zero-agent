@@ -17,7 +17,7 @@
 
 | Tema | Nell'MVP | Dopo |
 | --- | --- | --- |
-| Stanze | 6 con piante fisse, più la stanza finale | 16-20 |
+| Stanze | 6 con piante fisse, più la stanza finale | Circa 22 più quella finale, 12 estratte per partita ([dettagli](08-stanze-mappa-e-robot.md#quante-stanze)) |
 | Partita | Percorso e contenuti casuali; un seed fisso e validato per sviluppo e test | Più stanze, quindi più varietà |
 | Cifrario | 12 frammenti in 4 parti | Eventuali livelli di difficoltà |
 | Robot | Pattuglia | Sentinella, inseguitore, raggio |
@@ -38,7 +38,7 @@ Ogni fase parte da un documento e finisce con una prova del maintainer.
 | 4 | Ascensori, 6 stanze, percorso casuale, mappa, controllo di risolvibilità | Si gira un bunker diverso a ogni partita |
 | 5 | Cifrario, EMP, Scanner, salvataggio | **Una partita intera** |
 | 6 | Schermate iniziali, finali, caricamento, audio, grafica definitiva | L'MVP completo; intanto registrazione al Play Store e ricerca dei volontari |
-| 7 | Altre stanze, robot e strumenti, duello con l'Agente X | Il gioco completo |
+| 7 | Altre 16 stanze, robot e strumenti, duello con l'Agente X | Il gioco completo |
 | 8 | Versioni di prova su GitHub, prova chiusa, Google Play | Il gioco pubblicato ([requisiti](12-pubblicazione-play-store.md)) |
 
 La fase 2 usa grafica provvisoria: se il salto non convince o gli [obiettivi di fluidità](10-architettura.md#5-fluidità) non sono raggiunti, si corregge prima di andare avanti.

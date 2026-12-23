@@ -24,14 +24,31 @@ Il confronto da cui nasce la scelta:
 | Risolvibilità | Facile da garantire | Serve un controllo complesso |
 | Lavoro | Disegnare le stanze | Scrivere e bilanciare il generatore |
 
-Numero di stanze proposto: **6 nell'MVP**, più la stanza finale, poi 16-20.
+### Quante stanze
+
+**Deciso dal maintainer il 23 dicembre 2026:** il gioco completo avrà circa **22 stanze**, comprese le 6 dell'MVP. La stanza finale è in più.
+
+**Proposta** di ripartizione:
+
+| Gruppo | Stanze | A cosa servono |
+| --- | --- | --- |
+| Movimenti di base | 3 | Imparare corsa, salto e montacarichi |
+| Un solo strumento | 10 | 2 per ognuno dei 5 strumenti: una facile che lo insegna, una difficile che lo mette alla prova |
+| Due strumenti insieme | 9 | Combinazioni diverse, per chi ha già pratica |
+
+**Proposte da provare giocando:**
+
+- **12 stanze estratte a caso in ogni partita** nel gioco completo. In 40 minuti fanno circa 3 minuti a stanza; con tutte e 22 sarebbero meno di 2. Nell'MVP si usano sempre tutte e 6.
+- **Nessuna stanza è impossibile senza un certo strumento.** Lo strumento apre la via più rapida o più sicura, quindi l'estrazione non blocca mai la partita.
+
+Le 16 stanze che mancano si disegnano nella fase 7, quando salti e robot funzionano bene sul telefono.
 
 ## 2. Percorso casuale
 
 **Deciso:** a ogni partita cambia la strada da fare nel bunker. **Proposta** per realizzarlo in modo semplice:
 
 1. il bunker è una griglia di piani e colonne, e tra le colonne corrono i **pozzi degli ascensori**;
-2. le stanze, compresa quella finale, si mescolano e si assegnano alle caselle;
+2. le stanze della partita, compresa quella finale, si mescolano e si assegnano alle caselle;
 3. ogni pozzo serve solo alcuni piani, scelti a caso, ma ogni casella con una stanza si affaccia su un pozzo che ferma al suo piano;
 4. due pozzi vicini hanno sempre almeno un piano in comune, con un corridoio che li unisce;
 5. la partenza è in un ascensore, mai dentro una stanza.
@@ -98,8 +115,8 @@ Percorso e contenuti nascono da un numero, il *seed*: dallo stesso seed nasce se
 
 1. ogni stanza, compresa quella finale, sia raggiungibile dalla partenza con ascensori e corridoi;
 2. ogni mobile con un frammento sia raggiungibile dall'ingresso della stanza;
-3. nessun frammento richieda uno strumento non ancora ottenibile;
-4. i frammenti siano esattamente quelli del cifrario;
+3. nessun frammento richieda uno strumento: ogni mobile si raggiunge anche senza;
+4. i frammenti siano esattamente i 12 del cifrario e stiano **tutti nelle stanze estratte** per quella partita;
 5. la stanza finale si apra solo a cifrario completo.
 
-Con le piante fisse, il punto 2 si controlla una volta sola, in un test, partendo da ciascuno dei due ingressi. Il punto 1 è una semplice visita della griglia, eseguita a ogni nuova partita. Un test automatico prova anche molti seed diversi; se un controllo fallisce durante il gioco, si passa al seed successivo.
+Con le piante fisse, i punti 2 e 3 si controllano una volta sola, in un test, partendo da ciascuno dei due ingressi e senza usare strumenti. Per il punto 4 si estraggono prima le stanze e poi si distribuiscono i frammenti solo tra i loro mobili. Il punto 1 è una semplice visita della griglia, eseguita a ogni nuova partita. Un test automatico prova anche molti seed diversi; se un controllo fallisce durante il gioco, si passa al seed successivo.
