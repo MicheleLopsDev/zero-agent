@@ -55,5 +55,6 @@ Lo stesso dei progetti Rebirth:
 - Quando ci sono più modi di fare una cosa importante, l'assistente propone poche opzioni con quella consigliata; sceglie il maintainer.
 - Prima di ogni sessione di sviluppo si scrive un documento di sessione con classi, risorse, casi limite e test.
 - Le sessioni si dividono in blocchi brevi, ognuno con un obiettivo e un punto di controllo.
+- Documenti e codice vanno direttamente sul ramo `main`, senza pull request: il maintainer lavora da solo. Prima di pubblicare l'assistente riprende le modifiche del maintainer, e pubblica solo codice che si compila e con i test superati.
 - Pubblicazioni e release solo con l'ok scritto del maintainer.
 - Un passo è "fatto" solo dopo la prova sul telefono del maintainer.

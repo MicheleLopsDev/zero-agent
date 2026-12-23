@@ -6,6 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Tutto su `main`, senza pull request**, per documenti e codice | Scelta del maintainer: lavora da solo |
 | 2026-12-23 | **Via al codice della sessione 1**: lo scrive tutto l'assistente, il maintainer lo rivede e fa le sue correzioni ([19](19-sessione-1-scheletro.md)) | Scelta del maintainer |
 | 2026-12-23 | **Il cifrario si ricompone ruotando dischi**: 4 dischi con 3 anelli ciascuno ([17](17-cifrario.md)) | Scelta del maintainer: rompicapo originale, adatto al touch e con una sola soluzione. Scartate l'unione automatica e le tessere |
 | 2026-12-23 | **Batteria unica per tutti gli strumenti** ([14](14-abilita-e-strumenti.md#2-energia)) | Scelta del maintainer: un solo numero da guardare, e scegliere quale strumento usare fa parte del rompicapo |
