@@ -47,7 +47,7 @@ Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **A
 | Comando | Cosa fa |
 | --- | --- |
 | **Pollice sulla metà sinistra** dello schermo, scorrendo di lato | Correre. Basta poco per cambiare verso, perché il punto di partenza segue il dito |
-| Lo stesso, in su o in giù, sul montacarichi | Salire e scendere |
+| Lo stesso, in su o in giù, sul montacarichi | Salire e scendere. Mentre il montacarichi si muove si può camminare, saltare e scendere al volo: lui arriva comunque alla fermata |
 | In su o in giù, appesi a un bordo | Arrampicarsi o lasciarsi cadere |
 | **SALTA** | Saltare. L'altezza è sempre la stessa, anche tenendo premuto |
 | **SALTA** di nuovo, in aria | Doppia capriola, una casella più in alto. Appesi a un bordo, stacca dalla parete |
@@ -91,6 +91,7 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 | `:core` | `Elevator`, `RoomPlace` | Posizione delle stanze e cabina |
 | `:core` | `Rival`, `RivalVisits` | Il rivale, cioè l'agente con cui non si gioca: dall'arrivo all'uscita, e quando compare |
 | `:core` | `Climbing`, `Shot`, `Power` | Bordi, pistola EMP, tasto POWER con Scudo, Rampino e Disturbo radio |
+| `:core` | `LiftMovement` | I montacarichi in viaggio, con o senza l'agente sopra |
 | `:core` | `Dash` | Il movimento in aria dell'Agente X |
 | `:core` | `Cipher`, `NewGame` | Il cifrario e l'inizio di una partita |
 | `:core` | `Contents`, `Searching` | Cosa c'è nei mobili e cosa succede aprendoli |
@@ -113,7 +114,7 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **111 test verdi**, lint senza segnalazioni.
+- **117 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con Zero, con X senza usare la batteria, con X e i suoi movimenti in aria. **I robot non sono considerati.**
 - Una partita salvata e riletta è identica e continua allo stesso modo: provato con entrambi gli agenti in 300 momenti casuali.
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.

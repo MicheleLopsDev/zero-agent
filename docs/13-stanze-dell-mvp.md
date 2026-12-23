@@ -38,7 +38,7 @@ I **montacarichi** sono le piattaforme mobili dentro le stanze. Gli **ascensori*
 | Salto in lungo | Fino a 3 caselle di vuoto |
 | Caduta su una piattaforma | Senza danni, da qualsiasi altezza |
 | Caduta nel vuoto | Come una cattura: ingresso della stanza e 1 minuto in meno |
-| Montacarichi | Si muove solo con l'agente sopra, con su e giù |
+| Montacarichi | Parte solo con l'agente sopra, con su e giù. In viaggio si può camminare, saltare o scendere: arriva da solo alla fermata |
 | Ritorno alla posizione di partenza | Quando si entra nella stanza, dopo una cattura e dal terminale |
 
 **Comandi.** Sul montacarichi servono su e giù, che non sono tra i pulsanti del documento base. Si fa scorrendo il pollice, o con il joystick ([comandi](20-prototipo.md#2-comandi)).

@@ -37,7 +37,7 @@ Sempre disponibili, senza energia né tempi di attesa.
 | Caduta | Scendere in fretta | Si cammina oltre il bordo | Nessun danno, da qualsiasi altezza | Nel vuoto si perde 1 minuto |
 | Ricerca | Aprire un mobile | `SEARCH` tenuto premuto | 3 secondi | Fermi ed esposti; se ci si interrompe, il progresso resta |
 | Uso di un terminale | Montacarichi a posto, più un contenuto la prima volta | `SEARCH` | 2 secondi | Come la ricerca |
-| Montacarichi | Cambiare piano nella stanza | Frecce su e giù | 4 caselle al secondo | Le frecce compaiono solo quando ci si è sopra |
+| Montacarichi | Cambiare piano nella stanza | Frecce su e giù | 4 caselle al secondo | In viaggio si cammina e si salta. Se sotto c'è l'agente aspetta, non schiaccia mai |
 
 **Doppia capriola.** Un tocco fa il salto di oggi, con un giro. Un secondo tocco in volo fa un altro giro e aggiunge una casella d'altezza. È una proposta: così i due gesti insieme, salto doppio e aggancio, valgono **un piano**, e nessuno dei due rende inutile l'altro. Il disegno sarà originale.
 

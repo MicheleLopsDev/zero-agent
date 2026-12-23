@@ -23,13 +23,13 @@ import kotlin.test.assertEquals
 class RoomSolvabilityTest {
 
     @Test
-    fun `con Zero si raggiunge tutto e si può sempre tornare in ascensore`() = checkRooms(AgentKind.ZERO, MOVES + DOUBLE_JUMPS)
+    fun `con Zero si raggiunge tutto e si può sempre tornare in ascensore`() = checkRooms(AgentKind.ZERO, MOVES + DOUBLE_JUMPS + RIDES)
 
     @Test
     fun `con l'Agente X senza batteria si raggiunge tutto e si può sempre tornare in ascensore`() = checkRooms(AgentKind.X, MOVES)
 
     @Test
-    fun `con l'Agente X e lo scatto non si resta mai bloccati`() = checkRooms(AgentKind.X, MOVES + DASHES)
+    fun `con l'Agente X e lo scatto non si resta mai bloccati`() = checkRooms(AgentKind.X, MOVES + DASHES + RIDES)
 
     private fun checkRooms(kind: AgentKind, allMoves: List<Move>) {
         for (map in RoomLibrary.load().map(::RoomMap)) {
@@ -79,7 +79,7 @@ class RoomSolvabilityTest {
         for (step in 0 until MAX_STEPS) {
             val isHeld = step < move.heldSteps
             val isHanging = room.agent.isHanging && room.agent.climbSeconds == 0f
-            val isStill = room.agent.onGround && room.currentLift?.isMoving != true
+            val isStill = room.agent.onGround && room.lifts.none { it.isMoving }
             if (!isHeld && (isStill || isHanging)) return Position(room)
             room = room.step(if (isHeld) move.inputAt(step) else GameInput(), canDash = move.isJumpHeld)
             if (room.isAgentCaught) return null
@@ -89,7 +89,10 @@ class RoomSolvabilityTest {
     }
 
     private class Move(val direction: Int, val vertical: Int, val jumps: Boolean, val delay: Int, val heldSteps: Int, val secondJump: Int? = null, val isJumpHeld: Boolean = false) {
-        fun inputAt(step: Int) = GameInput(if (step >= delay) direction else 0, vertical, jumps && (step == 0 || step == secondJump || isJumpHeld))
+        // Sul montacarichi si parte da fermi: direzione e salto arrivano dopo.
+        private val firstJump = if (vertical == 0) 0 else delay
+
+        fun inputAt(step: Int) = GameInput(if (step >= delay) direction else 0, vertical, jumps && (step == firstJump || step == secondJump || isJumpHeld))
     }
 
     /** Due posizioni quasi uguali contano come una sola. */
@@ -113,6 +116,14 @@ class RoomSolvabilityTest {
         }
         val DOUBLE_JUMPS = listOf(-1, 1).flatMap { direction ->
             listOf(0, 12, 24).map { delay -> Move(direction, 0, jumps = true, delay, heldSteps = 60, secondJump = 12) }
+        }
+        // Scendere o saltare dal montacarichi mentre viaggia.
+        val RIDES = listOf(-1, 1).flatMap { vertical ->
+            listOf(-1, 1).flatMap { direction ->
+                listOf(12, 24, 36, 48).flatMap { delay ->
+                    listOf(false, true).map { Move(direction, vertical, jumps = it, delay, heldSteps = delay + 30) }
+                }
+            }
         }
         // Lo scatto parte in cima al salto; poi si può lasciare la direzione subito o continuare.
         val DASHES = listOf(-1, 1).flatMap { direction ->

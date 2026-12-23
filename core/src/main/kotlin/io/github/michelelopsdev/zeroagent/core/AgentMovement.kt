@@ -9,7 +9,9 @@ private const val JUMP_SPEED = GRAVITY * Tuning.JUMP_SECONDS / 2
 private const val LAST_SECOND_JUMP_SPEED = JUMP_SPEED - GRAVITY * Tuning.EARLY_JUMP_SECONDS
 
 /** Corsa, salti, caduta e bordi, per un passo di gioco. */
-internal fun Room.moveAgent(input: GameInput, canDash: Boolean): Agent {
+internal fun Room.moveAgent(input: GameInput, canDash: Boolean): Room = copy(agent = movedAgent(input, canDash))
+
+private fun Room.movedAgent(input: GameInput, canDash: Boolean): Agent {
     val ready = agent.withTimers(input)
     if (ready.isDashing) return ready.dash(this)
     val ledge = ready.ledge ?: return ready.run(input).jump().moveSideways(this).moveVertically(this)
