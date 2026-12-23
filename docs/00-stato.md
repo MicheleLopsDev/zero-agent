@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 23 dicembre 2026
-**Fase attuale:** [prototipo giocabile](20-prototipo.md) su Android, provato e approvato; [versione PC](21-versione-pc-e-itch.md) scritta, da provare su Windows.
+**Fase attuale:** [prototipo giocabile](20-prototipo.md) su Android, provato e approvato; [versione PC](21-versione-pc-e-itch.md) scritta e provata su Windows.
 
 Questo documento dice a che punto è il progetto e si aggiorna a ogni passo. I dettagli stanno nei documenti elencati nell'[indice](README.md).
 
@@ -13,7 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
-| 2026-12-23 | Versione PC: gioco comune in `:ui`, finestra e tastiera in `:desktop`, zip pronto da scompattare. Provata su Linux, da provare su Windows | [Versione PC](21-versione-pc-e-itch.md) |
+| 2026-12-23 | Versione PC: gioco comune in `:ui`, finestra e tastiera in `:desktop`, zip pronto da scompattare. Provata su Linux e su Windows | [Versione PC](21-versione-pc-e-itch.md) |
 | 2026-12-23 | Struttura in 4 livelli, scelta dell'agente, pistola EMP, arrampicata, robot che inseguono: solo documenti | [Livelli e progressione](15-livelli-e-progressione.md) |
 | 2026-12-23 | Agente X nelle stanze: richiude i terminali, che ora fermano i robot | [Prototipo](20-prototipo.md) |
 | 2026-12-23 | Movimento con il tocco o joystick, ascensore con mappa e stanze in posizione casuale, tempo che cambia, agente animato | [Prototipo](20-prototipo.md) |
@@ -37,7 +37,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 ## In corso
 
-- Prova della versione PC su Windows e nuova misura della fluidità sul telefono.
+- Nuova misura della fluidità sul telefono.
 
 ## Prossimi passi
 

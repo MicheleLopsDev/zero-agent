@@ -41,6 +41,8 @@ fun main() = application {
         },
     ) {
         LaunchedEffect(Unit) { window.minimumSize = Dimension(800, 480) }
+        // Su Windows l'icona sparisce dalla barra del titolo tornando dallo schermo intero.
+        LaunchedEffect(state.placement) { window.iconImages = window.iconImages }
         ScaledToWindow { GameScreen(model, hasTouch = false) }
     }
 }

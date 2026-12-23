@@ -29,7 +29,7 @@ Progetto temporaneo, buttato dopo la prova, con Compose Multiplatform 1.13.0 e K
 - caricamento dei disegni e comandi da tastiera riscritti in poche righe;
 - il gioco pronto, con Java incluso, occupa 125 MB, 60 MB in un file zip.
 
-**Non provato:** Windows vero, fluidità, menu, testi, ascensore, salvataggio delle scelte. La prova girava su un computer Linux senza scheda grafica, quindi i suoi tempi non dicono nulla sulla fluidità.
+**Non provato allora:** Windows vero, fluidità, menu, testi, ascensore, salvataggio delle scelte. La prova girava su un computer Linux senza scheda grafica, quindi i suoi tempi non dicono nulla sulla fluidità.
 
 ## 3. Come cambia il progetto
 
@@ -160,6 +160,7 @@ Fino ad allora, nel codice nuovo si evitano librerie solo Android dove non servo
 - **Testi e icone crescono con la finestra**, come se fosse sempre lo schermo di un telefono.
 - **Se la finestra perde il fuoco** il gioco va in pausa.
 - **Provato su Linux**, con lo zip: introduzione, ascensore con le frecce, corsa, salto, terminale, pausa, schermo intero.
+- **Provato su Windows**, sul PC del maintainer: ascensore, corsa, salto, terminale, pausa, schermo intero e pausa alla perdita del fuoco funzionano. Zip di 57 MB, 115 MB da scompattato. In una stanza usa circa il 20% di un solo core e 286 MB di memoria. La prima apertura ha richiesto 18,5 secondi, la seconda 1,8: la causa non è verificata. Non misurati i fotogrammi al secondo; non provati WASD, mouse e l'avviso di Windows sui file scaricati.
 - **I disegni si caricano una volta sola**, all'avvio e fuori dal thread della schermata; prima si rileggevano a ogni ingresso in una stanza. Vale anche per Android.
 - **Una differenza su Android:** se la prima lingua del telefono non è tra le cinque del gioco, i testi sono in inglese anche quando la seconda lingua lo sarebbe.
 
