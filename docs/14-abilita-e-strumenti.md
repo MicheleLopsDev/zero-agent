@@ -13,7 +13,7 @@
 
 | Cosa | Stato |
 | --- | --- |
-| Zero ha una **pistola EMP** e salti normali, con una doppia capriola in aria | Deciso |
+| Zero ha una **pistola EMP** e una **doppia capriola** che lo porta più in alto | Deciso |
 | Saltando si aggrappa ai bordi, può restare sospeso e arrampicarsi. Solo lui può farlo | Deciso |
 | Scanner, Decoy e Override si trovano nei livelli 2, 3 e 4, e poi restano | Deciso |
 | Lo Schermo ottico non si trova più: è una dotazione del secondo agente | Deciso |
@@ -27,19 +27,27 @@ Sempre disponibili, senza energia né tempi di attesa.
 | Movimento | A cosa serve | Comando | Valori di partenza | Limiti |
 | --- | --- | --- | --- | --- |
 | Corsa | Spostarsi e scappare dai robot | `<` o `>` tenuto premuto | 6 caselle al secondo; un robot in pattuglia ne fa 2,5 | Nessuna corsa lenta: una sola velocità |
-| Salto con doppia capriola | Superare vuoti e robot | `JUMP` | 2 caselle in alto, 3 di vuoto, circa 0,7 secondi | La direzione si può correggere poco in volo |
+| Salto con capriola | Superare vuoti e robot | `JUMP` | 2 caselle in alto, 3 di vuoto, circa 0,7 secondi | La direzione si può correggere poco in volo |
 | Bordo quasi preso | Salvare un salto quasi giusto | Automatico | Entro mezza casella dai piedi | Già nel prototipo. Vale per tutti e due gli agenti |
-| **Aggrapparsi, solo Zero** | Salire di un piano senza montacarichi, sfuggire a un robot | Automatico: saltando verso un bordo. **Su** per salire, **giù** per lasciarsi cadere, `JUMP` per saltare via | Bordo fino a 4 caselle sopra i piedi; 0,8 secondi per salire | Non si può cercare né sparare |
+| **Doppia capriola, solo Zero** | Salire più in alto | Un secondo tocco su `JUMP`, in volo | 1 casella in più: 3,2 invece di 2,2 | Una sola per salto; niente batteria |
+| **Aggrapparsi, solo Zero** | Salire di un piano senza montacarichi, sfuggire a un robot | Automatico: saltando verso un bordo. **Su** per salire, **giù** per lasciarsi cadere, `JUMP` per saltare via | Dopo la doppia capriola arriva a un bordo alto 4 caselle, cioè un piano; 0,8 secondi per salire | Non si può cercare né sparare |
 | Caduta | Scendere in fretta | Si cammina oltre il bordo | Nessun danno, da qualsiasi altezza | Nel vuoto si perde 1 minuto |
 | Ricerca | Aprire un mobile | `SEARCH` tenuto premuto | 3 secondi | Fermi ed esposti; se ci si interrompe, il progresso resta |
 | Uso di un terminale | Montacarichi a posto, più un contenuto la prima volta | `SEARCH` | 2 secondi | Come la ricerca |
 | Montacarichi | Cambiare piano nella stanza | Frecce su e giù | 4 caselle al secondo | Le frecce compaiono solo quando ci si è sopra |
 
-**Doppia capriola.** È l'animazione del salto: due giri in aria, con la stessa altezza e distanza di adesso. Il disegno è originale.
+**Doppia capriola.** Un tocco fa il salto di oggi, con un giro. Un secondo tocco in volo fa un altro giro e aggiunge una casella d'altezza. È una proposta: così i due gesti insieme, salto doppio e aggancio, valgono **un piano**, e nessuno dei due rende inutile l'altro. Il disegno sarà originale.
 
 **Restare sospesi.** Nessun limite di durata: il tempo della partita corre già. Da sospeso Zero non è visto e i robot, che restano sul loro piano, non lo toccano. Dopo essersi lasciato cadere non si riaggancia allo stesso bordo finché non tocca terra.
 
-**Quanto in alto arriva: da provare.** È il valore che conta di più. Controllando le 6 stanze attuali, con 3 caselle non ci sarebbe **nessun** bordo nuovo da raggiungere, quindi nel livello 1 l'abilità non si vedrebbe. Con 4, cioè un piano, i bordi utili sono 32, da 3 a 8 per stanza: Zero avrebbe scorciatoie vere, ma i montacarichi conterebbero meno. Consigliato **4**. Le piante non cambiano in nessun caso.
+**Che cosa cambia nelle 6 stanze di adesso.** Conti fatti sulle piante, da confermare con il test automatico quando ci sarà il codice:
+
+| Con questo movimento | Nuove strade |
+| --- | --- |
+| Solo doppia capriola | Nessuna: non ci sono gradini da 3 caselle, né vuoti di 4 o 5 sullo stesso piano |
+| Doppia capriola e aggancio a un bordo alto un piano | 32 bordi in tutto, da 3 a 8 per stanza |
+
+Le piante non vanno modificate. I robot si saltano già oggi, quindi per loro non cambia nulla. I montacarichi conteranno un po' meno: è la [scelta aperta 23](01-decisioni.md#scelte-aperte).
 
 La posizione accovacciata e la discesa nei condotti restano dopo l'MVP ([scelta aperta 9](01-decisioni.md#scelte-aperte)).
 

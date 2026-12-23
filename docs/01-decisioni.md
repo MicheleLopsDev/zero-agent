@@ -8,7 +8,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 | --- | --- | --- |
 | 2026-12-23 | **4 livelli al posto delle due modalità**: 22 stanze divise in 6, 5, 5 e 6, circa 20 minuti l'uno, uno strumento nuovo per livello, se si perde si ripete solo quel livello ([15](15-livelli-e-progressione.md)) | Scelta del maintainer: più semplice da capire e da realizzare. I numeri sono da provare |
 | 2026-12-23 | **Dopo il livello 1 si sceglie l'agente** con cui continuare. I due hanno doti diverse; Zero è il più facile ([15](15-livelli-e-progressione.md#2-i-due-agenti)) | Scelta del maintainer: la scelta deve cambiare il modo di giocare |
-| 2026-12-23 | **Zero ha una pistola EMP, si aggrappa ai bordi, resta sospeso e si arrampica** ([14](14-abilita-e-strumenti.md#1-movimenti)) | Scelta del maintainer. Raggio, costo e altezza sono proposte |
+| 2026-12-23 | **Zero ha una pistola EMP, salta più in alto con una doppia capriola, si aggrappa ai bordi, resta sospeso e si arrampica** ([14](14-abilita-e-strumenti.md#1-movimenti)) | Scelta del maintainer. Raggio, costo e altezza sono proposte |
 | 2026-12-23 | **I robot inseguono chi vedono**, sul loro piano e più veloci che in ronda ([08](08-stanze-mappa-e-robot.md#6-robot)) | Scelta del maintainer. Si realizza insieme alla pistola EMP |
 | 2026-12-23 | **Stesse stanze per i due agenti**, con due percorsi dove serve ([08](08-stanze-mappa-e-robot.md#quante-stanze)) | Approvato dal maintainer: disegnarle doppie costerebbe quasi il doppio |
 | 2026-12-23 | **Tocco confermato come comando standard**, joystick come alternativa ([20](20-prototipo.md#2-comandi)) | Il maintainer l'ha provato: funziona bene |
@@ -78,4 +78,4 @@ Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue
 | 13 | Colore di luce dei robot, schermi e ascensori | Giallo ambra; rosso, come nel documento base | **Giallo ambra**, così il rosso resta ai due agenti ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
 | 14 | Colori di dossier, schermate iniziali e di vittoria | Rossi, come nel documento base; blu come il bunker | **Rossi**: distinguono la storia dal gioco ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
 | 15 | Quale chiave firma l'app sul Play Store | Generata da Google; propria, uguale a quella degli APK su GitHub | **Generata da Google** ([12](12-pubblicazione-play-store.md#5-firma-dellapp)) |
-| 23 | Fino a che altezza Zero si aggrappa a un bordo | 3 caselle: nel livello 1 non cambia nulla; 4 caselle: un piano, con scorciatoie in ogni stanza | **4** ([14](14-abilita-e-strumenti.md#1-movimenti)) |
+| 23 | Fino a che altezza arriva Zero, con doppia capriola e aggancio | 3 caselle: nel livello 1 non cambia nulla; 4 caselle: un piano, con scorciatoie in ogni stanza | **4** ([14](14-abilita-e-strumenti.md#1-movimenti)) |
