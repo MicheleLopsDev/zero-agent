@@ -62,13 +62,13 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 
 ## 5. L'analisi è completa?
 
-**Sì, per iniziare l'MVP.** Regole, stanze, strumenti, cifrario, tempi, storia e architettura sono scritti. Prima del codice mancano solo:
+**Sì, per iniziare l'MVP.** Regole, stanze, strumenti, cifrario, tempi, storia e architettura sono scritti. Prima del codice servivano solo:
 
 | Cosa | Chi | Note |
 | --- | --- | --- |
 | Lettura del documento della [sessione 1](19-sessione-1-scheletro.md) | Maintainer | File, classi, test e blocchi di lavoro |
 | Due conferme tecniche: disegno con `Canvas`, Android minimo 8.0 | Maintainer | [Scelte aperte](01-decisioni.md#scelte-aperte) 12 e 11; senza risposta si seguono quelle consigliate |
-| Richiesta esplicita di iniziare il codice | Maintainer | Senza, si resta ai documenti |
+| ~~Richiesta esplicita di iniziare il codice~~ | Maintainer | Arrivata il 23 dicembre 2026 |
 
 Il resto serve più avanti e non blocca l'inizio:
 

@@ -1,0 +1,4 @@
+# Il wrapper deve funzionare sia su Windows sia su Linux
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary

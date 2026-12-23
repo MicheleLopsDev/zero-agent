@@ -1,8 +1,8 @@
 # Sessione 1: scheletro e prima stanza
 
-*Scritto il 23 dicembre 2026.* Prima sessione di sviluppo: è la fase 1 del [piano](11-mvp-e-piano.md#3-il-piano-passo-passo). **Il codice arriva solo dopo il via del maintainer su questo documento.**
+*Scritto il 23 dicembre 2026.* Prima sessione di sviluppo: è la fase 1 del [piano](11-mvp-e-piano.md#3-il-piano-passo-passo). **Il maintainer ha dato il via al codice il 23 dicembre 2026.**
 
-Qui sotto ci sono la lista di file e classi e il piano in blocchi brevi. **Il maintainer sceglie quelle che vuole scrivere**: per quelle riceve una traccia (cosa fa, ingressi e uscite, casi limite, test) e poi una revisione. Il resto lo scrive l'assistente.
+Qui sotto ci sono la lista di file e classi e il piano in blocchi brevi. **Le scrive tutte l'assistente**, per scelta del maintainer, che rivede il codice e fa le sue correzioni. Prima di ogni blocco l'assistente riparte dal codice corretto dal maintainer.
 
 ## 1. Cosa deve succedere
 
@@ -37,7 +37,8 @@ Pacchetto e identificativo dell'app: `io.github.michelelopsdev.zeroagent`, con `
 | `gradle.properties` | Come negli altri progetti (`-Xmx2048m`, UTF-8, cache), più la *configuration cache* |
 | `gradlew`, `gradlew.bat`, `gradle/wrapper/` | Wrapper di Gradle |
 | `.gitignore` | Da completare: oggi esclude solo `doc/temp/`. Si aggiungono build, Android Studio, `local.properties` e chiavi di firma |
-| `.run/` | Due configurazioni per Android Studio: **app** e **test** |
+| `.gitattributes` | Fine riga giusti per il wrapper, su Windows e su Linux |
+| `.run/` | La configurazione **test** per Android Studio; **app** la crea Android Studio all'apertura del progetto |
 
 ## 3. Versioni
 
@@ -160,7 +161,7 @@ Tutti girano sul PC, senza telefono né emulatore. Il disegno si controlla a occ
 
 | Blocco | Cosa | Punto di controllo |
 | --- | --- | --- |
-| 1-1 | File di build, wrapper, `.gitignore`, tre moduli con il minimo indispensabile | Il progetto si apre in Android Studio, `.\gradlew.bat build` passa e l'app vuota parte sul telefono |
+| 1-1 | File di build, wrapper, `.gitignore`, tre moduli con il minimo indispensabile | Il progetto si apre in Android Studio, `.\gradlew.bat build` passa e l'app vuota parte sul telefono. **Scritto, da provare** (vedi sotto) |
 | 1-2 | `Cell`, `RoomPlan`, `RoomFormatException` e i loro test | Test di `:core` verdi |
 | 1-3 | `RoomLibrary`, `rooms.json` e i loro test | Test di `:data` verdi |
 | 1-4 | `RoomViewport`, `RoomColors`, `RoomScreen`, `MainActivity`, icona provvisoria | **Il maintainer vede le 7 stanze sul suo telefono** |
@@ -176,11 +177,14 @@ Alla fine di ogni blocco l'assistente si ferma, manda un resoconto breve e aspet
 
 Le risposte servono prima della sessione 2, su corsa, salto e comandi: cambiare una pianta adesso costa poco.
 
-## 11. Prima di iniziare
+## 11. Scelte seguite
 
-Servono due cose dal maintainer:
+Android 8.0 come minimo e disegno con Compose `Canvas`: sono le [scelte aperte](01-decisioni.md#scelte-aperte) 11 e 12, per cui valgono quelle consigliate. Si possono ancora cambiare.
 
-1. **Il via al codice**, scritto in modo esplicito.
-2. Se vuole, quali classi scrivere di persona. Senza indicazioni le scrive tutte l'assistente.
+## Blocco 1-1: fatto, da provare in Android Studio
 
-Senza risposte diverse valgono le scelte consigliate **11** (Android 8.0 come minimo) e **12** (disegno con Compose `Canvas`). La 10, sui salvataggi, non serve in questa sessione.
+- **File di build**: `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml`, wrapper di Gradle 9.8.1 preso da Pagan Rebirth, `.gitignore` e `.gitattributes`.
+- **Moduli**: `:core` e `:data` hanno solo il file di build, perché le prime classi arrivano nei blocchi 1-2 e 1-3. Nel catalogo ci sono solo le librerie già usate.
+- **App**: `MainActivity` a schermo intero e in orizzontale, con il nome del gioco al centro sul blu del bunker. La scritta è provvisoria.
+- **Compilazione**: `gradlew build` passa con JDK 21. Non ci sono ancora test.
+- **Da provare**: apertura in Android Studio e avvio sul telefono. L'assistente non ha un telefono né un emulatore.

@@ -4,7 +4,7 @@ Gioco action-puzzle originale per **Android**, gratuito e open source: un agente
 
 *An original, free and open source action-puzzle game for Android, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
 
-> **Stato del progetto:** fase di analisi, non c'è ancora codice né una versione da scaricare. A che punto siamo: [Stato del progetto](docs/00-stato.md).
+> **Stato del progetto:** l'analisi della prima versione è completa ed è iniziata la sessione 1. C'è lo scheletro dell'app, non ancora il gioco. A che punto siamo: [Stato del progetto](docs/00-stato.md).
 
 ![Bozza grafica: l'Agente Zero in rosso con contorno azzurro, l'Agente X in blu con contorno rosso, il robot e i mobili del bunker blu](docs/immagini/bozza-grafica.png)
 
@@ -53,8 +53,8 @@ L'obiettivo è tenere insieme codice semplice e 60 fotogrammi al secondo stabili
 
 | Fase | Cosa |
 | --- | --- |
-| 0 | **Analisi e documenti** (in corso) |
-| 1-3 | Una stanza giocabile: movimento, robot, ricerca |
+| 0 | Analisi e documenti (fatta) |
+| 1-3 | **In corso.** Una stanza giocabile: movimento, robot, ricerca |
 | 4-6 | MVP: sei stanze, mappa, cifrario, due strumenti, storia |
 | 7 | Gioco completo: altre stanze, robot, strumenti, seconda modalità e duello finale |
 | 8 | Versioni di prova su GitHub e pubblicazione su Google Play |
@@ -86,6 +86,14 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 18 | [Bilanciamento](docs/18-bilanciamento.md) | Tempi, penalità, contenuto dei mobili |
 | 19 | [Sessione 1](docs/19-sessione-1-scheletro.md) | Scheletro del progetto e prima stanza |
 | | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
+
+## Compilare
+
+Serve Android Studio Quail 4 (2026.1.4) o [più recente](https://developer.android.com/build/releases/about-agp). Si apre la cartella del progetto e si avvia la configurazione **app**. Da terminale, su Windows:
+
+```
+.\gradlew.bat build
+```
 
 ## Contribuire
 
