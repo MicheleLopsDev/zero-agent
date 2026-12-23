@@ -85,6 +85,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | [Abilità e strumenti](docs/14-abilita-e-strumenti.md) | Movimenti, i cinque strumenti, combinazioni |
 | [Modalità e progressione](docs/15-modalita-e-progressione.md) | Seconda modalità, difficoltà, vero finale |
 | [Trama e dossier](docs/16-trama-e-dossier.md) | Testi, fatti storici, immagini d'epoca |
+| [Il cifrario](docs/17-cifrario.md) | Il rompicapo dei 12 frammenti |
 | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 | [Grafica, interfaccia e audio](docs/09-grafica-interfaccia-e-audio.md) | Stile, icona, comandi |
 | [Architettura](docs/10-architettura.md) | Moduli, versioni, dati, verifica |

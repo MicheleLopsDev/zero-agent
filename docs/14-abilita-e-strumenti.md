@@ -14,7 +14,8 @@
 | 5 strumenti: EMP, Scanner, Decoy, Override, Schermo ottico | Deciso |
 | Si parte con l'EMP; gli altri si trovano nei terminali, in ordine casuale | Deciso |
 | Nella prima modalità gli strumenti si perdono a fine partita; nella [seconda](15-modalita-e-progressione.md) restano | Deciso |
-| Energia, valori, comandi, effetti e combinazioni descritti qui | Proposta, da provare giocando |
+| Una sola batteria per tutti gli strumenti | Deciso |
+| Valori, comandi, effetti e combinazioni descritti qui | Proposta, da provare giocando |
 
 ## 1. Movimenti
 
@@ -34,7 +35,7 @@ La posizione accovacciata e la discesa nei condotti restano dopo l'MVP ([scelta 
 
 ## 2. Energia
 
-**Proposta:** una sola **batteria** per tutti gli strumenti, divisa in tacche.
+**Deciso il 23 dicembre 2026:** una sola **batteria** per tutti gli strumenti, divisa in tacche. I valori sono di partenza.
 
 | Regola | Valore di partenza |
 | --- | --- |
@@ -47,7 +48,7 @@ La posizione accovacciata e la discesa nei condotti restano dopo l'MVP ([scelta 
 
 Perché una sola: è un numero solo da guardare, e usare l'EMP adesso significa avere meno Decoy dopo. La scelta diventa parte del rompicapo.
 
-Le alternative sono cariche separate per ogni strumento, più facili da capire ma con 5 numeri da seguire, e una ricarica a tempo, che però spinge ad aspettare. È la [scelta aperta 16](01-decisioni.md#scelte-aperte).
+Scartate le cariche separate per ogni strumento, che danno 5 numeri da seguire, e la ricarica a tempo, che spinge ad aspettare.
 
 ## 3. Come si trovano gli strumenti
 

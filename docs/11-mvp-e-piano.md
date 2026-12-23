@@ -55,6 +55,6 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 3. [Abilità e strumenti](14-abilita-e-strumenti.md), scritto: movimenti, strumenti, energia e combinazioni;
 4. [Modalità e progressione](15-modalita-e-progressione.md), scritto: seconda modalità, difficoltà, salvataggi e vero finale;
 5. [Trama e dossier](16-trama-e-dossier.md), scritto: testi, fatti storici e immagini d'epoca;
-6. `17-cifrario.md`: come si trovano e si uniscono i frammenti;
+6. [Il cifrario](17-cifrario.md), scritto: come si trovano e si uniscono i frammenti;
 7. `18-bilanciamento.md`: tempi, penalità e contenuto dei mobili;
 8. il documento della sessione 1.

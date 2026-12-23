@@ -6,6 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Batteria unica per tutti gli strumenti** ([14](14-abilita-e-strumenti.md#2-energia)) | Scelta del maintainer: un solo numero da guardare, e scegliere quale strumento usare fa parte del rompicapo |
 | 2026-12-23 | **Agente X in blu** ([06](06-trama-e-finali.md#7-i-due-agenti)) | Scelta del maintainer: rosso contro blu. Tono chiaro e contorno rosso, per staccare dal bunker, sono proposte |
 | 2026-12-23 | **Zero rosso con contorno blu e più tonalità di colore** ([09](09-grafica-interfaccia-e-audio.md#colori-dei-due-agenti)) | Scelta del maintainer. Aggiorna la scelta "Agente tutto rosso" |
 | 2026-12-23 | **Zero e l'Agente X sono di sesso opposto**: Zero uomo, Agente X donna ([06](06-trama-e-finali.md#7-i-due-agenti)) | Il sesso opposto è una scelta del maintainer; l'assegnazione è dell'assistente, per non rifare i disegni di Zero |
@@ -39,7 +40,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 ## Scelte aperte
 
-Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue la consigliata. Le scelte dalla 1 alla 5 sono già state prese; i numeri delle altre restano gli stessi per non confondere i riferimenti.
+Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue la consigliata. Le scelte dalla 1 alla 5 e la 16 sono già state prese; i numeri delle altre restano gli stessi per non confondere i riferimenti.
 
 | N. | Domanda | Opzioni | Consigliata |
 | --- | --- | --- | --- |
@@ -53,7 +54,7 @@ Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue
 | 13 | Colore di luce dei robot, schermi e ascensori | Giallo ambra; rosso, come nel documento base | **Giallo ambra**, così il rosso resta ai due agenti ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
 | 14 | Colori di dossier, schermate iniziali e finale di vittoria | Rossi, come nel documento base; blu come il bunker | **Rossi**: distinguono la storia dal gioco ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
 | 15 | Quale chiave firma l'app sul Play Store | Generata da Google; propria, uguale a quella degli APK su GitHub | **Generata da Google** ([12](12-pubblicazione-play-store.md#5-firma-dellapp)) |
-| 16 | Come si paga l'uso degli strumenti | Batteria unica; cariche separate; ricarica a tempo | **Batteria unica** ([14](14-abilita-e-strumenti.md#2-energia)) |
 | 17 | Quante parti hanno i piani speciali | 3; 4; 5, sempre con una vittoria per parte | **4**, circa 3 ore di gioco ([15](15-modalita-e-progressione.md#2-la-progressione)) |
 | 18 | Cosa succede se si perde nella seconda modalità | Strumenti e parti restano; si perdono gli strumenti; si ricomincia da capo | **Restano**, si ripete solo la missione ([15](15-modalita-e-progressione.md#6-quando-si-perde)) |
 | 19 | Dove sta il duello con l'Agente X | Solo nel vero finale; alla fine di ogni partita | **Solo nel vero finale** ([15](15-modalita-e-progressione.md#9-il-vero-finale)) |
+| 20 | Come si ricompone il cifrario | Dischi da ruotare; unione automatica; tessere da spostare | **Dischi da ruotare** ([17](17-cifrario.md#9-alternative-considerate)) |

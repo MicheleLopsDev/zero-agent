@@ -61,7 +61,7 @@ Il ciclo di gioco è lo stesso: 12 stanze estratte, 12 frammenti, stanza finale.
 
 Una cattura costa sempre 1 minuto: con meno tempo a disposizione pesa già di più.
 
-La riga della batteria vale se si sceglie la [batteria unica](14-abilita-e-strumenti.md#2-energia); con un altro sistema si riducono le cariche o si allunga la ricarica.
+La batteria è quella [unica per tutti gli strumenti](14-abilita-e-strumenti.md#2-energia).
 
 ## 4. Difficile, mai impossibile
 

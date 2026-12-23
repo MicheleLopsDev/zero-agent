@@ -20,6 +20,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 14. [Abilità e strumenti](14-abilita-e-strumenti.md): movimenti, i cinque strumenti, energia, comandi e combinazioni.
 15. [Modalità e progressione](15-modalita-e-progressione.md): le due modalità, difficoltà, salvataggi, piani speciali e vero finale.
 16. [Trama e dossier](16-trama-e-dossier.md): testi, fatti storici con fonti, immagini d'epoca e uso della sigla CIA.
+17. [Il cifrario](17-cifrario.md): come si trovano e si uniscono i 12 frammenti.
 
 ## Da dove vengono i contenuti
 

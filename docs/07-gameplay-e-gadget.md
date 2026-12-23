@@ -27,7 +27,7 @@ Il documento base prevede un limite di tempo globale e la sconfitta a tempo scad
 
 Il documento base parla di frammenti da combinare, ma non ne definisce le regole. Il mock mostra 36 cifrari e più di 5 ore, come nel gioco del 1984.
 
-**Deciso il 23 dicembre 2026:** 12 frammenti. **Proposta:** 3 per ognuna delle 4 parti del cifrario. Ogni frammento appartiene a una sola parte, quindi non esistono combinazioni ingannevoli. Come si uniscono i frammenti sarà un documento a parte.
+**Deciso il 23 dicembre 2026:** 12 frammenti. **Proposta:** 3 per ognuna delle 4 parti del cifrario. Ogni frammento appartiene a una sola parte, quindi non esistono combinazioni ingannevoli. Come si trovano e si uniscono è in [Il cifrario](17-cifrario.md).
 
 ## 4. Abilità del documento base
 
