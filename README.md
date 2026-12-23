@@ -23,9 +23,9 @@ Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo 
 - **Ogni partita è diversa:** le piante delle stanze sono fisse, il percorso e i contenuti cambiano.
 - **Cinque strumenti, una sola batteria:** si parte con un impulso che blocca i robot, gli altri si trovano nel bunker.
 - **Un cifrario da ruotare:** i frammenti sono anelli di quattro dischi, da girare finché le linee combaciano.
-- **Due modalità:** la seconda si sblocca dopo la prima vittoria, è più difficile e porta al vero finale.
-- **Una rivale:** l'Agente X, che nel vero finale usa i tuoi stessi trucchi.
-- **Storia vera alle spalle:** testi e immagini d'epoca, con un finale storico e uno ucronico.
+- **Due modalità:** la seconda si sblocca dopo la prima vittoria, è più difficile e continua la storia.
+- **Una rivale:** l'Agente X, brava quanto te.
+- **Storia vera alle spalle:** testi e immagini d'epoca. Il resto si scopre giocando.
 
 Il gioco completo avrà circa 22 stanze, più quella finale. Alcune regole sono ancora [da decidere](docs/01-decisioni.md#scelte-aperte).
 
@@ -61,7 +61,7 @@ L'obiettivo è tenere insieme codice semplice e 60 fotogrammi al secondo stabili
 | 0 | Analisi e documenti (fatta) |
 | 1-3 | **Prototipo scritto, da provare:** movimento, robot, ricerca |
 | 4-6 | MVP: sei stanze, mappa, cifrario, due strumenti, storia |
-| 7 | Gioco completo: altre stanze, robot, strumenti, seconda modalità e duello finale |
+| 7 | Gioco completo: altre stanze, robot, strumenti e seconda modalità |
 | 8 | Versioni di prova su GitHub e pubblicazione su Google Play |
 
 Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
@@ -76,7 +76,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 03 | [Licenze e marchi](docs/03-licenze-e-marchi.md) | Cosa è libero, cosa no, regole di Google Play |
 | 04 | [Il vecchio gioco e il nuovo](docs/04-vecchio-e-nuovo-gioco.md) | Analisi di Impossible Mission e confronto |
 | 05 | [Studio di fattibilità](docs/05-studio-di-fattibilita.md) | Si può fare, con quali rischi |
-| 06 | [Trama e finali](docs/06-trama-e-finali.md) | Contesto storico, agenti, finali |
+| 06 | [Ambientazione e missione](docs/06-ambientazione-e-missione.md) | Contesto storico e agenti |
 | 07 | [Gameplay, abilità e gadget](docs/07-gameplay-e-gadget.md) | Regole del gioco |
 | 08 | [Stanze, mappa e robot](docs/08-stanze-mappa-e-robot.md) | Bunker, terminali, percorso casuale |
 | 09 | [Grafica, interfaccia e audio](docs/09-grafica-interfaccia-e-audio.md) | Stile, colori, icona, comandi |
@@ -85,8 +85,8 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 12 | [Pubblicazione sul Play Store](docs/12-pubblicazione-play-store.md) | Requisiti, prove, privacy, firma e scheda |
 | 13 | [Stanze dell'MVP](docs/13-stanze-dell-mvp.md) | Le piante delle prime sei stanze |
 | 14 | [Abilità e strumenti](docs/14-abilita-e-strumenti.md) | Movimenti, i cinque strumenti, batteria |
-| 15 | [Modalità e progressione](docs/15-modalita-e-progressione.md) | Seconda modalità, difficoltà, vero finale |
-| 16 | [Trama e dossier](docs/16-trama-e-dossier.md) | Testi, fatti storici, immagini d'epoca |
+| 15 | [Modalità e progressione](docs/15-modalita-e-progressione.md) | Seconda modalità, difficoltà, salvataggi |
+| 16 | [Fatti e immagini](docs/16-fatti-e-immagini.md) | Vero e inventato, immagini d'epoca |
 | 17 | [Il cifrario](docs/17-cifrario.md) | Il rompicapo dei 12 frammenti |
 | 18 | [Bilanciamento](docs/18-bilanciamento.md) | Tempi, penalità, contenuto dei mobili |
 | 19 | [Sessione 1](docs/19-sessione-1-scheletro.md) | Scheletro del progetto e prima stanza |

@@ -4,7 +4,7 @@
 
 ## 1. Filosofia
 
-Zero Agent è un **action-puzzle con elementi roguelite**: percorso, contenuti e strumenti cambiano a ogni partita, senza morte definitiva. Il gioco è **completamente non violento**. L'Agente Zero incontra solo robot di pattuglia, fino al duello finale con l'**Agente X**, una [rivale americana](06-trama-e-finali.md#7-i-due-agenti).
+Zero Agent è un **action-puzzle con elementi roguelite**: percorso, contenuti e strumenti cambiano a ogni partita, senza morte definitiva. Il gioco è **completamente non violento**. L'Agente Zero incontra robot di pattuglia e una [rivale americana](06-ambientazione-e-missione.md#7-i-due-agenti), l'**Agente X**.
 
 Il ciclo di gioco: scegliere una stanza, studiarla, raggiungere mobili e terminali evitando i robot, cercare, uscire, ricomporre il cifrario.
 
@@ -93,9 +93,3 @@ I movimenti sono ancora una proposta:
 | Rampino / stabilizzatore di caduta | Da scartare o rivalutare: cambierebbe il disegno di tutte le stanze |
 
 **Deciso il 23 dicembre 2026:** l'EMP è disponibile da subito, gli altri strumenti si trovano nei terminali in ordine casuale. Nella prima modalità non restano da una partita all'altra; nella [seconda](15-modalita-e-progressione.md) sì. Effetti, energia, comandi e combinazioni sono in [Abilità e strumenti](14-abilita-e-strumenti.md).
-
-## 7. Scontro finale con l'Agente X
-
-Duello d'astuzia e tempismo (*Race to Decrypt*) nella stessa stanza finale. L'Agente X cerca di ripristinare i terminali o di ostacolare la trasmissione. Il giocatore lo rallenta e lo depista con barriere, paratie, decoy, invisibilità statica e robot di sicurezza, senza sparare.
-
-**Proposta:** tenerlo fuori dall'MVP e usarlo una sola volta, per il [vero finale](15-modalita-e-progressione.md#9-il-vero-finale) della seconda modalità. In tutte le altre partite, completato il cifrario, si raggiunge la stanza finale e si trasmette.

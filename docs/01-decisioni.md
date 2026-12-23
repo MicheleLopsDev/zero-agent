@@ -6,6 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Niente anticipazioni nel repository**: la trama completa e i finali non si scrivono nei documenti | Scelta del maintainer: chi visita il progetto non deve perdere il gusto di giocare |
 | 2026-12-23 | **Movimento con il tocco, frecce facoltative: si farà dopo** ([20](20-prototipo.md#3-cosa-manca)) | Idea del maintainer, rimandata da lui |
 | 2026-12-23 | **Tasti più in alto e spostabili**, con un lucchetto per sbloccarli ([20](20-prototipo.md#2-comandi)) | Richiesta del maintainer dopo la prima prova sul telefono |
 | 2026-12-23 | **L'icona dell'app è quella preparata dal maintainer** ([09](09-grafica-interfaccia-e-audio.md#3-icona)) | Scelta del maintainer |
@@ -16,12 +17,12 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 | 2026-12-23 | **Via al codice della sessione 1**: lo scrive tutto l'assistente, il maintainer lo rivede e fa le sue correzioni ([19](19-sessione-1-scheletro.md)) | Scelta del maintainer |
 | 2026-12-23 | **Il cifrario si ricompone ruotando dischi**: 4 dischi con 3 anelli ciascuno ([17](17-cifrario.md)) | Scelta del maintainer: rompicapo originale, adatto al touch e con una sola soluzione. Scartate l'unione automatica e le tessere |
 | 2026-12-23 | **Batteria unica per tutti gli strumenti** ([14](14-abilita-e-strumenti.md#2-energia)) | Scelta del maintainer: un solo numero da guardare, e scegliere quale strumento usare fa parte del rompicapo |
-| 2026-12-23 | **Agente X in blu** ([06](06-trama-e-finali.md#7-i-due-agenti)) | Scelta del maintainer: rosso contro blu. Tono chiaro e contorno rosso, per staccare dal bunker, sono proposte |
+| 2026-12-23 | **Agente X in blu** ([06](06-ambientazione-e-missione.md#7-i-due-agenti)) | Scelta del maintainer: rosso contro blu. Tono chiaro e contorno rosso, per staccare dal bunker, sono proposte |
 | 2026-12-23 | **Zero rosso con contorno blu e più tonalità di colore** ([09](09-grafica-interfaccia-e-audio.md#colori-dei-due-agenti)) | Scelta del maintainer. Aggiorna la scelta "Agente tutto rosso" |
-| 2026-12-23 | **Zero e l'Agente X sono di sesso opposto**: Zero uomo, Agente X donna ([06](06-trama-e-finali.md#7-i-due-agenti)) | Il sesso opposto è una scelta del maintainer; l'assegnazione è dell'assistente, per non rifare i disegni di Zero |
+| 2026-12-23 | **Zero e l'Agente X sono di sesso opposto**: Zero uomo, Agente X donna ([06](06-ambientazione-e-missione.md#7-i-due-agenti)) | Il sesso opposto è una scelta del maintainer; l'assegnazione è dell'assistente, per non rifare i disegni di Zero |
 | 2026-12-23 | **Solo materiale aperto** per immagini, musiche e suoni, con un [registro dei crediti](../CREDITI.md) ([03](03-licenze-e-marchi.md#6-solo-materiale-aperto)) | Regola del maintainer; il progetto è open source |
-| 2026-12-23 | **I piani speciali si legano a eventi storici e operazioni CIA plausibili**, raccontati con testo e immagini statiche dell'epoca ([16](16-trama-e-dossier.md)) | Scelta del maintainer |
-| 2026-12-23 | **Due modalità**: la seconda si sblocca dopo la prima partita, è più difficile, conserva gli strumenti trovati e a ogni completamento rivela una parte dei piani speciali USA, fino al vero finale ([15](15-modalita-e-progressione.md)) | Scelta del maintainer. "Finire" è interpretato come vincere |
+| 2026-12-23 | **La storia si lega a eventi storici e operazioni CIA plausibili**, raccontati con testo e immagini statiche dell'epoca ([16](16-fatti-e-immagini.md)) | Scelta del maintainer |
+| 2026-12-23 | **Due modalità**: la seconda si sblocca dopo la prima partita, è più difficile, conserva gli strumenti trovati e a ogni completamento rivela una parte della storia ([15](15-modalita-e-progressione.md)) | Scelta del maintainer. "Finire" è interpretato come vincere |
 | 2026-12-23 | **Gli strumenti si trovano a ogni partita**, nella prima modalità: si parte con l'EMP, gli altri sono nei terminali in ordine casuale e non restano da una partita all'altra ([14](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti)) | Scelta del maintainer; ogni partita chiede una strategia diversa. Il gioco è un action-puzzle con elementi roguelite |
 | 2026-12-23 | **Circa 22 stanze nel gioco completo**, più quella finale ([08](08-stanze-mappa-e-robot.md#quante-stanze)) | Scelta del maintainer. L'MVP resta a 6; ripartizione ed estrazione di 12 stanze per partita sono proposte da provare |
 | 2026-12-23 | **Console mappa solo in corridoi, ascensori e terminali mappa** ([08](08-stanze-mappa-e-robot.md#4-console-mappa)) | Scelta del maintainer; dentro le stanze lo schermo resta libero per i comandi. Scartata la console fissa in basso |
@@ -42,28 +43,27 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 | Documento base | **Gioco originale** ispirato alle meccaniche di Impossible Mission, non un porting | Pulito per Android e senza file commerciali; scartati i porting valutati ([05](05-studio-di-fattibilita.md#1-contesto-e-obiettivo)) |
 | Documento base | Titolo **Zero Agent**; scartato "Secret Agent" | Esiste un gioco Apogee del 1992 con quel nome ([03](03-licenze-e-marchi.md#2-il-titolo)) |
 | Documento base | Gioco **completamente non violento** | Identità del gioco |
-| Documento base | Ambientazione: **crisi della Baia dei Porci, aprile 1961**, con un finale storico e uno ucronico | Idea centrale del progetto |
+| Documento base | Ambientazione: **crisi della Baia dei Porci, aprile 1961** | Idea centrale del progetto |
 | Documento base | Stile **Minimale Rossa / Cold War Dossier**. *Superata nei colori il 2026-12-23: il bunker è blu.* Restano campiture piatte, bordi netti e tema dossier | Direzione artistica del documento base |
 | Documento base | **Kotlin, Gradle Kotlin DSL, Jetpack Compose** con `Canvas`; moduli `:core`, `:data`, `:app` | Logica testabile senza Android |
 | Documento base | Pubblicazione **gratuita su Google Play** | Obiettivo del progetto |
 
 ## Scelte aperte
 
-Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue la consigliata. Le scelte dalla 1 alla 5, la 16 e la 20 sono già state prese; i numeri delle altre restano gli stessi per non confondere i riferimenti.
+Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue la consigliata. Le scelte dalla 1 alla 5, la 16, la 19 e la 20 sono già state prese; i numeri delle altre restano gli stessi per non confondere i riferimenti.
 
 | N. | Domanda | Opzioni | Consigliata |
 | --- | --- | --- | --- |
 | 6 | Cappello dell'agente | Tesa larga, come nell'icona; berretto, come nel mock | **Tesa larga** ([09](09-grafica-interfaccia-e-audio.md#2-grafica-mista)) |
-| 7 | Quando si svolge la missione | Data non precisata; notte tra il 13 e il 14 aprile 1961 | **13-14 aprile** ([06](06-trama-e-finali.md#2-quando-si-svolge-la-missione)) |
-| 8 | Come si spiega l'archivio di Langley | Sede già attiva; archivio segreto sotto un edificio finito ma ancora vuoto | **Edificio ancora vuoto** ([06](06-trama-e-finali.md#3-langley-nellaprile-1961)) |
+| 7 | Quando si svolge la missione | Data non precisata; notte tra il 13 e il 14 aprile 1961 | **13-14 aprile** ([06](06-ambientazione-e-missione.md#2-quando-si-svolge-la-missione)) |
+| 8 | Come si spiega l'archivio di Langley | Sede già attiva; archivio segreto sotto un edificio finito ma ancora vuoto | **Edificio ancora vuoto** ([06](06-ambientazione-e-missione.md#3-langley-nellaprile-1961)) |
 | 9 | Come si fanno accovacciata, capriola e discesa | Pulsanti in più; gesti sui pulsanti esistenti; rimandarle | **Capriola nel salto, le altre dopo l'MVP** ([09](09-grafica-interfaccia-e-audio.md#5-comandi-touch)) |
 | 10 | Dove si salvano partita, record e impostazioni | DataStore con JSON; `Properties`, come nei progetti Rebirth | **DataStore** ([10](10-architettura.md#6-dati-e-salvataggi)), già usato per le posizioni dei tasti |
 | 11 | Versione minima di Android | 24, il minimo ammesso da Compose; 26, come Pagan Rebirth | **26** ([10](10-architettura.md#3-versioni)) |
 | 12 | Con cosa si disegna il gioco | Compose `Canvas`; `SurfaceView` con un thread dedicato; libGDX | **Compose `Canvas`**, con una misura sul telefono nella fase 2 ([10](10-architettura.md#4-con-cosa-si-disegna)) |
 | 13 | Colore di luce dei robot, schermi e ascensori | Giallo ambra; rosso, come nel documento base | **Giallo ambra**, così il rosso resta ai due agenti ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
-| 14 | Colori di dossier, schermate iniziali e finale di vittoria | Rossi, come nel documento base; blu come il bunker | **Rossi**: distinguono la storia dal gioco ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
+| 14 | Colori di dossier, schermate iniziali e di vittoria | Rossi, come nel documento base; blu come il bunker | **Rossi**: distinguono la storia dal gioco ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
 | 15 | Quale chiave firma l'app sul Play Store | Generata da Google; propria, uguale a quella degli APK su GitHub | **Generata da Google** ([12](12-pubblicazione-play-store.md#5-firma-dellapp)) |
-| 17 | Quante parti hanno i piani speciali | 3; 4; 5, sempre con una vittoria per parte | **4**, circa 3 ore di gioco ([15](15-modalita-e-progressione.md#2-la-progressione)) |
+| 17 | Quante parti ha il dossier della seconda modalità | 3; 4; 5, sempre con una vittoria per parte | **4**, circa 3 ore di gioco ([15](15-modalita-e-progressione.md#2-la-progressione)) |
 | 18 | Cosa succede se si perde nella seconda modalità | Strumenti e parti restano; si perdono gli strumenti; si ricomincia da capo | **Restano**, si ripete solo la missione ([15](15-modalita-e-progressione.md#6-quando-si-perde)) |
-| 19 | Dove sta il duello con l'Agente X | Solo nel vero finale; alla fine di ogni partita | **Solo nel vero finale** ([15](15-modalita-e-progressione.md#9-il-vero-finale)) |
 | 21 | Quanto dura una partita nell'MVP, che ha 6 stanze invece di 12 | 25 minuti; 30; 40 come il gioco completo | **25 minuti** ([18](18-bilanciamento.md#1-quanto-dura-una-partita)) |

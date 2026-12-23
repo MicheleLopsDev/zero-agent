@@ -21,9 +21,9 @@ Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccan
 | 2026-12-23 | Documento della sessione 1, con una compilazione di prova delle versioni | [Sessione 1](19-sessione-1-scheletro.md) |
 | 2026-12-23 | Tempi, penalità e contenuto dei mobili, con una simulazione delle partite | [Bilanciamento](18-bilanciamento.md) |
 | 2026-12-23 | Regole del cifrario, con verifica della soluzione unica | [Il cifrario](17-cifrario.md) |
-| 2026-12-23 | Testi del dossier, fatti storici, immagini d'epoca candidate | [Trama e dossier](16-trama-e-dossier.md) |
+| 2026-12-23 | Regole su fatti storici e immagini d'epoca candidate | [Fatti e immagini](16-fatti-e-immagini.md) |
 | 2026-12-23 | Regola sul materiale aperto e registro dei crediti | [Licenze](03-licenze-e-marchi.md#6-solo-materiale-aperto) |
-| 2026-12-23 | Due modalità, progressione e vero finale | [Modalità e progressione](15-modalita-e-progressione.md) |
+| 2026-12-23 | Due modalità e progressione | [Modalità e progressione](15-modalita-e-progressione.md) |
 | 2026-12-23 | Movimenti, strumenti, energia e combinazioni | [Abilità e strumenti](14-abilita-e-strumenti.md) |
 | 2026-12-23 | Piante delle sei stanze dell'MVP e della stanza finale, controllate in automatico | [Stanze dell'MVP](13-stanze-dell-mvp.md) |
 | 2026-12-23 | Decise mappa, sconfitta, durata e strumenti | [Decisioni](01-decisioni.md) |
@@ -37,7 +37,7 @@ Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccan
 
 ## Prossimi passi
 
-1. Il maintainer guarda le [piante delle stanze](13-stanze-dell-mvp.md), gli [strumenti](14-abilita-e-strumenti.md), la [seconda modalità](15-modalita-e-progressione.md), i [testi del dossier](16-trama-e-dossier.md) il [cifrario](17-cifrario.md) e il [bilanciamento](18-bilanciamento.md) e dice cosa cambiare.
+1. Il maintainer guarda le [piante delle stanze](13-stanze-dell-mvp.md), gli [strumenti](14-abilita-e-strumenti.md), la [seconda modalità](15-modalita-e-progressione.md), il [cifrario](17-cifrario.md) e il [bilanciamento](18-bilanciamento.md) e dice cosa cambiare.
 2. Il maintainer [gioca il prototipo](20-prototipo.md#7-cosa-guardare-giocando) e dice cosa non va in salto, comandi, fluidità e robot.
 3. Si corregge il movimento finché convince; poi percorso casuale e mappa (fase 4).
 

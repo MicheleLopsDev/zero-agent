@@ -9,8 +9,8 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 3. [Licenze e marchi](03-licenze-e-marchi.md): cosa è libero, cosa no, regole per Google Play.
 4. [Il vecchio gioco e il nuovo](04-vecchio-e-nuovo-gioco.md): come funzionava Impossible Mission, cosa si riprende e cosa cambia.
 5. [Studio di fattibilità](05-studio-di-fattibilita.md): si può fare, con quali rischi e a quali condizioni.
-6. [Trama e finali](06-trama-e-finali.md): contesto storico verificato, schermate iniziali, finali.
-7. [Gameplay, abilità e gadget](07-gameplay-e-gadget.md): regole, movimenti, strumenti, duello finale.
+6. [Ambientazione e missione](06-ambientazione-e-missione.md): contesto storico verificato, schermate iniziali, i due agenti.
+7. [Gameplay, abilità e gadget](07-gameplay-e-gadget.md): regole, movimenti, strumenti.
 8. [Stanze, mappa e robot](08-stanze-mappa-e-robot.md): bunker, contenuti e percorso casuali, terminali, controllo di risolvibilità.
 9. [Grafica, interfaccia e audio](09-grafica-interfaccia-e-audio.md): stile, icona, comandi, caricamento.
 10. [Architettura](10-architettura.md): moduli, versioni, ciclo di gioco, dati, verifica.
@@ -18,8 +18,8 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 12. [Pubblicazione sul Play Store](12-pubblicazione-play-store.md): requisiti di Google, prove obbligatorie, privacy, firma, scheda e cosa deve fare il maintainer.
 13. [Stanze dell'MVP](13-stanze-dell-mvp.md): le piante delle sei stanze e della stanza finale, con i controlli fatti.
 14. [Abilità e strumenti](14-abilita-e-strumenti.md): movimenti, i cinque strumenti, energia, comandi e combinazioni.
-15. [Modalità e progressione](15-modalita-e-progressione.md): le due modalità, difficoltà, salvataggi, piani speciali e vero finale.
-16. [Trama e dossier](16-trama-e-dossier.md): testi, fatti storici con fonti, immagini d'epoca e uso della sigla CIA.
+15. [Modalità e progressione](15-modalita-e-progressione.md): le due modalità, difficoltà e salvataggi.
+16. [Fatti e immagini](16-fatti-e-immagini.md): vero e inventato, immagini d'epoca e uso della sigla CIA.
 17. [Il cifrario](17-cifrario.md): come si trovano e si uniscono i 12 frammenti.
 18. [Bilanciamento](18-bilanciamento.md): tempi, penalità, contenuto dei mobili e durata delle partite.
 19. [Sessione 1](19-sessione-1-scheletro.md): scheletro del progetto e prima stanza sul telefono, prima del codice.
@@ -27,14 +27,14 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 
 ## Da dove vengono i contenuti
 
-La base è il [Documento di Analisi e Fattibilità](../doc/Zero%20Agent%20-%20Documento%20di%20Analisi%20e%20Fattibilità.md) del maintainer, che resta com'è. Tutto il suo contenuto è riportato qui:
+La base è il [Documento di Analisi e Fattibilità](../doc/Zero%20Agent%20-%20Documento%20di%20Analisi%20e%20Fattibilità.md) del maintainer, che resta com'è. Il suo contenuto è riportato qui, tranne ciò che anticipa la storia:
 
 | Sezione del documento base | Dove si trova ora |
 | --- | --- |
 | 1. Contesto e obiettivo | [05](05-studio-di-fattibilita.md) |
 | 2. Analisi legale e Google Play | [03](03-licenze-e-marchi.md) |
-| 3. Trama, schermate fisse e finali | [06](06-trama-e-finali.md) |
-| 4. Gameplay, abilità, upgrade, scontro finale | [07](07-gameplay-e-gadget.md) |
+| 3. Trama e schermate fisse | [06](06-ambientazione-e-missione.md) |
+| 4. Gameplay, abilità, upgrade | [07](07-gameplay-e-gadget.md) |
 | 5. Terminali mappa e console inferiore | [08](08-stanze-mappa-e-robot.md) |
 | 6. Ambientazione, stile, icona, interfaccia | [09](09-grafica-interfaccia-e-audio.md) |
 | 7. Schermata di caricamento C64 | [09](09-grafica-interfaccia-e-audio.md) |
@@ -49,6 +49,7 @@ Nei documenti, **"Documento base"** indica ciò che ha scritto il maintainer. **
 
 Lo stesso dei progetti Rebirth:
 
+- **Niente anticipazioni:** trama completa e finali non si scrivono né nei documenti né nei messaggi dei commit.
 - Prima i documenti di analisi, poi il codice. Il codice parte solo quando il maintainer lo chiede.
 - Un documento separato per ogni aspetto del progetto, numerato (`NN-nome.md`).
 - [Stato del progetto](00-stato.md) aggiornato a ogni passo.

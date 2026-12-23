@@ -24,7 +24,7 @@
 | Robot | Pattuglia | Sentinella, inseguitore, raggio |
 | Strumenti | EMP e Scanner | Decoy, Override, schermo ottico |
 | Modalità | Solo la prima; si salva già il numero di vittorie | [Seconda modalità](15-modalita-e-progressione.md) in 4 missioni |
-| Storia | 4 schermate iniziali e 2 finali | Piani speciali, duello con l'Agente X e vero finale |
+| Storia | 4 schermate iniziali, vittoria e sconfitta | Il dossier della seconda modalità |
 | Lingue | Inglese, spagnolo, francese, tedesco e italiano | Rilettura delle traduzioni, prima della versione pubblica |
 
 ## 3. Il piano, passo passo
@@ -40,7 +40,7 @@ Ogni fase parte da un documento e finisce con una prova del maintainer.
 | 4 | Ascensori, 6 stanze, percorso casuale, mappa, controllo di risolvibilità | Si gira un bunker diverso a ogni partita |
 | 5 | Cifrario, EMP, Scanner, salvataggio | **Una partita intera** |
 | 6 | Schermate iniziali, finali, caricamento, audio, grafica definitiva | L'MVP completo; intanto registrazione al Play Store e ricerca dei volontari |
-| 7 | Altre 16 stanze, robot e strumenti, seconda modalità, duello con l'Agente X | Il gioco completo |
+| 7 | Altre 16 stanze, robot e strumenti, seconda modalità | Il gioco completo |
 | 8 | Versioni di prova su GitHub, prova chiusa, Google Play | Il gioco pubblicato ([requisiti](12-pubblicazione-play-store.md)) |
 
 **A che punto siamo:** il [prototipo](20-prototipo.md) copre le fasi 1, 2 e 3 e parte della 4 (montacarichi e tutte le stanze). La prova del maintainer dice se si può andare avanti.
@@ -56,8 +56,8 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 1. ~~scegliere tra piante fisse e stanze generate~~: deciso, [piante fisse e percorso casuale](08-stanze-mappa-e-robot.md#1-stanze-fisse-contenuti-casuali);
 2. [Stanze dell'MVP](13-stanze-dell-mvp.md), scritto: le piante, i robot, i mobili e la griglia del bunker;
 3. [Abilità e strumenti](14-abilita-e-strumenti.md), scritto: movimenti, strumenti, energia e combinazioni;
-4. [Modalità e progressione](15-modalita-e-progressione.md), scritto: seconda modalità, difficoltà, salvataggi e vero finale;
-5. [Trama e dossier](16-trama-e-dossier.md), scritto: testi, fatti storici e immagini d'epoca;
+4. [Modalità e progressione](15-modalita-e-progressione.md), scritto: seconda modalità, difficoltà e salvataggi;
+5. [Fatti e immagini](16-fatti-e-immagini.md), scritto: fatti storici e immagini d'epoca;
 6. [Il cifrario](17-cifrario.md), scritto: come si trovano e si uniscono i frammenti;
 7. [Bilanciamento](18-bilanciamento.md), scritto: tempi, penalità e contenuto dei mobili;
 8. [Sessione 1](19-sessione-1-scheletro.md), scritto: scheletro del progetto e prima stanza.
@@ -82,6 +82,5 @@ Il resto serve più avanti e non blocca l'inizio:
 | Scelta e verifica delle foto d'epoca | 6 |
 | Account sviluppatore e 12 volontari | 6 |
 | Piante delle altre 16 stanze | 7 |
-| Documento sul duello con l'Agente X | 7 |
 
 Resta un dubbio che nessun documento può togliere: **se il salto è piacevole con il touch**. Per questo la fase 2 viene prima di tutto il resto.

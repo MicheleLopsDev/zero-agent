@@ -25,7 +25,7 @@ Sugli anelli sono incise delle linee che si interrompono ai bordi. Il giocatore 
 | **Forze** | *Circa 1.400 uomini* |
 | **Unità** | *Brigata 2506* |
 
-Sono i [fatti storici](06-trama-e-finali.md#2-quando-si-svolge-la-missione) già verificati. Nella [seconda modalità](15-modalita-e-progressione.md) i quattro dischi rivelano invece righe del foglio di *Piano Meridiana* di quella missione.
+Sono i [fatti storici](06-ambientazione-e-missione.md#2-quando-si-svolge-la-missione) già verificati. Nella [seconda modalità](15-modalita-e-progressione.md) i quattro dischi rivelano invece righe del dossier di quella missione.
 
 ## 2. Come si trovano i frammenti
 

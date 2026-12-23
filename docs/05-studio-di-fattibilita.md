@@ -8,7 +8,7 @@
 
 I rischi maggiori non sono tecnici:
 
-1. **Troppe funzioni**: 16 strumenti, un duello finale e una generazione completa delle stanze allungano molto il lavoro. Va tenuto piccolo l'MVP.
+1. **Troppe funzioni**: 16 strumenti, un secondo personaggio e una generazione completa delle stanze allungano molto il lavoro. Va tenuto piccolo l'MVP.
 2. **Qualità delle stanze**: il divertimento dipende dal loro disegno e dalle prove sul telefono.
 3. **Comandi touch**: il salto preciso con il dito va provato presto.
 
@@ -37,7 +37,7 @@ Aree aggiunte dopo l'analisi del vecchio gioco:
 | **Grafica** | Alta | Animazioni dell'agente poco fluide | Pochi disegni vettoriali per movimento, provati presto sul telefono |
 | **Disegno delle stanze** | Media | Stanze noiose, ingiuste o troppo simili all'originale | Piante originali, controllo automatico, prove del maintainer |
 | **Audio** | Alta | Trovare suoni coerenti | Effetti sintetici originali o CC0 |
-| **Duello con l'Agente X** | Media | Un secondo personaggio con un comportamento credibile | Fuori dall'MVP, con un documento dedicato |
+| **Agente X** | Media | Un secondo personaggio con un comportamento credibile | Regole semplici, aggiunta dopo il prototipo |
 
 ## 3. Quanto pesano le scelte aperte
 
@@ -47,7 +47,6 @@ Aree aggiunte dopo l'analisi del vecchio gioco:
 | Console mappa fuori dalle stanze | Toglie il conflitto con i controlli touch e lascia più spazio alla stanza |
 | 5 strumenti invece di 16 | Meno pulsanti, regole, disegni e prove di bilanciamento |
 | Compose `Canvas` invece di un motore esterno | Meno codice e una sola tecnologia; resta il rischio di fluidità, da misurare nella fase 2 |
-| Duello finale dopo l'MVP | Il gioco si prova prima, con un finale più semplice |
 
 ## 4. Costi
 

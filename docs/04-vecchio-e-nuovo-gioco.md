@@ -78,7 +78,7 @@ L'*Operatore Zero*, agente del KGB, entra in un archivio americano nei giorni pr
 
 | Aspetto | Impossible Mission | Zero Agent, documento base | Proposta |
 | --- | --- | --- | --- |
-| Storia | Scienziato pazzo | Guerra Fredda, aprile 1961, finale storico o ucronico | Come il documento base |
+| Storia | Scienziato pazzo | Guerra Fredda, aprile 1961 | Come il documento base |
 | Protagonista | Agente disarmato | Operatore Zero, non violento | Come il documento base |
 | Stanze | 32, piante preparate | Generazione procedurale di mappa, mobili e frammenti | Piante preparate, contenuti e percorso casuali (deciso); 6 nell'MVP, poi circa 22 |
 | Tempo | 6 ore | Limite globale, durata non indicata | Circa 40 minuti, con salvataggio automatico |
@@ -87,7 +87,7 @@ L'*Operatore Zero*, agente del KGB, entra in un archivio americano nei giorni pr
 | Robot | Un modello, abilità casuali | Robot cingolati con cono visivo | Un modello, 4 comportamenti |
 | Strumenti | 2 bonus | 16 voci tra abilità, upgrade e gadget | 5 strumenti |
 | Mappa | Solo in corridoi e ascensori | Console fissa in basso | Solo in corridoi, ascensori e terminali mappa |
-| Finale | Stanza con password | Duello con l'Agente X | Trasmissione nell'MVP, duello dopo |
+| Fine della partita | Stanza con password | Stanza finale | Trasmissione dalla stanza finale |
 | Grafica | Pixel del C64 | Minimale rossa | Vettoriale originale, bunker blu e agente rosso (deciso) |
 | Comandi | Joystick e un pulsante | Touch: `<`, `>`, `SEARCH`, `JUMP`, gadget | Come il documento base, con salto più tollerante |
 

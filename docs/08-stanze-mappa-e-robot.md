@@ -92,7 +92,7 @@ Violare un terminale mappa illumina i riquadri della griglia e rivela:
 
 - le posizioni dei terminali USA (invisibilità parziale e pistola EMP nel documento base; ora tutti gli [strumenti da trovare](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti));
 - i frammenti mancanti del cifrario;
-- l'accesso al livello finale con l'Agente X (ora solo nel [vero finale](15-modalita-e-progressione.md#9-il-vero-finale); nelle altre partite, l'accesso alla sala trasmissioni).
+- l'accesso alla sala trasmissioni.
 
 La griglia è uno stato immutabile in `:core`, `roomGrid`, letto direttamente dal disegno in `:app`. Stati previsti: *unvisited*, *visited*, *hasMapIntel*, *hasUpgradeTerminal*, *hasFinalAccess*. Una stanza può averne più di uno, per esempio visitata e con un terminale.
 

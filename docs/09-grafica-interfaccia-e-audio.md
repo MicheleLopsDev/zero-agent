@@ -10,9 +10,9 @@
 | --- | --- | --- |
 | Pareti, piattaforme, mobili, robot | Toni di blu, con dettagli chiari | Deciso il blu del bunker; i toni sono quelli della tavola 02 |
 | Agente Zero | Rosso, con contorno blu e più tonalità | Deciso; i toni sono da provare |
-| Agente X, solo nel vero finale | Blu, più chiaro e acceso del bunker, con contorno rosso | Deciso il blu; tono e contorno sono proposte ([chi è](06-trama-e-finali.md#7-i-due-agenti)) |
+| Agente X | Blu, più chiaro e acceso del bunker, con contorno rosso | Deciso il blu; tono e contorno sono proposte ([chi è](06-ambientazione-e-missione.md#7-i-due-agenti)) |
 | Luce dei robot, schermi, ascensori | Giallo ambra | Proposta |
-| Dossier, schermate iniziali, finale di vittoria | Rosso, come nel documento base | Da confermare |
+| Dossier, schermate iniziali e di vittoria | Rosso, come nel documento base | Da confermare |
 
 ### Colori dei due agenti
 
@@ -50,7 +50,7 @@ La tavola di prova 02 mostra sette pose dell'agente (fermo, corsa 1, corsa 2, sa
 
 *Bozza grafica, non una schermata del gioco.*
 
-**Deciso il 23 dicembre 2026:** il dossier usa anche immagini statiche dell'epoca, solo aperte. Il trattamento a due colori per unirle ai disegni è proposto in [Trama e dossier](16-trama-e-dossier.md#5-come-unire-foto-e-grafica-del-gioco).
+**Deciso il 23 dicembre 2026:** il dossier usa anche immagini statiche dell'epoca, solo aperte. Il trattamento a due colori per unirle ai disegni è proposto in [Fatti e immagini](16-fatti-e-immagini.md#3-come-unire-foto-e-grafica-del-gioco).
 
 **Scelta aperta:** il cappello. L'icona ha un cappello a tesa larga, il mock un berretto. Consigliata la tesa larga, più riconoscibile e coerente con l'icona.
 

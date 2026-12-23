@@ -110,7 +110,7 @@ Quindi **le registrazioni originali degli anni '60 di regola non si usano**, sal
 4. Il materiale creato con l'IA si dichiara.
 5. Se resta un dubbio, il file non si usa.
 
-I crediti compaiono anche dentro l'app. Le immagini storiche candidate sono in [Trama e dossier](16-trama-e-dossier.md#4-immagini-candidate).
+I crediti compaiono anche dentro l'app. Le immagini storiche candidate sono in [Fatti e immagini](16-fatti-e-immagini.md#2-immagini-candidate).
 
 **Materiale solo di riferimento:** la cartella `doc/temp/` contiene schermate e pagine di terzi. Resta sul computer del maintainer ed è esclusa da git.
 

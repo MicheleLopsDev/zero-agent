@@ -1,6 +1,8 @@
 # Modalità e progressione
 
-*Scritto il 23 dicembre 2026.* Le due modalità del gioco, cosa resta tra una partita e l'altra e come si arriva al vero finale.
+*Scritto il 23 dicembre 2026.* Le due modalità del gioco, cosa resta tra una partita e l'altra e come cresce la difficoltà.
+
+*Qui non ci sono anticipazioni: la trama completa e i finali si scoprono giocando.*
 
 ## In breve
 
@@ -8,9 +10,9 @@
 | --- | --- |
 | Ci sono due modalità; la seconda si sblocca dopo la prima partita | Deciso |
 | Nella seconda la difficoltà aumenta e gli strumenti trovati restano | Deciso |
-| Ogni volta che si finisce si sblocca una parte dei piani speciali USA, fino al vero finale | Deciso |
+| Ogni volta che si finisce si scopre una parte della storia | Deciso |
 | "Finire" significa **vincere**, anche per sbloccare la seconda modalità | Interpretazione dell'assistente |
-| Nomi, numero di parti, valori, trama e finale descritti qui | Proposta |
+| Nomi, numero di parti e valori descritti qui | Proposta |
 
 La seconda modalità **non è nell'MVP**: arriva nella fase 7. L'MVP deve solo salvare i dati in modo da poterla aggiungere ([punto 7](#7-cosa-si-salva)).
 
@@ -21,31 +23,30 @@ I nomi sono provvisori.
 | | Prima: *Operazione Zero* | Seconda: *Dossier Speciale* |
 | --- | --- | --- |
 | Disponibile | Da subito | Dopo la prima vittoria |
-| Obiettivo | Trasmettere i piani dello sbarco | Ricostruire un piano segreto in 4 missioni |
+| Obiettivo | Trasmettere i piani dello sbarco | Ricostruire un dossier in 4 missioni |
 | Strumenti | EMP, più quelli trovati nella partita | EMP, più tutti quelli già trovati nella modalità |
 | Alla fine della partita | Gli strumenti si perdono | Gli strumenti restano |
 | Difficoltà | Sempre uguale | Cresce a ogni missione |
 | Si perde | A tempo scaduto | A tempo scaduto, ma i progressi restano |
-| Finale | Vittoria storica o sconfitta ucronica | Il vero finale |
 
 Il ciclo di gioco è lo stesso: 12 stanze estratte, 12 frammenti, stanza finale. Cambiano solo i numeri, le stanze estratte e i robot, quindi non serve un secondo gioco da programmare.
 
 ## 2. La progressione
 
-**Proposta: 4 parti dei piani, quindi 4 missioni da vincere.** Con partite di 40 minuti fanno circa 3 ore, più la prima modalità e i tentativi falliti.
+**Proposta: 4 parti del dossier, quindi 4 missioni da vincere.** Con partite di 40 minuti fanno circa 3 ore, più la prima modalità e i tentativi falliti.
 
 | Missione | Strumento nuovo da trovare | Alla vittoria |
 | --- | --- | --- |
-| 1 | Uno, a caso | Prima parte del piano |
+| 1 | Uno, a caso | Prima parte del dossier |
 | 2 | Uno, a caso tra i rimasti | Seconda parte |
 | 3 | Uno, a caso tra i rimasti | Terza parte |
-| 4 | L'ultimo | Duello con l'Agente X, quarta parte e vero finale |
+| 4 | L'ultimo | Quarta parte e conclusione della storia |
 
 - Si comincia con il solo EMP: gli strumenti trovati nella prima modalità non passano nella seconda.
 - **Un solo strumento nuovo per missione.** Se ne potessero trovare quattro insieme, la crescita finirebbe subito.
 - Se si vince senza averlo trovato, nella missione successiva ce ne sono due.
 - Lo strumento resta **dal momento in cui si trova**, anche se poi si perde.
-- Dopo il vero finale si può rigiocare la missione 4 per il record o ricominciare il dossier da capo.
+- Alla fine si può rigiocare la missione 4 per il record o ricominciare il dossier da capo.
 
 ## 3. Come cresce la difficoltà
 
@@ -72,7 +73,7 @@ La difficoltà **non tocca** piante, montacarichi e salti: ogni stanza resta com
 3. **Il tempo si misura.** Prima di fissare i valori si registrano partite vere. Il limite di ogni missione deve lasciare almeno un quarto di tempo in più rispetto a una partita vinta media.
 4. **Il controllo di completabilità** è lo stesso della prima modalità ([regole](08-stanze-mappa-e-robot.md#7-controllo-di-risolvibilità)) e vale per ogni missione.
 
-Se un giocatore perde la stessa missione 3 volte, può accettare **5 minuti in più**. È un aiuto facoltativo e la parte del piano si sblocca lo stesso.
+Se un giocatore perde la stessa missione 3 volte, può accettare **5 minuti in più**. È un aiuto facoltativo e la parte del dossier si sblocca lo stesso.
 
 ## 5. Perché non diventa troppo facile
 
@@ -90,11 +91,11 @@ Se nelle prove non basta, c'è una misura di riserva: portare al massimo 3 strum
 | Cosa | Dopo una sconfitta nella seconda modalità |
 | --- | --- |
 | Strumenti trovati | Restano |
-| Parti del piano già sbloccate | Restano |
+| Parti del dossier già sbloccate | Restano |
 | Missione in corso | Si ripete, con un bunker nuovo |
 | Frammenti e batteria | Si perdono |
 
-Una sconfitta fa quindi perdere la partita, mai il percorso. La schermata è breve, *PARTE NON RECUPERATA*, e propone subito un altro tentativo. Il finale con l'invasione di Cuba resta solo nella prima modalità.
+Una sconfitta fa quindi perdere la partita, mai il percorso. La schermata è breve, *PARTE NON RECUPERATA*, e propone subito un altro tentativo.
 
 ## 7. Cosa si salva
 
@@ -103,60 +104,25 @@ Tre blocchi piccoli e separati, nello stesso DataStore ([Architettura](10-archit
 | Blocco | Contenuto | Nell'MVP |
 | --- | --- | --- |
 | **Partita in corso** | Versione, modalità, missione, seed, tempo, posizione, frammenti, strumenti, energia, mobili e terminali usati | Sì, con modalità sempre uguale alla prima |
-| **Progressi** | Versione, numero di vittorie, strumenti conservati, parti del piano | Sì, ma si usa solo il numero di vittorie |
+| **Progressi** | Versione, numero di vittorie, strumenti conservati, parti del dossier | Sì, ma si usa solo il numero di vittorie |
 | **Record e impostazioni** | Miglior punteggio per modalità, volume, comandi | Sì |
 
 Regole:
 
 - **La seconda modalità è sbloccata se c'è almeno una vittoria.** Non serve un dato apposta, e chi ha già vinto con una versione precedente la trova aperta.
-- Le parti del piano sono un numero da 0 a 4: indica anche la missione da giocare.
+- Le parti del dossier sono un numero da 0 a 4: indica anche la missione da giocare.
 - I dati mancanti hanno un valore predefinito, così un salvataggio dell'MVP si legge anche dopo.
 - A fine partita, progressi e chiusura della partita si scrivono **insieme**: se l'app si chiude in quel momento, non si perde e non si conta due volte la vittoria.
 - C'è **una sola partita in corso**. Iniziarne un'altra chiede conferma.
 
-## 8. La trama
+## 8. La storia
 
-### I fatti reali
+- Ogni parte è una pagina di dossier con righe cancellate in nero. A ogni vittoria le cancellature di quella pagina spariscono. Il dossier si rilegge dal menu.
+- I contenuti sono inventati e ispirati a fatti veri. Come si tengono separati è in [Fatti e immagini](16-fatti-e-immagini.md#1-vero-e-inventato-sempre-separati).
+- Nessuna persona reale compare nel dossier; niente attentati né vittime.
+- Che cosa si scopre, e come finisce, lo racconta il gioco.
 
-| Data | Fatto | Fonte |
-| --- | --- | --- |
-| 30 novembre 1961 | Il presidente Kennedy autorizza un progetto segreto per rovesciare il governo cubano: è l'operazione *Mongoose* | [Dipartimento di Stato, documento 278](https://history.state.gov/historicaldocuments/frus1961-63v10/d278) |
-| 13 marzo 1962 | I capi militari presentano al ministro della Difesa una serie di pretesti per giustificare un intervento: è *Northwoods* | [National Security Archive](https://nsarchive2.gwu.edu/news/20010430) |
-| 1962 | Mongoose prevede anche propaganda, radio e aiuti ai gruppi di opposizione, e punta all'ottobre 1962 | [Dipartimento di Stato](https://history.state.gov/milestones/1961-1968/bay-of-pigs); [programma del 20 febbraio 1962](https://history.state.gov/historicaldocuments/frus1961-63v10-12mSupp/d279) |
-| Ottobre 1962 | L'intervento non avviene e Mongoose viene sospesa con la crisi dei missili | [Dipartimento di Stato](https://history.state.gov/milestones/1961-1968/bay-of-pigs) |
-
-### Nel gioco
-
-**Proposta.** I piani speciali sono un documento **immaginario**, il *Piano Meridiana*, ispirato a questi fatti. Dopo lo sbarco fallito, Zero torna quattro volte nell'archivio, che nel frattempo è stato rafforzato.
-
-| Missione | Quando | Parte del piano | Cosa scopre |
-| --- | --- | --- | --- |
-| 1 | Dicembre 1961 | **L'ordine** | Lo sbarco non era la fine: esiste un secondo piano |
-| 2 | Marzo 1962 | **Il pretesto** | L'incidente da inventare per giustificare l'intervento |
-| 3 | Agosto 1962 | **La voce** | Una radio che finge di trasmettere dall'isola, per preparare il terreno |
-| 4 | Inizio ottobre 1962 | **La data** | Il giorno previsto, custodito dall'Agente X |
-
-Ogni parte è una pagina di dossier con righe cancellate in nero. A ogni vittoria le cancellature di quella pagina spariscono. Il dossier si rilegge dal menu. Testi, fatti storici e immagini sono in [Trama e dossier](16-trama-e-dossier.md).
-
-Dal settembre 1961 l'edificio di Langley non è più vuoto: l'archivio sotterraneo resta sconosciuto a chi lavora sopra, quindi si continuano a incontrare solo robot.
-
-### Attenzioni
-
-- Nessuna persona reale compare nel piano, e nomi e dettagli sono inventati.
-- Il pretesto resta generico: niente attentati né vittime, per rispettare il tono non violento.
-- Una riga all'avvio, nel dossier e nella scheda dello store dice che il Piano Meridiana è immaginario.
-
-## 9. Il vero finale
-
-**Proposta:** nella missione 4, completato il cifrario, la stanza finale non è vuota. L'**Agente X**, la [rivale americana di Zero](06-trama-e-finali.md#7-i-due-agenti), cerca di cancellare l'ultima pagina, e parte il [duello](07-gameplay-e-gadget.md#7-scontro-finale-con-lagente-x) d'astuzia, senza violenza. È l'unico duello del gioco: nella prima modalità la partita finisce sempre con la trasmissione.
-
-- **Se si vince**, il Piano Meridiana arriva a Mosca completo e l'intervento non avviene mai. È di nuovo l'esito storico: nella realtà l'intervento previsto per l'ottobre 1962 non ci fu.
-- **L'ultima schermata** mostra l'Agente Zero di spalle che esce dal bunker, con una data: *OTTOBRE 1962*. Segue un [epilogo](16-trama-e-dossier.md#3-i-finali) con una foto vera, all'inizio della crisi dei missili.
-- **Se il tempo scade durante il duello**, vale la regola del [punto 6](#6-quando-si-perde): si ripete la missione.
-
-Il duello avrà un documento dedicato prima della fase 7.
-
-## 10. Da provare
+## 9. Da provare
 
 - Quattro missioni sono poche, giuste o ripetitive?
 - Un solo strumento nuovo per missione dà abbastanza soddisfazione?
