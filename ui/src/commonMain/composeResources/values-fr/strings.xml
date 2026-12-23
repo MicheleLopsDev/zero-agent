@@ -16,7 +16,7 @@
     <string name="notice_rival_coming">%2$s vient fermer le terminal !</string>
     <string name="notice_door_locked">Porte scellée : résous d'abord le chiffreur</string>
     <string name="notice_caught">Attrapé ! %1$d s</string>
-    <string name="intro">Avril 1961. Déverrouille tous les terminaux d'une salle pour obtenir 2 fragments du chiffreur, puis résous-le dans l'ascenseur pour ouvrir la salle de transmission. Le temps ne suffit pas : cherches-en dans les meubles, d'abord là où un voyant est allumé.</string>
+    <string name="intro">Avril 1961. Déverrouille tous les terminaux d'une salle pour obtenir des fragments du chiffreur, puis résous-le dans l'ascenseur pour ouvrir la salle finale. Le temps ne suffit pas : cherches-en dans les meubles, d'abord là où un voyant est allumé.</string>
     <string name="help_touch">Fais glisser ton pouce à gauche de l'écran pour courir, vers le haut et le bas sur le monte-charge. Maintiens FOUILLE devant les meubles et les terminaux. Touche SAUT deux fois pour t'accrocher aux rebords. EMP éteint un robot.</string>
     <string name="help_keys">Flèches ou WASD pour courir et utiliser les monte-charges, Espace pour sauter, deux fois pour t'accrocher aux rebords. Maintiens E pour fouiller et déverrouiller les terminaux. Q éteint un robot. Échap met en pause, F11 passe en plein écran.</string>
     <string name="tap_to_start">Touche pour commencer</string>
@@ -29,7 +29,7 @@
     <string name="buttons_lock">Verrouiller les commandes</string>
     <string name="buttons_help">Fais glisser les boutons où tu veux, puis touche le cadenas.</string>
     <string name="buttons_reset">Positions initiales</string>
-    <string name="won_title">TRANSMISSION ENVOYÉE</string>
+    <string name="won_title">NIVEAU %1$d TERMINÉ</string>
     <string name="won_text">Les plans sont arrivés à La Havane. Score : %1$d</string>
     <string name="lost_title">TEMPS ÉCOULÉ</string>
     <string name="lost_text">Fragments trouvés : %1$d sur 12</string>
@@ -55,7 +55,7 @@
     <string name="notice_grapple_used">Le grappin t'a sauvé !</string>
     <string name="notice_jammer_used">Radio brouillée : ton rival a une minute de retard</string>
     <string name="notice_jammer_useless">Ton rival ne vient pas ici : inutile</string>
-    <string name="notice_room_done">Salle terminée : 2 fragments du code !</string>
+    <string name="notice_room_done">Salle terminée : les fragments sont à toi !</string>
     <string name="notice_rival_near">%2$s arrive : 10 secondes</string>
     <string name="map_terminals">Terminaux %1$d/%2$d</string>
     <string name="map_bonuses">Bonus %1$d</string>
@@ -82,7 +82,7 @@
     <string name="cipher_help">Tourne l'anneau allumé jusqu'à ce que les lignes continuent. Fais-le glisser en rond, ou touche-le pour un cran.</string>
     <string name="cipher_help_keys">Tourne l'anneau allumé jusqu'à ce que les lignes continuent. Flèches gauche et droite, ou fais-le glisser à la souris.</string>
     <string name="cipher_missing">Il faut un autre fragment pour le prochain anneau : termine une salle.</string>
-    <string name="cipher_solved">Chiffreur résolu : la salle de transmission est ouverte.</string>
+    <string name="cipher_solved">Chiffreur résolu : la salle finale est ouverte.</string>
     <string name="disk_place">LIEU</string>
     <string name="disk_place_text">Baie des Cochons, côte sud de Cuba</string>
     <string name="disk_date">DATE</string>
@@ -93,4 +93,19 @@
     <string name="disk_unit_text">Brigade 2506</string>
     <string name="notice_hint_used">Indice : %1$d s</string>
     <string name="keep_game">Revenir à la partie en cours</string>
+    <string name="room_sala_calcolatori">Salle des calculateurs</string>
+    <string name="room_galleria_del_vento">Soufflerie</string>
+    <string name="room_torre_radio">Tour radio</string>
+    <string name="room_officina">Atelier</string>
+    <string name="room_magazzino">Entrepôt</string>
+    <string name="room_sala_di_controllo">Salle de contrôle</string>
+    <string name="level">Niveau %1$d</string>
+    <string name="tap_to_next">Touche pour le niveau %1$d</string>
+    <string name="press_to_next">Appuie sur Entrée pour le niveau %1$d</string>
+    <string name="notice_scanner_found">Scanner : utilise-le pour voir le contenu des meubles</string>
+    <string name="notice_scanner_used">Scanner : tu vois ce que contient cette salle</string>
+    <string name="disk_place_text_2">Archives souterraines, cinquième étage</string>
+    <string name="disk_date_text_2">9 octobre 1961</string>
+    <string name="disk_forces_text_2">Un seul agent</string>
+    <string name="disk_unit_text_2">Aucune : officiellement, elle n'existe pas</string>
 </resources>

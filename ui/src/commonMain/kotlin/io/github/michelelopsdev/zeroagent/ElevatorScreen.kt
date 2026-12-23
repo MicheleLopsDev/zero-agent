@@ -22,7 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.GameState
+import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.map_bonuses
@@ -43,9 +45,9 @@ sealed interface RoomStatus {
     data class Final(val isOpen: Boolean) : RoomStatus
 }
 
-/** [terminalCounts] dice quanti terminali ci sono in ogni stanza; quella senza terminali è la sala finale. */
-fun GameState.toMap(roomIds: List<String>, terminalCounts: List<Int>): List<MapRoom> = places.mapIndexed { index, place ->
-    val total = terminalCounts[index]
+/** [rooms] sono le stanze del livello; quella senza terminali è la sala finale. */
+fun GameState.toMap(rooms: List<RoomMap>): List<MapRoom> = places.mapIndexed { index, place ->
+    val total = rooms[index].spots.count { it.kind == Cell.TERMINAL }
     val status = if (total == 0) {
         RoomStatus.Final(isOpen = cipher.isSolved)
     } else {
@@ -56,7 +58,7 @@ fun GameState.toMap(roomIds: List<String>, terminalCounts: List<Int>): List<MapR
             bonuses = contents.keys.count { it.roomIndex == index && isMarkedOnMap(it) }.takeIf { hasMap },
         )
     }
-    MapRoom(index, roomIds[index], place.floor, place.side, index in visitedRooms, status)
+    MapRoom(index, rooms[index].plan.id, place.floor, place.side, index in visitedRooms, status)
 }
 
 /** La stanza da evidenziare premendo una freccia verso l'alto (-1) o il basso (1): la più vicina, se possibile dallo stesso lato. */

@@ -47,6 +47,7 @@ import org.jetbrains.compose.resources.stringResource
 /** La parte della partita scritta sullo schermo. Cambia di rado, così Compose lavora poco durante il gioco. */
 data class HudState(
     val agentKind: AgentKind,
+    val level: Int,
     val roomIndex: Int,
     val openSides: Set<Side>,
     val secondsLeft: Int,
@@ -69,6 +70,7 @@ data class HudState(
 
 fun GameState.toHud() = HudState(
     agentKind = agentKind,
+    level = level,
     roomIndex = roomIndex,
     openSides = room.openSides,
     secondsLeft = secondsLeft,

@@ -10,11 +10,16 @@ import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.action_transmit
 import io.github.michelelopsdev.zeroagent.resources.action_unlock
 import io.github.michelelopsdev.zeroagent.resources.button_search
+import io.github.michelelopsdev.zeroagent.resources.ic_alarm
+import io.github.michelelopsdev.zeroagent.resources.ic_battery
 import io.github.michelelopsdev.zeroagent.resources.ic_decoder
 import io.github.michelelopsdev.zeroagent.resources.ic_grapple
 import io.github.michelelopsdev.zeroagent.resources.ic_jammer
 import io.github.michelelopsdev.zeroagent.resources.ic_lift_remote
+import io.github.michelelopsdev.zeroagent.resources.ic_map
+import io.github.michelelopsdev.zeroagent.resources.ic_scanner
 import io.github.michelelopsdev.zeroagent.resources.ic_shield
+import io.github.michelelopsdev.zeroagent.resources.ic_time
 import io.github.michelelopsdev.zeroagent.resources.notice_alarm
 import io.github.michelelopsdev.zeroagent.resources.notice_battery_empty
 import io.github.michelelopsdev.zeroagent.resources.notice_battery_found
@@ -36,6 +41,8 @@ import io.github.michelelopsdev.zeroagent.resources.notice_nothing_found
 import io.github.michelelopsdev.zeroagent.resources.notice_rival_coming
 import io.github.michelelopsdev.zeroagent.resources.notice_rival_near
 import io.github.michelelopsdev.zeroagent.resources.notice_room_done
+import io.github.michelelopsdev.zeroagent.resources.notice_scanner_found
+import io.github.michelelopsdev.zeroagent.resources.notice_scanner_used
 import io.github.michelelopsdev.zeroagent.resources.notice_shield_found
 import io.github.michelelopsdev.zeroagent.resources.notice_shield_used
 import io.github.michelelopsdev.zeroagent.resources.notice_terminal_locked
@@ -45,10 +52,16 @@ import io.github.michelelopsdev.zeroagent.resources.rival_zero
 import io.github.michelelopsdev.zeroagent.resources.room_archivio_verticale
 import io.github.michelelopsdev.zeroagent.resources.room_centrale_elettrica
 import io.github.michelelopsdev.zeroagent.resources.room_deposito_microfilm
+import io.github.michelelopsdev.zeroagent.resources.room_galleria_del_vento
+import io.github.michelelopsdev.zeroagent.resources.room_magazzino
+import io.github.michelelopsdev.zeroagent.resources.room_officina
 import io.github.michelelopsdev.zeroagent.resources.room_protocollo
+import io.github.michelelopsdev.zeroagent.resources.room_sala_calcolatori
 import io.github.michelelopsdev.zeroagent.resources.room_sala_cartografica
+import io.github.michelelopsdev.zeroagent.resources.room_sala_di_controllo
 import io.github.michelelopsdev.zeroagent.resources.room_sala_trasmissioni
 import io.github.michelelopsdev.zeroagent.resources.room_telescriventi
+import io.github.michelelopsdev.zeroagent.resources.room_torre_radio
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 
@@ -60,6 +73,12 @@ fun roomName(id: String): StringResource = when (id) {
     "sala-cartografica" -> Res.string.room_sala_cartografica
     "deposito-microfilm" -> Res.string.room_deposito_microfilm
     "sala-trasmissioni" -> Res.string.room_sala_trasmissioni
+    "sala-calcolatori" -> Res.string.room_sala_calcolatori
+    "galleria-del-vento" -> Res.string.room_galleria_del_vento
+    "torre-radio" -> Res.string.room_torre_radio
+    "officina" -> Res.string.room_officina
+    "magazzino" -> Res.string.room_magazzino
+    "sala-di-controllo" -> Res.string.room_sala_di_controllo
     else -> error("Manca il nome della stanza $id")
 }
 
@@ -72,6 +91,8 @@ fun noticeText(notice: Notice): StringResource = when (notice) {
     Notice.SHIELD_FOUND -> Res.string.notice_shield_found
     Notice.GRAPPLE_FOUND -> Res.string.notice_grapple_found
     Notice.JAMMER_FOUND -> Res.string.notice_jammer_found
+    Notice.SCANNER_FOUND -> Res.string.notice_scanner_found
+    Notice.SCANNER_USED -> Res.string.notice_scanner_used
     Notice.HANDS_FULL -> Res.string.notice_hands_full
     Notice.SHIELD_USED -> Res.string.notice_shield_used
     Notice.GRAPPLE_USED -> Res.string.notice_grapple_used
@@ -105,6 +126,7 @@ fun bonusIcon(bonus: Bonus): DrawableResource = when (bonus) {
     Bonus.SHIELD -> Res.drawable.ic_shield
     Bonus.GRAPPLE -> Res.drawable.ic_grapple
     Bonus.JAMMER -> Res.drawable.ic_jammer
+    Bonus.SCANNER -> Res.drawable.ic_scanner
 }
 
 fun upgradeIcon(upgrade: Upgrade): DrawableResource = when (upgrade) {
@@ -112,5 +134,16 @@ fun upgradeIcon(upgrade: Upgrade): DrawableResource = when (upgrade) {
     Upgrade.LIFT_REMOTE -> Res.drawable.ic_lift_remote
 }
 
-/** Solo ciò che può restare in vista in un mobile aperto. */
-fun contentIcon(content: Content): DrawableResource? = content.bonus?.let(::bonusIcon)
+/** Ciò che lo scanner mostra sopra un mobile. */
+fun contentIcon(content: Content): DrawableResource = when (content) {
+    Content.EXTRA_TIME -> Res.drawable.ic_time
+    Content.BATTERY -> Res.drawable.ic_battery
+    Content.MAP -> Res.drawable.ic_map
+    Content.ALARM -> Res.drawable.ic_alarm
+    Content.SHIELD -> Res.drawable.ic_shield
+    Content.GRAPPLE -> Res.drawable.ic_grapple
+    Content.JAMMER -> Res.drawable.ic_jammer
+    Content.SCANNER -> Res.drawable.ic_scanner
+    Content.DECODER -> Res.drawable.ic_decoder
+    Content.LIFT_REMOTE -> Res.drawable.ic_lift_remote
+}

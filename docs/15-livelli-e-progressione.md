@@ -18,7 +18,7 @@
 | I due agenti hanno abilità diverse. Zero è il più facile | Deciso |
 | Valori e dettagli descritti qui | Proposta |
 
-L'**MVP è il livello 1**. Gli altri arrivano nella fase 7.
+L'**MVP è il livello 1**. Il [livello 2](22-stanze-del-livello-2.md) è già nel prototipo; il 3 e il 4 arrivano nella fase 7.
 
 ## 1. I livelli
 
@@ -47,7 +47,7 @@ Durata totale: circa 80 minuti senza errori, da 2 a 3 ore con i tentativi fallit
 - **Non sono equilibrati, ed è voluto.** Evitare e aspettare costa tempo.
 - **Stesse stanze per entrambi**, con due percorsi dove serve. Il livello 1 è solo di Zero, quindi le stanze già disegnate non cambiano.
 - **Il controllo automatico si fa due volte**, una per agente: nessuno dei due può fare tutto ciò che fa l'altro. Le 6 stanze del livello 1 si completano già con tutti e due, anche a batteria scarica.
-- **In prova, provvisorio:** finché mancano i livelli 2-4, il secondo agente si può scegliere già all'avvio del [prototipo](20-prototipo.md#il-secondo-agente-in-prova), nelle stanze del livello 1.
+- **In prova, provvisorio:** finché mancano i livelli 3 e 4, il secondo agente si può scegliere già all'avvio del [prototipo](20-prototipo.md#il-secondo-agente-in-prova), nelle stanze del livello 1.
 - Le abilità di Zero sono in [Abilità e poteri](14-abilita-e-strumenti.md). Quelle del secondo agente si scoprono giocando.
 
 ## 3. Come cresce la difficoltà
@@ -96,7 +96,7 @@ Tre blocchi piccoli e separati, nello stesso DataStore ([Architettura](10-archit
 | Blocco | Contenuto | Nell'MVP |
 | --- | --- | --- |
 | **Livello in corso** | Tutto lo stato della partita, compresi stanza, robot e cifrario: si riprende dal punto esatto | **Fatto** |
-| **Progressi** | Versione, livelli finiti, agente scelto | Con il livello 2 |
+| **Progressi** | Livelli finiti | **Fatto** |
 | **Record e impostazioni** | Miglior punteggio per livello e agente, volume, comandi | Comandi fatti, il resto da fare |
 
 - Si salva da solo entrando e uscendo da ogni stanza, dopo una cattura, quando l'app va in secondo piano e chiudendo la finestra del PC. Riaprendo il gioco si riparte dalla pausa. Una partita finita si cancella.

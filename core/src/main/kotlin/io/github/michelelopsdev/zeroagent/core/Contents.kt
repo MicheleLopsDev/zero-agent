@@ -12,6 +12,7 @@ enum class Bonus(val isAutomatic: Boolean) {
     SHIELD(isAutomatic = true),
     GRAPPLE(isAutomatic = true),
     JAMMER(isAutomatic = false),
+    SCANNER(isAutomatic = false),
 }
 
 /** Un potenziamento: funziona da solo dal momento in cui si trova alla fine del livello, senza occupare il posto del bonus. */
@@ -26,7 +27,7 @@ enum class Upgrade {
 /** Cosa si può trovare in un mobile. */
 enum class Content(val bonus: Bonus? = null, val upgrade: Upgrade? = null) {
     EXTRA_TIME, BATTERY, MAP, ALARM,
-    SHIELD(Bonus.SHIELD), GRAPPLE(Bonus.GRAPPLE), JAMMER(Bonus.JAMMER),
+    SHIELD(Bonus.SHIELD), GRAPPLE(Bonus.GRAPPLE), JAMMER(Bonus.JAMMER), SCANNER(Bonus.SCANNER),
     DECODER(upgrade = Upgrade.DECODER), LIFT_REMOTE(upgrade = Upgrade.LIFT_REMOTE);
 
     companion object {
@@ -38,17 +39,18 @@ enum class Content(val bonus: Bonus? = null, val upgrade: Upgrade? = null) {
 internal class Furniture(val contents: Map<SpotId, Content>, val lamps: Set<SpotId>)
 
 /** Prima il tempo, garantito in ogni stanza; poi le batterie, il rampino dove si può cadere e tutto il resto a caso. */
-internal fun fillFurniture(rooms: List<RoomMap>, random: Random): Furniture {
+internal fun fillFurniture(rooms: List<RoomMap>, random: Random, supplies: Supplies): Furniture {
     val shuffled = rooms.mapIndexed { index, room ->
         room.spots.filter { it.kind == Cell.FURNITURE }.map { SpotId(index, it) }.shuffled(random)
     }.filter { it.isNotEmpty() }
     val times = shuffled.flatMap { it.take(Tuning.EXTRA_TIMES_PER_ROOM) }
     val free = shuffled.map { it.drop(Tuning.EXTRA_TIMES_PER_ROOM) }
-    val batteries = free.flatMap { it.take(Tuning.BATTERIES_PER_ROOM) }.shuffled(random).take(Tuning.BATTERIES)
+    val batteries = free.flatMap { it.take(Tuning.BATTERIES_PER_ROOM) }.shuffled(random).take(supplies.batteries)
     val rest = (free.flatten() - batteries.toSet()).shuffled(random)
     val grapple = rest.find { rooms[it.roomIndex].hasVoid }
-    val others = listOf(Content.DECODER, Content.LIFT_REMOTE) + List(Tuning.MAPS) { Content.MAP } + List(Tuning.SHIELDS) { Content.SHIELD } +
-        List(Tuning.JAMMERS) { Content.JAMMER } + List(Tuning.ALARMS) { Content.ALARM }
+    val others = listOf(Content.DECODER, Content.LIFT_REMOTE) + List(supplies.scanners) { Content.SCANNER } +
+        List(supplies.maps) { Content.MAP } + List(supplies.shields) { Content.SHIELD } +
+        List(supplies.jammers) { Content.JAMMER } + List(supplies.alarms) { Content.ALARM }
     val contents = times.associateWith { Content.EXTRA_TIME } +
         batteries.associateWith { Content.BATTERY } +
         listOfNotNull(grapple).associateWith { Content.GRAPPLE } +

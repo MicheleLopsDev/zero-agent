@@ -133,8 +133,8 @@ private fun DrawScope.drawSpot(spot: Spot, index: Int, state: GameState, sprites
     when {
         spot.kind == Cell.TERMINAL -> drawLamp(spot, if (id in state.unlockedTerminals) BunkerColors.Paper else BunkerColors.Alarm, viewport)
         isEmpty -> Unit
-        id in state.openedSpots -> icons[state.contents[id]]?.let { icon ->
-            translate(viewport.x(spot.x) - cell * 0.42f, viewport.y(spot.floor - 2.25f)) { with(icon) { draw(Size(cell * 0.84f, cell * 0.84f)) } }
+        state.visibleContent(id) != null -> icons[state.visibleContent(id)]?.let { icon ->
+            translate(viewport.x(spot.x) - cell * 0.42f, viewport.y(spot.floor - 2.6f)) { with(icon) { draw(Size(cell * 0.84f, cell * 0.84f)) } }
         }
         else -> {
             if (state.isMarkedOnMap(id)) drawMark(spot, viewport)

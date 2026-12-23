@@ -25,7 +25,7 @@ Sugli anelli sono incise delle linee che si interrompono ai bordi. Il giocatore 
 | **Forze** | *Circa 1.400 uomini* |
 | **Unità** | *Brigata 2506* |
 
-Sono i [fatti storici](06-ambientazione-e-missione.md#2-quando-si-svolge-la-missione) già verificati. Nei [livelli successivi](15-livelli-e-progressione.md) i quattro dischi rivelano invece righe del dossier di quel livello.
+Sono i [fatti storici](06-ambientazione-e-missione.md#2-quando-si-svolge-la-missione) già verificati. Nei [livelli successivi](15-livelli-e-progressione.md) i quattro dischi rivelano invece righe del dossier di quel livello, inventate.
 
 ## 2. Come si trovano i frammenti
 

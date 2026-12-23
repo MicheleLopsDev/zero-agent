@@ -41,4 +41,5 @@ private val Bonus.notice: Notice
         Bonus.SHIELD -> Notice.SHIELD_FOUND
         Bonus.GRAPPLE -> Notice.GRAPPLE_FOUND
         Bonus.JAMMER -> Notice.JAMMER_FOUND
+        Bonus.SCANNER -> Notice.SCANNER_FOUND
     }

@@ -12,6 +12,7 @@ enum class Phase {
 enum class Notice {
     EXTRA_TIME, ALARM, NOTHING_FOUND, MAP_FOUND, BATTERY_FOUND, BATTERY_EMPTY, KEEP_STILL,
     SHIELD_FOUND, GRAPPLE_FOUND, JAMMER_FOUND, HANDS_FULL, SHIELD_USED, GRAPPLE_USED, JAMMER_USED, JAMMER_USELESS,
+    SCANNER_FOUND, SCANNER_USED,
     DECODER_FOUND, LIFT_REMOTE_FOUND,
     TERMINAL_UNLOCKED, ROOM_DONE, TERMINAL_LOCKED, RIVAL_NEAR, RIVAL_COMING, DOOR_LOCKED, HINT_USED, CAUGHT,
 }
@@ -25,6 +26,8 @@ data class GameState(
     val roomIndex: Int,
     val room: Room,
     val cipher: Cipher,
+    /** Il livello, contato da 1. */
+    val level: Int = 1,
     val phase: Phase = Phase.IN_ELEVATOR,
     val stepsLeft: Int = Tuning.GAME_SECONDS * Game.STEPS_PER_SECOND,
     val captures: Int = 0,
@@ -53,6 +56,8 @@ data class GameState(
     /** I mobili aperti in cui è rimasto qualcosa: si vede che cosa. */
     val openedSpots: Set<SpotId> = emptySet(),
     val hasMap: Boolean = false,
+    /** La stanza in cui si è usato lo scanner, finché non si esce. */
+    val scannedRoom: Int? = null,
     /** I terminali sbloccati, dal primo all'ultimo. */
     val unlockedTerminals: Set<SpotId> = emptySet(),
     /** I terminali richiusi dal rivale: sbloccarli di nuovo richiede più tempo. */
@@ -74,8 +79,9 @@ data class GameState(
     val agentKind: AgentKind
         get() = room.agent.kind
 
+    /** Un frammento per ogni terminale delle stanze finite. */
     val fragmentsFound: Int
-        get() = finishedRooms.size * Tuning.FRAGMENTS_PER_ROOM
+        get() = unlockedTerminals.count { it.roomIndex in finishedRooms }
 
     /** Il cifrario si usa in ascensore, un anello per ogni frammento trovato. */
     val canTurnRing: Boolean
@@ -101,6 +107,9 @@ data class GameState(
 
     /** Con la mappa si sa quali mobili contengono ancora qualcosa di utile. */
     fun isMarkedOnMap(id: SpotId): Boolean = hasMap && id in contents && contents[id] != Content.ALARM
+
+    /** Cosa si vede in un mobile: tutto con lo scanner, altrimenti solo ciò che ci è rimasto dopo averlo aperto. */
+    fun visibleContent(id: SpotId): Content? = contents[id].takeIf { id in openedSpots || scannedRoom == id.roomIndex }
 
     internal fun secondsNeeded(id: SpotId): Float = when {
         id in openedSpots -> Tuning.SWAP_SECONDS

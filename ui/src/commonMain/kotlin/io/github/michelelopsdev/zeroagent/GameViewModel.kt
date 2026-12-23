@@ -10,7 +10,6 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.michelelopsdev.zeroagent.core.AgentKind
-import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.Game
 import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Phase
@@ -24,14 +23,25 @@ import kotlinx.coroutines.withContext
 
 /** Tiene la partita quando Android ricrea la schermata, per esempio al cambio di lingua. */
 class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
-    private val rooms = RoomLibrary.load().map(::RoomMap)
+    private val levels = RoomLibrary.load().map { rooms -> rooms.map(::RoomMap) }
     private val controlStore = ControlStore(data)
-    private val gameStore = GameStore(data, rooms)
-    private val roomIds = rooms.map { it.plan.id }
-    private val terminalCounts = rooms.map { room -> room.spots.count { it.kind == Cell.TERMINAL } }
+    private val gameStore = GameStore(data, levels.flatten())
 
     /** Con chi si gioca la prossima partita. Poterlo scegliere da subito è provvisorio. */
     var agentKind by mutableStateOf(AgentKind.ZERO)
+
+    /** Il livello della prossima partita, contato da 1. */
+    var level by mutableIntStateOf(1)
+    private var levelsDone by mutableIntStateOf(0)
+
+    /** I livelli che si possono scegliere: quelli finiti e il successivo. */
+    val levelsOpen: Int
+        get() = (levelsDone + 1).coerceAtMost(levels.size)
+
+    /** Vero a livello vinto, se ce n'è un altro. */
+    val hasNextLevel: Boolean
+        get() = loop.current.phase == Phase.WON && loop.current.level < levels.size
+
     var loop by mutableStateOf(newLoop())
         private set
     var isPaused by mutableStateOf(true)
@@ -50,14 +60,19 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
     init {
         viewModelScope.launch { sprites = withContext(Dispatchers.Default) { Sprites.load() } }
         viewModelScope.launch { controlSettings = controlStore.load() }
-        viewModelScope.launch { gameStore.load()?.let(::resume) }
+        viewModelScope.launch {
+            levelsDone = gameStore.loadLevelsDone()
+            level = levelsOpen
+            gameStore.load()?.let(::resume)
+        }
     }
 
     /** Una partita salvata riprende dalla pausa. */
     private fun resume(saved: GameState) {
         if (!isIntroVisible) return
-        loop = GameLoop(Game(rooms, saved))
+        loop = GameLoop(Game(levels[saved.level - 1], saved))
         agentKind = saved.agentKind
+        level = saved.level
         isIntroVisible = false
     }
 
@@ -67,7 +82,9 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
     }
 
     suspend fun saveGameNow() {
-        if (!isIntroVisible) gameStore.save(loop.current)
+        if (isIntroVisible) return
+        if (loop.current.phase == Phase.WON) levelsDone = maxOf(levelsDone, loop.current.level)
+        gameStore.save(loop.current)
     }
 
     /** La stanza evidenziata in ascensore, quando si gioca con la tastiera. */
@@ -81,6 +98,7 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
     }
 
     private fun startNewGame() {
+        if (!isIntroVisible && hasNextLevel) level = loop.current.level + 1
         loop = newLoop()
         selectedRoom = 0
         isCipherOpen = false
@@ -100,6 +118,7 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
 
     fun keepGame() {
         agentKind = loop.current.agentKind
+        level = loop.current.level
         isIntroVisible = false
     }
 
@@ -122,7 +141,7 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
         lockControls()
     }
 
-    fun rooms(): List<MapRoom> = loop.current.toMap(roomIds, terminalCounts)
+    fun rooms(): List<MapRoom> = loop.current.toMap(levels[loop.current.level - 1])
 
     /** Un tasto premuto o lasciato sul PC. */
     fun onKey(key: Key, isDown: Boolean) {
@@ -131,6 +150,8 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
         val canChooseAgent = isIntroVisible || loop.current.phase.isOver
         when {
             canChooseAgent && key in KeyControls.LEFT + KeyControls.RIGHT -> agentKind = agentKind.rival
+            isIntroVisible && key in KeyControls.UP -> level = (level - 1).coerceAtLeast(1)
+            isIntroVisible && key in KeyControls.DOWN -> level = (level + 1).coerceAtMost(levelsOpen)
             isPaused || loop.current.phase.isOver -> if (key in CONFIRM_KEYS || (key == Key.Escape && !isIntroVisible)) confirm()
             key == Key.Escape -> goBack()
             isCipherOpen -> onCipherKey(key)
@@ -185,7 +206,7 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
         viewModelScope.launch { controlStore.save(controlSettings) }
     }
 
-    private fun newLoop() = GameLoop(Game(rooms, seed = Random.nextLong(), agentKind))
+    private fun newLoop() = GameLoop(Game(levels[level - 1], seed = Random.nextLong(), agentKind, level))
 
     private companion object {
         val CONFIRM_KEYS = setOf(Key.Enter, Key.NumPadEnter)

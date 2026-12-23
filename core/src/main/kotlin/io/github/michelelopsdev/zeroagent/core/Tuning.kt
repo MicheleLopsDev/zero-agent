@@ -11,18 +11,16 @@ object Tuning {
     const val CAPTURE_PAUSE_SECONDS = 1f
     const val NOTICE_SECONDS = 2f
     const val FRAGMENTS = 12
-    const val FRAGMENTS_PER_ROOM = 2
     const val POINTS_PER_FRAGMENT = 100
 
     // Cosa c'è nei mobili. Il tempo è garantito in ogni stanza: senza trovarne un po' è difficile finire
     const val EXTRA_TIMES_PER_ROOM = 2
     const val EXTRA_TIME_SECONDS = 75
-    const val BATTERIES = 6
     const val BATTERIES_PER_ROOM = 2
-    const val MAPS = 2
-    const val SHIELDS = 2
-    const val JAMMERS = 2
-    const val ALARMS = 3
+    val SUPPLIES = listOf(
+        Supplies(batteries = 6, maps = 2, shields = 2, jammers = 2, scanners = 0, alarms = 3),
+        Supplies(batteries = 4, maps = 1, shields = 1, jammers = 1, scanners = 2, alarms = 3),
+    )
     const val ALARM_SECONDS = 30
 
     // Ascensore, in piani al secondo. Il cronometro fermo vale per la modalità base.
@@ -100,6 +98,7 @@ object Tuning {
     const val LIFT_SPEED = 4f
     const val ROBOT_SPEED = 2.5f
     const val ROBOT_SIGHT = 5f
+    const val SENTINEL_TURN_SECONDS = 3f
 
     // Inseguimento: più veloce della ronda, più lento dell'agente
     const val ROBOT_CHASE_SPEED = 4.5f
@@ -107,3 +106,6 @@ object Tuning {
     const val ROBOT_MEMORY_SECONDS = 1.5f
     const val ROBOT_CALM_SECONDS = 2f
 }
+
+/** Quante cose di ogni tipo ci sono nei mobili di un livello, oltre al tempo, a un rampino e ai due potenziamenti. */
+class Supplies(val batteries: Int, val maps: Int, val shields: Int, val jammers: Int, val scanners: Int, val alarms: Int)

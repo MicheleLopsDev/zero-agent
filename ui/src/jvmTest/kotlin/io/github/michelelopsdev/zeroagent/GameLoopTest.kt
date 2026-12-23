@@ -9,7 +9,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class GameLoopTest {
-    private val rooms = RoomLibrary.load().map(::RoomMap)
+    private val rooms = RoomLibrary.load().first().map(::RoomMap)
 
     @Test
     fun `in un secondo si fanno 60 passi a qualsiasi frequenza dello schermo`() {

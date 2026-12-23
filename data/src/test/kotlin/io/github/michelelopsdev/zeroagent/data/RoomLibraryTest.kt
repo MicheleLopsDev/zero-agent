@@ -1,45 +1,79 @@
 package io.github.michelelopsdev.zeroagent.data
 
 import io.github.michelelopsdev.zeroagent.core.Cell
+import io.github.michelelopsdev.zeroagent.core.Game
+import io.github.michelelopsdev.zeroagent.core.GameInput
+import io.github.michelelopsdev.zeroagent.core.RobotMode
+import io.github.michelelopsdev.zeroagent.core.Room
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.RoomPlan
+import io.github.michelelopsdev.zeroagent.core.Side
+import io.github.michelelopsdev.zeroagent.core.Tuning
+import io.github.michelelopsdev.zeroagent.core.isAgentCaught
+import io.github.michelelopsdev.zeroagent.core.step
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class RoomLibraryTest {
-    private val rooms = RoomLibrary.load()
-    private val gameRooms = rooms.dropLast(1)
+    private val levels = RoomLibrary.load()
 
     @Test
-    fun `ci sono sette stanze con identificativi diversi`() {
-        assertEquals(7, rooms.distinctBy { it.id }.size)
-        assertEquals("sala-trasmissioni", rooms.last().id)
+    fun `il primo livello ha sette stanze e il secondo sei, tutte con identificativi diversi`() {
+        assertEquals(listOf(7, 6), levels.map { it.size })
+        assertEquals(13, levels.flatten().distinctBy { it.id }.size)
     }
 
     @Test
-    fun `le sei stanze di gioco hanno 30 mobili, 12 terminali e 15 robot`() {
-        assertEquals(30, gameRooms.sumOf { it.count(Cell.FURNITURE) })
-        assertEquals(12, gameRooms.sumOf { it.count(Cell.TERMINAL) })
-        assertEquals(15, gameRooms.sumOf { it.count(Cell.ROBOT) })
+    fun `ogni stanza ha 5 mobili, e ogni livello 12 terminali come i frammenti del cifrario`() {
+        for (level in levels) {
+            val rooms = level.dropLast(1)
+            for (room in rooms) assertEquals(5, room.count(Cell.FURNITURE), room.id)
+            assertEquals(Tuning.FRAGMENTS, rooms.sumOf { it.count(Cell.TERMINAL) })
+        }
     }
 
     @Test
-    fun `solo la sala trasmissioni ha la console`() {
-        assertEquals(0, gameRooms.sumOf { it.count(Cell.CONSOLE) })
-        assertEquals(1, rooms.last().count(Cell.CONSOLE))
+    fun `le sentinelle arrivano nel secondo livello, una per stanza`() {
+        assertEquals(0, levels.first().sumOf { it.count(Cell.SENTINEL) })
+        for (room in levels[1]) assertEquals(1, room.count(Cell.SENTINEL), room.id)
+        assertEquals(listOf(15, 10), levels.map { rooms -> rooms.dropLast(1).sumOf { it.count(Cell.ROBOT) } })
+    }
+
+    @Test
+    fun `solo la sala finale ha la console, e nient'altro da cercare`() {
+        for (level in levels) {
+            assertEquals(listOf(level.last()), level.filter { it.count(Cell.CONSOLE) == 1 })
+            assertEquals(1, RoomMap(level.last()).spots.size)
+        }
+    }
+
+    @Test
+    fun `ogni robot ha almeno 7 caselle da percorrere`() {
+        for (map in levels.flatten().map(::RoomMap)) for (patrol in map.patrols) assertTrue(patrol.to - patrol.from >= 6f, "${map.plan.id}: $patrol")
+    }
+
+    @Test
+    fun `in ogni stanza il rivale ha spazio per correre fino al terminale`() {
+        for (map in levels.flatten().map(::RoomMap)) {
+            for (terminal in map.spots.filter { it.kind == Cell.TERMINAL }) {
+                assertTrue(abs(map.serviceDoorFor(terminal) - terminal.x) >= 2.5f, "${map.plan.id}: $terminal")
+            }
+        }
+    }
+
+    @Test
+    fun `chi resta fermo all'ingresso non viene catturato`() {
+        for (map in levels.flatten().map(::RoomMap)) for (entrance in Side.entries) {
+            var room = Room(map, setOf(entrance), map.agentAt(entrance))
+            repeat(60 * Game.STEPS_PER_SECOND) { room = room.step(GameInput()) }
+            assertFalse(room.isAgentCaught, "${map.plan.id}, da $entrance")
+            assertTrue(room.robots.none { it.mode == RobotMode.CHASE }, "${map.plan.id}, da $entrance: inseguito")
+        }
     }
 
     private fun RoomPlan.count(cell: Cell): Int =
         (0 until RoomPlan.ROWS).sumOf { row -> (0 until RoomPlan.COLUMNS).count { cellAt(it, row) == cell } }
-
-    @Test
-    fun `in ogni stanza l'Agente X ha spazio per correre fino al terminale`() {
-        for (map in RoomLibrary.load().map(::RoomMap)) {
-            for (terminal in map.spots.filter { it.kind == Cell.TERMINAL }) {
-                assertTrue(abs(map.serviceDoorFor(terminal) - terminal.x) >= 2.5f, map.plan.id)
-            }
-        }
-    }
 }

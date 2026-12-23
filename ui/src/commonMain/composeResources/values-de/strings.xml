@@ -16,7 +16,7 @@
     <string name="notice_rival_coming">%2$s will das Terminal sperren!</string>
     <string name="notice_door_locked">Versiegelte Tür: Löse zuerst die Chiffre</string>
     <string name="notice_caught">Erwischt! %1$d s</string>
-    <string name="intro">April 1961. Entsperre alle Terminals eines Raums, um 2 Fragmente der Chiffre zu bekommen, und löse sie im Aufzug, um den Senderaum zu öffnen. Die Zeit reicht nicht: Such in den Möbeln nach mehr, zuerst dort, wo ein Lämpchen leuchtet.</string>
+    <string name="intro">April 1961. Entsperre alle Terminals eines Raums, um Fragmente der Chiffre zu bekommen, und löse sie im Aufzug, um den letzten Raum zu öffnen. Die Zeit reicht nicht: Such in den Möbeln nach mehr, zuerst dort, wo ein Lämpchen leuchtet.</string>
     <string name="help_touch">Wische links auf dem Bildschirm, um zu laufen, auf dem Aufzug nach oben und unten. Halte SUCHEN vor Möbeln und Terminals gedrückt. Tippe zweimal auf SPRUNG, um dich an Kanten zu hängen. EMP schaltet einen Roboter ab.</string>
     <string name="help_keys">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen, zweimal, um dich an Kanten zu hängen. E gedrückt halten durchsucht Möbel und entsperrt Terminals. Q schaltet einen Roboter ab. Esc pausiert, F11 ist Vollbild.</string>
     <string name="tap_to_start">Tippen zum Starten</string>
@@ -29,7 +29,7 @@
     <string name="buttons_lock">Steuerung sperren</string>
     <string name="buttons_help">Zieh die Tasten an die gewünschte Stelle und tippe dann auf das Schloss.</string>
     <string name="buttons_reset">Anfangspositionen</string>
-    <string name="won_title">ÜBERTRAGUNG GESENDET</string>
+    <string name="won_title">LEVEL %1$d GESCHAFFT</string>
     <string name="won_text">Die Pläne haben Havanna erreicht. Punkte: %1$d</string>
     <string name="lost_title">ZEIT ABGELAUFEN</string>
     <string name="lost_text">Gefundene Fragmente: %1$d von 12</string>
@@ -55,7 +55,7 @@
     <string name="notice_grapple_used">Der Enterhaken hat dich gerettet!</string>
     <string name="notice_jammer_used">Funk gestört: Dein Rivale kommt eine Minute später</string>
     <string name="notice_jammer_useless">Hierher kommt dein Rivale nicht: unnötig</string>
-    <string name="notice_room_done">Raum geschafft: 2 Fragmente des Codes!</string>
+    <string name="notice_room_done">Raum abgeschlossen: Die Fragmente gehören dir!</string>
     <string name="notice_rival_near">%2$s ist unterwegs: 10 Sekunden</string>
     <string name="map_terminals">Terminals %1$d/%2$d</string>
     <string name="map_bonuses">Bonus %1$d</string>
@@ -82,7 +82,7 @@
     <string name="cipher_help">Drehe den leuchtenden Ring, bis die Linien weiterlaufen. Ziehe ihn im Kreis oder tippe für eine Stufe.</string>
     <string name="cipher_help_keys">Drehe den leuchtenden Ring, bis die Linien weiterlaufen. Pfeiltasten links und rechts, oder mit der Maus ziehen.</string>
     <string name="cipher_missing">Für den nächsten Ring brauchst du ein weiteres Fragment: Schließe einen Raum ab.</string>
-    <string name="cipher_solved">Chiffre gelöst: Der Senderaum ist offen.</string>
+    <string name="cipher_solved">Chiffre gelöst: Der letzte Raum ist offen.</string>
     <string name="disk_place">ORT</string>
     <string name="disk_place_text">Schweinebucht, Südküste Kubas</string>
     <string name="disk_date">DATUM</string>
@@ -93,4 +93,19 @@
     <string name="disk_unit_text">Brigade 2506</string>
     <string name="notice_hint_used">Hinweis: %1$d s</string>
     <string name="keep_game">Zurück zum laufenden Spiel</string>
+    <string name="room_sala_calcolatori">Rechnerraum</string>
+    <string name="room_galleria_del_vento">Windkanal</string>
+    <string name="room_torre_radio">Funkturm</string>
+    <string name="room_officina">Werkstatt</string>
+    <string name="room_magazzino">Lagerhalle</string>
+    <string name="room_sala_di_controllo">Kontrollraum</string>
+    <string name="level">Level %1$d</string>
+    <string name="tap_to_next">Tippen für Level %1$d</string>
+    <string name="press_to_next">Eingabetaste für Level %1$d</string>
+    <string name="notice_scanner_found">Scanner: zeigt, was in den Möbeln steckt</string>
+    <string name="notice_scanner_used">Scanner: Du siehst jetzt, was in diesem Raum ist</string>
+    <string name="disk_place_text_2">Unterirdisches Archiv, fünfter Stock</string>
+    <string name="disk_date_text_2">9. Oktober 1961</string>
+    <string name="disk_forces_text_2">Ein einziger Agent</string>
+    <string name="disk_unit_text_2">Keine: Offiziell gibt es sie nicht</string>
 </resources>

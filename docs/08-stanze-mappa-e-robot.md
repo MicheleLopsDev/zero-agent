@@ -116,7 +116,7 @@ Robot cingolati con cono visivo, rosso nel documento base e giallo ambra nella [
 | --- | --- | --- |
 | Ronda | Va avanti e indietro sulla sua piattaforma | Già nel prototipo |
 | **Inseguimento** | Se vede l'agente lo insegue, più veloce che in ronda | Già nel prototipo |
-| Sentinella | Sta ferma e si gira a intervalli | Livello 2 |
+| [Sentinella](22-stanze-del-livello-2.md#2-la-sentinella) | Sta ferma e si gira a intervalli | Livello 2, già nel prototipo |
 | Raggio | Emette una scarica a intervalli regolari | Livello 3 |
 
 ### Quando un robot ti vede
@@ -180,7 +180,7 @@ Regole **già nel [prototipo](20-prototipo.md)**. Tempi e quantità sono una pro
 
 ### Quanti terminali
 
-Con un solo terminale "sbloccarli tutti" non è una sfida. **Proposta: 2 per stanza nel livello 1, 3 nei successivi.**
+Con un solo terminale "sbloccarli tutti" non è una sfida. **Proposta: 2 per stanza nel livello 1, 2 o 3 nel [livello 2](22-stanze-del-livello-2.md).**
 
 | Stanza | Terminale aggiunto |
 | --- | --- |
@@ -194,4 +194,4 @@ Muri e piattaforme non sono cambiati. I test controllano che ogni terminale si r
 
 ### Quanti pezzi per stanza
 
-**Deciso:** i pezzi del cifrario arrivano dai terminali, non dai mobili. Una stanza finita ne dà 2 insieme, quindi le sei del livello 1 danno i 12 previsti e il cifrario non cambia. I mobili contengono [bonus](18-bilanciamento.md#3-cosa-cè-nei-mobili).
+**Deciso:** i pezzi del cifrario arrivano dai terminali, non dai mobili. Una stanza finita ne dà **uno per ogni terminale**, tutti insieme: le sei del livello 1, con 2 terminali, danno i 12 previsti e il cifrario non cambia. I mobili contengono [bonus](18-bilanciamento.md#3-cosa-cè-nei-mobili).

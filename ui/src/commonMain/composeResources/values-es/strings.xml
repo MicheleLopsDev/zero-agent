@@ -16,7 +16,7 @@
     <string name="notice_rival_coming">¡%2$s viene a cerrar el terminal!</string>
     <string name="notice_door_locked">Puerta sellada: primero resuelve el cifrador</string>
     <string name="notice_caught">¡Atrapado! %1$d s</string>
-    <string name="intro">Abril de 1961. Desbloquea todos los terminales de una sala para conseguir 2 fragmentos del cifrador y resuélvelo en el ascensor para abrir la sala de transmisiones. El tiempo no alcanza: busca más en los muebles, primero donde hay una luz encendida.</string>
+    <string name="intro">Abril de 1961. Desbloquea todos los terminales de una sala para conseguir fragmentos del cifrador y resuélvelo en el ascensor para abrir la sala final. El tiempo no alcanza: busca más en los muebles, primero donde hay una luz encendida.</string>
     <string name="help_touch">Desliza el pulgar a la izquierda de la pantalla para correr, arriba y abajo en el montacargas. Mantén BUSCAR ante muebles y terminales. Toca SALTAR dos veces para colgarte de los bordes. EMP apaga un robot.</string>
     <string name="help_keys">Flechas o WASD para correr y usar los montacargas, Espacio para saltar, dos veces para colgarte de los bordes. Mantén E para buscar en los muebles y desbloquear terminales. Q apaga un robot. Esc es la pausa, F11 la pantalla completa.</string>
     <string name="tap_to_start">Toca para empezar</string>
@@ -29,7 +29,7 @@
     <string name="buttons_lock">Bloquear los controles</string>
     <string name="buttons_help">Arrastra los botones donde quieras y toca el candado.</string>
     <string name="buttons_reset">Posiciones iniciales</string>
-    <string name="won_title">TRANSMISIÓN ENVIADA</string>
+    <string name="won_title">NIVEL %1$d COMPLETADO</string>
     <string name="won_text">Los planes han llegado a La Habana. Puntos: %1$d</string>
     <string name="lost_title">SE ACABÓ EL TIEMPO</string>
     <string name="lost_text">Fragmentos encontrados: %1$d de 12</string>
@@ -55,7 +55,7 @@
     <string name="notice_grapple_used">¡El gancho te ha salvado!</string>
     <string name="notice_jammer_used">Radio interferida: tu rival tarda un minuto</string>
     <string name="notice_jammer_useless">Tu rival no viene aquí: no hace falta</string>
-    <string name="notice_room_done">Sala completada: ¡2 fragmentos de la clave!</string>
+    <string name="notice_room_done">Sala completada: ¡los fragmentos son tuyos!</string>
     <string name="notice_rival_near">%2$s está llegando: 10 segundos</string>
     <string name="map_terminals">Terminales %1$d/%2$d</string>
     <string name="map_bonuses">Bonus %1$d</string>
@@ -82,7 +82,7 @@
     <string name="cipher_help">Gira el anillo iluminado hasta que las líneas continúen. Arrástralo en círculo o tócalo para un paso.</string>
     <string name="cipher_help_keys">Gira el anillo iluminado hasta que las líneas continúen. Flechas izquierda y derecha, o arrástralo con el ratón.</string>
     <string name="cipher_missing">Para el próximo anillo hace falta otro fragmento: completa una sala.</string>
-    <string name="cipher_solved">Cifrador resuelto: la sala de transmisiones está abierta.</string>
+    <string name="cipher_solved">Cifrador resuelto: la sala final está abierta.</string>
     <string name="disk_place">LUGAR</string>
     <string name="disk_place_text">Bahía de Cochinos, costa sur de Cuba</string>
     <string name="disk_date">FECHA</string>
@@ -93,4 +93,19 @@
     <string name="disk_unit_text">Brigada 2506</string>
     <string name="notice_hint_used">Pista: %1$d s</string>
     <string name="keep_game">Volver a la partida en curso</string>
+    <string name="room_sala_calcolatori">Sala de ordenadores</string>
+    <string name="room_galleria_del_vento">Túnel de viento</string>
+    <string name="room_torre_radio">Torre de radio</string>
+    <string name="room_officina">Taller</string>
+    <string name="room_magazzino">Almacén</string>
+    <string name="room_sala_di_controllo">Sala de control</string>
+    <string name="level">Nivel %1$d</string>
+    <string name="tap_to_next">Toca para el nivel %1$d</string>
+    <string name="press_to_next">Pulsa Intro para el nivel %1$d</string>
+    <string name="notice_scanner_found">Escáner: úsalo para ver qué hay en los muebles</string>
+    <string name="notice_scanner_used">Escáner: ahora ves qué hay en esta sala</string>
+    <string name="disk_place_text_2">Archivo subterráneo, quinta planta</string>
+    <string name="disk_date_text_2">9 de octubre de 1961</string>
+    <string name="disk_forces_text_2">Un solo agente</string>
+    <string name="disk_unit_text_2">Ninguna: oficialmente no existe</string>
 </resources>

@@ -35,7 +35,7 @@ class RoomSolvabilityTest {
     fun `con l'Agente X e lo scatto non si resta mai bloccati`() = checkRooms(AgentKind.X, MOVES + DASHES + RIDES)
 
     private fun checkRooms(kind: AgentKind, allMoves: List<Move>) {
-        for (map in RoomLibrary.load().map(::RoomMap)) {
+        for (map in RoomLibrary.load().flatten().map(::RoomMap)) {
             for (entrance in Side.entries) {
                 val start = Position(Room(map, setOf(entrance), map.agentAt(entrance, kind), robots = emptyList()))
                 val moves = explore(start) { room -> allMoves.mapNotNull { perform(room, it) } }

@@ -20,7 +20,7 @@ class GameTest {
         val withVoid = room(16 to "..MMMMM......T......T", 17 to "=========...=====").map
         val mixed = List(3) { rooms[0] } + List(3) { withVoid } + rooms.last()
         for (seed in 1..200) {
-            val furniture = fillFurniture(mixed, Random(seed))
+            val furniture = fillFurniture(mixed, Random(seed), Tuning.SUPPLIES.first())
             val times = furniture.contents.filterValues { it == Content.EXTRA_TIME }.keys
             assertEquals(List(6) { 2 }, times.groupBy { it.roomIndex }.values.map { it.size })
             assertEquals((0..5).toSet(), furniture.lamps.map { it.roomIndex }.toSet())
@@ -31,8 +31,8 @@ class GameTest {
             // In rari casi le stanze con un vuoto sono già piene di tempo e batterie.
             assertTrue(grapples.size <= 1 && grapples.all { mixed[it.roomIndex].hasVoid })
         }
-        assertEquals(fillFurniture(rooms, Random(7)).contents, fillFurniture(rooms, Random(7)).contents)
-        assertNotEquals(fillFurniture(rooms, Random(7)).contents, fillFurniture(rooms, Random(8)).contents)
+        assertEquals(fillFurniture(rooms, Random(7), Tuning.SUPPLIES.first()).contents, fillFurniture(rooms, Random(7), Tuning.SUPPLIES.first()).contents)
+        assertNotEquals(fillFurniture(rooms, Random(7), Tuning.SUPPLIES.first()).contents, fillFurniture(rooms, Random(8), Tuning.SUPPLIES.first()).contents)
     }
 
     @Test
@@ -335,5 +335,16 @@ class GameTest {
             step(input)
         }
         error("Non succede mai: ${state.phase}, stanza ${state.roomIndex}, x ${state.room.agent.x}")
+    }
+
+    @Test
+    fun `nel secondo livello si trovano gli scanner e il rivale arriva anche nella prima stanza`() {
+        val level2 = Game(rooms.drop(1), seed = 1, level = 2)
+        val counts = level2.state.contents.values.groupingBy { it }.eachCount()
+        // Un mobile resta vuoto: qui non c'è un vuoto in cui cadere, quindi manca il rampino.
+        assertEquals(24, level2.state.contents.size)
+        assertEquals(listOf(10, 4, 2, 1), listOf(Content.EXTRA_TIME, Content.BATTERY, Content.SCANNER, Content.MAP).map { counts[it] })
+        level2.enter(0)
+        assertTrue(level2.state.canRivalCome)
     }
 }

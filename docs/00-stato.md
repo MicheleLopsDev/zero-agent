@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 23 dicembre 2026
-**Fase attuale:** [prototipo giocabile](20-prototipo.md) su Android, provato e approvato; [versione PC](21-versione-pc-e-itch.md) scritta e provata su Windows.
+**Fase attuale:** [prototipo giocabile](20-prototipo.md) su Android, con i [livelli 1 e 2](15-livelli-e-progressione.md); [versione PC](21-versione-pc-e-itch.md) scritta e provata su Windows.
 
 Questo documento dice a che punto è il progetto e si aggiorna a ogni passo. I dettagli stanno nei documenti elencati nell'[indice](README.md).
 
@@ -13,6 +13,8 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-23 | Livello 2 giocabile: 5 stanze, sentinelle e Scanner | [Stanze del livello 2](22-stanze-del-livello-2.md) |
+| 2026-12-23 | Due potenziamenti nei mobili: terminali più veloci e montacarichi da lontano | [Potenziamenti](14-abilita-e-strumenti.md#potenziamenti) |
 | 2026-12-23 | La batteria si ricarica da sola; la doppia capriola la usa | [Abilità e poteri](14-abilita-e-strumenti.md#2-energia) |
 | 2026-12-23 | Sui montacarichi in movimento si cammina e si salta | [Prototipo](20-prototipo.md#2-comandi) |
 | 2026-12-23 | Cifrario da ruotare in ascensore, che apre la sala trasmissioni; partita salvata da sola e ripresa dal punto esatto | [Prototipo](20-prototipo.md) |

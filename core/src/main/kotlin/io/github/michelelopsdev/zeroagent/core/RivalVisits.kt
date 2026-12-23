@@ -1,8 +1,8 @@
 package io.github.michelelopsdev.zeroagent.core
 
-/** Nella prima stanza si impara a giocare, e in quelle finite non ha più niente da chiudere. */
+/** Nella prima stanza del primo livello si impara a giocare, e in quelle finite non ha più niente da chiudere. */
 internal val GameState.canRivalCome: Boolean
-    get() = roomIndex != visitedRooms.first() && roomIndex !in finishedRooms
+    get() = (level > 1 || roomIndex != visitedRooms.first()) && roomIndex !in finishedRooms
 
 internal val GameState.secondsToRival: Float
     get() = rivalSeconds[roomIndex] ?: Tuning.RIVAL_FIRST_SECONDS

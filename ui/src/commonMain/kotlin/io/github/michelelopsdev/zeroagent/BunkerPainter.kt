@@ -55,7 +55,9 @@ private fun DrawScope.drawShaft(shaft: LiftShaft, viewport: RoomViewport) {
 private fun DrawScope.drawRock(column: Int, row: Int, viewport: RoomViewport) {
     val cell = viewport.cell.toFloat()
     val topLeft = Offset(viewport.x(column.toFloat()), viewport.y(row.toFloat()))
-    drawRect(BunkerColors.Rock, topLeft, Size(cell, cell))
+    // I muri dentro la stanza sono più chiari: devono staccare dallo sfondo.
+    val isInside = row > 0 && column in 1 until RoomPlan.COLUMNS - 1
+    drawRect(if (isInside) BunkerColors.PlatformTop else BunkerColors.Rock, topLeft, Size(cell, cell))
     drawLine(BunkerColors.Outline, topLeft, topLeft + Offset(cell, 0f), cell * 0.05f)
 }
 

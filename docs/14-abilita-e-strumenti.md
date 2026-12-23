@@ -137,6 +137,7 @@ Trovando un bonus o un potenziamento, una frase dice a cosa serve. Fermare il te
 
 ### 4.5 Scanner
 
+- **Già nel prototipo**, dal [livello 2](22-stanze-del-livello-2.md#3-lo-scanner).
 - **Effetto:** sopra ogni mobile compare l'icona di ciò che contiene, allarmi compresi.
 - **Differenza dalla mappa:** la mappa dice **dove** ci sono bonus, in tutto il livello; lo Scanner dice **quali**, in una stanza.
 

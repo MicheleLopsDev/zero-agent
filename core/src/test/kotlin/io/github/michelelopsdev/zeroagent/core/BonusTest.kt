@@ -97,4 +97,16 @@ class BonusTest {
     fun `con un bonus automatico in mano POWER spara subito`() {
         assertEquals(0, start.copy(bonus = Bonus.SHIELD).usePower(held).energy)
     }
+
+    @Test
+    fun `lo scanner mostra tutti i mobili della stanza finché non si esce`() {
+        val hidden = SpotId(1, start.room.map.spots.last { it.kind == Cell.FURNITURE })
+        val before = start.copy(bonus = Bonus.SCANNER, contents = mapOf(hidden to Content.ALARM))
+        assertNull(before.visibleContent(hidden))
+        val used = before.usePower(held).usePower(released)
+        assertNull(used.bonus)
+        assertEquals(Notice.SCANNER_USED, used.notice)
+        assertEquals(Content.ALARM, used.visibleContent(hidden))
+        assertNull(used.visibleContent(hidden.copy(roomIndex = 0)))
+    }
 }

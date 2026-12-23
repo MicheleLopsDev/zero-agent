@@ -8,14 +8,16 @@
 
 ## 1. La partita
 
+Qui le regole con i numeri del livello 1. Vincendolo si passa al **[livello 2](22-stanze-del-livello-2.md)**: 5 stanze nuove, robot sentinella e Scanner.
+
 1. Si parte in **ascensore**, con **9 minuti** e la mappa del bunker. Si tocca una stanza per andarci. In ascensore il cronometro è fermo.
 2. Le 7 stanze sono ai due lati del pozzo, su 4 piani, **in posti diversi a ogni partita**. Si entra e si esce dalla porta verso l'ascensore.
-3. Ogni stanza ha **2 terminali**. Quando sono sbloccati tutti e due insieme la stanza è completata e dà **2 frammenti** del cifrario, che non si perdono più. La spia è rossa se il terminale è chiuso, bianca se è sbloccato.
+3. Ogni stanza ha **2 terminali**. Quando sono sbloccati tutti e due insieme la stanza è completata e dà **un frammento per terminale**, che non si perdono più. La spia è rossa se il terminale è chiuso, bianca se è sbloccato.
 4. Un terminale rimette anche a posto i montacarichi e ferma i robot per 20 secondi.
 5. **L'Agente X** arriva dopo 90 secondi passati in una stanza, con un avviso 10 secondi prima, e richiude l'ultimo terminale sbloccato. Mai nella prima stanza, né in quelle completate ([regole](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)).
 6. **Nei mobili ci sono bonus.** In ogni stanza due danno 75 secondi, e uno di questi ha una **spia accesa**. Gli altri: batterie, mappa, Scudo, Rampino, Disturbo radio, 3 allarmi e due **potenziamenti** che durano fino alla fine: terminali sbloccati in metà tempo e montacarichi chiamati da lontano ([elenco](18-bilanciamento.md#3-cosa-cè-nei-mobili)).
 7. Toccare un robot o cadere nel vuoto costa un minuto e riporta all'ingresso della stanza. Ciò che si è fatto resta.
-8. In ascensore si risolve il [**cifrario**](17-cifrario.md): ogni frammento è un anello da ruotare finché le linee continuano. Con i 12 anelli a posto si apre la sala trasmissioni: lì si usa la console e si vince. Si perde solo a tempo scaduto.
+8. In ascensore si risolve il [**cifrario**](17-cifrario.md): ogni frammento è un anello da ruotare finché le linee continuano. Con i 12 anelli a posto si apre la sala finale: lì si usa la console e si vince il livello. Si perde solo a tempo scaduto.
 
 9. **I robot inseguono chi vedono**, restando sul loro piano: luce rossa, mezzo secondo di avviso, poi partono ([regole](08-stanze-mappa-e-robot.md#quando-un-robot-ti-vede)).
 10. **La pistola EMP** spegne il primo robot davanti, fino a 8 caselle. Un colpo **svuota la batteria**: il robot resta spento 2,5 secondi per ogni tacca che c'era, quindi 10 con le 4 iniziali. Si parte con 4 tacche di batteria su 6. **La batteria si ricarica da sola**, una tacca ogni 20 secondi, e più in fretta per ognuna delle 6 batterie trovate nei mobili ([regole](14-abilita-e-strumenti.md#2-energia)).
@@ -52,7 +54,7 @@ Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **A
 | **SALTA** | Saltare. L'altezza è sempre la stessa, anche tenendo premuto |
 | **SALTA** di nuovo, in aria | Doppia capriola, una casella più in alto, con una tacca di batteria. Appesi a un bordo, stacca dalla parete |
 | **EMP** | Sparare davanti a sé. Svuota la batteria anche se va a vuoto |
-| **RADIO**, al posto di EMP con il Disturbo radio in mano | Un tocco lo usa; tenuto premuto mezzo secondo si torna alla pistola |
+| **RADIO** o **SCAN**, al posto di EMP con il Disturbo radio o lo Scanner in mano | Un tocco lo usa; tenuto premuto mezzo secondo si torna alla pistola |
 | **SPARISCI**, al posto di EMP con l'Agente X | Il suo potere, spiegato nella schermata iniziale |
 | **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console. Per un'altra ricerca bisogna lasciarlo e premerlo di nuovo. Con il Telecomando, dove non c'è niente da cercare, chiama il montacarichi |
 | Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
@@ -72,7 +74,7 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 
 | Manca | Arriva in |
 | --- | --- |
-| Scanner, Esca, Passe-partout e gli altri livelli | Fase 7 |
+| Livelli 3 e 4, con Esca e Passe-partout | Fase 7 |
 | Record | Fase 6 |
 | Suoni, storia, grafica definitiva | Fase 6 |
 
@@ -92,19 +94,19 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 | `:core` | `Game`, `GameState`, `GameInput`, `Content` | La partita: ricerca, contenuto dei mobili, cattura, tempo |
 | `:core` | `Elevator`, `RoomPlace` | Posizione delle stanze e cabina |
 | `:core` | `Rival`, `RivalVisits` | Il rivale, cioè l'agente con cui non si gioca: dall'arrivo all'uscita, e quando compare |
-| `:core` | `Climbing`, `Shot`, `Power` | Bordi, pistola EMP, tasto POWER con Scudo, Rampino e Disturbo radio |
-| `:core` | `LiftMovement` | I montacarichi in viaggio, con o senza l'agente sopra |
+| `:core` | `Climbing`, `Shot`, `Power` | Bordi, pistola EMP, tasto POWER con Scudo, Rampino, Disturbo radio e Scanner |
+| `:core` | `LiftMovement` | I montacarichi in viaggio, con o senza l'agente sopra, e chiamati da lontano |
 | `:core` | `Dash` | Il movimento in aria dell'Agente X |
 | `:core` | `Cipher`, `NewGame` | Il cifrario e l'inizio di una partita |
 | `:core` | `Contents`, `Searching` | Cosa c'è nei mobili e cosa succede aprendoli |
 | `:core` | `Tuning` | **Tutti i numeri del bilanciamento** |
-| `:data` | `RoomLibrary`, `rooms.json` | Le 7 stanze |
+| `:data` | `RoomLibrary`, `rooms.json` | Le stanze, livello per livello |
 | `:data` | `GameJson` | La partita da salvare, in JSON |
 | `:ui` | `GameLoop`, `GameViewModel` | Passi fissi, 60 al secondo, e partita conservata quando la schermata si ricrea |
 | `:ui` | `TouchControls`, `MoveTouch`, `ControlLayout`, `ControlViews`, `ControlStore` | Tocco, joystick e tasti: lettura, posizioni, disegno e salvataggio con DataStore |
 | `:ui` | `ElevatorScreen` | La mappa dell'ascensore |
 | `:ui` | `CipherScreen`, `CipherDisk` | Il cifrario |
-| `:ui` | `GameStore` | Salvataggio della partita con DataStore |
+| `:ui` | `GameStore` | Salvataggio della partita e dei livelli finiti con DataStore |
 | `:ui` | `Hud`, `GameTexts` | Barra in alto, messaggi |
 | `:ui` | `RoomViewport`, `BunkerPainter`, `ActorPainter`, `Sprites`, `BunkerColors` | Disegno |
 | `:ui` | `KeyControls` | Tastiera, per il PC |
@@ -116,11 +118,14 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **127 test verdi**, lint senza segnalazioni.
+- **135 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con ognuno senza usare la batteria, con Zero e la doppia capriola, con X e i suoi movimenti in aria. **I robot non sono considerati.**
 - Una partita salvata e riletta è identica e continua allo stesso modo: provato con entrambi gli agenti in 300 momenti casuali.
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
 - Schermate simulate: ascensore, tocco, joystick, opzioni, le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.
+
+- **Sul telefono del maintainer, il 23 dicembre 2026, prima dei potenziamenti e del livello 2:** batteria che si ricarica, EMP che la svuota, salto e corsa sui montacarichi, cifrario, partita ripresa dopo aver chiuso l'app e Agente X funzionano. Nessun fotogramma in ritardo su 2.288.
+- **Potenziamenti e livello 2** sono provati solo con i test e con schermate simulate.
 
 - **Una partita intera vinta su Windows**, con comandi mandati da uno script che conosce le mappe: 12 frammenti, circa 5 minuti usati e 10 rimasti. Non dice quanto è difficile per una persona. Bordi, terminali doppi, Agente X, scambio dei bonus e Rampino funzionano. Circa il 24% di un solo core, 305 MB, almeno 49 fotogrammi al secondo (limite del metodo di misura). Non visti: lo Scudo nel momento in cui salva, il Disturbo radio che ritarda l'Agente X.
 - **Agente X provato su Windows** a mano: scelta con frecce e mouse, movimenti, invisibilità, arrivo di Zero come rivale e *Nuova partita* funzionano. Non provata una partita intera con X.

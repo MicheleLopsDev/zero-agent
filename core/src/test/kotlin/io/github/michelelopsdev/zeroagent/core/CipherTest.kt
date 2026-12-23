@@ -7,7 +7,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class CipherTest {
-    private val rooms = List(6) { room(16 to "..T").map } + room(16 to "..X").map
+    private val rooms = List(6) { room(16 to "..T..T").map } + room(16 to "..X").map
 
     @Test
     fun `all'inizio nessun anello è a posto, e ogni anello ha una sola posizione giusta`() {
@@ -50,17 +50,17 @@ class CipherTest {
         none.turnRing(1)
         assertEquals(start, none.state)
 
-        val withTwo = Game(rooms, start.copy(finishedRooms = setOf(0)))
+        val withTwo = Game(rooms, start.withFirstRoomDone())
         repeat(50) { withTwo.turnRing(1) }
         assertEquals(2, withTwo.state.cipher.solvedRings)
         assertFalse(withTwo.state.canTurnRing)
 
-        assertFalse(start.copy(finishedRooms = setOf(0), phase = Phase.PLAYING).canTurnRing)
+        assertFalse(start.withFirstRoomDone().copy(phase = Phase.PLAYING).canTurnRing)
     }
 
     @Test
     fun `il suggerimento costa un minuto, e con meno di un minuto non si può usare`() {
-        val start = Game(rooms, seed = 1).state.copy(finishedRooms = setOf(0))
+        val start = Game(rooms, seed = 1).state.withFirstRoomDone()
         val game = Game(rooms, start)
         game.alignRing()
         assertEquals(1, game.state.cipher.solvedRings)
@@ -71,4 +71,9 @@ class CipherTest {
         late.alignRing()
         assertEquals(0, late.state.cipher.solvedRings)
     }
+
+    private fun GameState.withFirstRoomDone() = copy(
+        finishedRooms = setOf(0),
+        unlockedTerminals = rooms[0].spots.filter { it.kind == Cell.TERMINAL }.map { SpotId(0, it) }.toSet(),
+    )
 }

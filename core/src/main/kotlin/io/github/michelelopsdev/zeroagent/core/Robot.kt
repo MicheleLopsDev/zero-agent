@@ -3,9 +3,9 @@ package io.github.michelelopsdev.zeroagent.core
 import kotlin.math.abs
 import kotlinx.serialization.Serializable
 
-/** Il tratto di piattaforma che un robot percorre. [y] è l'altezza dei cingoli. */
+/** Il tratto di piattaforma che un robot percorre. [y] è l'altezza dei cingoli. Una sentinella resta ferma in [start] e si gira. */
 @Serializable
-data class Patrol(val y: Float, val from: Float, val to: Float, val start: Float)
+data class Patrol(val y: Float, val from: Float, val to: Float, val start: Float, val isSentinel: Boolean = false)
 
 enum class RobotMode { PATROL, WARNING, CHASE }
 
@@ -16,7 +16,7 @@ data class Robot(
     val x: Float = patrol.start,
     val facing: Int = 1,
     val mode: RobotMode = RobotMode.PATROL,
-    /** Da quanto avvisa oppure, durante l'inseguimento, da quanto non vede più l'agente. */
+    /** Da quanto avvisa oppure, durante l'inseguimento, da quanto non vede più l'agente. Per una sentinella di guardia, da quanto non si gira. */
     val seconds: Float = 0f,
     val lastSeenX: Float = x,
     /** Per quanto resta spento, colpito dalla pistola EMP o respinto dallo scudo. */
@@ -31,7 +31,7 @@ data class Robot(
     internal fun step(agent: Agent, isCalm: Boolean): Robot = when {
         isOff -> copy(offSeconds = (offSeconds - Game.STEP_SECONDS).coerceAtLeast(0f))
         mode == RobotMode.PATROL ->
-            if (!isCalm && sees(agent)) copy(mode = RobotMode.WARNING, seconds = 0f, lastSeenX = agent.x) else advance()
+            if (!isCalm && sees(agent)) copy(mode = RobotMode.WARNING, seconds = 0f, lastSeenX = agent.x) else if (patrol.isSentinel) keepWatch() else advance()
         mode == RobotMode.WARNING -> {
             val warned = seconds + Game.STEP_SECONDS
             if (warned < Tuning.ROBOT_WARNING_SECONDS) copy(seconds = warned) else copy(mode = RobotMode.CHASE, seconds = 0f)
@@ -49,6 +49,17 @@ data class Robot(
             next > patrol.to -> copy(x = patrol.to, facing = -1)
             next < patrol.from -> copy(x = patrol.from, facing = 1)
             else -> copy(x = next)
+        }
+    }
+
+    /** Dopo un inseguimento la sentinella torna al suo posto; lì si gira a intervalli. */
+    private fun keepWatch(): Robot {
+        val distance = Tuning.ROBOT_SPEED * Game.STEP_SECONDS
+        val watched = seconds + Game.STEP_SECONDS
+        return when {
+            x != patrol.start -> copy(x = x + (patrol.start - x).coerceIn(-distance, distance), facing = if (patrol.start > x) 1 else -1)
+            watched < Tuning.SENTINEL_TURN_SECONDS -> copy(seconds = watched)
+            else -> copy(facing = -facing, seconds = 0f)
         }
     }
 

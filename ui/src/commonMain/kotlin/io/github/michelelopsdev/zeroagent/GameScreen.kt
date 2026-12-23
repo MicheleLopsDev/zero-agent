@@ -70,14 +70,17 @@ import io.github.michelelopsdev.zeroagent.resources.ic_lock_open
 import io.github.michelelopsdev.zeroagent.resources.ic_pause
 import io.github.michelelopsdev.zeroagent.resources.intro
 import io.github.michelelopsdev.zeroagent.resources.keep_game
+import io.github.michelelopsdev.zeroagent.resources.level
 import io.github.michelelopsdev.zeroagent.resources.lost_text
 import io.github.michelelopsdev.zeroagent.resources.lost_title
 import io.github.michelelopsdev.zeroagent.resources.new_game
 import io.github.michelelopsdev.zeroagent.resources.pause
 import io.github.michelelopsdev.zeroagent.resources.pause_text
+import io.github.michelelopsdev.zeroagent.resources.press_to_next
 import io.github.michelelopsdev.zeroagent.resources.press_to_restart
 import io.github.michelelopsdev.zeroagent.resources.press_to_resume
 import io.github.michelelopsdev.zeroagent.resources.press_to_start
+import io.github.michelelopsdev.zeroagent.resources.tap_to_next
 import io.github.michelelopsdev.zeroagent.resources.tap_to_restart
 import io.github.michelelopsdev.zeroagent.resources.tap_to_resume
 import io.github.michelelopsdev.zeroagent.resources.tap_to_start
@@ -139,8 +142,9 @@ fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
             isInElevator -> Res.string.elevator
             else -> roomName(loop.current.room.map.plan.id)
         }
+        val placeText = if (isInElevator) stringResource(Res.string.level, hud.level) + " · " + stringResource(place) else stringResource(place)
         // Nel cifrario un avviso coprirebbe le righe scoperte: il costo del suggerimento è già sul pulsante.
-        Hud(stringResource(place), if (model.isCipherOpen) hud.copy(notice = null) else hud, viewport)
+        Hud(placeText, if (model.isCipherOpen) hud.copy(notice = null) else hud, viewport)
         when {
             model.areControlsUnlocked -> MoveControlsLayer(model)
             isInElevator -> Unit
@@ -163,7 +167,7 @@ private fun RoomCanvas(
     viewport: RoomViewport,
     readFrame: () -> Long,
 ) {
-    val icons = Content.entries.mapNotNull { content -> contentIcon(content)?.let { content to painterResource(it) } }.toMap()
+    val icons = Content.entries.associateWith { painterResource(contentIcon(it)) }
     Box(
         Modifier.fillMaxSize().drawWithCache {
             val background = drawToImage(map, openSides, viewport)
@@ -302,14 +306,17 @@ private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
             stringResource(if (hasTouch) Res.string.tap_to_start else Res.string.press_to_start),
             options = {
                 agentChoice()
+                if (model.levelsOpen > 1) LevelChoice(model)
                 if (model.canKeepGame) Option(stringResource(Res.string.keep_game), model::keepGame)
             },
             onTap = model::confirm,
         )
         hud.phase == Phase.WON -> {
-            val text = if (hud.agentKind == AgentKind.ZERO) Res.string.won_text else Res.string.won_text_x
+            // Lo sbarco vero riguarda solo il primo livello, giocato da Zero.
+            val text = if (hud.agentKind == AgentKind.ZERO && hud.level == 1) Res.string.won_text else Res.string.won_text_x
+            val next = stringResource(if (hasTouch) Res.string.tap_to_next else Res.string.press_to_next, hud.level + 1)
             MessageScreen(
-                stringResource(Res.string.won_title), stringResource(text, hud.score), restart,
+                stringResource(Res.string.won_title, hud.level), stringResource(text, hud.score), if (model.hasNextLevel) next else restart,
                 titleColor = BunkerColors.Light, options = agentChoice, onTap = model::confirm,
             )
         }
@@ -340,6 +347,15 @@ private fun AgentChoice(chosen: AgentKind, onChoose: (AgentKind) -> Unit) {
         for (kind in AgentKind.entries) {
             val name = if (kind == AgentKind.ZERO) Res.string.agent_zero else Res.string.agent_x_trial
             Option(stringResource(name), onClick = { onChoose(kind) }, isSelected = kind == chosen)
+        }
+    }
+}
+
+@Composable
+private fun LevelChoice(model: GameViewModel) {
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        for (level in 1..model.levelsOpen) {
+            Option(stringResource(Res.string.level, level), onClick = { model.level = level }, isSelected = level == model.level)
         }
     }
 }

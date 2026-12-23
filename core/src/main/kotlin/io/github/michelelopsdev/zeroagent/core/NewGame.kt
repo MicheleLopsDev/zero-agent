@@ -3,8 +3,8 @@ package io.github.michelelopsdev.zeroagent.core
 import kotlin.random.Random
 
 /** Una partita appena iniziata: posizione delle stanze, contenuto dei mobili e cifrario dipendono da [random]. */
-internal fun newGame(rooms: List<RoomMap>, random: Random, agentKind: AgentKind): GameState {
-    val furniture = fillFurniture(rooms, random)
+internal fun newGame(rooms: List<RoomMap>, random: Random, agentKind: AgentKind, level: Int): GameState {
+    val furniture = fillFurniture(rooms, random, Tuning.SUPPLIES[level - 1])
     val places = placeRooms(rooms.size, random)
     return GameState(
         places,
@@ -14,6 +14,7 @@ internal fun newGame(rooms: List<RoomMap>, random: Random, agentKind: AgentKind)
         cipher = createCipher(random),
         contents = furniture.contents,
         lamps = furniture.lamps,
+        level = level,
     )
 }
 

@@ -16,7 +16,7 @@
     <string name="notice_rival_coming">%2$s viene a chiudere il terminale!</string>
     <string name="notice_door_locked">Porta sigillata: prima risolvi il cifrario</string>
     <string name="notice_caught">Preso! %1$d s</string>
-    <string name="intro">Aprile 1961. Sblocca tutti i terminali di una stanza per avere 2 frammenti del cifrario, poi risolvilo in ascensore per aprire la sala trasmissioni. Il tempo non basta: cercane altro nei mobili, prima dove c'è una spia accesa.</string>
+    <string name="intro">Aprile 1961. Sblocca tutti i terminali di una stanza per avere i frammenti del cifrario, poi risolvilo in ascensore per aprire la sala finale. Il tempo non basta: cercane altro nei mobili, prima dove c'è una spia accesa.</string>
     <string name="help_touch">Scorri il pollice a sinistra dello schermo per correre, in su e in giù sul montacarichi. Tieni premuto CERCA davanti a mobili e terminali. Con due tocchi su SALTA ti appendi ai bordi. EMP spegne un robot.</string>
     <string name="help_keys">Frecce o WASD per correre e usare i montacarichi, Spazio per saltare, due volte per appenderti ai bordi. E tenuto premuto cerca nei mobili e sblocca i terminali. Q spegne un robot. Esc è la pausa, F11 lo schermo intero.</string>
     <string name="tap_to_start">Tocca per iniziare</string>
@@ -29,7 +29,7 @@
     <string name="buttons_lock">Blocca i comandi</string>
     <string name="buttons_help">Trascina i tasti dove vuoi, poi tocca il lucchetto.</string>
     <string name="buttons_reset">Posizioni iniziali</string>
-    <string name="won_title">TRASMISSIONE INVIATA</string>
+    <string name="won_title">LIVELLO %1$d COMPLETATO</string>
     <string name="won_text">I piani sono arrivati a L'Avana. Punti: %1$d</string>
     <string name="lost_title">TEMPO SCADUTO</string>
     <string name="lost_text">Frammenti trovati: %1$d su 12</string>
@@ -55,7 +55,7 @@
     <string name="notice_grapple_used">Il rampino ti ha salvato!</string>
     <string name="notice_jammer_used">Radio disturbata: il rivale tarda un minuto</string>
     <string name="notice_jammer_useless">Qui il rivale non arriva: non serve</string>
-    <string name="notice_room_done">Stanza completata: 2 frammenti del cifrario!</string>
+    <string name="notice_room_done">Stanza completata: i frammenti sono tuoi!</string>
     <string name="notice_rival_near">%2$s sta arrivando: 10 secondi</string>
     <string name="map_terminals">Terminali %1$d/%2$d</string>
     <string name="map_bonuses">Bonus %1$d</string>
@@ -82,7 +82,7 @@
     <string name="cipher_help">Ruota l'anello acceso finché le linee continuano. Trascinalo in tondo, o toccalo per uno scatto.</string>
     <string name="cipher_help_keys">Ruota l'anello acceso finché le linee continuano. Frecce sinistra e destra, o trascinalo con il mouse.</string>
     <string name="cipher_missing">Per il prossimo anello serve un altro frammento: completa una stanza.</string>
-    <string name="cipher_solved">Cifrario risolto: la sala trasmissioni è aperta.</string>
+    <string name="cipher_solved">Cifrario risolto: la sala finale è aperta.</string>
     <string name="disk_place">LUOGO</string>
     <string name="disk_place_text">Baia dei Porci, costa sud di Cuba</string>
     <string name="disk_date">DATA</string>
@@ -93,4 +93,19 @@
     <string name="disk_unit_text">Brigata 2506</string>
     <string name="notice_hint_used">Suggerimento: %1$d s</string>
     <string name="keep_game">Torna alla partita in corso</string>
+    <string name="room_sala_calcolatori">Sala calcolatori</string>
+    <string name="room_galleria_del_vento">Galleria del vento</string>
+    <string name="room_torre_radio">Torre radio</string>
+    <string name="room_officina">Officina</string>
+    <string name="room_magazzino">Magazzino</string>
+    <string name="room_sala_di_controllo">Sala di controllo</string>
+    <string name="level">Livello %1$d</string>
+    <string name="tap_to_next">Tocca per il livello %1$d</string>
+    <string name="press_to_next">Premi Invio per il livello %1$d</string>
+    <string name="notice_scanner_found">Scanner: usalo per vedere cosa c'è nei mobili</string>
+    <string name="notice_scanner_used">Scanner: ora vedi cosa c'è in questa stanza</string>
+    <string name="disk_place_text_2">Archivio sotterraneo, quinto piano</string>
+    <string name="disk_date_text_2">9 ottobre 1961</string>
+    <string name="disk_forces_text_2">Un agente solo</string>
+    <string name="disk_unit_text_2">Nessuna: ufficialmente non esiste</string>
 </resources>

@@ -10,8 +10,9 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
     var state: GameState = state
         private set
 
-    constructor(rooms: List<RoomMap>, seed: Long, agentKind: AgentKind = AgentKind.ZERO) :
-        this(rooms, newGame(rooms, Random(seed), agentKind))
+    /** [rooms] sono le stanze di [level], contato da 1. */
+    constructor(rooms: List<RoomMap>, seed: Long, agentKind: AgentKind = AgentKind.ZERO, level: Int = 1) :
+        this(rooms, newGame(rooms, Random(seed), agentKind, level))
 
     fun step(input: GameInput) {
         state = when (state.phase) {
@@ -63,7 +64,7 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
             .lockedByRival(current.room.rival).usePower(input).recharged().expectRival()
         return when {
             moved.room.isAgentCaught -> moved.savedByBonus() ?: capture(moved)
-            moved.room.agent.isOutside -> moved.copy(phase = Phase.IN_ELEVATOR, notice = null)
+            moved.room.agent.isOutside -> moved.copy(phase = Phase.IN_ELEVATOR, notice = null, scannedRoom = null)
             input.search && input.horizontal == 0 && !moved.isSearchFinished -> search(moved)
             else -> moved
         }

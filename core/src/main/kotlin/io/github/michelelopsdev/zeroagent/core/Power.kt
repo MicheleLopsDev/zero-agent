@@ -13,7 +13,7 @@ internal fun GameState.usePower(input: GameInput): GameState {
     return when {
         room.agent.isHanging -> next
         !canSwitch -> if (isPressed) next.usePersonalPower(input) else next
-        isReleased && isTap -> if (isBonusReady) next.jamRadio() else next.usePersonalPower(input)
+        isReleased && isTap -> if (isBonusReady) next.useBonus() else next.usePersonalPower(input)
         isTap && next.powerSeconds >= Tuning.SWITCH_POWER_SECONDS -> next.copy(isBonusReady = !isBonusReady)
         else -> next
     }
@@ -39,6 +39,10 @@ private fun GameState.usePersonalPower(input: GameInput): GameState {
         else -> copy(energy = energy - 1, room = room.copy(agent = agent.copy(invisibleSeconds = Tuning.INVISIBLE_SECONDS)))
     }
 }
+
+/** I bonus che si usano con POWER; gli altri scattano da soli. */
+private fun GameState.useBonus(): GameState =
+    if (bonus == Bonus.SCANNER) copy(scannedRoom = roomIndex, bonus = null).withNotice(Notice.SCANNER_USED) else jamRadio()
 
 /** Il rivale se ne va, o arriva più tardi. Dove non può arrivare il bonus non si spreca. */
 private fun GameState.jamRadio(): GameState {

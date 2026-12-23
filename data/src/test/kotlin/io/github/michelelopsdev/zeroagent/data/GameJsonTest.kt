@@ -12,14 +12,15 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class GameJsonTest {
-    private val rooms = RoomLibrary.load().map(::RoomMap)
-    private val json = GameJson(rooms)
+    private val levels = RoomLibrary.load().map { it.map(::RoomMap) }
+    private val rooms = levels.first()
+    private val json = GameJson(levels.flatten())
 
     @Test
     fun `una partita riletta è identica e continua allo stesso modo`() {
-        for (kind in AgentKind.entries) for (seed in 1L..5L) {
+        for ((index, rooms) in levels.withIndex()) for (kind in AgentKind.entries) for (seed in 1L..3L) {
             val random = Random(seed)
-            val game = Game(rooms, seed, kind)
+            val game = Game(rooms, seed, kind, level = index + 1)
             repeat(30) {
                 if (game.state.phase == Phase.IN_ELEVATOR) game.chooseRoom(random.nextInt(rooms.size - 1))
                 game.play(random)

@@ -30,21 +30,25 @@ import io.github.michelelopsdev.zeroagent.resources.cipher_missing
 import io.github.michelelopsdev.zeroagent.resources.cipher_solved
 import io.github.michelelopsdev.zeroagent.resources.disk_date
 import io.github.michelelopsdev.zeroagent.resources.disk_date_text
+import io.github.michelelopsdev.zeroagent.resources.disk_date_text_2
 import io.github.michelelopsdev.zeroagent.resources.disk_forces
 import io.github.michelelopsdev.zeroagent.resources.disk_forces_text
+import io.github.michelelopsdev.zeroagent.resources.disk_forces_text_2
 import io.github.michelelopsdev.zeroagent.resources.disk_place
 import io.github.michelelopsdev.zeroagent.resources.disk_place_text
+import io.github.michelelopsdev.zeroagent.resources.disk_place_text_2
 import io.github.michelelopsdev.zeroagent.resources.disk_unit
 import io.github.michelelopsdev.zeroagent.resources.disk_unit_text
+import io.github.michelelopsdev.zeroagent.resources.disk_unit_text_2
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
-/** Titolo e riga dei piani di ogni disco. */
+private val DISK_TITLES = listOf(Res.string.disk_place, Res.string.disk_date, Res.string.disk_forces, Res.string.disk_unit)
+
+/** Le righe dei piani, livello per livello: vere nel primo, immaginarie nel secondo. */
 private val DISK_TEXTS = listOf(
-    Res.string.disk_place to Res.string.disk_place_text,
-    Res.string.disk_date to Res.string.disk_date_text,
-    Res.string.disk_forces to Res.string.disk_forces_text,
-    Res.string.disk_unit to Res.string.disk_unit_text,
+    listOf(Res.string.disk_place_text, Res.string.disk_date_text, Res.string.disk_forces_text, Res.string.disk_unit_text),
+    listOf(Res.string.disk_place_text_2, Res.string.disk_date_text_2, Res.string.disk_forces_text_2, Res.string.disk_unit_text_2),
 )
 
 private const val SOLVED_DISK_MILLIS = 1200L
@@ -65,7 +69,7 @@ fun CipherScreen(hud: HudState, hasTouch: Boolean, onTurn: (Int) -> Unit, onHint
             CipherDisk(cipher, shownDisk, hud.fragmentsFound, canTurn, onTurn, Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true))
         }
         Column(Modifier.weight(1f), Arrangement.spacedBy(10.dp)) {
-            for (disk in 0 until Cipher.DISKS) DiskText(disk, isSolved = cipher.solvedRings >= (disk + 1) * Cipher.RINGS_PER_DISK)
+            for (disk in 0 until Cipher.DISKS) DiskText(hud.level, disk, isSolved = cipher.solvedRings >= (disk + 1) * Cipher.RINGS_PER_DISK)
             val help = when {
                 cipher.isSolved -> Res.string.cipher_solved
                 !hud.canTurnRing -> Res.string.cipher_missing
@@ -86,8 +90,9 @@ fun CipherScreen(hud: HudState, hasTouch: Boolean, onTurn: (Int) -> Unit, onHint
 }
 
 @Composable
-private fun DiskText(disk: Int, isSolved: Boolean) {
-    val (title, text) = DISK_TEXTS[disk]
+private fun DiskText(level: Int, disk: Int, isSolved: Boolean) {
+    val title = DISK_TITLES[disk]
+    val text = DISK_TEXTS[level - 1][disk]
     Column {
         GameText(stringResource(title), color = BunkerColors.Label, size = 12.sp, align = TextAlign.Start)
         GameText(
