@@ -7,7 +7,7 @@ Questo documento dice a che punto è il progetto e si aggiorna a ogni passo. I d
 
 ## In breve
 
-Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccaniche di Impossible Mission (Epyx, 1984) e ambientato nell'aprile 1961, prima dello sbarco della Baia dei Porci. Lo [studio di fattibilità](05-studio-di-fattibilita.md) conclude che si può fare. Le regole principali sono decise; prima di scrivere codice mancano i documenti elencati nei prossimi passi.
+Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccaniche di Impossible Mission (Epyx, 1984) e ambientato nell'aprile 1961, prima dello sbarco della Baia dei Porci. Lo [studio di fattibilità](05-studio-di-fattibilita.md) conclude che si può fare. Le regole principali sono decise; l'analisi per l'MVP è completa e prima del codice manca solo il documento della sessione 1 ([cosa manca](11-mvp-e-piano.md#5-lanalisi-è-completa)).
 
 ## Fatto
 
@@ -16,6 +16,7 @@ Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccan
 | 2026-12-23 | Documentazione numerata, studio di fattibilità, README e licenza GPLv3 | [Indice](README.md) |
 | 2026-12-23 | Analisi di Impossible Mission e confronto con Zero Agent | [Il vecchio gioco e il nuovo](04-vecchio-e-nuovo-gioco.md) |
 | 2026-12-23 | Colori decisi: bunker blu, agente rosso con contorno blu, rivale in blu. Bozza con i due agenti, il robot e i mobili, visibile nel README | [Grafica](09-grafica-interfaccia-e-audio.md) |
+| 2026-12-23 | Tempi, penalità e contenuto dei mobili, con una simulazione delle partite | [Bilanciamento](18-bilanciamento.md) |
 | 2026-12-23 | Regole del cifrario, con verifica della soluzione unica | [Il cifrario](17-cifrario.md) |
 | 2026-12-23 | Testi del dossier, fatti storici, immagini d'epoca candidate | [Trama e dossier](16-trama-e-dossier.md) |
 | 2026-12-23 | Regola sul materiale aperto e registro dei crediti | [Licenze](03-licenze-e-marchi.md#6-solo-materiale-aperto) |
@@ -33,9 +34,8 @@ Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccan
 
 ## Prossimi passi
 
-1. Il maintainer guarda le [piante delle stanze](13-stanze-dell-mvp.md), gli [strumenti](14-abilita-e-strumenti.md), la [seconda modalità](15-modalita-e-progressione.md), i [testi del dossier](16-trama-e-dossier.md) e il [cifrario](17-cifrario.md) e dice cosa cambiare.
-2. Documento 18: tempi, penalità e contenuto dei mobili.
-3. Documento della sessione 1 (scheletro del progetto), poi il codice, quando il maintainer lo chiede.
+1. Il maintainer guarda le [piante delle stanze](13-stanze-dell-mvp.md), gli [strumenti](14-abilita-e-strumenti.md), la [seconda modalità](15-modalita-e-progressione.md), i [testi del dossier](16-trama-e-dossier.md) il [cifrario](17-cifrario.md) e il [bilanciamento](18-bilanciamento.md) e dice cosa cambiare.
+2. Documento della sessione 1 (scheletro del progetto), poi il codice, quando il maintainer lo chiede.
 
 Le [scelte ancora aperte](01-decisioni.md#scelte-aperte) non bloccano questi passi.
 

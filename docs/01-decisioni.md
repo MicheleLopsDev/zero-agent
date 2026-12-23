@@ -58,3 +58,4 @@ Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue
 | 17 | Quante parti hanno i piani speciali | 3; 4; 5, sempre con una vittoria per parte | **4**, circa 3 ore di gioco ([15](15-modalita-e-progressione.md#2-la-progressione)) |
 | 18 | Cosa succede se si perde nella seconda modalità | Strumenti e parti restano; si perdono gli strumenti; si ricomincia da capo | **Restano**, si ripete solo la missione ([15](15-modalita-e-progressione.md#6-quando-si-perde)) |
 | 19 | Dove sta il duello con l'Agente X | Solo nel vero finale; alla fine di ogni partita | **Solo nel vero finale** ([15](15-modalita-e-progressione.md#9-il-vero-finale)) |
+| 21 | Quanto dura una partita nell'MVP, che ha 6 stanze invece di 12 | 25 minuti; 30; 40 come il gioco completo | **25 minuti** ([18](18-bilanciamento.md#1-quanto-dura-una-partita)) |

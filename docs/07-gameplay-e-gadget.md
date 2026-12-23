@@ -16,12 +16,14 @@ Il documento base prevede un limite di tempo globale e la sconfitta a tempo scad
 
 | Regola | Valore di partenza |
 | --- | --- |
-| Durata della partita | 40 minuti |
+| Durata della partita | 40 minuti nel gioco completo; proposti 25 nell'MVP, che ha metà delle stanze |
 | Contatto con un robot o un raggio | Si riparte dall'ingresso della stanza e si perde 1 minuto |
 | Caduta nel vuoto | Come sopra |
 | Sconfitta | Solo a tempo scaduto |
 | Frammenti e ricerche già fatte | Restano dopo una cattura |
 | Punteggio | Tempo rimasto più frammenti trovati |
+
+Tutti i valori, con i calcoli, sono in [Bilanciamento](18-bilanciamento.md).
 
 ## 3. Il cifrario
 

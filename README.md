@@ -83,6 +83,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 15 | [Modalità e progressione](docs/15-modalita-e-progressione.md) | Seconda modalità, difficoltà, vero finale |
 | 16 | [Trama e dossier](docs/16-trama-e-dossier.md) | Testi, fatti storici, immagini d'epoca |
 | 17 | [Il cifrario](docs/17-cifrario.md) | Il rompicapo dei 12 frammenti |
+| 18 | [Bilanciamento](docs/18-bilanciamento.md) | Tempi, penalità, contenuto dei mobili |
 | | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 
 ## Contribuire

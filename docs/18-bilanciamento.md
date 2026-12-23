@@ -1,0 +1,163 @@
+# Bilanciamento
+
+*Scritto il 23 dicembre 2026.* Tempi, penalità e contenuto dei mobili, raccolti in un posto solo. Tutti i valori sono **di partenza**: si correggono giocando sul telefono.
+
+## In breve
+
+- I **40 minuti** decisi sono adatti al gioco completo, con 12 stanze a partita.
+- Per l'**MVP, che ha 6 stanze, sono troppi**: un giocatore medio finirebbe in circa 20 minuti. Si propongono **25 minuti**.
+- Ciò che pesa di più sul tempo non è cercare né correre, ma **farsi catturare**.
+- Nell'MVP, su 30 mobili: 12 frammenti, 6 batterie e 12 vuoti.
+
+| Cosa | Stato |
+| --- | --- |
+| Partita di circa 40 minuti, 12 frammenti, sconfitta solo a tempo scaduto | Deciso |
+| 25 minuti nell'MVP | Proposta, [scelta aperta 21](01-decisioni.md#scelte-aperte) |
+| Tutti gli altri valori | Proposta, da provare giocando |
+
+## 1. Quanto dura una partita
+
+### Il minimo possibile
+
+Uno script ha cercato, in ogni stanza dell'MVP, il percorso più breve che tocca tutti i mobili e il terminale e torna a un'uscita. Usa le [velocità di partenza](14-abilita-e-strumenti.md#1-movimenti) e **ignora i robot**. I due valori dipendono dall'ingresso usato.
+
+| Stanza | Percorso | Ricerche e terminale | Totale |
+| --- | --- | --- | --- |
+| Protocollo | 19-21 s | 17 s | 36-38 s |
+| Archivio verticale | 19-20 s | 17 s | 36-37 s |
+| Telescriventi | 14 s | 17 s | 31 s |
+| Centrale elettrica | 15-19 s | 17 s | 32-36 s |
+| Sala cartografica | 16-18 s | 17 s | 33-35 s |
+| Deposito microfilm | 17-18 s | 17 s | 34-35 s |
+
+Sei stanze in circa **3 minuti e mezzo**: è il limite teorico, che nessuno raggiungerà.
+
+### Una stima realistica
+
+Una persona osserva, aspetta i robot, sbaglia e torna indietro. Ho simulato 20.000 partite per ognuno di tre giocatori immaginari. **Le prime quattro righe sono ipotesi, non misure.**
+
+| | Esperto | Medio | Alla prima partita |
+| --- | --- | --- | --- |
+| Tempo di movimento rispetto al minimo | 2,5 volte | 4 volte | 6 volte |
+| Catture per stanza esplorata per intero | 0,3 | 1 | 2 |
+| Tempo per il cifrario | 1,5 min | 2,5 min | 4 min, più un suggerimento |
+| Passaggio da una stanza all'altra | 10 s | 15 s | 25 s |
+| **Durata media, MVP** | 10-11 min | 19-21 min | 35-40 min |
+| **Durata media, gioco completo** | 13-19 min | 26-39 min | 48-71 min |
+
+Il primo numero vale per chi usa la mappa per saltare le stanze senza frammenti, il secondo per chi le esplora tutte. Una cattura costa il minuto di penalità più il tratto da rifare, stimato nel 40% del percorso.
+
+### Quante partite si vincono
+
+| Limite di tempo | Medio | Alla prima partita |
+| --- | --- | --- |
+| MVP, 20 minuti | 36-63% | 0% |
+| **MVP, 25 minuti** | **85-94%** | **0-4%** |
+| MVP, 30 minuti | 98-100% | 4-20% |
+| MVP, 40 minuti | 100% | 53-79% |
+| **Gioco completo, 40 minuti** | **62-98%** | **0-23%** |
+
+Cosa se ne ricava:
+
+1. **Nel gioco completo i 40 minuti funzionano**, e la mappa vale molto: usarla bene può far risparmiare più di 10 minuti.
+2. **Nell'MVP 40 minuti tolgono la tensione.** Con 25 chi ha imparato vince quasi sempre, ma non può distrarsi.
+3. **La prima partita di solito si perde.** Va bene per un gioco da rigiocare, purché la sconfitta non scoraggi: vedi il [punto 6](#6-aiuti-per-chi-è-in-difficoltà).
+
+## 2. Tempi e penalità
+
+| Regola | Valore |
+| --- | --- |
+| Durata, MVP | 25 minuti |
+| Durata, gioco completo | 40 minuti; [da 40 a 34](15-modalita-e-progressione.md#3-come-cresce-la-difficoltà) nella seconda modalità |
+| Cattura o caduta nel vuoto | 1 minuto |
+| Suggerimento del cifrario | 1 minuto |
+| Ricerca in un mobile | 3 secondi |
+| Uso di un terminale | 2 secondi |
+| Avvisi | A 5 minuti e a 1 minuto: suono e cronometro lampeggiante |
+
+**Il tempo scorre** nelle stanze, nei corridoi, in ascensore e mentre si risolve il cifrario.
+
+**Il tempo è fermo** in pausa, nelle schermate di storia, quando si sceglie uno strumento e quando compare una spiegazione.
+
+**Casi limite:**
+
+- se una penalità porta il tempo a zero, la partita è persa;
+- il suggerimento non si può comprare con meno di 1 minuto rimasto;
+- appena parte la trasmissione il tempo si ferma: non si può perdere durante il finale.
+
+## 3. Cosa c'è nei mobili
+
+| Contenuto | MVP, 30 mobili | Gioco completo, circa 52 mobili |
+| --- | --- | --- |
+| Frammento | 12 | 12 |
+| Batteria, 2 tacche | 6 | 12 |
+| Vuoto | 12 | circa 28 |
+| **Frammenti per stanza** | Da 1 a 3 | Da 0 a 2 |
+| **Batterie per stanza** | Al massimo 2 | Al massimo 2 |
+
+- Le stanze dell'MVP hanno 5 mobili. Per le 16 nuove se ne propongono **4 o 5**: con 60 mobili in 12 stanze i vuoti sarebbero troppi.
+- Nel gioco completo alcune stanze restano **senza frammenti**. Così mappa e Scanner servono davvero: dicono dove non perdere tempo.
+- Un mobile vuoto si riconosce subito: si apre, mostra un fascicolo vuoto e resta segnato.
+
+**Come si distribuiscono**, dal *seed* della partita:
+
+1. si sorteggia quanti frammenti vanno in ogni stanza, entro i limiti, finché il totale è 12;
+2. in ogni stanza si scelgono a caso i mobili che li contengono;
+3. le batterie vanno in mobili rimasti liberi, al massimo 2 per stanza;
+4. tutti gli altri sono vuoti.
+
+Il contenuto dei terminali è già in [Abilità e strumenti](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti).
+
+## 4. La batteria basta?
+
+| Tacche disponibili in una partita | MVP | Gioco completo |
+| --- | --- | --- |
+| All'inizio | 4 | 4 |
+| Dai terminali | 6 | 10 |
+| Dai mobili | 12 | 24 |
+| **Totale massimo** | **22** | **38** |
+| **Per stanza** | circa 3,7 | circa 3,2 |
+
+Sono al massimo uno o due EMP per stanza, trovando tutto. Lo strumento risolve i punti difficili ma non basta per attraversare ogni stanza senza pensare. La capienza di 6 tacche impedisce di accumularle per la fine.
+
+## 5. Punteggio
+
+| Voce | Punti |
+| --- | --- |
+| Ogni frammento trovato | 100 |
+| Ogni secondo rimasto alla trasmissione | 1 |
+
+Chi perde ottiene solo i punti dei frammenti, quindi al massimo 1.200. Chi vince parte da 1.200 e aggiunge il tempo. I record sono separati per modalità, perché la durata cambia.
+
+## 6. Aiuti per chi è in difficoltà
+
+- **Dopo una sconfitta** si vede quanto si era vicini, per esempio *10 frammenti su 12*, e si riparte con un tocco.
+- **Dopo 3 sconfitte di fila** si possono accettare 5 minuti in più. L'aiuto era previsto per la [seconda modalità](15-modalita-e-progressione.md#4-difficile-mai-impossibile): si propone di averlo in entrambe.
+- **La prima stanza** affacciata sul pozzo di partenza, nella prima partita in assoluto, è sempre *Protocollo*, la più facile.
+
+## 7. Cosa cambiare se non funziona
+
+Un solo valore alla volta, in quest'ordine:
+
+| Se succede questo | Prima si prova | Poi |
+| --- | --- | --- |
+| Si perde troppo spesso | Cattura da 60 a 45 secondi | 5 minuti in più |
+| Si vince senza tensione | 5 minuti in meno | Robot più veloci, [mai oltre 3 caselle al secondo](15-modalita-e-progressione.md#4-difficile-mai-impossibile) |
+| Cercare annoia | Ricerca da 3 a 2,5 secondi | Meno mobili vuoti |
+| Gli strumenti restano inutilizzati | Due batterie in più nei mobili | EMP a 1 tacca |
+| Gli strumenti risolvono tutto | Due batterie in meno | EMP da 5 a 4 secondi |
+
+**Un solo posto per i numeri.** Tutti questi valori stanno in un unico file di dati in `:data`, accanto alle tabelle dei contenuti ([Architettura](10-architettura.md#6-dati-e-salvataggi)). Per correggere il bilanciamento si cambia un numero, non il codice.
+
+## 8. Come si misura
+
+Dalla fase 5, a fine partita una schermata visibile **solo nelle versioni di prova** mostra: durata, catture per stanza, mobili aperti, tacche usate, tempo sul cifrario. Il tester può mandare uno screenshot. L'app non invia nulla, quindi non servono server né consensi.
+
+Con **10 partite vere** si sostituiscono le ipotesi del punto 1 e si ricalcolano i limiti. Vale la regola già scritta: il limite deve lasciare almeno un quarto di tempo in più della durata media di una partita vinta.
+
+## 9. Limiti di questa analisi
+
+- I tre giocatori sono inventati: i risultati valgono come ordine di grandezza.
+- I robot entrano solo nel numero di catture, non sono simulati uno per uno.
+- Per il gioco completo si sono usati i tempi delle 6 stanze note: le 16 nuove possono essere più lente.
+- L'effetto degli strumenti non è calcolato.

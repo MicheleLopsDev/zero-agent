@@ -18,6 +18,7 @@
 | Tema | Nell'MVP | Dopo |
 | --- | --- | --- |
 | Stanze | 6 con piante fisse, più la stanza finale | Circa 22 più quella finale, 12 estratte per partita ([dettagli](08-stanze-mappa-e-robot.md#quante-stanze)) |
+| Durata | Proposti 25 minuti ([perché](18-bilanciamento.md#1-quanto-dura-una-partita)) | 40 minuti |
 | Partita | Percorso e contenuti casuali; un seed fisso e validato per sviluppo e test | Più stanze, quindi più varietà |
 | Cifrario | 12 frammenti in 4 parti | Eventuali livelli di difficoltà |
 | Robot | Pattuglia | Sentinella, inseguitore, raggio |
@@ -56,5 +57,28 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 4. [Modalità e progressione](15-modalita-e-progressione.md), scritto: seconda modalità, difficoltà, salvataggi e vero finale;
 5. [Trama e dossier](16-trama-e-dossier.md), scritto: testi, fatti storici e immagini d'epoca;
 6. [Il cifrario](17-cifrario.md), scritto: come si trovano e si uniscono i frammenti;
-7. `18-bilanciamento.md`: tempi, penalità e contenuto dei mobili;
+7. [Bilanciamento](18-bilanciamento.md), scritto: tempi, penalità e contenuto dei mobili;
 8. il documento della sessione 1.
+
+## 5. L'analisi è completa?
+
+**Sì, per iniziare l'MVP.** Regole, stanze, strumenti, cifrario, tempi, storia e architettura sono scritti. Prima del codice mancano solo:
+
+| Cosa | Chi | Note |
+| --- | --- | --- |
+| Documento della sessione 1 | Assistente | Classi, file, versioni ricontrollate, casi limite e test dello scheletro |
+| Tre conferme tecniche: disegno con `Canvas`, Android minimo 8.0, DataStore | Maintainer | [Scelte aperte](01-decisioni.md#scelte-aperte) 12, 11 e 10; senza risposta si seguono quelle consigliate |
+| Richiesta esplicita di iniziare il codice | Maintainer | Senza, si resta ai documenti |
+
+Il resto serve più avanti e non blocca l'inizio:
+
+| Cosa | Entro la fase |
+| --- | --- |
+| Durata dell'MVP, confermata o corretta giocando | 5 |
+| Disegni definitivi, suoni e musiche con licenza aperta | 6 |
+| Scelta e verifica delle foto d'epoca | 6 |
+| Account sviluppatore e 12 volontari | 6 |
+| Piante delle altre 16 stanze | 7 |
+| Documento sul duello con l'Agente X | 7 |
+
+Resta un dubbio che nessun documento può togliere: **se il salto è piacevole con il touch**. Per questo la fase 2 viene prima di tutto il resto.
