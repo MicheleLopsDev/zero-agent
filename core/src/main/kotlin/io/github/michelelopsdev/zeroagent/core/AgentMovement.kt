@@ -1,0 +1,60 @@
+package io.github.michelelopsdev.zeroagent.core
+
+private const val GRAVITY = 8 * Tuning.JUMP_HEIGHT / (Tuning.JUMP_SECONDS * Tuning.JUMP_SECONDS)
+private const val JUMP_SPEED = GRAVITY * Tuning.JUMP_SECONDS / 2
+
+/** Corsa, salto, caduta e aggancio al bordo, per un passo di gioco. */
+internal fun Room.moveAgent(input: GameInput): Agent =
+    agent.withTimers(input).run(input).jump().moveSideways(this).moveVertically(this)
+
+private fun Agent.withTimers(input: GameInput): Agent = copy(
+    secondsSinceGround = if (onGround) 0f else secondsSinceGround + Game.STEP_SECONDS,
+    secondsSinceJumpPress = if (input.jump && !jumpHeld) 0f else secondsSinceJumpPress + Game.STEP_SECONDS,
+    jumpHeld = input.jump,
+)
+
+private fun Agent.run(input: GameInput): Agent {
+    val wanted = input.horizontal * Tuning.RUN_SPEED
+    val change = Tuning.AIR_ACCELERATION * Game.STEP_SECONDS
+    val velocity = if (onGround) wanted else velocityX + (wanted - velocityX).coerceIn(-change, change)
+    return copy(velocityX = velocity, facing = if (input.horizontal != 0) input.horizontal else facing)
+}
+
+private fun Agent.jump(): Agent {
+    val wantsToJump = secondsSinceJumpPress <= Tuning.EARLY_JUMP_SECONDS
+    val canJump = onGround || secondsSinceGround <= Tuning.LATE_JUMP_SECONDS
+    if (!wantsToJump || !canJump) return this
+    return copy(
+        velocityY = -JUMP_SPEED,
+        onGround = false,
+        secondsSinceGround = Agent.NEVER,
+        secondsSinceJumpPress = Agent.NEVER,
+    )
+}
+
+private fun Agent.moveSideways(room: Room): Agent {
+    if (velocityX == 0f) return this
+    val nextX = x + velocityX * Game.STEP_SECONDS
+    if (!room.isBlocked(Agent.boxAt(nextX, y))) return copy(x = nextX)
+    if (onGround) return copy(velocityX = 0f)
+    return grabLedge(room, nextX) ?: this
+}
+
+/** Salva un salto quasi giusto: se il bordo è appena sopra i piedi, l'agente ci sale. */
+private fun Agent.grabLedge(room: Room, nextX: Float): Agent? {
+    val feet = Box(nextX - Agent.HALF_WIDTH, y - Tuning.LEDGE_GRAB, nextX + Agent.HALF_WIDTH, y)
+    val ledge = room.topOfObstacle(feet) ?: return null
+    val isReachable = ledge >= y - Tuning.LEDGE_GRAB && !room.isBlocked(Agent.boxAt(nextX, ledge))
+    return if (isReachable) copy(x = nextX, y = ledge, velocityY = 0f, onGround = true) else null
+}
+
+private fun Agent.moveVertically(room: Room): Agent {
+    val velocity = (velocityY + GRAVITY * Game.STEP_SECONDS).coerceAtMost(Tuning.MAX_FALL_SPEED)
+    val nextY = y + velocity * Game.STEP_SECONDS
+    val obstacle = room.topOfObstacle(Agent.boxAt(x, nextY))
+    return when {
+        obstacle == null -> copy(y = nextY, velocityY = velocity, onGround = false)
+        velocity > 0f -> copy(y = obstacle, velocityY = 0f, onGround = true)
+        else -> copy(velocityY = 0f)
+    }
+}

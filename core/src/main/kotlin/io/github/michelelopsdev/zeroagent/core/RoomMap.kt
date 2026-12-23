@@ -1,0 +1,53 @@
+package io.github.michelelopsdev.zeroagent.core
+
+enum class Side { LEFT, RIGHT }
+
+/** Un mobile, un terminale o la console: qualcosa che si usa tenendo premuto SEARCH. */
+data class Spot(val kind: Cell, val column: Int, val row: Int) {
+    val x: Float
+        get() = column + 0.5f
+
+    val floor: Float
+        get() = row + 1f
+}
+
+/** Tutto ciò che si ricava una volta sola dalla pianta di una stanza. */
+class RoomMap(val plan: RoomPlan) {
+    val spots: List<Spot> = cells { it == Cell.FURNITURE || it == Cell.TERMINAL || it == Cell.CONSOLE }
+        .map { (column, row) -> Spot(plan.cellAt(column, row), column, row) }
+
+    val shafts: List<LiftShaft> = cells { it.isLift }
+        .groupBy({ it.first }, { it.second })
+        .toSortedMap().entries.chunked(Lift.WIDTH.toInt()) { it.first() }
+        .map { (column, rows) -> LiftShaft(column, rows, rows.first { plan.cellAt(column, it) == Cell.LIFT_START }) }
+
+    val patrols: List<Patrol> = cells { it == Cell.ROBOT }.map { (column, row) -> patrolFrom(column, row) }
+
+    fun isSolid(column: Int, row: Int): Boolean = when {
+        row >= RoomPlan.ROWS -> false
+        row < 0 || column !in 0 until RoomPlan.COLUMNS -> true
+        else -> plan.cellAt(column, row).let { it == Cell.WALL || it == Cell.PLATFORM }
+    }
+
+    /** L'agente appena entrato dalla porta di quel lato. */
+    fun agentAt(side: Side): Agent {
+        val column = if (side == Side.LEFT) 0 else RoomPlan.COLUMNS - 1
+        val doorRow = (0 until RoomPlan.ROWS).last { plan.cellAt(column, it) == Cell.DOOR }
+        return if (side == Side.LEFT) {
+            Agent(x = 1.5f, y = doorRow + 1f)
+        } else {
+            Agent(x = RoomPlan.COLUMNS - 1.5f, y = doorRow + 1f, facing = -1)
+        }
+    }
+
+    private fun patrolFrom(column: Int, row: Int): Patrol {
+        fun walkable(it: Int) = !isSolid(it, row) && isSolid(it, row + 1)
+        val from = generateSequence(column) { it - 1 }.takeWhile(::walkable).last()
+        val to = generateSequence(column) { it + 1 }.takeWhile(::walkable).last()
+        return Patrol(y = row + 1f, from = from + 0.5f, to = to + 0.5f, start = column + 0.5f)
+    }
+
+    private fun cells(matches: (Cell) -> Boolean): List<Pair<Int, Int>> =
+        (0 until RoomPlan.ROWS).flatMap { row -> (0 until RoomPlan.COLUMNS).map { it to row } }
+            .filter { (column, row) -> matches(plan.cellAt(column, row)) }
+}

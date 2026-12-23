@@ -8,7 +8,7 @@ import kotlinx.serialization.json.Json
 object RoomLibrary {
     fun load(): List<RoomPlan> {
         val text = checkNotNull(javaClass.getResource("/rooms.json")) { "Manca rooms.json" }.readText()
-        return Json.decodeFromString<RoomsFile>(text).rooms.map { RoomPlan.parse(it.id, it.name, it.rows) }
+        return Json.decodeFromString<RoomsFile>(text).rooms.map { RoomPlan.parse(it.id, it.rows) }
     }
 }
 
@@ -16,4 +16,4 @@ object RoomLibrary {
 private class RoomsFile(val version: Int, val rooms: List<StoredRoom>)
 
 @Serializable
-private class StoredRoom(val id: String, val name: String, val rows: List<String>)
+private class StoredRoom(val id: String, val rows: List<String>)

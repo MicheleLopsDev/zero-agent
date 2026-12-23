@@ -3,7 +3,7 @@ package io.github.michelelopsdev.zeroagent.core
 private const val LIFT_WIDTH = 2
 
 /** Trasforma le righe di testo in caselle. Si ferma al primo errore. */
-internal class RoomPlanParser(private val roomName: String, private val rows: List<String>) {
+internal class RoomPlanParser(private val roomId: String, private val rows: List<String>) {
 
     fun parse(): List<List<Cell>> {
         checkSize()
@@ -61,7 +61,7 @@ internal class RoomPlanParser(private val roomName: String, private val rows: Li
     // Nei messaggi righe e colonne partono da 1, come in un editor di testo.
     private fun fail(problem: String, row: Int? = null, column: Int? = null): Nothing {
         val position = listOfNotNull(row?.let { "riga ${it + 1}" }, column?.let { "colonna ${it + 1}" })
-        throw RoomFormatException((listOf("Stanza $roomName") + position).joinToString(", ") + ": $problem")
+        throw RoomFormatException((listOf("Stanza $roomId") + position).joinToString(", ") + ": $problem")
     }
 
     private class LiftStop(val column: Int, val row: Int, val cell: Cell)
