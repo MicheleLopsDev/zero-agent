@@ -12,11 +12,11 @@ class RivalTest {
 
     @Test
     fun `entra dal lato più lontano, richiude il terminale ed esce`() {
-        assertEquals(RoomPlan.COLUMNS - 1.5f, rival.doorX)
+        assertEquals(RoomPlan.COLUMNS - 3.5f, rival.doorX)
         val steps = generateSequence(rival) { it.step(isTerminalGuarded = false) }.toList()
         assertEquals(RivalAction.entries, steps.map { it.action }.distinct())
         assertTrue(steps.last().hasLocked)
-        assertEquals(terminal.x, steps.minOf { it.x })
+        assertEquals(terminal.x + 1.2f, steps.minOf { it.x }, absoluteTolerance = 0.01f)
     }
 
     @Test

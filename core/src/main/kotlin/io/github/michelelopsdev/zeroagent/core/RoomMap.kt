@@ -44,7 +44,9 @@ class RoomMap(val plan: RoomPlan) {
     fun serviceDoorFor(terminal: Spot): Float {
         val floor = patrolFrom(terminal.column, terminal.row)
         val farthest = if (terminal.x - floor.from > floor.to - terminal.x) floor.from else floor.to
-        return farthest.coerceIn(1.5f, RoomPlan.COLUMNS - 1.5f)
+        // Se lì c'è la porta dell'ascensore, sta un po' più in qua: le due non si devono confondere.
+        val isElevatorDoor = plan.cellAt(farthest.toInt(), terminal.row) == Cell.DOOR
+        return if (isElevatorDoor) farthest.coerceIn(DOOR_GAP, RoomPlan.COLUMNS - DOOR_GAP) else farthest
     }
 
     private fun patrolFrom(column: Int, row: Int): Patrol {
@@ -57,4 +59,8 @@ class RoomMap(val plan: RoomPlan) {
     private fun cells(matches: (Cell) -> Boolean): List<Pair<Int, Int>> =
         (0 until RoomPlan.ROWS).flatMap { row -> (0 until RoomPlan.COLUMNS).map { it to row } }
             .filter { (column, row) -> matches(plan.cellAt(column, row)) }
+
+    private companion object {
+        const val DOOR_GAP = 3.5f
+    }
 }
