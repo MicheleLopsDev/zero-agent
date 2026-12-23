@@ -22,6 +22,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 16. [Trama e dossier](16-trama-e-dossier.md): testi, fatti storici con fonti, immagini d'epoca e uso della sigla CIA.
 17. [Il cifrario](17-cifrario.md): come si trovano e si uniscono i 12 frammenti.
 18. [Bilanciamento](18-bilanciamento.md): tempi, penalità, contenuto dei mobili e durata delle partite.
+19. [Sessione 1](19-sessione-1-scheletro.md): scheletro del progetto e prima stanza sul telefono, prima del codice.
 
 ## Da dove vengono i contenuti
 

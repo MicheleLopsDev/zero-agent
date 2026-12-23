@@ -58,7 +58,7 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 5. [Trama e dossier](16-trama-e-dossier.md), scritto: testi, fatti storici e immagini d'epoca;
 6. [Il cifrario](17-cifrario.md), scritto: come si trovano e si uniscono i frammenti;
 7. [Bilanciamento](18-bilanciamento.md), scritto: tempi, penalità e contenuto dei mobili;
-8. il documento della sessione 1.
+8. [Sessione 1](19-sessione-1-scheletro.md), scritto: scheletro del progetto e prima stanza.
 
 ## 5. L'analisi è completa?
 
@@ -66,14 +66,15 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 
 | Cosa | Chi | Note |
 | --- | --- | --- |
-| Documento della sessione 1 | Assistente | Classi, file, versioni ricontrollate, casi limite e test dello scheletro |
-| Tre conferme tecniche: disegno con `Canvas`, Android minimo 8.0, DataStore | Maintainer | [Scelte aperte](01-decisioni.md#scelte-aperte) 12, 11 e 10; senza risposta si seguono quelle consigliate |
+| Lettura del documento della [sessione 1](19-sessione-1-scheletro.md) | Maintainer | File, classi, test e blocchi di lavoro |
+| Due conferme tecniche: disegno con `Canvas`, Android minimo 8.0 | Maintainer | [Scelte aperte](01-decisioni.md#scelte-aperte) 12 e 11; senza risposta si seguono quelle consigliate |
 | Richiesta esplicita di iniziare il codice | Maintainer | Senza, si resta ai documenti |
 
 Il resto serve più avanti e non blocca l'inizio:
 
 | Cosa | Entro la fase |
 | --- | --- |
+| Conferma di DataStore per i salvataggi, scelta aperta 10 | 5 |
 | Durata dell'MVP, confermata o corretta giocando | 5 |
 | Disegni definitivi, suoni e musiche con licenza aperta | 6 |
 | Scelta e verifica delle foto d'epoca | 6 |
