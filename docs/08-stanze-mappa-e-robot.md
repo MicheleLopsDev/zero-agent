@@ -158,9 +158,7 @@ Con le piante fisse, i punti 2 e 3 si controllano una volta sola, in un test, pa
 - arriva **dopo un certo tempo passato in una stanza** e richiude i terminali;
 - per finire una stanza e ottenere un pezzo del cifrario bisogna **sbloccare tutti i terminali**.
 
-Queste regole non sono ancora nel [prototipo](20-prototipo.md): lì l'Agente X compare dalla terza stanza, una volta su due quando si sblocca un terminale. Si realizzano insieme a pistola EMP e inseguimento.
-
-Il resto è una **proposta**. I numeri stanno in `Tuning.kt`.
+Regole **già nel [prototipo](20-prototipo.md)**. Tempi e quantità sono una proposta, da provare giocando: stanno in `Tuning.kt`.
 
 | Domanda | Regola |
 | --- | --- |
@@ -184,19 +182,16 @@ Il resto è una **proposta**. I numeri stanno in `Tuning.kt`.
 
 Con un solo terminale "sbloccarli tutti" non è una sfida. **Proposta: 2 per stanza nel livello 1, 3 nei successivi.**
 
-| Stanza | Oggi | Da aggiungere | Le piante lo permettono? |
-| --- | --- | --- | --- |
-| Protocollo | 1 | 1 | Sì, sei tratti liberi |
-| Archivio verticale | 1 | 1 | Sì, ma su un piano con un robot |
-| Telescriventi | 1 | 1 | Sì, ma su un piano con un robot |
-| Centrale elettrica | 2 | 0 | |
-| Sala cartografica | 1 | 1 | Sì, tre tratti senza robot |
-| Deposito microfilm | 2 | 0 | |
+| Stanza | Terminale aggiunto |
+| --- | --- |
+| Protocollo | Sul piano di mezzo, a destra, senza robot |
+| Archivio verticale | Sul ponte in alto, con un robot |
+| Telescriventi | In alto a sinistra, con un robot |
+| Sala cartografica | In alto a destra, senza robot |
+| Centrale elettrica, Deposito microfilm | Nessuno, ne avevano già 2 |
 
-Il conto considera i piani lunghi almeno 7 caselle, che danno al rivale una corsa visibile. Muri e piattaforme non cambiano. I posti precisi si scelgono con il controllo di completabilità.
+Muri e piattaforme non sono cambiati. I test controllano che ogni terminale si raggiunga anche con il solo salto normale, e che il rivale abbia spazio per correre.
 
 ### Quanti pezzi per stanza
 
-**Deciso:** i pezzi del cifrario arrivano dai terminali, non dai mobili. **Proposta:** una stanza finita ne dà 2 insieme, quindi le sei del livello 1 danno i 12 previsti e il cifrario non cambia. I mobili contengono [bonus](18-bilanciamento.md#3-cosa-cè-nei-mobili).
-
-Nel prototipo di oggi i frammenti sono ancora nei mobili.
+**Deciso:** i pezzi del cifrario arrivano dai terminali, non dai mobili. Una stanza finita ne dà 2 insieme, quindi le sei del livello 1 danno i 12 previsti e il cifrario non cambia. I mobili contengono [bonus](18-bilanciamento.md#3-cosa-cè-nei-mobili).

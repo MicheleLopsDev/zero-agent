@@ -4,7 +4,7 @@ Gioco action-puzzle originale per **Android e PC**, gratuito e open source: un a
 
 *An original, free and open source action-puzzle game for Android and PC, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
 
-> **Stato del progetto:** c'è un [primo prototipo giocabile](docs/20-prototipo.md), con 7 stanze, robot e ricerca dei frammenti. Le stanze si raggiungono dall'ascensore, in posti diversi a ogni partita. Gira su Android e, da poco, anche su PC. Mancano cifrario, strumenti, storia e suoni. A che punto siamo: [Stato del progetto](docs/00-stato.md).
+> **Stato del progetto:** c'è un [primo prototipo giocabile](docs/20-prototipo.md), con 7 stanze, robot che inseguono, pistola EMP e terminali da sbloccare. Le stanze si raggiungono dall'ascensore, in posti diversi a ogni partita. Gira su Android e, da poco, anche su PC. Mancano cifrario, strumenti, storia e suoni. A che punto siamo: [Stato del progetto](docs/00-stato.md).
 
 ![Bozza grafica: l'Agente Zero in rosso con contorno azzurro, l'Agente X in blu con contorno rosso, il robot e i mobili del bunker blu](docs/immagini/bozza-grafica.png)
 

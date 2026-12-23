@@ -43,7 +43,7 @@ I **montacarichi** sono le piattaforme mobili dentro le stanze. Gli **ascensori*
 
 **Comandi.** Sul montacarichi servono su e giù, che non sono tra i pulsanti del documento base. Si fa scorrendo il pollice, o con il joystick ([comandi](20-prototipo.md#2-comandi)).
 
-**In arrivo un secondo terminale** in quattro stanze, perché ora per finirle bisogna [sbloccarli tutti](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze). Le piante qui sotto sono quelle attuali.
+**Due terminali per stanza:** per finirla bisogna [sbloccarli tutti](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze). Quattro stanze ne hanno avuto uno in più il 23 dicembre 2026; muri e piattaforme non sono cambiati.
 
 **Angoli bassi.** Mobili e terminali non stanno mai nei due angoli inferiori, dove sui telefoni 16:9 ci sono i pulsanti. Fanno eccezione i due terminali aggiunti in basso a *Centrale elettrica* e *Deposito microfilm*: si entra e si esce da una porta sola, e senza di loro si poteva restare bloccati in basso, con il montacarichi lontano. Se i tasti li coprono, si possono spostare.
 
@@ -64,7 +64,7 @@ La stanza per imparare. I due gradini laterali portano alla passerella bassa, po
 #.......=======ee=======.......#
 #..............................#
 #..............................#
-#..M.....R..................M..#
+#..M.....R..........T.......M..#
 #==============ee==============#
 #..............................#
 #..............................#
@@ -87,7 +87,7 @@ Due montacarichi e un vuoto in basso a sinistra. Le ali laterali sono sicure, il
 #..............................#
 #..............................#
 #..............................#
-#..M........M....R..........M..#
+#..M........M....R..T.......M..#
 #======ee==============ee======#
 #..............................#
 D..............................D
@@ -114,7 +114,7 @@ Isole sospese sul vuoto: conta il salto. Un solo montacarichi, vicino alla porta
 #..............................#
 #..............................#
 #..............................D
-#........R...M.................D
+#......T.R...M.................D
 #.....=========..........ee====#
 #..............................#
 #==............................#
@@ -168,7 +168,7 @@ Quasi simmetrica: due robot sulle passerelle centrali e uno in alto. In alto il 
 #..............................#
 #..............................#
 #..............................#
-#...M....R.................M...#
+#...M....R............T....M...#
 #..==========..ee..==========..#
 #..............................#
 #..............................#
@@ -244,7 +244,7 @@ La pianta resta uguale. Cambiano:
 
 - **la posizione nel bunker** e gli ascensori, con le regole del [percorso casuale](08-stanze-mappa-e-robot.md#2-percorso-casuale). Nell'MVP il bunker ha 4 piani e un pozzo solo: 7 caselle occupate e una di roccia;
 - **l'ingresso usato**, a destra o a sinistra, secondo il lato dell'ascensore. Si esce dalla stessa porta;
-- **il contenuto dei mobili**: i 12 frammenti si distribuiscono sui 30 mobili, da 1 a 3 per stanza. Così nessuna stanza è inutile e nessuna li ha quasi tutti. Gli altri mobili contengono [batterie](14-abilita-e-strumenti.md#2-energia), lasciapassare, allarmi o niente, nelle quantità indicate in [Bilanciamento](18-bilanciamento.md#3-cosa-cè-nei-mobili);
+- **il contenuto dei mobili**: [bonus](18-bilanciamento.md#3-cosa-cè-nei-mobili), con 2 mobili con il tempo garantiti in ogni stanza. I frammenti del cifrario arrivano dai terminali;
 - **i terminali mappa**: ogni terminale riporta a posto i montacarichi e ferma i robot. Sbloccandoli tutti si ottengono i pezzi del cifrario ([regole](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)).
 
 I robot dell'MVP fanno tutti la pattuglia: posizione e percorso sono fissi, cambia solo la direzione iniziale.

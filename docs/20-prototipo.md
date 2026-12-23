@@ -8,22 +8,22 @@
 
 ## 1. La partita
 
-1. Si parte in **ascensore**, con 20 minuti e la mappa del bunker. Si tocca una stanza per andarci.
+1. Si parte in **ascensore**, con **9 minuti** e la mappa del bunker. Si tocca una stanza per andarci. In ascensore il cronometro è fermo.
 2. Le 7 stanze sono ai due lati del pozzo, su 4 piani, **in posti diversi a ogni partita**. Si entra e si esce dalla porta verso l'ascensore.
-3. Nei mobili delle prime 6 stanze ci sono 12 frammenti, da 1 a 3 per stanza, in posti diversi a ogni partita.
-4. Toccare un robot o cadere nel vuoto costa un minuto e riporta all'ingresso della stanza. Le ricerche già fatte restano.
-5. Con tutti i frammenti si apre la porta della sala trasmissioni. Lì si usa la console e si vince.
-6. Si perde solo a tempo scaduto.
+3. Ogni stanza ha **2 terminali**. Quando sono sbloccati tutti e due insieme la stanza è completata e dà **2 frammenti** del cifrario, che non si perdono più. La spia è rossa se il terminale è chiuso, bianca se è sbloccato.
+4. Un terminale rimette anche a posto i montacarichi e ferma i robot per 20 secondi.
+5. **L'Agente X** arriva dopo 90 secondi passati in una stanza, con un avviso 10 secondi prima, e richiude l'ultimo terminale sbloccato. Mai nella prima stanza, né in quelle completate ([regole](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)).
+6. **Nei mobili ci sono bonus.** In ogni stanza due danno 75 secondi, e uno di questi ha una **spia accesa**. Gli altri: batterie, mappa, Scudo, Rampino, Disturbo radio, 3 allarmi ([elenco](18-bilanciamento.md#3-cosa-cè-nei-mobili)).
+7. Toccare un robot o cadere nel vuoto costa un minuto e riporta all'ingresso della stanza. Ciò che si è fatto resta.
+8. Con 12 frammenti si apre la sala trasmissioni: lì si usa la console e si vince. Si perde solo a tempo scaduto.
 
-7. **Il tempo cambia.** Nei mobili ci sono anche 6 lasciapassare falsi, un minuto in più l'uno, e 4 allarmi, 30 secondi in meno. Contando tutto, una partita non dura mai più di 25 minuti. In ascensore il cronometro è fermo.
-8. **Un terminale ferma i robot** per 20 secondi. Dalla terza stanza, però, può arrivare l'**Agente X** a richiuderlo ([regole](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)).
 9. **I robot inseguono chi vedono**, restando sul loro piano: luce rossa, mezzo secondo di avviso, poi partono ([regole](08-stanze-mappa-e-robot.md#quando-un-robot-ti-vede)).
 10. **La pistola EMP** spegne per 5 secondi il primo robot davanti, fino a 8 caselle. Si parte con 4 tacche di batteria su 6; 6 mobili ne danno 2 l'uno.
 11. **Doppia capriola e bordi:** con due tocchi su SALTA si arriva a un bordo alto un piano, ci si resta appesi e si sale ([movimenti](14-abilita-e-strumenti.md#1-movimenti)).
 
-![La mappa dell'ascensore: le stanze ai due lati del pozzo, con i mobili cercati in ognuna](immagini/ascensore.png)
+![La mappa dell'ascensore: le stanze ai due lati del pozzo, con i terminali sbloccati e i bonus rimasti in ognuna](immagini/ascensore.png)
 
-*Schermata simulata, con tutte le stanze già visitate. All'inizio sono punti di domanda.*
+*Schermata simulata, con la mappa già trovata: senza, il numero dei bonus non si vede.*
 
 ![L'Agente X richiude il terminale della stanza Protocollo, mentre i robot sono fermi](immagini/agente-x.png)
 
@@ -39,7 +39,8 @@
 | **SALTA** | Saltare. L'altezza è sempre la stessa, anche tenendo premuto |
 | **SALTA** di nuovo, in aria | Doppia capriola, una casella più in alto. Appesi a un bordo, stacca dalla parete |
 | **EMP** | Sparare davanti a sé. Usa una tacca anche se va a vuoto |
-| **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console |
+| **RADIO**, al posto di EMP con il Disturbo radio in mano | Un tocco lo usa; tenuto premuto mezzo secondo si torna alla pistola |
+| **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console. Per un'altra ricerca bisogna lasciarlo e premerlo di nuovo |
 | Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
 | Lucchetto, sotto la pausa | Scegliere tocco o joystick e spostare i tasti |
 
@@ -55,8 +56,8 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 
 | Manca | Arriva in |
 | --- | --- |
-| Nuove regole di terminali, rivale e mobili, con gli altri [bonus](14-abilita-e-strumenti.md#4-i-poteri) | Fase 5 |
-| Cifrario da ruotare: qui basta trovare i frammenti | Fase 5 |
+| Scanner, Esca, Passe-partout e gli altri livelli | Fase 7 |
+| Cifrario da ruotare: qui basta avere i 12 frammenti | Fase 5 |
 | Salvataggio: se Android chiude l'app, la partita si perde | Fase 5 |
 | Suoni, storia, grafica definitiva | Fase 6 |
 
@@ -75,7 +76,9 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 | `:core` | `Agent`, `AgentMovement`, `Box`, `Lift`, `Robot`, `RoomSimulation` | Movimento e contatti, un passo alla volta |
 | `:core` | `Game`, `GameState`, `GameInput`, `Content` | La partita: ricerca, contenuto dei mobili, cattura, tempo |
 | `:core` | `Elevator`, `RoomPlace` | Posizione delle stanze e cabina |
-| `:core` | `Rival` | L'Agente X, dall'arrivo all'uscita |
+| `:core` | `Rival`, `RivalVisits` | L'Agente X, dall'arrivo all'uscita, e quando compare |
+| `:core` | `Climbing`, `Shot`, `Power` | Bordi, pistola EMP, tasto POWER con Scudo, Rampino e Disturbo radio |
+| `:core` | `Contents`, `Searching` | Cosa c'è nei mobili e cosa succede aprendoli |
 | `:core` | `Tuning` | **Tutti i numeri del bilanciamento** |
 | `:data` | `RoomLibrary`, `rooms.json` | Le 7 stanze |
 | `:ui` | `GameLoop`, `GameViewModel` | Passi fissi, 60 al secondo, e partita conservata quando la schermata si ricrea |
@@ -92,11 +95,13 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **83 test verdi**, lint senza segnalazioni.
+- **93 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). **I robot non sono considerati.**
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
 - Schermate simulate: ascensore, tocco, joystick, opzioni, le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.
 
+- **Pistola, inseguimento e ricerca provati su Windows** a mano: il robot si spegne per 5 secondi e si attraversa, quello che vede parte dopo mezzo secondo, correndo si scappa. Bordi, terminali doppi e bonus finora solo con i test e con schermate simulate.
+- **Sul telefono del maintainer, con pistola e inseguimento:** entrando in ognuna delle 6 stanze un solo fotogramma è in ritardo, tra 81 e 113 millesimi. L'introduzione era più lunga dello schermo: è stata accorciata, e le altre spiegazioni sono nella pausa.
 - **Sul telefono del maintainer** (motorola razr 60 ultra, Android 17), con ascensore e tocco, prima dell'Agente X: tutte le 6 stanze si aprono; tocco, joystick, ricerca, montacarichi, terminale, allarme, cattura e tempo fermo in ascensore funzionano; nessun errore. In una stanza, 0 fotogrammi in ritardo su 3771 in un minuto. Entrando in una stanza un paio di fotogrammi sono lenti, fino a 113 millesimi. Non provati: correre e saltare con due dita, il lasciapassare, la fine della partita.
 - **Agente X, sullo stesso telefono:** arriva, richiude il terminale, rinuncia se le si resta davanti; i robot si fermano e ripartono. Nessun fotogramma in ritardo. Dopo questa prova la porta di servizio è stata allontanata da quella dell'ascensore e X si ferma un passo prima del terminale: due correzioni provate solo con i test.
 - **Con la prima versione del prototipo**, sullo stesso telefono: si avvia in circa 0,2 secondi, nessun errore, partita conservata uscendo e rientrando. In due prove da un minuto a 60 Hz, il 2,2% e il 3,1% dei fotogrammi era in ritardo, con punte di 70-77 millesimi. La causa trovata: lo sfondo si ridisegnava a ogni secondo del cronometro. Ora si ridisegna solo quando cambiano la stanza o le porte. Rimisurato per un minuto: nessun fotogramma in ritardo su 3647, il più lento di 11 millesimi. Passando alla seconda stanza due fotogrammi hanno superato i 100 millesimi, probabilmente per lo sfondo nuovo; le altre stanze non sono ancora misurate.
@@ -111,9 +116,10 @@ Difetto noto: sugli schermi 16:9 non ci sono fasce laterali, quindi i tasti, tra
 - **Comandi**: meglio il tocco o il joystick? Rispondono subito?
 - **Ascensore**: la mappa si capisce al primo sguardo?
 - **Fluidità**: ci sono scatti? Si misura con la configurazione **installa release**.
-- **Agente X**: dà tensione o dà fastidio? Compare troppo spesso?
+- **Agente X**: 90 secondi sono pochi o troppi? Dà tensione o dà fastidio?
 - **Inseguimento**: si fa in tempo a scappare o a sparare? 4 tacche bastano?
 - **Bordi**: ci si aggrappa quando si vuole, o anche quando non si vorrebbe?
 - **Robot**: troppo facili, troppo difficili, troppo veloci?
-- **Tempo**: 20 minuti sono pochi o troppi? Lasciapassare e allarmi si sentono?
+- **Tempo**: 9 minuti più quelli nei mobili bastano? La spia aiuta a decidere dove cercare?
+- **Bonus**: tenerne uno solo è una scelta interessante o una seccatura?
 - **Stanze**: ce n'è una confusa o noiosa?

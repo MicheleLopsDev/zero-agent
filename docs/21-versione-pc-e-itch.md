@@ -60,7 +60,7 @@ Senza schermata di configurazione. La tastiera c'è già, il gamepad è una prop
 | Correre, montacarichi, bordi | Frecce o WASD | Croce o levetta sinistra |
 | Saltare | Spazio | A |
 | Doppia capriola | Spazio, un'altra volta in aria | A |
-| Pistola EMP | Q o Maiusc | Y |
+| Pistola EMP o bonus | Q o Maiusc; tenuto premuto cambia | Y |
 | Cercare | E o Invio, tenuto premuto | X |
 | Pausa | Esc | Start |
 | Schermo intero | F11 | |
@@ -162,7 +162,8 @@ Fino ad allora, nel codice nuovo si evitano librerie solo Android dove non servo
 - **Testi e icone crescono con la finestra**, come se fosse sempre lo schermo di un telefono.
 - **Se la finestra perde il fuoco** il gioco va in pausa.
 - **Provato su Linux**, con lo zip: introduzione, ascensore con le frecce, corsa, salto, terminale, pausa, schermo intero.
-- **Provato su Windows**, sul PC del maintainer: ascensore, corsa, salto, terminale, pausa, schermo intero e pausa alla perdita del fuoco funzionano. Zip di 57 MB, 115 MB da scompattato. In una stanza usa circa il 20% di un solo core e 286 MB di memoria. La prima apertura ha richiesto 18,5 secondi, la seconda 1,8: la causa non è verificata. Non misurati i fotogrammi al secondo; non provati la ricerca in un mobile, S sul montacarichi e l'avviso di Windows sui file scaricati.
+- **Provato su Windows**, sul PC del maintainer: ascensore, corsa, salto, terminale, pausa, schermo intero e pausa alla perdita del fuoco funzionano. Zip di 57 MB, 115 MB da scompattato. In una stanza usa circa il 20% di un solo core e 286 MB di memoria. La prima apertura ha richiesto 18,5 secondi, la seconda 1,8: la causa non è verificata. Non misurati i fotogrammi al secondo; non provato l'avviso di Windows sui file scaricati.
+- **Terza prova su Windows:** ricerca nei mobili, discesa con S, pistola EMP e inseguimento funzionano.
 - **Seconda prova su Windows:** l'icona della finestra ora resta al suo posto dopo lo schermo intero, tre volte su tre. Funzionano A, D e W nelle stanze, il clic su una stanza in ascensore e quello che riprende dalla pausa.
 - **I disegni si caricano una volta sola**, all'avvio e fuori dal thread della schermata; prima si rileggevano a ogni ingresso in una stanza. Vale anche per Android.
 - **Una differenza su Android:** se la prima lingua del telefono non è tra le cinque del gioco, i testi sono in inglese anche quando la seconda lingua lo sarebbe.

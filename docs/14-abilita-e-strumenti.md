@@ -79,11 +79,11 @@ La batteria alimenta **solo i poteri personali**; i bonus non ne consumano. È u
 
 - stanno nei [mobili](18-bilanciamento.md#3-cosa-cè-nei-mobili), a caso;
 - se ne tiene **uno solo alla volta**;
-- trovandone un altro con le mani piene, quello nuovo **resta nel mobile**, aperto e ben visibile: cercando di nuovo lì, i due si scambiano. Nessuna finestra di domanda e il gioco non si ferma;
+- trovandone un altro con le mani piene, quello nuovo **resta nel mobile**, aperto e ben visibile: lasciando `SEARCH` e premendolo di nuovo per un secondo, i due si scambiano. Nessuna finestra di domanda e il gioco non si ferma;
 - dopo una cattura resta; finito il livello si perde;
 - ogni livello aggiunge un tipo nuovo, che da lì in poi si può trovare sempre. È lo "strumento nuovo per livello" della [progressione](15-livelli-e-progressione.md).
 
-La prima volta che se ne trova uno, una frase e un'immagine lo spiegano con il tempo fermo.
+Trovandone uno, una frase dice a cosa serve. Fermare il tempo con un'immagine la prima volta è un'idea per dopo.
 
 ## 4. I poteri
 
@@ -153,12 +153,12 @@ La prima volta che se ne trova uno, una frase e un'immagine lo spiegano con il t
 
 **Come funziona `POWER`:**
 
-- con un bonus da attivare in mano, un tocco usa **il bonus**; altrimenti usa il potere personale;
+- con un bonus da attivare in mano, un tocco usa **il bonus**, quando si alza il dito; altrimenti usa subito il potere personale;
 - **Scudo e Rampino scattano da soli**: premere un tasto mentre si cade o si viene presi sarebbe troppo difficile, soprattutto con il tocco. Con uno di questi in mano `POWER` usa sempre il potere personale, e la loro icona resta accanto al tasto;
 - tenuto premuto mezzo secondo passa dall'uno all'altro, senza usare nulla;
 - mostra l'icona del potere pronto e, per quello personale, le tacche di batteria. Se non si può usare è spento.
 
-**Un punto da provare:** per distinguere il tocco dalla pressione lunga, il potere parte quando si **alza** il dito. È un ritardo di circa un decimo di secondo, che in fuga si può sentire. Se dà fastidio, il potere parte subito e per cambiare si usa un piccolo tasto accanto.
+**Un punto da provare:** per distinguere il tocco dalla pressione lunga, con un bonus da attivare in mano il potere parte quando si **alza** il dito. Senza, la pistola spara subito. È un ritardo di circa un decimo di secondo, che in fuga si può sentire. Se dà fastidio, il potere parte subito e per cambiare si usa un piccolo tasto accanto.
 
 **Spostare i tasti:** il lucchetto vale anche per `POWER`, che si trascina come gli altri. Chi ha già spostato i suoi tasti li ritrova dove sono, e `POWER` compare nella posizione iniziale.
 
@@ -203,8 +203,7 @@ Il calcolo conta un robot alla volta. La difficoltà reale si scopre solo giocan
 
 | Versione | Movimenti | Poteri |
 | --- | --- | --- |
-| Prototipo, oggi | Tutti quelli del punto 1 | Tasto `POWER` con la pistola EMP e la batteria |
-| Fase 5, livello 1 | Gli stessi | Scudo, Rampino, Disturbo radio |
+| Prototipo, oggi | Tutti quelli del punto 1 | Tasto `POWER`, pistola EMP con la batteria, Scudo, Rampino, Disturbo radio |
 | Fase 7 | Secondo agente | Scanner, Esca, Passe-partout |
 
 Se nelle prove un bonus non cambia il modo di affrontare le stanze, si toglie ([regola 5](04-vecchio-e-nuovo-gioco.md#15-seguiti-e-riedizioni-gli-errori-da-non-ripetere)).

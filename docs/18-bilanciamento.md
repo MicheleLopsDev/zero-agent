@@ -100,18 +100,16 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 
 **Deciso dal maintainer il 23 dicembre 2026:** i mobili danno **bonus**, non pezzi del cifrario. Il tempo extra deve servire davvero per finire. Danno anche mappa e carica per i poteri. L'elenco è aperto.
 
-**Proposta** per il livello 1, 30 mobili:
+**Già nel prototipo**, 30 mobili. Le quantità sono una proposta, da provare giocando:
 
 | Contenuto | Quanti | Effetto |
 | --- | --- | --- |
 | **Tempo** | 12, **sempre 2 per stanza** | 75 secondi in più |
 | Batteria | 6, al massimo 2 per stanza | 2 tacche |
-| Mappa | 2 | Mostra in ascensore e nelle stanze i mobili che contengono ancora un bonus |
+| Mappa | 2, ma ne basta una: trovata la prima, l'altra sparisce | Mostra in ascensore e nelle stanze i mobili che contengono ancora un bonus |
 | [Bonus](14-abilita-e-strumenti.md#4-i-poteri) da usare con `POWER` | 5: 2 Scudi, 2 Disturbi radio, 1 Rampino | Uno alla volta, una volta sola. Il Rampino solo in una stanza con un vuoto |
 | Allarme | 3 | 30 secondi in meno |
 | Vuoto | 2 | |
-
-Nel prototipo di oggi valgono ancora i valori vecchi: 12 frammenti, 6 lasciapassare, 4 allarmi e 8 vuoti.
 
 ### Quanto tempo dare all'inizio
 
@@ -124,7 +122,7 @@ Ho simulato 20.000 partite per ogni caso, con i tre giocatori immaginari del pun
 | **Avvio 9 minuti, bonus da 75 s** | **26%** | **25%** | **99%** |
 | Avvio 8 minuti, bonus da 75 s | 10% | 16% | 99% |
 
-**Proposta: 9 minuti all'inizio e 2 bonus da 75 secondi garantiti in ogni stanza.** Trovandoli tutti si hanno 24 minuti; una partita vinta ne dura circa 16. Senza cercare, chi è medio perde tre volte su quattro.
+**Nel prototipo: 9 minuti all'inizio e 2 bonus da 75 secondi garantiti in ogni stanza.** Trovandoli tutti si hanno 24 minuti; una partita vinta ne dura circa 16. Senza cercare, chi è medio perde tre volte su quattro.
 
 Che cosa se ne ricava:
 
