@@ -56,5 +56,6 @@ Lo stesso dei progetti Rebirth:
 - Prima di ogni sessione di sviluppo si scrive un documento di sessione con classi, risorse, casi limite e test.
 - Le sessioni si dividono in blocchi brevi, ognuno con un obiettivo e un punto di controllo.
 - Documenti e codice vanno direttamente sul ramo `main`, senza pull request: il maintainer lavora da solo. Prima di pubblicare l'assistente riprende le modifiche del maintainer, e pubblica solo codice che si compila e con i test superati.
+- Il ramo `experimental` è lo spazio per le prove e per le modifiche personali del maintainer. L'assistente ci lavora, o ne riporta qualcosa su `main`, solo se il maintainer lo chiede.
 - Pubblicazioni e release solo con l'ok scritto del maintainer.
 - Un passo è "fatto" solo dopo la prova sul telefono del maintainer.
