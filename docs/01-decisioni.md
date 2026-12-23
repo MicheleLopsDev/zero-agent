@@ -6,7 +6,8 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
-| 2026-12-23 | **Agente X in blu** ([06](06-trama-e-finali.md#7-i-due-agenti)) | Scelta del maintainer: rosso contro blu. Tono chiaro e contorno, per staccare dal bunker, sono proposte |
+| 2026-12-23 | **Agente X in blu** ([06](06-trama-e-finali.md#7-i-due-agenti)) | Scelta del maintainer: rosso contro blu. Tono chiaro e contorno rosso, per staccare dal bunker, sono proposte |
+| 2026-12-23 | **Zero rosso con contorno blu e più tonalità di colore** ([09](09-grafica-interfaccia-e-audio.md#colori-dei-due-agenti)) | Scelta del maintainer. Aggiorna la scelta "Agente tutto rosso" |
 | 2026-12-23 | **Zero e l'Agente X sono di sesso opposto**: Zero uomo, Agente X donna ([06](06-trama-e-finali.md#7-i-due-agenti)) | Il sesso opposto è una scelta del maintainer; l'assegnazione è dell'assistente, per non rifare i disegni di Zero |
 | 2026-12-23 | **Solo materiale aperto** per immagini, musiche e suoni, con un [registro dei crediti](../CREDITI.md) ([03](03-licenze-e-marchi.md#6-solo-materiale-aperto)) | Regola del maintainer; il progetto è open source |
 | 2026-12-23 | **I piani speciali si legano a eventi storici e operazioni CIA plausibili**, raccontati con testo e immagini statiche dell'epoca ([16](16-trama-e-dossier.md)) | Scelta del maintainer |
@@ -22,7 +23,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 | 2026-12-23 | **Il gioco si pubblica sul Play Store** ([12](12-pubblicazione-play-store.md)) | Obiettivo confermato dal maintainer |
 | 2026-12-23 | **Si copiano le meccaniche di Impossible Mission, ma niente di protetto da copyright** ([03](03-licenze-e-marchi.md#3-impossible-mission-cosa-è-tutelato)) | Regola del maintainer |
 | 2026-12-23 | **Codice semplice e pulito, ma il gioco deve essere fluido**, perché è un action | Requisito del maintainer; gli obiettivi misurabili proposti sono in [Architettura](10-architettura.md#5-fluidità) |
-| 2026-12-23 | **Agente tutto rosso**, cappello e impermeabile compresi | Scelta del maintainer tra le due varianti della tavola 02; l'altra era il solo contorno rosso |
+| 2026-12-23 | **Agente tutto rosso**, cappello e impermeabile compresi. *Aggiornata lo stesso giorno: resta rosso, ma con contorno blu e più tonalità* | Scelta del maintainer tra le due varianti della tavola 02; l'altra era il solo contorno rosso |
 | 2026-12-23 | **Bunker in blu** | Scelta del maintainer: è un bunker; l'agente rosso si stacca bene dallo sfondo |
 | 2026-12-23 | **Per ora solo documenti**, passo passo come negli altri progetti, con un'analisi del vecchio gioco e del nuovo | Richiesta del maintainer |
 | 2026-12-23 | **Licenza GPL-3.0-or-later** | Il maintainer ha chiesto la GPLv3; la forma "or-later" è quella dei progetti Rebirth |
@@ -49,7 +50,7 @@ Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue
 | 10 | Dove si salvano partita, record e impostazioni | DataStore con JSON; `Properties`, come nei progetti Rebirth | **DataStore** ([10](10-architettura.md#6-dati-e-salvataggi)) |
 | 11 | Versione minima di Android | 24, il minimo ammesso da Compose; 26, come Pagan Rebirth | **26** ([10](10-architettura.md#3-versioni)) |
 | 12 | Con cosa si disegna il gioco | Compose `Canvas`; `SurfaceView` con un thread dedicato; libGDX | **Compose `Canvas`**, con una misura sul telefono nella fase 2 ([10](10-architettura.md#4-con-cosa-si-disegna)) |
-| 13 | Colore di luce dei robot, schermi e ascensori | Giallo ambra; rosso, come nel documento base | **Giallo ambra**, così il rosso è solo dell'agente ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
+| 13 | Colore di luce dei robot, schermi e ascensori | Giallo ambra; rosso, come nel documento base | **Giallo ambra**, così il rosso resta ai due agenti ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
 | 14 | Colori di dossier, schermate iniziali e finale di vittoria | Rossi, come nel documento base; blu come il bunker | **Rossi**: distinguono la storia dal gioco ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
 | 15 | Quale chiave firma l'app sul Play Store | Generata da Google; propria, uguale a quella degli APK su GitHub | **Generata da Google** ([12](12-pubblicazione-play-store.md#5-firma-dellapp)) |
 | 16 | Come si paga l'uso degli strumenti | Batteria unica; cariche separate; ricarica a tempo | **Batteria unica** ([14](14-abilita-e-strumenti.md#2-energia)) |

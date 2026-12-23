@@ -15,7 +15,7 @@ Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccan
 | --- | --- | --- |
 | 2026-12-23 | Documentazione numerata, studio di fattibilità, README e licenza GPLv3 | [Indice](README.md) |
 | 2026-12-23 | Analisi di Impossible Mission e confronto con Zero Agent | [Il vecchio gioco e il nuovo](04-vecchio-e-nuovo-gioco.md) |
-| 2026-12-23 | Colori decisi: bunker blu, agente tutto rosso. Tavola di prova 02 con agente, robot e mobili, visibile nel README | [Grafica](09-grafica-interfaccia-e-audio.md) |
+| 2026-12-23 | Colori decisi: bunker blu, agente rosso con contorno blu, rivale in blu. Tavola di prova 02 con agente, robot e mobili, visibile nel README | [Grafica](09-grafica-interfaccia-e-audio.md) |
 | 2026-12-23 | Testi del dossier, fatti storici, immagini d'epoca candidate | [Trama e dossier](16-trama-e-dossier.md) |
 | 2026-12-23 | Regola sul materiale aperto e registro dei crediti | [Licenze](03-licenze-e-marchi.md#6-solo-materiale-aperto) |
 | 2026-12-23 | Due modalità, progressione e vero finale | [Modalità e progressione](15-modalita-e-progressione.md) |

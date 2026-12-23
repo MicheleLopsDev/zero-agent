@@ -4,15 +4,32 @@
 
 ## 1. Direzione artistica
 
-**Deciso dal maintainer il 23 dicembre 2026: il bunker è blu e l'Agente Zero è tutto rosso**, cappello e impermeabile compresi. L'agente è sempre la figura più evidente sullo schermo.
+**Deciso dal maintainer il 23 dicembre 2026: il bunker è blu e l'Agente Zero è rosso**, cappello e impermeabile compresi, con contorno blu e più tonalità. L'agente è sempre la figura più evidente sullo schermo.
 
 | Elemento | Colore | Stato |
 | --- | --- | --- |
 | Pareti, piattaforme, mobili, robot | Toni di blu, con dettagli chiari | Deciso il blu del bunker; i toni sono quelli della tavola 02 |
-| Agente Zero | Rosso | Deciso |
-| Agente X, solo nel vero finale | Blu, più chiaro e acceso del bunker, con contorno chiaro | Deciso il blu; tono e contorno sono proposte ([chi è](06-trama-e-finali.md#7-i-due-agenti)) |
+| Agente Zero | Rosso, con contorno blu e più tonalità | Deciso; i toni sono da provare |
+| Agente X, solo nel vero finale | Blu, più chiaro e acceso del bunker, con contorno rosso | Deciso il blu; tono e contorno sono proposte ([chi è](06-trama-e-finali.md#7-i-due-agenti)) |
 | Luce dei robot, schermi, ascensori | Giallo ambra | Proposta |
 | Dossier, schermate iniziali, finale di vittoria | Rosso, come nel documento base | Da confermare |
+
+### Colori dei due agenti
+
+**Deciso dal maintainer il 23 dicembre 2026:** Zero resta rosso, ha un contorno blu e usa variazioni di colore invece di un'unica tinta piatta. **Proposta** per i toni:
+
+| Parte | Zero | Agente X |
+| --- | --- | --- |
+| Colore principale | Rosso vivo | Blu elettrico chiaro |
+| Ombre e pieghe | Rosso scuro, amaranto | Blu medio |
+| Parti in luce | Rosso aranciato | Azzurro |
+| Contorno | Azzurro acceso | Rosso |
+
+- I toni sono **tre per agente**, a campiture piatte e senza sfumature: più ricchi di oggi, ma leggibili e leggeri da disegnare.
+- Il contorno di Zero è un **azzurro molto più chiaro del bunker**: un blu scuro sparirebbe contro le pareti.
+- I contorni sono incrociati, rosso con blu e blu con rosso: i due agenti sembrano uno il riflesso dell'altro.
+
+La bozza qui sotto mostra ancora Zero tutto rosso e senza contorno: si aggiorna quando riparte la grafica.
 
 **Cosa prevedeva il documento base.** Lo stile *Minimale Rossa / Cold War Dossier*: campiture piatte, rosso cremisi, scarlatto e amaranto scuro, bordi netti, contrasti bianco/crema e giallo-ambra. I rossi dell'ambiente sono superati dalla scelta del blu. Restano validi campiture piatte, bordi netti, contrasti e tema dossier.
 

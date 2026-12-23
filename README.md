@@ -30,7 +30,7 @@ Sei l'*Operatore Zero*, agente del KGB convocato in segreto da Nikita Chruščë
 - Percorso nel bunker e contenuti delle stanze che cambiano a ogni partita.
 - Due modalità: la seconda si sblocca vincendo, è più difficile e porta al vero finale.
 - Strumenti da trovare a ogni partita, tutti non violenti, come un impulso che blocca i robot per qualche secondo.
-- Grafica minimale in stile dossier della Guerra Fredda: bunker blu, agente rosso.
+- Grafica minimale in stile dossier della Guerra Fredda: bunker blu, agente rosso con contorno blu.
 
 Regole e contenuti sono in parte ancora da decidere: vedi le [scelte aperte](docs/01-decisioni.md#scelte-aperte).
 
