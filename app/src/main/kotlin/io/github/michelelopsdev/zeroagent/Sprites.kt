@@ -9,10 +9,13 @@ import androidx.compose.ui.graphics.asImageBitmap
 /** I disegni del gioco. Ogni immagine misura 200x200 unità, con i piedi alla riga 192 e al centro. */
 class Sprites(private val resources: Resources) {
     val idle = load(R.drawable.agent_idle)
-    val run = listOf(load(R.drawable.agent_run_1), load(R.drawable.agent_run_2))
+    val run = listOf(
+        R.drawable.agent_run_1, R.drawable.agent_run_2, R.drawable.agent_run_3, R.drawable.agent_run_4,
+        R.drawable.agent_run_5, R.drawable.agent_run_6, R.drawable.agent_run_7, R.drawable.agent_run_8,
+    ).map(::load)
     val jump = load(R.drawable.agent_jump)
     val roll = load(R.drawable.agent_roll)
-    val search = load(R.drawable.agent_search)
+    val search = listOf(load(R.drawable.agent_search_1), load(R.drawable.agent_search_2))
     val robot = load(R.drawable.robot)
     val terminal = load(R.drawable.terminal)
     val furniture = listOf(

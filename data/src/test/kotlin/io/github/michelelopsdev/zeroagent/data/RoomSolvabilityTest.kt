@@ -1,6 +1,8 @@
 package io.github.michelelopsdev.zeroagent.data
 
+import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.GameInput
+import io.github.michelelopsdev.zeroagent.core.Lift
 import io.github.michelelopsdev.zeroagent.core.Room
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.RoomPlan
@@ -11,46 +13,48 @@ import io.github.michelelopsdev.zeroagent.core.step
 import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 /**
- * Esplora ogni stanza con i movimenti veri dell'agente, senza robot: ogni punto si deve raggiungere da
- * entrambi gli ingressi e non si deve mai restare bloccati.
+ * Esplora ogni stanza con i movimenti veri dell'agente, senza robot. La stanza può capitare da un lato o dall'altro
+ * dell'ascensore: da ognuno dei due ingressi si deve raggiungere ogni punto e poter sempre tornare indietro.
  */
 class RoomSolvabilityTest {
 
     @Test
-    fun `da ogni ingresso si raggiunge tutto e si può sempre uscire`() {
+    fun `da ogni ingresso si raggiunge tutto e si può sempre tornare in ascensore`() {
         for (map in RoomLibrary.load().map(::RoomMap)) {
-            val moves = explore(map)
-            for (side in Side.entries) {
-                val reached = reachable(from = listOf(start(map, side)), moves)
-                val missing = map.spots.filter { spot -> reached.none { spot.isReachableBy(it.room.agent) } }
-                assertEquals(emptyList(), missing, "${map.plan.id}, da $side: punti mai raggiunti")
-                assertTrue(reached.any { it.isAtDoor(Side.LEFT) }, "${map.plan.id}, da $side: porta sinistra")
-                assertTrue(reached.any { it.isAtDoor(Side.RIGHT) }, "${map.plan.id}, da $side: porta destra")
+            for (entrance in Side.entries) {
+                val moves = explore(Position(Room(map, setOf(entrance), map.agentAt(entrance), robots = emptyList())))
+                val missing = map.spots.filter { spot -> moves.keys.none { spot.isReachableBy(it.room.agent) } }
+                assertEquals(emptyList(), missing, "${map.plan.id}, da $entrance: punti mai raggiunti")
+
+                val reversed = moves.flatMap { (from, next) -> next.map { it to from } }.groupBy({ it.first }, { it.second })
+                val safe = reachable(from = moves.keys.filter { it.isOutside }, reversed)
+                val stuck = (moves.keys - safe).map { it.room.agent.x to it.room.agent.y }
+                assertEquals(emptyList(), stuck, "${map.plan.id}, da $entrance: posizioni senza uscita")
             }
-            val reversed = moves.flatMap { (from, next) -> next.map { it to from } }.groupBy({ it.first }, { it.second })
-            val safe = reachable(from = moves.keys.filter { it.isAtAnyDoor }, reversed)
-            val stuck = (moves.keys - safe).map { it.room.agent.x to it.room.agent.y }
-            assertEquals(emptyList(), stuck, "${map.plan.id}: posizioni senza uscita")
         }
     }
 
-    private fun start(map: RoomMap, side: Side) =
-        Position(Room(map, openSides = Side.entries.toSet(), agent = map.agentAt(side), robots = emptyList()))
-
     /** Tutte le posizioni possibili, ognuna con quelle che si raggiungono con una mossa. */
-    private fun explore(map: RoomMap): Map<Position, List<Position>> {
-        val known = Side.entries.map { start(map, it) }.associateWith { it }.toMutableMap()
+    private fun explore(start: Position): Map<Position, List<Position>> {
+        val known = mutableMapOf(start to start)
         val moves = mutableMapOf<Position, List<Position>>()
         val toVisit = ArrayDeque(known.keys)
         while (toVisit.isNotEmpty()) {
             val position = toVisit.removeFirst()
-            val next = if (position.isAtAnyDoor) emptyList() else MOVES.mapNotNull { perform(position.room, it) }.distinct()
+            val next = if (position.isOutside) emptyList() else nextPositions(position.room)
             moves[position] = next.map { found -> known.getOrPut(found) { found.also(toVisit::add) } }
         }
         return moves
+    }
+
+    private fun nextPositions(room: Room): List<Position> {
+        val afterMoves = MOVES.mapNotNull { perform(room, it) }
+        val isAtTerminal = room.map.spots.any { it.kind == Cell.TERMINAL && it.isReachableBy(room.agent) }
+        // Il terminale riporta i montacarichi alla partenza.
+        val afterTerminal = if (isAtTerminal) Position(room.copy(lifts = room.map.shafts.map { Lift(it) })) else null
+        return (afterMoves + listOfNotNull(afterTerminal)).distinct()
     }
 
     private fun reachable(from: List<Position>, moves: Map<Position, List<Position>>): Set<Position> {
@@ -68,7 +72,7 @@ class RoomSolvabilityTest {
             if (!isHeld && room.agent.onGround && room.currentLift?.isMoving != true) return Position(room)
             room = room.step(if (isHeld) move.inputAt(step) else GameInput())
             if (room.isAgentCaught) return null
-            if (Position(room).isAtAnyDoor) return Position(room)
+            if (Position(room).isOutside) return Position(room)
         }
         error("La mossa $move non finisce mai")
     }
@@ -80,10 +84,7 @@ class RoomSolvabilityTest {
     /** Due posizioni quasi uguali contano come una sola. */
     private class Position(val room: Room) {
         private val key = "${(room.agent.x * 2).roundToInt()} ${room.agent.y} ${room.lifts.map { it.target }}"
-        val isAtAnyDoor get() = isAtDoor(Side.LEFT) || isAtDoor(Side.RIGHT)
-
-        fun isAtDoor(side: Side): Boolean =
-            if (side == Side.LEFT) room.agent.x < 1f else room.agent.x > RoomPlan.COLUMNS - 1f
+        val isOutside get() = room.agent.x < 1f || room.agent.x > RoomPlan.COLUMNS - 1f
 
         override fun equals(other: Any?) = other is Position && other.key == key
         override fun hashCode() = key.hashCode()

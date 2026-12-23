@@ -38,9 +38,10 @@ data class HudState(
     val secondsLeft: Int,
     val fragmentsFound: Int,
     val notice: Notice?,
+    val timeChange: Int,
     val phase: Phase,
     val score: Int,
-    val usableButtons: Set<GameButton>,
+    val canSearch: Boolean,
 )
 
 fun GameState.toHud() = HudState(
@@ -49,20 +50,16 @@ fun GameState.toHud() = HudState(
     secondsLeft = secondsLeft,
     fragmentsFound = fragmentsFound,
     notice = notice,
+    timeChange = timeChange,
     phase = phase,
     score = score,
-    usableButtons = buildSet {
-        addAll(listOf(GameButton.LEFT, GameButton.RIGHT, GameButton.JUMP))
-        if (reachableSpot != null) add(GameButton.SEARCH)
-        if (room.currentLift?.nextStop(-1) != null) add(GameButton.UP)
-        if (room.currentLift?.nextStop(1) != null) add(GameButton.DOWN)
-    },
+    canSearch = reachableSpot != null,
 )
 
 @Composable
-fun StatusBar(hud: HudState, roomId: String, modifier: Modifier = Modifier) {
+fun StatusBar(hud: HudState, place: String, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        GameText(stringResource(roomName(roomId)), Modifier.weight(1f), align = TextAlign.Start)
+        GameText(place, Modifier.weight(1f), align = TextAlign.Start)
         GameText(
             stringResource(R.string.time_left, hud.secondsLeft / 60, hud.secondsLeft % 60),
             color = if (hud.secondsLeft < 5 * 60) BunkerColors.Alarm else BunkerColors.Light,
@@ -73,11 +70,11 @@ fun StatusBar(hud: HudState, roomId: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun NoticeText(notice: Notice, modifier: Modifier = Modifier) {
+fun NoticeText(notice: Notice, timeChange: Int, modifier: Modifier = Modifier) {
     GameText(
-        stringResource(noticeText(notice)),
+        stringResource(noticeText(notice), timeChange),
         modifier.background(BunkerColors.Outline.copy(alpha = 0.85f)).padding(horizontal = 14.dp, vertical = 6.dp),
-        color = if (notice == Notice.CAUGHT) BunkerColors.Alarm else BunkerColors.Light,
+        color = if (timeChange < 0) BunkerColors.Alarm else BunkerColors.Light,
         maxLines = 2,
     )
 }

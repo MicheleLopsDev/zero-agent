@@ -18,9 +18,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,11 +43,11 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import io.github.michelelopsdev.zeroagent.core.Phase
-import io.github.michelelopsdev.zeroagent.core.Room
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Side
 
@@ -55,10 +58,11 @@ fun GameScreen(model: GameViewModel) {
     var hud by remember(loop) { mutableStateOf(loop.current.toHud()) }
     // Si legge solo mentre si disegna: a ogni fotogramma si ridisegna, senza ricomporre la schermata.
     var frame by remember { mutableLongStateOf(0L) }
+    var elevatorFloor by remember(loop) { mutableFloatStateOf(loop.current.elevator.floor) }
 
-    BackHandler(enabled = !model.isPaused || model.areButtonsUnlocked) {
+    BackHandler(enabled = !model.isPaused || model.areControlsUnlocked) {
         model.isPaused = true
-        model.lockButtons()
+        model.lockControls()
     }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { model.isPaused = true }
     LaunchedEffect(loop, model.isPaused) {
@@ -67,16 +71,26 @@ fun GameScreen(model: GameViewModel) {
         while (!model.isPaused) withFrameNanos { nanos ->
             loop.advanceTo(nanos, controls::read)
             hud = loop.current.toHud()
+            elevatorFloor = loop.current.elevator.floor
             frame = nanos
         }
     }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val viewport = RoomViewport.fit(constraints.maxWidth, constraints.maxHeight)
-        RoomCanvas(loop, loop.current.room.map, hud.openSides, viewport) { frame }
-        Hud(loop.current.room, hud, viewport)
-        if (model.areButtonsUnlocked) MoveButtonsLayer(model) else TouchLayer(model, controls, hud)
-        CornerIcons(model)
+        val isInElevator = hud.phase == Phase.IN_ELEVATOR
+        if (isInElevator) {
+            ElevatorLayer(model, hud, viewport) { elevatorFloor }
+        } else {
+            RoomCanvas(loop, loop.current.room.map, hud.openSides, viewport) { frame }
+        }
+        val place = if (isInElevator) R.string.elevator else roomName(loop.current.room.map.plan.id)
+        Hud(stringResource(place), hud, viewport)
+        when {
+            model.areControlsUnlocked -> MoveControlsLayer(model)
+            !isInElevator -> TouchLayer(model, controls, hud)
+        }
+        CornerIcons(model, viewport)
         Messages(model, hud)
     }
 }
@@ -104,62 +118,85 @@ private fun CacheDrawScope.drawToImage(map: RoomMap, openSides: Set<Side>, viewp
 }
 
 @Composable
+private fun ElevatorLayer(model: GameViewModel, hud: HudState, viewport: RoomViewport, readFloor: () -> Float) {
+    val rooms = remember(model.loop, hud) { model.mapOf(model.loop.current) }
+    ElevatorScreen(
+        rooms,
+        // L'avviso compare nello stesso punto.
+        help = if (hud.notice == null) stringResource(R.string.elevator_help) else "",
+        readFloor,
+        onChoose = model.loop::chooseRoom,
+        Modifier.fillMaxSize().background(BunkerColors.Background).windowInsetsPadding(WindowInsets.displayCutout)
+            .padding(top = viewport.topDp),
+    )
+}
+
+@Composable
 private fun TouchLayer(model: GameViewModel, controls: TouchControls, hud: HudState) {
-    ButtonLayer { layout ->
-        val areas = remember(layout, model.buttonPositions) { layout.areas(model.buttonPositions) }
+    DisposableEffect(Unit) { onDispose(controls::release) }
+    ControlLayer(model.controlSettings) { layout ->
         Box(
-            Modifier.fillMaxSize().pointerInput(areas) {
+            // Un dito che scivola vicino al bordo non deve valere come gesto "Indietro".
+            Modifier.fillMaxSize().systemGestureExclusion().pointerInput(layout) {
                 awaitPointerEventScope {
                     while (true) {
-                        val fingers = awaitPointerEvent().changes.filter { it.pressed }.map { it.position }
-                        controls.onTouch(fingers, areas)
+                        val fingers = awaitPointerEvent().changes.filter { it.pressed }
+                        controls.onTouch(fingers.associate { it.id.value to it.position }, layout)
                     }
                 }
             },
         )
-        GameButtons(areas, controls.held, hud.usableButtons)
+        GameControls(layout, controls, hud.canSearch)
     }
 }
 
 @Composable
-private fun MoveButtonsLayer(model: GameViewModel) {
+private fun MoveControlsLayer(model: GameViewModel) {
     Box(Modifier.fillMaxSize().background(BunkerColors.Background.copy(alpha = 0.7f)))
-    ButtonLayer { layout ->
-        val onMove = remember(layout) {
-            { button: GameButton, drag: Offset -> model.buttonPositions = layout.move(model.buttonPositions, button, drag) }
+    ControlLayer(model.controlSettings) { layout ->
+        val onMove = remember(layout.width, layout.height) {
+            // Le scelte si rileggono ogni volta: tra due fotogrammi possono arrivare più spostamenti.
+            { button: GameButton, drag: Offset -> model.controlSettings = layout.copy(settings = model.controlSettings).move(button, drag) }
         }
-        MoveButtonsHelp(onReset = model::resetButtons, Modifier.align(Alignment.Center))
-        MovableButtons(layout.areas(model.buttonPositions), onMove, onMoved = model::saveButtons)
+        ControlOptions(layout.settings.hasStick, model::changeStick, model::resetControls, Modifier.align(Alignment.Center))
+        MovableControls(layout.areas, onMove, onMoved = model::saveControls)
     }
 }
 
-/** La parte di schermo per i pulsanti: tutta, tranne il foro della fotocamera. */
+/** La parte di schermo per i comandi: tutta, tranne il foro della fotocamera. */
 @Composable
-private fun ButtonLayer(content: @Composable BoxScope.(ButtonLayout) -> Unit) {
+private fun ControlLayer(settings: ControlSettings, content: @Composable BoxScope.(ControlLayout) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout)) {
-        content(ButtonLayout(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), LocalDensity.current.density))
+        val density = LocalDensity.current.density
+        val layout = remember(constraints, density, settings) {
+            ControlLayout(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), density, settings)
+        }
+        content(layout)
     }
 }
 
 @Composable
-private fun Hud(room: Room, hud: HudState, viewport: RoomViewport) {
+private fun Hud(place: String, hud: HudState, viewport: RoomViewport) {
     Box(Modifier.offset { IntOffset(viewport.left, viewport.top) }) {
         val width = with(LocalDensity.current) { viewport.width.toDp() }
-        StatusBar(hud, room.map.plan.id, Modifier.width(width).padding(top = 4.dp))
-        hud.notice?.let { NoticeText(it, Modifier.align(Alignment.TopCenter).padding(top = 40.dp)) }
+        StatusBar(hud, place, Modifier.width(width).padding(top = 4.dp))
+        hud.notice?.let { NoticeText(it, hud.timeChange, Modifier.align(Alignment.TopCenter).padding(top = 40.dp)) }
     }
 }
+
+private val RoomViewport.topDp: Dp
+    @Composable get() = with(LocalDensity.current) { top.toDp() }
 
 /** Pausa e lucchetto, in alto a destra. */
 @Composable
-private fun CornerIcons(model: GameViewModel) {
+private fun CornerIcons(model: GameViewModel, viewport: RoomViewport) {
     Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout), contentAlignment = Alignment.TopEnd) {
-        Column(Modifier.padding(top = 24.dp, end = 12.dp)) {
-            CornerIcon(R.drawable.ic_pause, R.string.pause, onClick = { model.isPaused = true; model.lockButtons() })
-            if (model.areButtonsUnlocked) {
-                CornerIcon(R.drawable.ic_lock_open, R.string.buttons_lock, onClick = model::lockButtons)
+        Column(Modifier.padding(top = viewport.topDp + 24.dp, end = 12.dp)) {
+            CornerIcon(R.drawable.ic_pause, R.string.pause, onClick = { model.isPaused = true; model.lockControls() })
+            if (model.areControlsUnlocked) {
+                CornerIcon(R.drawable.ic_lock_open, R.string.buttons_lock, onClick = model::lockControls)
             } else {
-                CornerIcon(R.drawable.ic_lock, R.string.buttons_unlock, onClick = model::unlockButtons)
+                CornerIcon(R.drawable.ic_lock, R.string.buttons_unlock, onClick = model::unlockControls)
             }
         }
     }
@@ -182,7 +219,7 @@ private fun Messages(model: GameViewModel, hud: HudState) {
         hud.phase == Phase.TIME_OVER -> MessageScreen(
             stringResource(R.string.lost_title), stringResource(R.string.lost_text, hud.fragmentsFound), stringResource(R.string.tap_to_restart), model::startNewGame,
         )
-        model.isPaused && !model.areButtonsUnlocked -> MessageScreen(
+        model.isPaused && !model.areControlsUnlocked -> MessageScreen(
             stringResource(R.string.pause), stringResource(R.string.pause_text), stringResource(R.string.tap_to_resume), onTap = { model.isPaused = false },
         )
     }

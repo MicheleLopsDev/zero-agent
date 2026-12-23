@@ -1,5 +1,6 @@
 package io.github.michelelopsdev.zeroagent
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -7,12 +8,12 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
@@ -21,6 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -28,24 +31,39 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** I pulsanti durante il gioco: quelli del montacarichi compaiono solo quando servono. */
+/** I comandi durante il gioco. Sono trasparenti: possono coprire un pezzo di stanza, dove passa l'agente. */
 @Composable
-fun GameButtons(areas: Map<GameButton, ButtonArea>, held: Set<GameButton>, usable: Set<GameButton>) {
-    for ((button, area) in areas) {
-        val isLiftButton = button == GameButton.UP || button == GameButton.DOWN
-        if (isLiftButton && button !in usable) continue
-        // Trasparenti: possono coprire un pezzo di stanza, dove passa l'agente.
+fun GameControls(layout: ControlLayout, controls: TouchControls, canSearch: Boolean) {
+    for ((button, area) in layout.areas - GameButton.STICK) {
+        val isUsable = button != GameButton.SEARCH || canSearch
         RoundButton(
             button, area,
-            Modifier.alpha(if (button in usable) 0.7f else 0.3f),
-            fill = if (button in held) BunkerColors.PlatformTop.copy(alpha = 0.5f) else Color.Transparent,
+            Modifier.alpha(if (isUsable) 0.7f else 0.3f),
+            fill = if (button in controls.held) BunkerColors.PlatformTop.copy(alpha = 0.5f) else Color.Transparent,
         )
+    }
+    // Il dito si legge solo mentre si disegna: spostarlo non ricompone la schermata.
+    Canvas(Modifier.fillMaxSize()) {
+        val move = controls.move
+        val stick = layout.areas[GameButton.STICK]
+        when {
+            stick != null -> drawStick(stick.center, stick.radius, move?.tilt ?: Offset.Zero)
+            move != null -> drawStick(move.origin, FREE_STICK_RADIUS.dp.toPx(), move.tilt)
+        }
     }
 }
 
-/** I pulsanti a lucchetto aperto: si vedono tutti e si trascinano. */
+private fun DrawScope.drawStick(center: Offset, radius: Float, tilt: Offset) {
+    drawCircle(BunkerColors.Outline, radius, center, alpha = 0.35f)
+    drawCircle(BunkerColors.Label, radius, center, alpha = 0.6f, style = Stroke(2.dp.toPx()))
+    drawCircle(BunkerColors.Paper, radius * 0.35f, center + tilt * (radius * 0.65f), alpha = 0.6f)
+}
+
+private const val FREE_STICK_RADIUS = 48
+
+/** I comandi a lucchetto aperto: si trascinano. */
 @Composable
-fun MovableButtons(areas: Map<GameButton, ButtonArea>, onMove: (GameButton, Offset) -> Unit, onMoved: () -> Unit) {
+fun MovableControls(areas: Map<GameButton, ButtonArea>, onMove: (GameButton, Offset) -> Unit, onMoved: () -> Unit) {
     for ((button, area) in areas) {
         val drag = Modifier.pointerInput(onMove) {
             detectDragGestures(onDragEnd = onMoved, onDragCancel = onMoved) { change, amount ->
@@ -57,16 +75,23 @@ fun MovableButtons(areas: Map<GameButton, ButtonArea>, onMove: (GameButton, Offs
     }
 }
 
+/** Le scelte sui comandi, al centro dello schermo mentre il lucchetto è aperto. */
 @Composable
-fun MoveButtonsHelp(onReset: () -> Unit, modifier: Modifier = Modifier) {
+fun ControlOptions(hasStick: Boolean, onChangeStick: () -> Unit, onReset: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier.widthIn(max = 320.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
         GameText(stringResource(R.string.buttons_help), size = 16.sp, maxLines = 6)
-        GameText(
-            stringResource(R.string.buttons_reset),
-            Modifier.clickable(onClick = onReset).padding(16.dp),
-            color = BunkerColors.Light, size = 16.sp, maxLines = 2,
-        )
+        Option(stringResource(if (hasStick) R.string.move_with_stick else R.string.move_with_touch), onChangeStick)
+        Option(stringResource(R.string.buttons_reset), onReset)
     }
+}
+
+@Composable
+private fun Option(text: String, onClick: () -> Unit) {
+    GameText(
+        text,
+        Modifier.border(1.dp, BunkerColors.Light).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        color = BunkerColors.Light, size = 16.sp, maxLines = 2,
+    )
 }
 
 @Composable
@@ -75,8 +100,6 @@ private fun RoundButton(button: GameButton, area: ButtonArea, modifier: Modifier
     Box(
         Modifier
             .offset { IntOffset((area.center.x - area.radius).toInt(), (area.center.y - area.radius).toInt()) }
-            // Vicino al bordo, un dito che scivola non deve valere come gesto "Indietro".
-            .systemGestureExclusion()
             .size(diameter)
             .then(modifier)
             .background(fill, CircleShape)
@@ -96,10 +119,7 @@ private fun RoundButton(button: GameButton, area: ButtonArea, modifier: Modifier
 
 @Composable
 private fun buttonLabel(button: GameButton): String = when (button) {
-    GameButton.LEFT -> "◀"
-    GameButton.RIGHT -> "▶"
-    GameButton.UP -> "▲"
-    GameButton.DOWN -> "▼"
+    GameButton.STICK -> "◀ ▶"
     GameButton.JUMP -> stringResource(R.string.button_jump)
     GameButton.SEARCH -> stringResource(R.string.button_search)
 }

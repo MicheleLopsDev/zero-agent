@@ -6,22 +6,32 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import io.github.michelelopsdev.zeroagent.core.GameInput
 
-enum class GameButton { LEFT, RIGHT, UP, DOWN, JUMP, SEARCH }
+enum class GameButton { STICK, JUMP, SEARCH }
 
 /** Trasforma le dita sullo schermo nei comandi del gioco. */
 class TouchControls {
     var held: Set<GameButton> by mutableStateOf(emptySet())
         private set
+    var move: MoveTouch? by mutableStateOf(null)
+        private set
+    private var knownFingers: Set<Long> = emptySet()
     private var isJumpPending = false
 
-    fun onTouch(fingers: List<Offset>, areas: Map<GameButton, ButtonArea>) {
-        val now = fingers.mapNotNull { finger -> buttonAt(finger, areas) }.toSet()
+    /** [fingers] sono le dita appoggiate in questo momento, ognuna con il suo numero. */
+    fun onTouch(fingers: Map<Long, Offset>, layout: ControlLayout) {
+        val newFingers = fingers - knownFingers
+        knownFingers = fingers.keys
+        val following = move?.let { current -> fingers[current.finger]?.let(current::follow) }
+        move = following ?: newFingers.firstNotNullOfOrNull { (finger, position) -> layout.startMove(finger, position) }
+
+        val now = (fingers - setOfNotNull(move?.finger)).values.mapNotNull(layout::buttonAt).toSet()
         if (GameButton.JUMP in now && GameButton.JUMP !in held) isJumpPending = true
         if (now != held) held = now
     }
 
     fun release() {
         held = emptySet()
+        move = null
         isJumpPending = false
     }
 
@@ -29,23 +39,6 @@ class TouchControls {
     fun read(): GameInput {
         val jump = isJumpPending || GameButton.JUMP in held
         isJumpPending = false
-        return GameInput(
-            horizontal = axis(GameButton.LEFT, GameButton.RIGHT),
-            vertical = axis(GameButton.UP, GameButton.DOWN),
-            jump = jump,
-            search = GameButton.SEARCH in held,
-        )
-    }
-
-    private fun axis(negative: GameButton, positive: GameButton): Int =
-        (if (positive in held) 1 else 0) - (if (negative in held) 1 else 0)
-
-    /** Il pulsante più vicino, anche se il dito è un po' fuori dal cerchio. */
-    private fun buttonAt(finger: Offset, areas: Map<GameButton, ButtonArea>): GameButton? = areas.entries
-        .filter { (_, area) -> (finger - area.center).getDistance() <= area.radius * TOUCH_MARGIN }
-        .minByOrNull { (_, area) -> (finger - area.center).getDistance() }?.key
-
-    private companion object {
-        const val TOUCH_MARGIN = 1.4f
+        return GameInput(move?.horizontal ?: 0, move?.vertical ?: 0, jump, search = GameButton.SEARCH in held)
     }
 }

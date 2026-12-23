@@ -41,9 +41,9 @@ I **montacarichi** sono le piattaforme mobili dentro le stanze. Gli **ascensori*
 | Montacarichi | Si muove solo con l'agente sopra, con su e giù |
 | Ritorno alla posizione di partenza | Quando si entra nella stanza, dopo una cattura e dal terminale |
 
-**Comandi.** Sul montacarichi servono su e giù, che non sono tra i pulsanti del documento base. **Proposta:** due frecce che compaiono solo quando l'agente è sopra un montacarichi o in ascensore.
+**Comandi.** Sul montacarichi servono su e giù, che non sono tra i pulsanti del documento base. Si fa scorrendo il pollice, o con il joystick ([comandi](20-prototipo.md#2-comandi)).
 
-**Angoli bassi.** Mobili e terminali non stanno mai nei due angoli inferiori, dove sui telefoni 16:9 ci sono i pulsanti.
+**Angoli bassi.** Mobili e terminali non stanno mai nei due angoli inferiori, dove sui telefoni 16:9 ci sono i pulsanti. Fanno eccezione i due terminali aggiunti in basso a *Centrale elettrica* e *Deposito microfilm*: si entra e si esce da una porta sola, e senza di loro si poteva restare bloccati in basso, con il montacarichi lontano. Se i tasti li coprono, si possono spostare.
 
 ## 3. Le stanze
 
@@ -151,7 +151,7 @@ D............M..R............M.#
 #..........==========ee========#
 #..............................#
 #..............................D
-#...........R..................D
+#...........R............T.....D
 #...=================EE========#
 ```
 
@@ -205,7 +205,7 @@ Tre montacarichi, ognuno con fermate diverse: bisogna capire quale porta dove. �
 #=====ee=======EE=====.........#
 #..............................#
 D..............................#
-D..............R...............#
+D..............R...........T...#
 #=====EE================ee=====#
 ```
 
@@ -240,9 +240,9 @@ D.......===....R.....===.......D
 
 La pianta resta uguale. Cambiano:
 
-- **la posizione nel bunker** e gli ascensori, con le regole del [percorso casuale](08-stanze-mappa-e-robot.md#2-percorso-casuale). Nell'MVP il bunker è una griglia di 3 piani per 3 colonne con 2 pozzi: 7 caselle occupate e 2 di roccia;
-- **l'ingresso usato**, a destra o a sinistra, secondo il lato dell'ascensore. Le stanze della colonna centrale si affacciano su entrambi i pozzi e si possono attraversare;
-- **il contenuto dei mobili**: i 12 frammenti si distribuiscono sui 30 mobili, da 1 a 3 per stanza. Così nessuna stanza è inutile e nessuna li ha quasi tutti. Gli altri mobili contengono [batterie](14-abilita-e-strumenti.md#2-energia) o niente, nelle quantità indicate in [Bilanciamento](18-bilanciamento.md#3-cosa-cè-nei-mobili);
+- **la posizione nel bunker** e gli ascensori, con le regole del [percorso casuale](08-stanze-mappa-e-robot.md#2-percorso-casuale). Nell'MVP il bunker ha 4 piani e un pozzo solo: 7 caselle occupate e una di roccia;
+- **l'ingresso usato**, a destra o a sinistra, secondo il lato dell'ascensore. Si esce dalla stessa porta;
+- **il contenuto dei mobili**: i 12 frammenti si distribuiscono sui 30 mobili, da 1 a 3 per stanza. Così nessuna stanza è inutile e nessuna li ha quasi tutti. Gli altri mobili contengono [batterie](14-abilita-e-strumenti.md#2-energia), lasciapassare, allarmi o niente, nelle quantità indicate in [Bilanciamento](18-bilanciamento.md#3-cosa-cè-nei-mobili);
 - **i terminali mappa**: ogni terminale riporta a posto i montacarichi; la prima volta dà anche un contenuto a caso: 1 su 6 lo Scanner, 2 la mappa, 3 una batteria ([dettagli](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti)).
 
 I robot dell'MVP fanno tutti la pattuglia: posizione e percorso sono fissi, cambia solo la direzione iniziale.
@@ -255,7 +255,7 @@ Per ogni stanza, partendo da ciascuno dei due ingressi e con i montacarichi in o
 2. si può sempre tornare a un'uscita, senza dover cadere nel vuoto;
 3. dall'ingresso si raggiunge anche quello opposto;
 4. ogni robot ha almeno 7 caselle di percorso e sopra di lui c'è spazio per saltarlo;
-5. negli angoli bassi non ci sono mobili né terminali.
+5. negli angoli bassi non ci sono mobili.
 
 Tutte e sette passano. È stato usato uno script di prova, che non fa parte del progetto; quando ci sarà il codice, gli stessi controlli diventano test automatici in `:core`.
 

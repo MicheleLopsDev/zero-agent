@@ -4,20 +4,47 @@ import kotlin.random.Random
 
 /**
  * Una partita. Avanza a passi fissi: stesse stanze, stesso seed e stessi comandi danno sempre la stessa partita.
- * Nel prototipo le stanze sono in fila, da sinistra a destra, e l'ultima si apre con tutti i frammenti.
+ * Si passa da una stanza all'altra con l'ascensore. L'ultima stanza della lista si apre con tutti i frammenti.
  */
 class Game(private val rooms: List<RoomMap>, seed: Long) {
-    private val fragments = placeFragments(rooms, Random(seed))
+    private val random = Random(seed)
+    private val contents = placeContents(rooms, random)
 
-    var state: GameState = enter(roomIndex = 0, entrance = Side.LEFT, from = null)
+    var state: GameState = start(placeRooms(rooms.size, random))
         private set
 
     fun step(input: GameInput) {
         state = when (state.phase) {
-            Phase.PLAYING -> play(state.tick(), input)
+            Phase.IN_ELEVATOR -> rideElevator(state.tick(isClockRunning = !Tuning.ELEVATOR_STOPS_CLOCK))
+            Phase.PLAYING -> play(state.tick(isClockRunning = true), input)
             Phase.CAUGHT -> waitAfterCapture(state)
             Phase.WON, Phase.TIME_OVER -> state
         }
+    }
+
+    /** La stanza toccata sulla mappa: la cabina ci va e, arrivata, la porta si apre. */
+    fun chooseRoom(roomIndex: Int) {
+        if (state.phase != Phase.IN_ELEVATOR) return
+        val isLocked = roomIndex == rooms.lastIndex && state.fragmentsFound < Tuning.FRAGMENTS
+        state = if (isLocked) {
+            state.withNotice(Notice.DOOR_LOCKED)
+        } else {
+            state.copy(elevator = state.elevator.copy(destination = roomIndex))
+        }
+    }
+
+    private fun start(places: List<RoomPlace>): GameState {
+        val floor = places.maxOf { it.floor }
+        return GameState(places, Elevator(floor.toFloat()), roomIndex = 0, room = roomAt(0, places[0].entrance))
+    }
+
+    private fun rideElevator(current: GameState): GameState {
+        if (current.stepsLeft <= 0) return current.copy(phase = Phase.TIME_OVER, stepsLeft = 0)
+        val destination = current.elevator.destination ?: return current
+        val floor = current.places[destination].floor
+        val elevator = current.elevator.moveTowards(floor, Tuning.ELEVATOR_SPEED * STEP_SECONDS)
+        val moved = current.copy(elevator = elevator)
+        return if (elevator.floor == floor.toFloat()) enter(destination, moved) else moved
     }
 
     private fun play(current: GameState, input: GameInput): GameState {
@@ -25,49 +52,46 @@ class Game(private val rooms: List<RoomMap>, seed: Long) {
         val moved = current.copy(room = current.room.step(input), searching = null)
         return when {
             moved.room.isAgentCaught -> capture(moved)
-            moved.room.agent.x < DOOR_DEPTH -> enter(moved.roomIndex - 1, Side.RIGHT, moved)
-            moved.room.agent.x > RoomPlan.COLUMNS - DOOR_DEPTH -> enter(moved.roomIndex + 1, Side.LEFT, moved)
+            moved.room.agent.isOutside -> moved.copy(phase = Phase.IN_ELEVATOR, notice = null)
             input.search && input.horizontal == 0 -> search(moved)
-            isPushingLockedDoor(moved, input) -> moved.withNotice(Notice.DOOR_LOCKED)
             else -> moved
         }
     }
 
-    private fun GameState.tick(): GameState {
+    private fun GameState.tick(isClockRunning: Boolean): GameState {
         val seconds = (noticeSeconds - STEP_SECONDS).coerceAtLeast(0f)
-        return copy(stepsLeft = stepsLeft - 1, noticeSeconds = seconds, notice = notice.takeIf { seconds > 0f })
+        val ticked = copy(noticeSeconds = seconds, notice = notice.takeIf { seconds > 0f })
+        return if (isClockRunning) ticked.copy(stepsLeft = stepsLeft - 1, stepsPlayed = stepsPlayed + 1) else ticked
     }
 
     /** Entrando, montacarichi e robot tornano al punto di partenza; le ricerche già fatte restano. */
-    private fun enter(roomIndex: Int, entrance: Side, from: GameState?): GameState {
+    private fun enter(roomIndex: Int, current: GameState): GameState = current.copy(
+        phase = Phase.PLAYING,
+        roomIndex = roomIndex,
+        room = roomAt(roomIndex, current.places[roomIndex].entrance),
+        elevator = current.elevator.copy(destination = null),
+        visitedRooms = current.visitedRooms + roomIndex,
+        notice = null,
+    )
+
+    /** Si apre solo la porta verso l'ascensore. */
+    private fun roomAt(roomIndex: Int, entrance: Side): Room {
         val map = rooms[roomIndex]
-        val room = Room(map, openSides(roomIndex, from?.fragmentsFound ?: 0), map.agentAt(entrance))
-        return from?.copy(roomIndex = roomIndex, entrance = entrance, room = room, notice = null)
-            ?: GameState(roomIndex, entrance, room)
+        return Room(map, openSides = setOf(entrance), agent = map.agentAt(entrance))
     }
 
-    private fun openSides(roomIndex: Int, fragmentsFound: Int): Set<Side> = buildSet {
-        val leadsToLastRoom = roomIndex == rooms.lastIndex - 1
-        if (roomIndex > 0) add(Side.LEFT)
-        if (roomIndex < rooms.lastIndex && (!leadsToLastRoom || fragmentsFound == Tuning.FRAGMENTS)) add(Side.RIGHT)
-    }
+    private val Agent.isOutside: Boolean
+        get() = x < DOOR_DEPTH || x > RoomPlan.COLUMNS - DOOR_DEPTH
 
-    private fun isPushingLockedDoor(current: GameState, input: GameInput): Boolean =
-        input.horizontal == 1 && current.roomIndex == rooms.lastIndex - 1 &&
-            Side.RIGHT !in current.room.openSides && current.room.agent.x > RoomPlan.COLUMNS - 1 - Agent.HALF_WIDTH * 2
-
-    private fun capture(current: GameState): GameState = current.copy(
-        phase = Phase.CAUGHT,
-        captures = current.captures + 1,
-        stepsLeft = (current.stepsLeft - Tuning.CAPTURE_PENALTY_SECONDS * STEPS_PER_SECOND).coerceAtLeast(0),
-        pauseSeconds = Tuning.CAPTURE_PAUSE_SECONDS,
-    ).withNotice(Notice.CAUGHT)
+    private fun capture(current: GameState): GameState =
+        current.withTimeChange(Notice.CAUGHT, -Tuning.CAPTURE_PENALTY_SECONDS)
+            .copy(phase = Phase.CAUGHT, captures = current.captures + 1, pauseSeconds = Tuning.CAPTURE_PAUSE_SECONDS)
 
     private fun waitAfterCapture(current: GameState): GameState {
         val seconds = current.pauseSeconds - STEP_SECONDS
         if (seconds > 0f) return current.copy(pauseSeconds = seconds)
         if (current.stepsLeft == 0) return current.copy(phase = Phase.TIME_OVER)
-        return enter(current.roomIndex, current.entrance, current).copy(phase = Phase.PLAYING, pauseSeconds = 0f)
+        return enter(current.roomIndex, current)
     }
 
     private fun search(current: GameState): GameState {
@@ -84,16 +108,14 @@ class Game(private val rooms: List<RoomMap>, seed: Long) {
             room = current.room.copy(lifts = current.room.map.shafts.map { Lift(it) }),
             searchSeconds = current.searchSeconds - id,
         ).withNotice(Notice.LIFTS_RESET)
-        else -> openFurniture(current.copy(emptySpots = current.emptySpots + id), id)
+        else -> openFurniture(current.copy(emptySpots = current.emptySpots + id), contents[id])
     }
 
-    private fun openFurniture(current: GameState, id: SpotId): GameState {
-        if (id !in fragments) return current.withNotice(Notice.NOTHING_FOUND)
-        val found = current.fragmentsFound + 1
-        return current.copy(
-            fragmentsFound = found,
-            room = current.room.copy(openSides = openSides(current.roomIndex, found)),
-        ).withNotice(Notice.FRAGMENT_FOUND)
+    private fun openFurniture(current: GameState, content: Content?): GameState = when (content) {
+        Content.FRAGMENT -> current.copy(fragmentsFound = current.fragmentsFound + 1).withNotice(Notice.FRAGMENT_FOUND)
+        Content.EXTRA_TIME -> current.withTimeChange(Notice.EXTRA_TIME, Tuning.EXTRA_TIME_SECONDS)
+        Content.ALARM -> current.withTimeChange(Notice.ALARM, -Tuning.ALARM_SECONDS)
+        null -> current.withNotice(Notice.NOTHING_FOUND)
     }
 
     companion object {

@@ -7,52 +7,107 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class GameTest {
-    /** Quattro stanze con tre mobili vicini all'ingresso, più quella finale con la console. */
-    private val rooms = List(4) { room(16 to "MMM").map } + room(16 to "..X").map
-    private val run = GameInput(horizontal = 1)
+    /** Sei stanze con cinque mobili, più quella finale con la console. */
+    private val rooms = List(6) { room(16 to "..MMMMM").map } + room(16 to "..X").map
+    private val wait = GameInput()
     private val search = GameInput(search = true)
 
     @Test
     fun `i frammenti sono 12, da 1 a 3 per stanza, uguali con lo stesso seed`() {
-        val six = List(6) { room(16 to "MMMMM").map }
         for (seed in 1..200) {
-            val fragments = placeFragments(six, Random(seed))
+            val contents = placeContents(rooms, Random(seed))
+            val fragments = contents.filterValues { it == Content.FRAGMENT }.keys
             assertEquals(12, fragments.size)
             assertTrue(fragments.groupBy { it.roomIndex }.values.all { it.size in 1..3 })
+            assertEquals(Tuning.EXTRA_TIMES, contents.values.count { it == Content.EXTRA_TIME })
+            assertEquals(Tuning.ALARMS, contents.values.count { it == Content.ALARM })
         }
-        assertEquals(placeFragments(six, Random(7)), placeFragments(six, Random(7)))
-        assertNotEquals(placeFragments(six, Random(7)), placeFragments(six, Random(8)))
+        assertEquals(placeContents(rooms, Random(7)), placeContents(rooms, Random(7)))
+        assertNotEquals(placeContents(rooms, Random(7)), placeContents(rooms, Random(8)))
+    }
+
+    @Test
+    fun `in ogni partita l'ascensore porta a tutte le stanze e da tutte si torna in ascensore`() {
+        val arrangements = mutableSetOf<List<RoomPlace>>()
+        for (seed in 1L..100L) {
+            val game = Game(rooms, seed)
+            arrangements += game.state.places
+            assertEquals(rooms.size, game.state.places.toSet().size)
+            for (roomIndex in 0 until rooms.lastIndex) {
+                game.enter(roomIndex)
+                assertEquals(roomIndex, game.state.roomIndex)
+                game.leave()
+            }
+            assertEquals((0 until rooms.lastIndex).toSet(), game.state.visitedRooms)
+        }
+        assertTrue(arrangements.size > 90)
+    }
+
+    @Test
+    fun `in ascensore il tempo è fermo`() {
+        val game = Game(rooms, seed = 1)
+        game.repeat(600, wait)
+        assertEquals(Tuning.GAME_SECONDS, game.state.secondsLeft)
+        game.enter(0)
+        game.repeat(600, wait)
+        assertEquals(Tuning.GAME_SECONDS - 10, game.state.secondsLeft)
     }
 
     @Test
     fun `una ricerca interrotta riprende da dove era`() {
         val game = Game(rooms, seed = 1)
+        game.enter(0)
+        game.walkTo(game.state.room.map.spots.first())
         game.repeat(100, search)
-        game.repeat(30, GameInput())
-        assertEquals(0, game.state.fragmentsFound)
+        game.repeat(30, wait)
+        assertEquals(0, game.state.emptySpots.size)
         game.repeat(85, search)
-        assertEquals(1, game.state.fragmentsFound)
-        assertEquals(Notice.FRAGMENT_FOUND, game.state.notice)
+        assertEquals(1, game.state.emptySpots.size)
+    }
+
+    @Test
+    fun `gli oggetti trovati cambiano il tempo`() {
+        val game = Game(rooms, seed = 1)
+        val changes = mutableMapOf<Notice, Int>()
+        game.searchEverything { before ->
+            val notice = game.state.notice!!
+            changes[notice] = game.state.stepsLeft - before.stepsLeft
+            assertEquals(changes[notice]!! / 60, game.state.timeChange)
+        }
+        assertEquals(60 * 60, changes[Notice.EXTRA_TIME])
+        assertEquals(-30 * 60, changes[Notice.ALARM])
+        assertEquals(0, changes[Notice.FRAGMENT_FOUND])
+    }
+
+    @Test
+    fun `il tempo trovato non allunga la partita oltre il massimo`() {
+        val state = Game(rooms, seed = 1).state.copy(stepsPlayed = 60 * 60)
+        val full = (1..20).fold(state) { now, _ -> now.withTimeChange(Notice.EXTRA_TIME, 60) }
+        assertEquals(Tuning.MAX_GAME_SECONDS - 60, full.secondsLeft)
+        assertEquals(0, full.timeChange)
     }
 
     @Test
     fun `una cattura toglie un minuto e riporta all'ingresso, senza perdere i frammenti`() {
-        val withHole = room(16 to "MMM", 17 to "=====.").map
-        val game = Game(listOf(withHole) + rooms.drop(1), seed = 1)
-        game.repeat(185, search)
+        val withHole = room(16 to "..MMM.........MMM", 17 to "========.......===").map
+        val game = Game(List(6) { withHole } + rooms.last(), seed = 1)
+        game.enter(0)
+        val start = game.state.room.agent
         val before = game.state
-        game.stepUntil(run) { it.phase == Phase.CAUGHT }
-        game.stepUntil(GameInput()) { it.phase == Phase.PLAYING }
+        game.stepUntil(GameInput(horizontal = start.facing)) { it.phase == Phase.CAUGHT }
+        assertEquals(-60, game.state.timeChange)
+        game.stepUntil(wait) { it.phase == Phase.PLAYING }
         assertEquals(1, game.state.captures)
         assertEquals(before.fragmentsFound, game.state.fragmentsFound)
-        assertEquals(1.5f, game.state.room.agent.x, 0.01f)
+        assertEquals(start.x, game.state.room.agent.x)
         assertTrue(before.secondsLeft - game.state.secondsLeft in 60..66)
     }
 
     @Test
     fun `a tempo scaduto la partita è persa`() {
         val game = Game(rooms, seed = 1)
-        game.stepUntil(GameInput()) { it.phase != Phase.PLAYING }
+        game.enter(0)
+        game.stepUntil(wait) { it.phase != Phase.PLAYING }
         assertEquals(Phase.TIME_OVER, game.state.phase)
         assertEquals(0, game.state.score)
     }
@@ -60,24 +115,54 @@ class GameTest {
     @Test
     fun `senza tutti i frammenti la sala finale resta chiusa`() {
         val game = Game(rooms, seed = 1)
-        game.repeat(3000, run)
-        assertEquals(3, game.state.roomIndex)
+        game.chooseRoom(rooms.lastIndex)
+        game.repeat(600, wait)
+        assertEquals(Phase.IN_ELEVATOR, game.state.phase)
+        game.chooseRoom(rooms.lastIndex)
         assertEquals(Notice.DOOR_LOCKED, game.state.notice)
     }
 
     @Test
     fun `con 12 frammenti si entra nella sala finale e si trasmette`() {
         val game = Game(rooms, seed = 1)
-        for (roomIndex in 0..3) {
-            repeat(3) { index ->
-                game.stepUntil(run) { it.room.agent.x >= 1.5f + index }
-                game.stepUntil(search) { it.emptySpots.size == roomIndex * 3 + index + 1 }
-            }
-            game.stepUntil(run) { it.roomIndex == roomIndex + 1 }
-        }
-        game.stepUntil(run) { it.reachableSpot != null }
+        game.searchEverything {}
+        assertEquals(12, game.state.fragmentsFound)
+        game.enter(rooms.lastIndex)
+        game.walkTo(game.state.room.map.spots.single())
         game.stepUntil(search) { it.phase == Phase.WON }
         assertEquals(1200 + game.state.secondsLeft, game.state.score)
+    }
+
+    private fun Game.searchEverything(onFound: (GameState) -> Unit) {
+        for (roomIndex in 0 until rooms.lastIndex) {
+            enter(roomIndex)
+            for (spot in state.room.map.spots) {
+                walkTo(spot)
+                repeat(170, search)
+                while (SpotId(roomIndex, spot) !in state.emptySpots) {
+                    val before = state
+                    step(search)
+                    // Un passo di gioco toglie comunque un istante.
+                    if (SpotId(roomIndex, spot) in state.emptySpots) onFound(before.copy(stepsLeft = before.stepsLeft - 1))
+                }
+            }
+            leave()
+        }
+    }
+
+    private fun Game.enter(roomIndex: Int) {
+        chooseRoom(roomIndex)
+        stepUntil(wait) { it.phase == Phase.PLAYING }
+    }
+
+    private fun Game.leave() {
+        val door = if (state.places[state.roomIndex].entrance == Side.LEFT) -1 else 1
+        stepUntil(GameInput(horizontal = door)) { it.phase == Phase.IN_ELEVATOR }
+    }
+
+    private fun Game.walkTo(spot: Spot) {
+        val direction = if (spot.x > state.room.agent.x) 1 else -1
+        stepUntil(GameInput(horizontal = direction)) { (spot.x - it.room.agent.x) * direction <= 0.1f }
     }
 
     private fun Game.repeat(steps: Int, input: GameInput) = repeat(steps) { step(input) }

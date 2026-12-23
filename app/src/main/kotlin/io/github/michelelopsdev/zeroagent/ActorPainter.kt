@@ -27,6 +27,8 @@ private const val AGENT_SCALE = 1 / 92f
 private const val ROBOT_SCALE = 1 / 150f
 private const val EMPTY_ALPHA = 0.35f
 private const val BLINK_NANOS = 100_000_000L
+private const val SEARCH_POSE_NANOS = 250_000_000L
+private const val RUN_POSES_PER_CELL = 2.4f
 
 /** Tutto ciò che cambia a ogni fotogramma: mobili, montacarichi, robot e agente. */
 fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
@@ -49,7 +51,7 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, viewport: RoomViewpor
     val y = lerp(before.agent.y, agent.y, loop.blend)
     // Dopo una cattura lampeggia, finché non si riparte.
     val isVisible = state.phase != Phase.CAUGHT || frameNanos / BLINK_NANOS % 2 == 0L
-    if (isVisible) drawAgent(agent.copy(x = x, y = y), state, sprites, viewport)
+    if (isVisible) drawAgent(agent.copy(x = x, y = y), state, sprites, viewport, frameNanos)
 }
 
 private fun DrawScope.drawSpot(spot: Spot, index: Int, state: GameState, sprites: Sprites, viewport: RoomViewport) {
@@ -81,13 +83,13 @@ private fun DrawScope.drawSight(robot: Robot, x: Float, isAlarmed: Boolean, view
     drawPath(cone, Brush.horizontalGradient(0f to color.copy(alpha = 0.6f), 1f to Color.Transparent, startX = eye.x, endX = fade))
 }
 
-private fun DrawScope.drawAgent(agent: Agent, state: GameState, sprites: Sprites, viewport: RoomViewport) {
+private fun DrawScope.drawAgent(agent: Agent, state: GameState, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
     val rotation = if (agent.onGround) null else agent.rollDegrees()
     val image = when {
-        state.searching != null -> sprites.search
+        state.searching != null -> sprites.search[(frameNanos / SEARCH_POSE_NANOS % 2).toInt()]
         rotation != null -> sprites.roll
         !agent.onGround -> sprites.jump
-        agent.velocityX != 0f -> sprites.run[floor(agent.x * 1.3f).toInt().mod(sprites.run.size)]
+        agent.velocityX != 0f -> sprites.run[floor(agent.x * RUN_POSES_PER_CELL).toInt().mod(sprites.run.size)]
         else -> sprites.idle
     }
     drawSprite(image, agent.x, agent.y, AGENT_SCALE, viewport, isFlipped = agent.facing < 0, rotation = rotation ?: 0f)

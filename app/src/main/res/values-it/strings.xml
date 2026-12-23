@@ -14,14 +14,14 @@
     <string name="notice_nothing_found">Qui non c\'è niente</string>
     <string name="notice_lifts_reset">Montacarichi di nuovo a posto</string>
     <string name="notice_door_locked">Porta sigillata: servono tutti i frammenti</string>
-    <string name="notice_caught">Preso! Un minuto in meno</string>
-    <string name="intro">Aprile 1961. Cerca nei mobili i 12 frammenti del cifrario ed evita i robot. Quando li hai tutti, raggiungi l\'ultima stanza a destra e trasmetti. Se un robot ti prende perdi un minuto.\n\nTieni premuto CERCA vicino a un mobile. Sul montacarichi usa le frecce su e giù.</string>
+    <string name="notice_caught">Preso! %1$d s</string>
+    <string name="intro">Aprile 1961. Cerca nei mobili i 12 frammenti del cifrario ed evita i robot. Quando li hai tutti, vai nella sala trasmissioni. Se un robot ti prende perdi un minuto.\n\nScorri il pollice sulla metà sinistra dello schermo per correre, o in su e in giù sul montacarichi. Tieni premuto CERCA vicino a un mobile.</string>
     <string name="tap_to_start">Tocca per iniziare</string>
     <string name="pause">Pausa</string>
     <string name="pause_text">Il tempo è fermo.</string>
     <string name="tap_to_resume">Tocca per riprendere</string>
-    <string name="buttons_unlock">Sposta i tasti</string>
-    <string name="buttons_lock">Blocca i tasti</string>
+    <string name="buttons_unlock">Comandi</string>
+    <string name="buttons_lock">Blocca i comandi</string>
     <string name="buttons_help">Trascina i tasti dove vuoi, poi tocca il lucchetto.</string>
     <string name="buttons_reset">Posizioni iniziali</string>
     <string name="won_title">TRASMISSIONE INVIATA</string>
@@ -29,4 +29,13 @@
     <string name="lost_title">TEMPO SCADUTO</string>
     <string name="lost_text">Frammenti trovati: %1$d su 12</string>
     <string name="tap_to_restart">Tocca per giocare ancora</string>
+    <string name="notice_extra_time">Lasciapassare falso: +%1$d s</string>
+    <string name="notice_alarm">Allarme! %1$d s</string>
+    <string name="elevator">Ascensore</string>
+    <string name="elevator_help">Tocca una stanza per andarci. Il tempo è fermo.</string>
+    <string name="map_searched">Cercati %1$d/%2$d</string>
+    <string name="map_sealed">Sigillata</string>
+    <string name="map_open">Aperta</string>
+    <string name="move_with_touch">Movimento: tocco</string>
+    <string name="move_with_stick">Movimento: joystick</string>
 </resources>

@@ -31,6 +31,8 @@ class GameLoop(private val game: Game) {
         }
     }
 
+    fun chooseRoom(roomIndex: Int) = game.chooseRoom(roomIndex)
+
     /** Da chiamare quando il gioco riparte dopo una pausa. */
     fun forgetTime() {
         lastFrameNanos = null

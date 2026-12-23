@@ -2,24 +2,31 @@ package io.github.michelelopsdev.zeroagent.core
 
 import kotlin.math.abs
 
-enum class Phase { PLAYING, CAUGHT, WON, TIME_OVER }
+enum class Phase { IN_ELEVATOR, PLAYING, CAUGHT, WON, TIME_OVER }
 
-enum class Notice { FRAGMENT_FOUND, NOTHING_FOUND, LIFTS_RESET, DOOR_LOCKED, CAUGHT }
+enum class Notice { FRAGMENT_FOUND, EXTRA_TIME, ALARM, NOTHING_FOUND, LIFTS_RESET, DOOR_LOCKED, CAUGHT }
 
 data class GameState(
+    /** La posizione di ogni stanza nel bunker, nell'ordine delle stanze. */
+    val places: List<RoomPlace>,
+    val elevator: Elevator,
+    /** La stanza in cui si è; in ascensore, l'ultima visitata. */
     val roomIndex: Int,
-    val entrance: Side,
     val room: Room,
-    val phase: Phase = Phase.PLAYING,
+    val phase: Phase = Phase.IN_ELEVATOR,
     val stepsLeft: Int = Tuning.GAME_SECONDS * Game.STEPS_PER_SECOND,
+    val stepsPlayed: Int = 0,
     val fragmentsFound: Int = 0,
     val captures: Int = 0,
+    val visitedRooms: Set<Int> = emptySet(),
     /** Secondi già passati a cercare in ogni punto: se ci si interrompe, il progresso resta. */
     val searchSeconds: Map<SpotId, Float> = emptyMap(),
     val emptySpots: Set<SpotId> = emptySet(),
     val searching: Spot? = null,
     val notice: Notice? = null,
     val noticeSeconds: Float = 0f,
+    /** I secondi guadagnati o persi con l'ultimo avviso. */
+    val timeChange: Int = 0,
     val pauseSeconds: Float = 0f,
 ) {
     val secondsLeft: Int
@@ -36,7 +43,16 @@ data class GameState(
     val reachableSpot: Spot?
         get() = room.map.spots.find { it.isReachableBy(room.agent) && SpotId(roomIndex, it) !in emptySpots }
 
-    internal fun withNotice(notice: Notice) = copy(notice = notice, noticeSeconds = Tuning.NOTICE_SECONDS)
+    internal fun withNotice(notice: Notice) =
+        copy(notice = notice, noticeSeconds = Tuning.NOTICE_SECONDS, timeChange = 0)
+
+    /** Un minuto guadagnato non può allungare la partita oltre la durata massima. */
+    internal fun withTimeChange(notice: Notice, seconds: Int): GameState {
+        val longest = Tuning.MAX_GAME_SECONDS * Game.STEPS_PER_SECOND - stepsPlayed
+        val steps = (stepsLeft + seconds * Game.STEPS_PER_SECOND).coerceAtMost(longest).coerceAtLeast(0)
+        val change = (steps - stepsLeft) / Game.STEPS_PER_SECOND
+        return withNotice(notice).copy(stepsLeft = steps, timeChange = change)
+    }
 }
 
 internal val Spot.secondsNeeded: Float

@@ -14,14 +14,14 @@
     <string name="notice_nothing_found">Aquí no hay nada</string>
     <string name="notice_lifts_reset">Montacargas de nuevo en su sitio</string>
     <string name="notice_door_locked">Puerta sellada: faltan fragmentos</string>
-    <string name="notice_caught">¡Te han atrapado! Un minuto menos</string>
-    <string name="intro">Abril de 1961. Busca en los muebles los 12 fragmentos de la clave y evita a los robots. Cuando los tengas todos, llega a la última sala a la derecha y transmite. Si un robot te atrapa, pierdes un minuto.\n\nMantén pulsado BUSCAR junto a un mueble. En el montacargas usa las flechas arriba y abajo.</string>
+    <string name="notice_caught">¡Atrapado! %1$d s</string>
+    <string name="intro">Abril de 1961. Busca en los muebles los 12 fragmentos de la clave y evita a los robots. Cuando los tengas todos, ve a la sala de transmisiones. Si un robot te atrapa, pierdes un minuto.\n\nDesliza el pulgar por la mitad izquierda de la pantalla para correr, o arriba y abajo en el montacargas. Mantén pulsado BUSCAR junto a un mueble.</string>
     <string name="tap_to_start">Toca para empezar</string>
     <string name="pause">Pausa</string>
     <string name="pause_text">El tiempo está parado.</string>
     <string name="tap_to_resume">Toca para continuar</string>
-    <string name="buttons_unlock">Mover los botones</string>
-    <string name="buttons_lock">Bloquear los botones</string>
+    <string name="buttons_unlock">Controles</string>
+    <string name="buttons_lock">Bloquear los controles</string>
     <string name="buttons_help">Arrastra los botones donde quieras y toca el candado.</string>
     <string name="buttons_reset">Posiciones iniciales</string>
     <string name="won_title">TRANSMISIÓN ENVIADA</string>
@@ -29,4 +29,13 @@
     <string name="lost_title">SE ACABÓ EL TIEMPO</string>
     <string name="lost_text">Fragmentos encontrados: %1$d de 12</string>
     <string name="tap_to_restart">Toca para jugar otra vez</string>
+    <string name="notice_extra_time">Pase falso: +%1$d s</string>
+    <string name="notice_alarm">¡Alarma! %1$d s</string>
+    <string name="elevator">Ascensor</string>
+    <string name="elevator_help">Toca una sala para ir allí. El tiempo está parado.</string>
+    <string name="map_searched">Registrados %1$d/%2$d</string>
+    <string name="map_sealed">Sellada</string>
+    <string name="map_open">Abierta</string>
+    <string name="move_with_touch">Movimiento: táctil</string>
+    <string name="move_with_stick">Movimiento: joystick</string>
 </resources>

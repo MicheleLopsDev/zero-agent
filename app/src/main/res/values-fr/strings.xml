@@ -14,14 +14,14 @@
     <string name="notice_nothing_found">Rien ici</string>
     <string name="notice_lifts_reset">Monte-charges remis en place</string>
     <string name="notice_door_locked">Porte scellée : il manque des fragments</string>
-    <string name="notice_caught">Repéré ! Une minute de moins</string>
-    <string name="intro">Avril 1961. Fouille les meubles pour trouver les 12 fragments du code et évite les robots. Quand tu les as tous, rejoins la dernière salle à droite et transmets. Si un robot t\'attrape, tu perds une minute.\n\nMaintiens FOUILLE près d\'un meuble. Sur le monte-charge, utilise les flèches haut et bas.</string>
+    <string name="notice_caught">Attrapé ! %1$d s</string>
+    <string name="intro">Avril 1961. Fouille les meubles pour trouver les 12 fragments du code et évite les robots. Quand tu les as tous, va dans la salle de transmission. Si un robot t\'attrape, tu perds une minute.\n\nFais glisser ton pouce sur la moitié gauche de l\'écran pour courir, ou vers le haut et le bas sur le monte-charge. Maintiens FOUILLE près d\'un meuble.</string>
     <string name="tap_to_start">Touche pour commencer</string>
     <string name="pause">Pause</string>
     <string name="pause_text">Le temps est arrêté.</string>
     <string name="tap_to_resume">Touche pour reprendre</string>
-    <string name="buttons_unlock">Déplacer les boutons</string>
-    <string name="buttons_lock">Verrouiller les boutons</string>
+    <string name="buttons_unlock">Commandes</string>
+    <string name="buttons_lock">Verrouiller les commandes</string>
     <string name="buttons_help">Fais glisser les boutons où tu veux, puis touche le cadenas.</string>
     <string name="buttons_reset">Positions initiales</string>
     <string name="won_title">TRANSMISSION ENVOYÉE</string>
@@ -29,4 +29,13 @@
     <string name="lost_title">TEMPS ÉCOULÉ</string>
     <string name="lost_text">Fragments trouvés : %1$d sur 12</string>
     <string name="tap_to_restart">Touche pour rejouer</string>
+    <string name="notice_extra_time">Faux laissez-passer : +%1$d s</string>
+    <string name="notice_alarm">Alarme ! %1$d s</string>
+    <string name="elevator">Ascenseur</string>
+    <string name="elevator_help">Touche une salle pour y aller. Le temps est arrêté.</string>
+    <string name="map_searched">Fouillés %1$d/%2$d</string>
+    <string name="map_sealed">Scellée</string>
+    <string name="map_open">Ouverte</string>
+    <string name="move_with_touch">Déplacement : tactile</string>
+    <string name="move_with_stick">Déplacement : joystick</string>
 </resources>

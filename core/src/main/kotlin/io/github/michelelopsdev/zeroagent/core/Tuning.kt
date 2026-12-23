@@ -6,13 +6,24 @@ package io.github.michelelopsdev.zeroagent.core
  */
 object Tuning {
     // Partita
-    const val GAME_SECONDS = 25 * 60
+    const val GAME_SECONDS = 20 * 60
     const val CAPTURE_PENALTY_SECONDS = 60
     const val CAPTURE_PAUSE_SECONDS = 1f
     const val NOTICE_SECONDS = 2f
     const val FRAGMENTS = 12
     val FRAGMENTS_PER_ROOM = 1..3
     const val POINTS_PER_FRAGMENT = 100
+
+    // Tempo trovato e perso nei mobili. Contando tutto, una partita non supera mai MAX_GAME_SECONDS.
+    const val MAX_GAME_SECONDS = 25 * 60
+    const val EXTRA_TIMES = 6
+    const val EXTRA_TIME_SECONDS = 60
+    const val ALARMS = 4
+    const val ALARM_SECONDS = 30
+
+    // Ascensore, in piani al secondo. Il cronometro fermo vale per la modalità base.
+    const val ELEVATOR_SPEED = 2.5f
+    const val ELEVATOR_STOPS_CLOCK = true
 
     // Agente
     const val RUN_SPEED = 6f

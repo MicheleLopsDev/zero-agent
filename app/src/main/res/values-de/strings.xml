@@ -14,14 +14,14 @@
     <string name="notice_nothing_found">Hier ist nichts</string>
     <string name="notice_lifts_reset">Aufzüge wieder in Position</string>
     <string name="notice_door_locked">Tür versiegelt: Es fehlen Fragmente</string>
-    <string name="notice_caught">Erwischt! Eine Minute weniger</string>
-    <string name="intro">April 1961. Durchsuche die Möbel nach den 12 Fragmenten des Codes und weiche den Robotern aus. Wenn du alle hast, erreiche den letzten Raum rechts und sende. Erwischt dich ein Roboter, verlierst du eine Minute.\n\nHalte SUCHEN neben einem Möbelstück gedrückt. Auf dem Aufzug benutzt du die Pfeile nach oben und unten.</string>
+    <string name="notice_caught">Erwischt! %1$d s</string>
+    <string name="intro">April 1961. Durchsuche die Möbel nach den 12 Fragmenten des Codes und weiche den Robotern aus. Wenn du alle hast, geh in den Senderaum. Erwischt dich ein Roboter, verlierst du eine Minute.\n\nWische mit dem Daumen auf der linken Bildschirmhälfte, um zu laufen, oder auf dem Aufzug nach oben und unten. Halte SUCHEN neben einem Möbelstück gedrückt.</string>
     <string name="tap_to_start">Tippen zum Starten</string>
     <string name="pause">Pause</string>
     <string name="pause_text">Die Zeit steht still.</string>
     <string name="tap_to_resume">Tippen zum Fortsetzen</string>
-    <string name="buttons_unlock">Tasten verschieben</string>
-    <string name="buttons_lock">Tasten sperren</string>
+    <string name="buttons_unlock">Steuerung</string>
+    <string name="buttons_lock">Steuerung sperren</string>
     <string name="buttons_help">Zieh die Tasten an die gewünschte Stelle und tippe dann auf das Schloss.</string>
     <string name="buttons_reset">Anfangspositionen</string>
     <string name="won_title">ÜBERTRAGUNG GESENDET</string>
@@ -29,4 +29,13 @@
     <string name="lost_title">ZEIT ABGELAUFEN</string>
     <string name="lost_text">Gefundene Fragmente: %1$d von 12</string>
     <string name="tap_to_restart">Tippen, um erneut zu spielen</string>
+    <string name="notice_extra_time">Falscher Passierschein: +%1$d s</string>
+    <string name="notice_alarm">Alarm! %1$d s</string>
+    <string name="elevator">Fahrstuhl</string>
+    <string name="elevator_help">Tippe auf einen Raum, um hinzufahren. Die Zeit steht still.</string>
+    <string name="map_searched">Durchsucht %1$d/%2$d</string>
+    <string name="map_sealed">Versiegelt</string>
+    <string name="map_open">Offen</string>
+    <string name="move_with_touch">Bewegung: Tippen</string>
+    <string name="move_with_stick">Bewegung: Joystick</string>
 </resources>

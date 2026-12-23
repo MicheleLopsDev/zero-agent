@@ -16,9 +16,9 @@ class RoomLibraryTest {
     }
 
     @Test
-    fun `le sei stanze di gioco hanno 30 mobili, 6 terminali e 15 robot`() {
+    fun `le sei stanze di gioco hanno 30 mobili, 8 terminali e 15 robot`() {
         assertEquals(30, gameRooms.sumOf { it.count(Cell.FURNITURE) })
-        assertEquals(6, gameRooms.sumOf { it.count(Cell.TERMINAL) })
+        assertEquals(8, gameRooms.sumOf { it.count(Cell.TERMINAL) })
         assertEquals(15, gameRooms.sumOf { it.count(Cell.ROBOT) })
     }
 

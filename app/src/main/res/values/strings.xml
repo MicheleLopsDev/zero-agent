@@ -17,14 +17,14 @@
     <string name="notice_nothing_found">Nothing here</string>
     <string name="notice_lifts_reset">Lifts back in place</string>
     <string name="notice_door_locked">Sealed door: you need all the fragments</string>
-    <string name="notice_caught">Caught! One minute lost</string>
-    <string name="intro">April 1961. Search the furniture for the 12 fragments of the cipher and avoid the robots. When you have them all, reach the last room on the right and transmit. If a robot catches you, you lose one minute.\n\nHold SEARCH next to furniture. On a lift, use the up and down arrows.</string>
+    <string name="notice_caught">Caught! %1$d s</string>
+    <string name="intro">April 1961. Search the furniture for the 12 fragments of the cipher and avoid the robots. When you have them all, go to the transmission room. If a robot catches you, you lose one minute.\n\nSlide your thumb on the left half of the screen to run, or up and down on a lift. Hold SEARCH next to furniture.</string>
     <string name="tap_to_start">Tap to start</string>
     <string name="pause">Pause</string>
     <string name="pause_text">The clock is stopped.</string>
     <string name="tap_to_resume">Tap to resume</string>
-    <string name="buttons_unlock">Move the buttons</string>
-    <string name="buttons_lock">Lock the buttons</string>
+    <string name="buttons_unlock">Controls</string>
+    <string name="buttons_lock">Lock the controls</string>
     <string name="buttons_help">Drag the buttons where you like, then tap the lock.</string>
     <string name="buttons_reset">Initial positions</string>
     <string name="won_title">TRANSMISSION SENT</string>
@@ -32,4 +32,13 @@
     <string name="lost_title">TIME IS UP</string>
     <string name="lost_text">Fragments found: %1$d of 12</string>
     <string name="tap_to_restart">Tap to play again</string>
+    <string name="notice_extra_time">Forged pass: +%1$d s</string>
+    <string name="notice_alarm">Alarm! %1$d s</string>
+    <string name="elevator">Elevator</string>
+    <string name="elevator_help">Tap a room to go there. The clock is stopped.</string>
+    <string name="map_searched">Searched %1$d/%2$d</string>
+    <string name="map_sealed">Sealed</string>
+    <string name="map_open">Open</string>
+    <string name="move_with_touch">Movement: touch</string>
+    <string name="move_with_stick">Movement: joystick</string>
 </resources>

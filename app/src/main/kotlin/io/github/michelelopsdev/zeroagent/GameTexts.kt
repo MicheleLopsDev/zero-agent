@@ -18,6 +18,8 @@ fun roomName(id: String): Int = when (id) {
 @StringRes
 fun noticeText(notice: Notice): Int = when (notice) {
     Notice.FRAGMENT_FOUND -> R.string.notice_fragment_found
+    Notice.EXTRA_TIME -> R.string.notice_extra_time
+    Notice.ALARM -> R.string.notice_alarm
     Notice.NOTHING_FOUND -> R.string.notice_nothing_found
     Notice.LIFTS_RESET -> R.string.notice_lifts_reset
     Notice.DOOR_LOCKED -> R.string.notice_door_locked
