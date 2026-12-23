@@ -28,7 +28,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 
 ## Da dove vengono i contenuti
 
-La base è il [Documento di Analisi e Fattibilità](../doc/Zero%20Agent%20-%20Documento%20di%20Analisi%20e%20Fattibilità.md) del maintainer, che resta com'è. Il suo contenuto è riportato qui, tranne ciò che anticipa la storia:
+La base è il [Documento di Analisi e Fattibilità](../doc/Zero%20Agent%20-%20Documento%20di%20Analisi%20e%20Fattibilità.md) del maintainer, da cui sono stati tolti i riferimenti alla trama. Tutto il resto è riportato qui:
 
 | Sezione del documento base | Dove si trova ora |
 | --- | --- |
