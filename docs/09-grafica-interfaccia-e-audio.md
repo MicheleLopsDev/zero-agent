@@ -26,7 +26,11 @@
 | Piattaforme, luci, coni visivi, scritte, mappa | Codice, con `Canvas` |
 | Mobili, robot, Agente Zero | Disegni vettoriali originali, importati come risorse vettoriali Android |
 
-La tavola di prova 02 mostra sette pose dell'agente (fermo, corsa 1, corsa 2, salto, capriola, ricerca, accovacciato), il robot e sei mobili. I colori vengono da lì. Non è ancora nel repository.
+La tavola di prova 02 mostra sette pose dell'agente (fermo, corsa 1, corsa 2, salto, capriola, ricerca, accovacciato), il robot e sei mobili. I colori vengono da lì. Questa è la parte con la variante scelta:
+
+![Bozza grafica: agente, robot e mobili](immagini/bozza-grafica.png)
+
+*Bozza grafica, non una schermata del gioco.*
 
 **Scelta aperta:** il cappello. L'icona ha un cappello a tesa larga, il mock un berretto. Consigliata la tesa larga, più riconoscibile e coerente con l'icona.
 

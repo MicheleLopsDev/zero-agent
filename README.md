@@ -7,6 +7,10 @@ Gioco action-puzzle originale per **Android**, gratuito e open source, ambientat
 > **Stato del progetto:** fase di analisi, non c'è ancora codice né una versione da scaricare.
 > A che punto siamo: [Stato del progetto](docs/00-stato.md). La documentazione completa è nella cartella [`docs/`](docs/README.md).
 
+![Bozza grafica: l'agente rosso in sette pose, il robot e i mobili del bunker blu](docs/immagini/bozza-grafica.png)
+
+*Bozza grafica dei personaggi e degli oggetti: non è una schermata del gioco.*
+
 ---
 
 ## Mission
