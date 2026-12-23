@@ -48,6 +48,28 @@ Gioco per Commodore 64 creato da Dennis Caswell e pubblicato da Epyx. Un agente 
 - **Funzionava**: secondo IGN il level design è curatissimo e ogni stanza è un puzzle che si risolve studiandola. Poche azioni, sempre le stesse, bastano a creare molta varietà.
 - **Non funzionava**: molti non finirono il gioco, perché il puzzle finale era complesso e spiegato poco. I pezzi potevano combaciare in modo ingannevole e costringere a ricominciare.
 
+### 1.5 Seguiti e riedizioni: gli errori da non ripetere
+
+L'articolo di IGN esalta l'originale e boccia un solo seguito, quello del 1994. Sulla riedizione del 2007 è invece positivo, mentre altre testate sono più critiche.
+
+| Gioco | IGN | Altre fonti |
+| --- | --- | --- |
+| Impossible Mission 2 (1988) | "Un bel gioco", ma "meno elegante" | Non consultate |
+| Impossible Mission 2025 (Amiga, 1994) | "Dimenticato & dimenticabile": tre protagonisti e tante novità, "ma il gioco non è granché" | [Un blog di appassionati](https://impossiblemission3.blogspot.com/p/impossible-mission-2025-microprose-1994.html) critica comandi, salti, inerzia, nemici troppo veloci e aree enormi a scorrimento |
+| Impossible Mission (PSP, DS, Wii, 2007) | "Decisamente un buon tributo" | [Everyeye](https://www.everyeye.it/articoli/recensione-impossible-mission-5756.html): personaggi tutti uguali e animazioni povere. [GameSpot](https://www.gamespot.com/reviews/impossible-mission-review/1900-6185797/), 6,5 al DS: robot confusi con gli sfondi e nessun tutorial |
+
+I motivi precisi sul gioco del 1994 vengono da un solo blog: IGN non li spiega.
+
+**Regole per Zero Agent**, dedotte dall'assistente da queste critiche:
+
+1. **Prima i comandi:** corsa, salto e ricerca precisi e piacevoli prima di aggiungere altro.
+2. **Stanze a schermata fissa**, senza aree a scorrimento.
+3. **Un solo protagonista.**
+4. **Robot e mobili sempre leggibili** sullo sfondo; nessun arredo decorativo deve sembrare un mobile da cercare.
+5. **Poche novità, tutte utili:** uno strumento che non cambia il modo di affrontare una stanza si toglie.
+6. **Animazione dell'agente curata.**
+7. **Tutorial del cifrario e salvataggio** già nella prima versione.
+
 ## 2. Zero Agent
 
 L'*Operatore Zero*, agente del KGB, entra in un archivio americano nei giorni prima dello sbarco della Baia dei Porci. Deve ricomporre un cifrario con i piani d'invasione prima che scada il tempo. Il gioco è completamente non violento.

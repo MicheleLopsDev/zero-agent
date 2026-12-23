@@ -16,6 +16,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 10. [Architettura](10-architettura.md): moduli, versioni, ciclo di gioco, dati, verifica.
 11. [MVP e piano](11-mvp-e-piano.md): cosa entra nella prima versione giocabile e in che ordine.
 12. [Pubblicazione sul Play Store](12-pubblicazione-play-store.md): requisiti di Google, prove obbligatorie, privacy, firma, scheda e cosa deve fare il maintainer.
+13. [Stanze dell'MVP](13-stanze-dell-mvp.md): le piante delle sei stanze e della stanza finale, con i controlli fatti.
 
 ## Da dove vengono i contenuti
 

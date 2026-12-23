@@ -60,6 +60,6 @@ Aree aggiunte dopo l'analisi del vecchio gioco:
 
 Il progetto è fattibile a queste condizioni:
 
-1. chiudere le [scelte aperte](01-decisioni.md#scelte-aperte) dalla 2 alla 5 prima di disegnare le stanze;
+1. chiudere le scelte su stanze, mappa, sconfitta, cifrario e strumenti prima di disegnare le stanze: fatto il 23 dicembre 2026 ([Decisioni](01-decisioni.md));
 2. tenere l'MVP a 6 stanze, un cifrario semplice e 2 gadget;
 3. provare salto, comandi e fluidità sul telefono vero alla prima sessione utile, prima di investire nella grafica.

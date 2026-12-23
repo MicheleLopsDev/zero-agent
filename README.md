@@ -80,6 +80,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | [Trama e finali](docs/06-trama-e-finali.md) | Contesto storico, schermate, finali |
 | [Gameplay, abilità e gadget](docs/07-gameplay-e-gadget.md) | Regole e strumenti |
 | [Stanze, mappa e robot](docs/08-stanze-mappa-e-robot.md) | Bunker, terminali, contenuti e percorso casuali |
+| [Stanze dell'MVP](docs/13-stanze-dell-mvp.md) | Le piante delle prime sei stanze |
 | [Grafica, interfaccia e audio](docs/09-grafica-interfaccia-e-audio.md) | Stile, icona, comandi |
 | [Architettura](docs/10-architettura.md) | Moduli, versioni, dati, verifica |
 | [MVP e piano](docs/11-mvp-e-piano.md) | Prima versione giocabile e fasi |

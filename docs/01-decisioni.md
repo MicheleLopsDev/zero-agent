@@ -6,6 +6,10 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Console mappa solo in corridoi, ascensori e terminali mappa** ([08](08-stanze-mappa-e-robot.md#4-console-mappa)) | Scelta del maintainer; dentro le stanze lo schermo resta libero per i comandi. Scartata la console fissa in basso |
+| 2026-12-23 | **Si perde solo a tempo scaduto**; ogni cattura riporta all'ingresso e toglie tempo ([07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta)) | Scelta del maintainer; la tensione viene dal tempo. Superata la sconfitta per agente neutralizzato |
+| 2026-12-23 | **12 frammenti e partite di circa 40 minuti** ([07](07-gameplay-e-gadget.md#3-il-cifrario)) | Scelta del maintainer; durata adatta al telefono. Scartati i 36 frammenti in 6 ore del mock |
+| 2026-12-23 | **5 strumenti**, con i doppioni uniti ([07](07-gameplay-e-gadget.md#6-doppioni-e-riduzione)) | Scelta del maintainer; meno lavoro e strumenti tutti utili. Scartate le 16 voci separate |
 | 2026-12-23 | **Stanze con pianta decisa prima e contenuti casuali** ([08](08-stanze-mappa-e-robot.md#1-stanze-fisse-contenuti-casuali)) | Scelta del maintainer; ogni stanza resta un puzzle pensato. Scartate le stanze generate dal codice |
 | 2026-12-23 | **Percorso casuale a ogni partita**: cambiano la posizione delle stanze nel bunker e gli ascensori che le collegano ([08](08-stanze-mappa-e-robot.md#2-percorso-casuale)) | Scelta del maintainer; la partita deve restare sempre completabile |
 | 2026-12-23 | **Il gioco si pubblica sul Play Store** ([12](12-pubblicazione-play-store.md)) | Obiettivo confermato dal maintainer |
@@ -27,14 +31,10 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 ## Scelte aperte
 
-Le scelte dalla 2 alla 5 servono prima di disegnare le stanze. Le altre possono aspettare. La numero 1, sulle stanze, è già stata presa: i numeri restano gli stessi per non confondere i riferimenti.
+Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue la consigliata. Le scelte dalla 1 alla 5 sono già state prese; i numeri delle altre restano gli stessi per non confondere i riferimenti.
 
 | N. | Domanda | Opzioni | Consigliata |
 | --- | --- | --- | --- |
-| 2 | Dove si vede la console mappa | Fissa in basso, come nel documento base; solo in corridoi e ascensori, e ai terminali mappa | **Solo in corridoi, ascensori e terminali** ([08](08-stanze-mappa-e-robot.md#4-console-mappa)) |
-| 3 | Quando si perde | A tempo scaduto o con l'agente neutralizzato, come nel documento base; solo a tempo scaduto | **Solo a tempo scaduto**, e ogni cattura toglie tempo ([07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta)) |
-| 4 | Quanto è grande il cifrario e quanto dura una partita | 36 frammenti e 6 ore, come nel mock; 12 frammenti e circa 40 minuti | **12 frammenti e circa 40 minuti** ([07](07-gameplay-e-gadget.md#3-il-cifrario)) |
-| 5 | Quanti strumenti tenere | Le 16 voci del documento base; un gruppo ridotto di 5 | **5 strumenti**, con i doppioni uniti ([07](07-gameplay-e-gadget.md#6-doppioni-e-riduzione)) |
 | 6 | Cappello dell'agente | Tesa larga, come nell'icona; berretto, come nel mock | **Tesa larga** ([09](09-grafica-interfaccia-e-audio.md#2-grafica-mista)) |
 | 7 | Quando si svolge la missione | Data non precisata; notte tra il 13 e il 14 aprile 1961 | **13-14 aprile** ([06](06-trama-e-finali.md#2-quando-si-svolge-la-missione)) |
 | 8 | Come si spiega l'archivio di Langley | Sede già attiva; archivio segreto sotto un edificio finito ma ancora vuoto | **Edificio ancora vuoto** ([06](06-trama-e-finali.md#3-langley-nellaprile-1961)) |

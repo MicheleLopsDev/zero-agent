@@ -12,7 +12,7 @@ Il ciclo di gioco: scegliere una stanza, studiarla, raggiungere mobili e termina
 
 Il documento base prevede un limite di tempo globale e la sconfitta a tempo scaduto o con l'agente neutralizzato, senza dire quando questo accade.
 
-**Proposta**, con valori da provare giocando:
+**Deciso il 23 dicembre 2026:** si perde solo a tempo scaduto, in una partita di circa 40 minuti. I valori precisi sono di partenza, da provare giocando:
 
 | Regola | Valore di partenza |
 | --- | --- |
@@ -27,7 +27,7 @@ Il documento base prevede un limite di tempo globale e la sconfitta a tempo scad
 
 Il documento base parla di frammenti da combinare, ma non ne definisce le regole. Il mock mostra 36 cifrari e più di 5 ore, come nel gioco del 1984.
 
-**Proposta:** 12 frammenti, 3 per ognuna delle 4 parti del cifrario. Ogni frammento appartiene a una sola parte, quindi non esistono combinazioni ingannevoli. Come si uniscono i frammenti sarà un documento a parte.
+**Deciso il 23 dicembre 2026:** 12 frammenti. **Proposta:** 3 per ognuna delle 4 parti del cifrario. Ogni frammento appartiene a una sola parte, quindi non esistono combinazioni ingannevoli. Come si uniscono i frammenti sarà un documento a parte.
 
 ## 4. Abilità del documento base
 
@@ -71,7 +71,7 @@ Il documento base parla di frammenti da combinare, ma non ne definisce le regole
 
 In tutto sono 16 voci: 4 movimenti, 4 abilità tattiche, 2 upgrade e 6 gadget. Molte fanno quasi la stessa cosa.
 
-**Proposta:** 5 strumenti, più i movimenti di base.
+**Deciso il 23 dicembre 2026:** 5 strumenti, più i movimenti di base.
 
 | Strumento | Unisce | Quando |
 | --- | --- | --- |
@@ -80,6 +80,8 @@ In tutto sono 16 voci: 4 movimenti, 4 abilità tattiche, 2 upgrade e 6 gadget. M
 | **Decoy** | Distrattore audio, decoy acustico / ologramma | Dopo l'MVP |
 | **Override** | Riprogrammazione temporanea, grimaldello criptografico | Dopo l'MVP |
 | **Schermo ottico** | Invisibilità statica, schermo ottico | Dopo l'MVP |
+
+I movimenti sono ancora una proposta:
 
 | Movimento | Proposta |
 | --- | --- |

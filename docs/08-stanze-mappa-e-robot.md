@@ -53,7 +53,7 @@ Il bunker è formato da stanze a schermata fissa collegate da ascensori. Le pian
 #=========A==========#
 ```
 
-`#` parete, `=` piattaforma, `M` mobile, `T` terminale, `R` robot, `A` ascensore, `.` spazio vuoto. L'esempio serve solo a mostrare il formato; gli ingressi laterali si definiscono con le piante dell'MVP.
+`#` parete, `=` piattaforma, `M` mobile, `T` terminale, `R` robot, `A` ascensore, `.` spazio vuoto. L'esempio serve solo a mostrare il formato; le piante vere, con ingressi e montacarichi, sono in [Stanze dell'MVP](13-stanze-dell-mvp.md).
 
 **Proposta:** aggiungere le **piattaforme mobili** e il loro ripristino da un terminale. Nel vecchio gioco erano metà del puzzle di ogni stanza e nel documento base mancano.
 
@@ -67,7 +67,7 @@ Il documento base prevede una **console inferiore fissa**, ispirata allo schermo
 
 Il problema: anche i controlli touch stanno in basso, e su un telefono in orizzontale l'altezza è poca.
 
-**Proposta:** la console compare solo in corridoi e ascensori e quando si usa un terminale mappa. Dentro la stanza restano la barra superiore e i controlli. Contenuto e disposizione della console non cambiano.
+**Deciso il 23 dicembre 2026:** la console compare solo in corridoi e ascensori e quando si usa un terminale mappa. Dentro la stanza restano la barra superiore e i controlli. Contenuto e disposizione della console non cambiano.
 
 ## 5. Terminali mappa
 

@@ -50,7 +50,7 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 **Consigliata la prima**, perché da essa dipendono robot, cifrario e strumenti. In ordine:
 
 1. ~~scegliere tra piante fisse e stanze generate~~: deciso, [piante fisse e percorso casuale](08-stanze-mappa-e-robot.md#1-stanze-fisse-contenuti-casuali);
-2. `13-stanze-dell-mvp.md`: le piante, i robot, i mobili e la griglia del bunker;
+2. [Stanze dell'MVP](13-stanze-dell-mvp.md), scritto: le piante, i robot, i mobili e la griglia del bunker;
 3. `14-cifrario.md`: come si trovano e si uniscono i frammenti;
 4. `15-bilanciamento-e-gadget.md`: tempi, penalità, cariche e slot;
 5. il documento della sessione 1.
