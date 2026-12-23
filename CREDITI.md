@@ -1,0 +1,42 @@
+# Crediti
+
+Registro di tutte le immagini, le musiche, i suoni e i caratteri usati in Zero Agent.
+
+**Regola:** solo materiale originale o con [licenza aperta](docs/03-licenze-e-marchi.md#6-solo-materiale-aperto). Nessun file entra nel progetto senza la sua riga qui, scritta nello stesso momento in cui lo si aggiunge.
+
+## Come si compila
+
+| Colonna | Cosa scrivere |
+| --- | --- |
+| File | Percorso nel progetto |
+| Titolo e autore | Come indicati nella pagina di origine |
+| Origine | Link alla pagina dell'autore o dell'ente, non a una copia |
+| Licenza | Nome e versione esatti, con link |
+| Verificata il | Data del controllo sulla pagina di origine |
+| Modifiche | Ritaglio, colori, conversione, oppure "nessuna" |
+
+Per la musica servono **due licenze**: una per la composizione e una per la registrazione.
+
+## Immagini
+
+| File | Titolo e autore | Origine | Licenza | Verificata il | Modifiche |
+| --- | --- | --- | --- | --- | --- |
+| `docs/immagini/bozza-grafica.png` | Bozza grafica, progetto Zero Agent; realizzata con l'aiuto dell'IA | Originale | GPL-3.0-or-later | 2026-12-23 | Nessuna |
+
+## Musiche
+
+| File | Composizione: autore e licenza | Registrazione: esecutore e licenza | Origine | Verificata il | Modifiche |
+| --- | --- | --- | --- | --- | --- |
+| Nessuna per ora | | | | | |
+
+## Suoni
+
+| File | Titolo e autore | Origine | Licenza | Verificata il | Modifiche |
+| --- | --- | --- | --- | --- | --- |
+| Nessuno per ora | | | | | |
+
+## Caratteri
+
+| File | Nome e autore | Origine | Licenza | Verificata il | Modifiche |
+| --- | --- | --- | --- | --- | --- |
+| Nessuno per ora | | | | | |

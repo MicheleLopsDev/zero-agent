@@ -1,0 +1,96 @@
+# Zero Agent
+
+Gioco action-puzzle originale per **Android**, gratuito e open source: un agente segreto, un bunker pieno di robot e un cifrario da ricomporre prima che scada il tempo. È ambientato nell'aprile 1961, nei giorni prima dello sbarco della Baia dei Porci.
+
+*An original, free and open source action-puzzle game for Android, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
+
+> **Stato del progetto:** fase di analisi, non c'è ancora codice né una versione da scaricare. A che punto siamo: [Stato del progetto](docs/00-stato.md).
+
+![Bozza grafica: l'Agente Zero in rosso con contorno azzurro, l'Agente X in blu con contorno rosso, il robot e i mobili del bunker blu](docs/immagini/bozza-grafica.png)
+
+*Bozza grafica: Zero, la rivale Agente X, il robot e i mobili. Non è una schermata del gioco.*
+
+## Il gioco
+
+Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo a Langley, trovare i 12 frammenti di un cifrario e trasmettere a L'Avana i piani d'invasione. Hai circa 40 minuti.
+
+- **Osserva e scegli il momento:** ogni stanza è una schermata fissa, con robot di pattuglia da studiare ed evitare.
+- **Nessuna violenza:** si evita, si distrae e si inganna, non si spara.
+- **Ogni partita è diversa:** le piante delle stanze sono fisse, il percorso e i contenuti cambiano.
+- **Cinque strumenti, una sola batteria:** si parte con un impulso che blocca i robot, gli altri si trovano nel bunker.
+- **Un cifrario da ruotare:** i frammenti sono anelli di quattro dischi, da girare finché le linee combaciano.
+- **Due modalità:** la seconda si sblocca dopo la prima vittoria, è più difficile e porta al vero finale.
+- **Una rivale:** l'Agente X, che nel vero finale usa i tuoi stessi trucchi.
+- **Storia vera alle spalle:** testi e immagini d'epoca, con un finale storico e uno ucronico.
+
+Il gioco completo avrà circa 22 stanze, più quella finale. Alcune regole sono ancora [da decidere](docs/01-decisioni.md#scelte-aperte).
+
+## Mission
+
+Riportare su telefono la tensione dei giochi a stanze degli anni '80, come *Impossible Mission* (C64, 1984), con un'opera del tutto originale, comandi touch tolleranti e codice aperto, semplice da leggere.
+
+## Stack e architettura
+
+| Cosa | Scelta |
+| --- | --- |
+| Linguaggio | Kotlin 2.5.0 |
+| Build | Gradle 9.8.1 con Kotlin DSL e version catalog, Android Gradle Plugin 9.4.1 |
+| Interfaccia e disegno | Jetpack Compose con `Canvas` (BOM 2026.12.00) |
+| Dati | kotlinx.serialization e Jetpack DataStore |
+| Android | target API 37; minimo proposto Android 8.0 (API 26) |
+
+Sono le versioni previste, verificate il 23 dicembre 2026. Il progetto avrà tre moduli:
+
+| Modulo | Ruolo |
+| --- | --- |
+| `:core` | Regole del gioco in Kotlin puro, senza Android: si provano con test veloci |
+| `:data` | Stanze in JSON, salvataggi, record e impostazioni |
+| `:app` | App Android: disegno, comandi touch, audio e schermate |
+
+L'obiettivo è tenere insieme codice semplice e 60 fotogrammi al secondo stabili. Dettagli in [Architettura](docs/10-architettura.md).
+
+## Fasi
+
+| Fase | Cosa |
+| --- | --- |
+| 0 | **Analisi e documenti** (in corso) |
+| 1-3 | Una stanza giocabile: movimento, robot, ricerca |
+| 4-6 | MVP: sei stanze, mappa, cifrario, due strumenti, storia |
+| 7 | Gioco completo: altre stanze, robot, strumenti, seconda modalità e duello finale |
+| 8 | Versioni di prova su GitHub e pubblicazione su Google Play |
+
+Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
+
+## Documentazione
+
+| N. | Documento | Contenuto |
+| --- | --- | --- |
+| 00 | [Stato del progetto](docs/00-stato.md) | A che punto siamo e prossimi passi |
+| 01 | [Decisioni](docs/01-decisioni.md) | Scelte prese e scelte aperte |
+| 02 | [Stile del codice](docs/02-stile-del-codice.md) | Come si scrive il codice |
+| 03 | [Licenze e marchi](docs/03-licenze-e-marchi.md) | Cosa è libero, cosa no, regole di Google Play |
+| 04 | [Il vecchio gioco e il nuovo](docs/04-vecchio-e-nuovo-gioco.md) | Analisi di Impossible Mission e confronto |
+| 05 | [Studio di fattibilità](docs/05-studio-di-fattibilita.md) | Si può fare, con quali rischi |
+| 06 | [Trama e finali](docs/06-trama-e-finali.md) | Contesto storico, agenti, finali |
+| 07 | [Gameplay, abilità e gadget](docs/07-gameplay-e-gadget.md) | Regole del gioco |
+| 08 | [Stanze, mappa e robot](docs/08-stanze-mappa-e-robot.md) | Bunker, terminali, percorso casuale |
+| 09 | [Grafica, interfaccia e audio](docs/09-grafica-interfaccia-e-audio.md) | Stile, colori, icona, comandi |
+| 10 | [Architettura](docs/10-architettura.md) | Moduli, versioni, dati, verifica |
+| 11 | [MVP e piano](docs/11-mvp-e-piano.md) | Prima versione giocabile e fasi |
+| 12 | [Pubblicazione sul Play Store](docs/12-pubblicazione-play-store.md) | Requisiti, prove, privacy, firma e scheda |
+| 13 | [Stanze dell'MVP](docs/13-stanze-dell-mvp.md) | Le piante delle prime sei stanze |
+| 14 | [Abilità e strumenti](docs/14-abilita-e-strumenti.md) | Movimenti, i cinque strumenti, batteria |
+| 15 | [Modalità e progressione](docs/15-modalita-e-progressione.md) | Seconda modalità, difficoltà, vero finale |
+| 16 | [Trama e dossier](docs/16-trama-e-dossier.md) | Testi, fatti storici, immagini d'epoca |
+| 17 | [Il cifrario](docs/17-cifrario.md) | Il rompicapo dei 12 frammenti |
+| | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
+
+## Contribuire
+
+Le proposte sono benvenute tramite *issue*. Prima di proporre codice, leggi [Decisioni](docs/01-decisioni.md) e [Stile del codice](docs/02-stile-del-codice.md). Disegni, suoni e stanze devono essere originali o con una [licenza aperta ammessa](docs/03-licenze-e-marchi.md#6-solo-materiale-aperto).
+
+## Licenza e marchi
+
+Il progetto è distribuito con licenza **GPL-3.0-or-later**: vedi [LICENSE](LICENSE) e [Licenze e marchi](docs/03-licenze-e-marchi.md).
+
+*Impossible Mission* è un marchio dei rispettivi titolari. Zero Agent è un progetto amatoriale indipendente, non affiliato né approvato da loro, e non contiene codice, grafica, suoni, testi o piante del gioco originale. La storia è un'opera di fantasia ispirata a fatti reali.
