@@ -4,7 +4,7 @@ Gioco action-puzzle originale per **Android**, gratuito e open source: un agente
 
 *An original, free and open source action-puzzle game for Android, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
 
-> **Stato del progetto:** c'è un [primo prototipo giocabile](docs/20-prototipo.md), con 7 stanze, robot e ricerca dei frammenti. Mancano percorso casuale, cifrario, strumenti, storia e suoni. A che punto siamo: [Stato del progetto](docs/00-stato.md).
+> **Stato del progetto:** c'è un [primo prototipo giocabile](docs/20-prototipo.md), con 7 stanze, robot e ricerca dei frammenti. Le stanze si raggiungono dall'ascensore, in posti diversi a ogni partita. Mancano cifrario, strumenti, storia e suoni. A che punto siamo: [Stato del progetto](docs/00-stato.md).
 
 ![Bozza grafica: l'Agente Zero in rosso con contorno azzurro, l'Agente X in blu con contorno rosso, il robot e i mobili del bunker blu](docs/immagini/bozza-grafica.png)
 
@@ -16,7 +16,7 @@ Gioco action-puzzle originale per **Android**, gratuito e open source: un agente
 
 ## Il gioco
 
-Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo a Langley, trovare i 12 frammenti di un cifrario e trasmettere a L'Avana i piani d'invasione. Hai circa 40 minuti.
+Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo a Langley, trovare i 12 frammenti di un cifrario e trasmettere a L'Avana i piani d'invasione. Hai circa 40 minuti, ma gli errori ne tolgono e ciò che trovi può allungarli.
 
 - **Osserva e scegli il momento:** ogni stanza è una schermata fissa, con robot di pattuglia da studiare ed evitare.
 - **Nessuna violenza:** si evita, si distrae e si inganna, non si spara.
@@ -24,7 +24,7 @@ Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo 
 - **Cinque strumenti, una sola batteria:** si parte con un impulso che blocca i robot, gli altri si trovano nel bunker.
 - **Un cifrario da ruotare:** i frammenti sono anelli di quattro dischi, da girare finché le linee combaciano.
 - **Due modalità:** la seconda si sblocca dopo la prima vittoria, è più difficile e continua la storia.
-- **Una rivale:** l'Agente X, brava quanto te.
+- **Una rivale:** l'Agente X, che corre a richiudere i terminali che sblocchi.
 - **Storia vera alle spalle:** testi e immagini d'epoca. Il resto si scopre giocando.
 
 Il gioco completo avrà circa 22 stanze, più quella finale. Alcune regole sono ancora [da decidere](docs/01-decisioni.md#scelte-aperte).
@@ -59,10 +59,10 @@ L'obiettivo è tenere insieme codice semplice e 60 fotogrammi al secondo stabili
 | Fase | Cosa |
 | --- | --- |
 | 0 | Analisi e documenti (fatta) |
-| 1-3 | **Prototipo scritto, da provare:** movimento, robot, ricerca |
-| 4-6 | MVP: sei stanze, mappa, cifrario, due strumenti, storia |
+| 1-4 | **Prototipo giocabile:** movimento, robot, ricerca, ascensore con mappa |
+| 5-6 | MVP: cifrario, due strumenti, salvataggio, storia |
 | 7 | Gioco completo: altre stanze, robot, strumenti e seconda modalità |
-| 8 | Versioni di prova su GitHub e pubblicazione su Google Play |
+| 8 | Pubblicazione su itch.io, per PC e Android; poi Google Play |
 
 Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 

@@ -45,7 +45,18 @@ Le 16 stanze che mancano si disegnano nella fase 7, quando salti e robot funzion
 
 ## 2. Percorso casuale
 
-**Deciso:** a ogni partita cambia la strada da fare nel bunker. **Proposta** per realizzarlo in modo semplice:
+**Deciso:** a ogni partita cambia la posizione delle stanze, e tutte si raggiungono dall'ascensore, dove si vede la mappa.
+
+**Come funziona nel [prototipo](20-prototipo.md):** un solo pozzo, con una stanza per lato a ogni piano.
+
+1. 7 stanze in 4 piani: una delle 8 caselle resta roccia piena.
+2. Le stanze si mescolano a ogni partita, compresa quella finale.
+3. In ascensore si tocca una stanza sulla mappa: la cabina ci va e si entra dalla porta rivolta verso il pozzo. Si esce solo da quella.
+4. Le stanze mai viste sono un punto di domanda; le altre mostrano il nome e quanti mobili sono già stati cercati. La stanza finale si riconosce sempre, *Sigillata* finché mancano frammenti.
+
+Ogni stanza è quindi raggiungibile **per costruzione**, senza controlli né corridoi.
+
+**Proposta per il gioco completo**, da valutare solo se con 12 stanze un pozzo unico risulta povero:
 
 1. il bunker è una griglia di piani e colonne, e tra le colonne corrono i **pozzi degli ascensori**;
 2. le stanze della partita, compresa quella finale, si mescolano e si assegnano alle caselle;
@@ -53,9 +64,9 @@ Le 16 stanze che mancano si disegnano nella fase 7, quando salti e robot funzion
 4. due pozzi vicini hanno sempre almeno un piano in comune, con un corridoio che li unisce;
 5. la partenza è in un ascensore, mai dentro una stanza.
 
-Le regole 3 e 4 rendono ogni stanza raggiungibile **per costruzione**: non servono tentativi a vuoto né un generatore complesso.
+Anche così le regole 3 e 4 rendono ogni stanza raggiungibile per costruzione.
 
-Una stanza può quindi capitare a destra o a sinistra di un pozzo. **Proposta:** ogni pianta prevede un ingresso per lato e si usa quello rivolto verso l'ascensore.
+Una stanza può capitare a destra o a sinistra di un pozzo: per questo ogni pianta ha un ingresso per lato e si usa quello rivolto verso l'ascensore.
 
 ## 3. Come è fatta una stanza
 
@@ -120,3 +131,23 @@ Percorso e contenuti nascono da un numero, il *seed*: dallo stesso seed nasce se
 5. la stanza finale si apra solo a cifrario completo.
 
 Con le piante fisse, i punti 2 e 3 si controllano una volta sola, in un test, partendo da ciascuno dei due ingressi e senza usare strumenti. Per il punto 4 si estraggono prima le stanze e poi si distribuiscono i frammenti solo tra i loro mobili. Il punto 1 è una semplice visita della griglia, eseguita a ogni nuova partita. Un test automatico prova anche molti seed diversi; se un controllo fallisce durante il gioco, si passa al seed successivo.
+
+## 8. L'Agente X nelle stanze
+
+**Deciso dal maintainer il 23 dicembre 2026:** in alcune stanze può comparire l'Agente X, che corre a richiudere i terminali sbloccati da Zero. Non è ancora nel prototipo.
+
+**Proposta** per le regole, da provare:
+
+| Domanda | Regola |
+| --- | --- |
+| A cosa serve sbloccare un terminale | Rimette a posto i montacarichi, come adesso, e in più ferma i robot della stanza per 20 secondi |
+| Quando compare | Dalla terza stanza visitata, circa una volta su tre, mai in due stanze di fila. Entra solo se il terminale è sbloccato |
+| Come si annuncia | La porta dell'ascensore lampeggia in rosso per 2 secondi, con un avviso in alto |
+| Che cosa fa | Corre al terminale e lo richiude in 2 secondi, poi esce dalla stessa porta |
+| Se ci riesce | I robot ripartono subito. Il terminale si può sbloccare di nuovo, ma servono 4 secondi invece di 2 |
+| Come si ferma | Restando davanti al terminale: X aspetta 5 secondi e se ne va. Nessuna violenza |
+| Se tocca Zero | Niente: si passano accanto, senza cattura né tempo perso |
+
+**La partita resta sempre completabile.** X non tocca mobili, frammenti, montacarichi in moto o porte, e un terminale richiuso si può sempre riaprire.
+
+Da risolvere prima del codice: il percorso di X in ogni stanza, perché corre e salta come Zero. La strada più semplice è scriverlo nella pianta, stanza per stanza.

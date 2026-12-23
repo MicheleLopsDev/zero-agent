@@ -2,6 +2,8 @@
 
 *Scritto il 23 dicembre 2026. Requisiti presi dalle pagine ufficiali di Google; da ricontrollare prima della fase 8, perché cambiano spesso. Non è una consulenza legale.*
 
+**Deciso dal maintainer il 23 dicembre 2026: si pubblica prima su itch.io**, con una versione PC e una Android. Google Play resta l'obiettivo successivo, e questo documento riguarda solo Google Play.
+
 ## Risposta breve
 
 **Zero Agent si può pubblicare sul Play Store**, gratis e con licenza GPLv3. Il gioco non ha pubblicità, acquisti né raccolta di dati, quindi gran parte dei moduli è semplice.

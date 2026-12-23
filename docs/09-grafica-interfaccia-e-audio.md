@@ -68,6 +68,8 @@ Il documento base lascia uno spazio per il mockup di Sector 07 e per la bozza de
 
 ## 5. Comandi touch
 
+**Deciso il 23 dicembre 2026:** ci si muove con il tocco sulla metà sinistra dello schermo, o con un joystick virtuale se lo si sceglie. I dettagli sono nel [prototipo](20-prototipo.md#2-comandi) e superano i tasti `<` e `>` qui sotto.
+
 Schermo in orizzontale. Dal documento base:
 
 - **barra superiore compatta**: settore, timer, cifrari, stato dei gadget;

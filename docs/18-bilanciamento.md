@@ -5,14 +5,15 @@
 ## In breve
 
 - I **40 minuti** decisi sono adatti al gioco completo, con 12 stanze a partita.
-- Per l'**MVP, che ha 6 stanze, sono troppi**: un giocatore medio finirebbe in circa 20 minuti. Si propongono **25 minuti**.
+- Per l'**MVP, che ha 6 stanze, sono troppi**: un giocatore medio finirebbe in circa 20 minuti. Si parte da **20 minuti**, che possono diventare al massimo 25.
 - Ciò che pesa di più sul tempo non è cercare né correre, ma **farsi catturare**.
-- Nell'MVP, su 30 mobili: 12 frammenti, 6 batterie e 12 vuoti.
+- Nell'MVP, su 30 mobili: 12 frammenti, 6 lasciapassare che allungano il tempo, 4 allarmi che lo accorciano e 8 vuoti.
 
 | Cosa | Stato |
 | --- | --- |
 | Partita di circa 40 minuti, 12 frammenti, sconfitta solo a tempo scaduto | Deciso |
-| 25 minuti nell'MVP | Proposta, [scelta aperta 21](01-decisioni.md#scelte-aperte) |
+| Il tempo si allunga e si accorcia giocando, con una durata massima; fermo in ascensore nella modalità base | Deciso |
+| 20 minuti all'inizio, 25 al massimo nell'MVP | Proposta, [scelta aperta 21](01-decisioni.md#scelte-aperte) |
 | Tutti gli altri valori | Proposta, da provare giocando |
 
 ## 1. Quanto dura una partita
@@ -63,11 +64,16 @@ Cosa se ne ricava:
 2. **Nell'MVP 40 minuti tolgono la tensione.** Con 25 chi ha imparato vince quasi sempre, ma non può distrarsi.
 3. **La prima partita di solito si perde.** Va bene per un gioco da rigiocare, purché la sconfitta non scoraggi: vedi il [punto 6](#6-aiuti-per-chi-è-in-difficoltà).
 
+Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro fermo. Danno ancora l'ordine di grandezza: chi trova più lasciapassare che allarmi si avvicina ai 25 minuti.
+
 ## 2. Tempi e penalità
 
 | Regola | Valore |
 | --- | --- |
-| Durata, MVP | 25 minuti |
+| Tempo all'inizio, MVP | 20 minuti |
+| **Durata massima, MVP** | 25 minuti, contando il tempo già giocato e quello rimasto |
+| Lasciapassare falso, trovato in un mobile | 1 minuto in più, senza superare la durata massima |
+| Allarme, scattato aprendo un mobile | 30 secondi in meno |
 | Durata, gioco completo | 40 minuti; [da 40 a 34](15-modalita-e-progressione.md#3-come-cresce-la-difficoltà) nella seconda modalità |
 | Cattura o caduta nel vuoto | 1 minuto |
 | Suggerimento del cifrario | 1 minuto |
@@ -75,9 +81,9 @@ Cosa se ne ricava:
 | Uso di un terminale | 2 secondi |
 | Avvisi | A 5 minuti e a 1 minuto: suono e cronometro lampeggiante |
 
-**Il tempo scorre** nelle stanze, nei corridoi, in ascensore e mentre si risolve il cifrario.
+**Il tempo scorre** nelle stanze e mentre si risolve il cifrario.
 
-**Il tempo è fermo** in pausa, nelle schermate di storia, quando si sceglie uno strumento e quando compare una spiegazione.
+**Il tempo è fermo** in ascensore, davanti alla mappa: è deciso per la modalità base, per la seconda è da decidere. È fermo anche in pausa, nelle schermate di storia, quando si sceglie uno strumento e quando compare una spiegazione.
 
 **Casi limite:**
 
@@ -90,8 +96,10 @@ Cosa se ne ricava:
 | Contenuto | MVP, 30 mobili | Gioco completo, circa 52 mobili |
 | --- | --- | --- |
 | Frammento | 12 | 12 |
-| Batteria, 2 tacche | 6 | 12 |
-| Vuoto | 12 | circa 28 |
+| Lasciapassare falso, più tempo | 6 | circa 8 |
+| Allarme, meno tempo | 4 | circa 6 |
+| Batteria, 2 tacche | 6, con gli strumenti: oggi sono vuoti | 12 |
+| Vuoto | 2; 8 finché mancano le batterie | circa 14 |
 | **Frammenti per stanza** | Da 1 a 3 | Da 0 a 2 |
 | **Batterie per stanza** | Al massimo 2 | Al massimo 2 |
 
@@ -103,7 +111,7 @@ Cosa se ne ricava:
 
 1. si sorteggia quanti frammenti vanno in ogni stanza, entro i limiti, finché il totale è 12;
 2. in ogni stanza si scelgono a caso i mobili che li contengono;
-3. le batterie vanno in mobili rimasti liberi, al massimo 2 per stanza;
+3. lasciapassare, allarmi e poi batterie vanno in mobili rimasti liberi, scelti a caso; le batterie al massimo 2 per stanza;
 4. tutti gli altri sono vuoti.
 
 Il contenuto dei terminali è già in [Abilità e strumenti](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti).

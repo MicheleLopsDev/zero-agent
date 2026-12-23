@@ -18,7 +18,7 @@
 | Tema | Nell'MVP | Dopo |
 | --- | --- | --- |
 | Stanze | 6 con piante fisse, più la stanza finale | Circa 22 più quella finale, 12 estratte per partita ([dettagli](08-stanze-mappa-e-robot.md#quante-stanze)) |
-| Durata | Proposti 25 minuti ([perché](18-bilanciamento.md#1-quanto-dura-una-partita)) | 40 minuti |
+| Durata | Da 20 a 25 minuti, con il tempo che cambia giocando ([perché](18-bilanciamento.md#1-quanto-dura-una-partita)) | 40 minuti |
 | Partita | Percorso e contenuti casuali; un seed fisso e validato per sviluppo e test | Più stanze, quindi più varietà |
 | Cifrario | 12 frammenti in 4 parti | Eventuali livelli di difficoltà |
 | Robot | Pattuglia | Sentinella, inseguitore, raggio |
@@ -41,13 +41,15 @@ Ogni fase parte da un documento e finisce con una prova del maintainer.
 | 5 | Cifrario, EMP, Scanner, salvataggio | **Una partita intera** |
 | 6 | Schermate iniziali, finali, caricamento, audio, grafica definitiva | L'MVP completo; intanto registrazione al Play Store e ricerca dei volontari |
 | 7 | Altre 16 stanze, robot e strumenti, seconda modalità | Il gioco completo |
-| 8 | Versioni di prova su GitHub, prova chiusa, Google Play | Il gioco pubblicato ([requisiti](12-pubblicazione-play-store.md)) |
+| 8 | **Prima itch.io**, con le versioni PC e Android; poi prova chiusa e Google Play | Il gioco pubblicato ([requisiti](12-pubblicazione-play-store.md)) |
 
-**A che punto siamo:** il [prototipo](20-prototipo.md) copre le fasi 1, 2 e 3 e parte della 4 (montacarichi e tutte le stanze). La prova del maintainer dice se si può andare avanti.
+**A che punto siamo:** il [prototipo](20-prototipo.md) copre le fasi da 1 a 4: ascensore, posizioni casuali e mappa compresi. La prova del maintainer dice se si può andare avanti.
 
 La fase 2 usa grafica provvisoria: se il salto non convince o gli [obiettivi di fluidità](10-architettura.md#5-fluidità) non sono raggiunti, si corregge prima di andare avanti.
 
 ## 4. Prossimi passi di analisi
+
+**Aggiunto il 23 dicembre 2026:** un documento sulla versione PC, che uscirà su itch.io insieme a quella Android.
 
 Il documento base indica due strade: le regole del **generatore e della validazione delle stanze**, oppure la **matrice di bilanciamento e slot dei gadget**.
 

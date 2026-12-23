@@ -2,6 +2,8 @@
 
 *Scritto il 23 dicembre 2026.* Cosa sa fare l'Agente Zero, con quali comandi e con quali limiti. Approfondisce [Gameplay, abilità e gadget](07-gameplay-e-gadget.md), dove resta l'elenco completo del documento base.
 
+**Aggiornato il 23 dicembre 2026:** correre e usare il montacarichi si fa con il tocco o con il joystick, [come nel prototipo](20-prototipo.md#2-comandi). Dove questo documento parla di `<`, `>` e frecce vale quella scelta.
+
 ## In breve
 
 - Zero Agent è un **action-puzzle con elementi roguelite**: percorso, contenuti, stanze e strumenti cambiano a ogni partita, ma non c'è la morte definitiva. Si perde solo a tempo scaduto.

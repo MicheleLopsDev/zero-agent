@@ -8,25 +8,33 @@
 
 ## 1. La partita
 
-1. Si parte dalla prima stanza, *Protocollo*, con 25 minuti.
-2. Le 7 stanze sono **in fila**, da sinistra a destra. Dalle porte si passa a quella accanto.
+1. Si parte in **ascensore**, con 20 minuti e la mappa del bunker. Si tocca una stanza per andarci.
+2. Le 7 stanze sono ai due lati del pozzo, su 4 piani, **in posti diversi a ogni partita**. Si entra e si esce dalla porta verso l'ascensore.
 3. Nei mobili delle prime 6 stanze ci sono 12 frammenti, da 1 a 3 per stanza, in posti diversi a ogni partita.
 4. Toccare un robot o cadere nel vuoto costa un minuto e riporta all'ingresso della stanza. Le ricerche già fatte restano.
 5. Con tutti i frammenti si apre la porta della sala trasmissioni. Lì si usa la console e si vince.
 6. Si perde solo a tempo scaduto.
 
+7. **Il tempo cambia.** Nei mobili ci sono anche 6 lasciapassare falsi, un minuto in più l'uno, e 4 allarmi, 30 secondi in meno. Contando tutto, una partita non dura mai più di 25 minuti. In ascensore il cronometro è fermo.
+
+![La mappa dell'ascensore: le stanze ai due lati del pozzo, con i mobili cercati in ognuna](immagini/ascensore.png)
+
+*Schermata simulata, con tutte le stanze già visitate. All'inizio sono punti di domanda.*
+
 ## 2. Comandi
 
 | Comando | Cosa fa |
 | --- | --- |
-| Frecce a sinistra dello schermo | Correre |
+| **Pollice sulla metà sinistra** dello schermo, scorrendo di lato | Correre. Basta poco per cambiare verso, perché il punto di partenza segue il dito |
+| Lo stesso, in su o in giù, solo sul montacarichi | Salire e scendere |
 | **SALTA** | Saltare: un tocco breve fa un salto basso, uno lungo un salto alto |
 | **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console |
-| Frecce su e giù, solo sul montacarichi | Salire e scendere |
 | Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
-| Lucchetto, sotto la pausa | Spostare i tasti |
+| Lucchetto, sotto la pausa | Scegliere tocco o joystick e spostare i tasti |
 
-**Spostare i tasti.** Toccando il lucchetto si apre, il gioco si ferma e compaiono tutti i tasti, anche quelli del montacarichi. Si trascinano dove si vuole, senza poter uscire dallo schermo. *Posizioni iniziali* li rimette a posto. Un altro tocco sul lucchetto li blocca e lascia il gioco in pausa, per riprendere con calma. Le posizioni restano salvate anche chiudendo l'app.
+**Tocco o joystick.** Il tocco è quello iniziale. Il joystick è lo stick virtuale di Pagan Rebirth, dello stesso autore: ha un posto fisso, che si può spostare. Si cambia toccando *Movimento* con il lucchetto aperto.
+
+**Spostare i tasti.** Toccando il lucchetto si apre, il gioco si ferma e compaiono i tasti. Si trascinano dove si vuole, senza poter uscire dallo schermo. *Posizioni iniziali* li rimette a posto. Un altro tocco sul lucchetto li blocca e lascia il gioco in pausa, per riprendere con calma. Le scelte restano salvate anche chiudendo l'app.
 
 I terminali riportano i montacarichi alla posizione iniziale. Il cono di luce del robot diventa rosso quando vede l'agente: per ora è solo un avviso.
 
@@ -34,12 +42,11 @@ I terminali riportano i montacarichi alla posizione iniziale. Il cono di luce de
 
 | Manca | Arriva in |
 | --- | --- |
-| Percorso casuale, mappa, corridoi e ascensori | Fase 4 |
+| **Agente X** che richiude i terminali ([regole](08-stanze-mappa-e-robot.md#8-lagente-x-nelle-stanze)) | Prossima versione del prototipo |
 | Cifrario da ruotare: qui basta trovare i frammenti | Fase 5 |
 | EMP, Scanner e batterie | Fase 5 |
 | Salvataggio: se Android chiude l'app, la partita si perde | Fase 5 |
 | Suoni, storia, grafica definitiva | Fase 6 |
-| **Movimento con il tocco**, con le frecce facoltative: idea del maintainer, rimandata | Da decidere dopo le prove del prototipo |
 
 ## 4. Schermo e lingue
 
@@ -54,11 +61,13 @@ I terminali riportano i montacarichi alla posizione iniziale. Il cono di luce de
 | `:core` | `Cell`, `RoomPlan`, `RoomPlanParser`, `RoomFormatException` | Leggono la pianta di una stanza |
 | `:core` | `RoomMap`, `Room` | La stanza pronta per giocare: piani, robot, montacarichi, mobili, porte |
 | `:core` | `Agent`, `AgentMovement`, `Box`, `Lift`, `Robot`, `RoomSimulation` | Movimento e contatti, un passo alla volta |
-| `:core` | `Game`, `GameState`, `GameInput`, `Fragments` | La partita: ricerca, cattura, tempo, passaggio tra le stanze |
+| `:core` | `Game`, `GameState`, `GameInput`, `Content` | La partita: ricerca, contenuto dei mobili, cattura, tempo |
+| `:core` | `Elevator`, `RoomPlace` | Posizione delle stanze e cabina |
 | `:core` | `Tuning` | **Tutti i numeri del bilanciamento** |
 | `:data` | `RoomLibrary`, `rooms.json` | Le 7 stanze |
 | `:app` | `GameLoop`, `GameViewModel` | Passi fissi, 60 al secondo, e partita conservata quando la schermata si ricrea |
-| `:app` | `TouchControls`, `GameButtons`, `ButtonLayout`, `ButtonStore` | Comandi touch, tasti, loro posizioni e salvataggio con DataStore |
+| `:app` | `TouchControls`, `MoveTouch`, `ControlLayout`, `ControlViews`, `ControlStore` | Tocco, joystick e tasti: lettura, posizioni, disegno e salvataggio con DataStore |
+| `:app` | `ElevatorScreen` | La mappa dell'ascensore |
 | `:app` | `Hud`, `GameTexts` | Barra in alto, messaggi |
 | `:app` | `RoomViewport`, `BunkerPainter`, `ActorPainter`, `Sprites`, `BunkerColors` | Disegno |
 | `:app` | `GameScreen`, `MainActivity` | Mettono insieme il tutto |
@@ -67,12 +76,12 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **41 test verdi**, lint senza segnalazioni.
-- Un test usa la fisica vera e controlla che, da entrambi gli ingressi di ogni stanza, si raggiungano tutti i mobili, i terminali e le due porte, senza punti in cui restare bloccati. **I robot non sono considerati.**
+- **46 test verdi**, lint senza segnalazioni.
+- Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). **I robot non sono considerati.**
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
-- Schermate simulate: le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.
+- Schermate simulate: ascensore, tocco, joystick, opzioni, le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.
 
-- **Sul telefono del maintainer** (motorola razr 60 ultra, Android 17), prima dello spostamento dei tasti: si avvia in circa 0,2 secondi, nessun errore, partita conservata uscendo e rientrando. In due prove da un minuto a 60 Hz, il 2,2% e il 3,1% dei fotogrammi era in ritardo, con punte di 70-77 millesimi. La causa trovata: lo sfondo si ridisegnava a ogni secondo del cronometro. Ora si ridisegna solo quando cambiano la stanza o le porte. Rimisurato per un minuto: nessun fotogramma in ritardo su 3647, il più lento di 11 millesimi. Passando alla seconda stanza due fotogrammi hanno superato i 100 millesimi, probabilmente per lo sfondo nuovo; le altre stanze non sono ancora misurate.
+- **Sul telefono del maintainer** (motorola razr 60 ultra, Android 17), con la prima versione del prototipo: si avvia in circa 0,2 secondi, nessun errore, partita conservata uscendo e rientrando. In due prove da un minuto a 60 Hz, il 2,2% e il 3,1% dei fotogrammi era in ritardo, con punte di 70-77 millesimi. La causa trovata: lo sfondo si ridisegnava a ogni secondo del cronometro. Ora si ridisegna solo quando cambiano la stanza o le porte. Rimisurato per un minuto: nessun fotogramma in ritardo su 3647, il più lento di 11 millesimi. Passando alla seconda stanza due fotogrammi hanno superato i 100 millesimi, probabilmente per lo sfondo nuovo; le altre stanze non sono ancora misurate.
 
 **Da giudicare giocando:** prontezza dei comandi, comodità dei tasti, difficoltà dei robot.
 
@@ -81,8 +90,9 @@ Difetto noto: sugli schermi 16:9 non ci sono fasce laterali, quindi i tasti, tra
 ## 7. Cosa guardare giocando
 
 - **Salto**: altezza e distanza sono giuste? Si atterra dove ci si aspetta?
-- **Comandi**: rispondono subito? I pulsanti sono dove cadono i pollici?
+- **Comandi**: meglio il tocco o il joystick? Rispondono subito?
+- **Ascensore**: la mappa si capisce al primo sguardo?
 - **Fluidità**: ci sono scatti? Si misura con la configurazione **installa release**.
 - **Robot**: troppo facili, troppo difficili, troppo veloci?
-- **Tempo**: 25 minuti sono pochi o troppi?
+- **Tempo**: 20 minuti sono pochi o troppi? Lasciapassare e allarmi si sentono?
 - **Stanze**: ce n'è una confusa o noiosa?
