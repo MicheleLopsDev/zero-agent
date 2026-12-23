@@ -4,7 +4,7 @@ import kotlin.math.abs
 
 enum class Phase { IN_ELEVATOR, PLAYING, CAUGHT, WON, TIME_OVER }
 
-enum class Notice { FRAGMENT_FOUND, EXTRA_TIME, ALARM, NOTHING_FOUND, LIFTS_RESET, DOOR_LOCKED, CAUGHT }
+enum class Notice { FRAGMENT_FOUND, EXTRA_TIME, ALARM, NOTHING_FOUND, TERMINAL_UNLOCKED, TERMINAL_LOCKED, RIVAL_COMING, DOOR_LOCKED, CAUGHT }
 
 data class GameState(
     /** La posizione di ogni stanza nel bunker, nell'ordine delle stanze. */
@@ -22,6 +22,10 @@ data class GameState(
     /** Secondi già passati a cercare in ogni punto: se ci si interrompe, il progresso resta. */
     val searchSeconds: Map<SpotId, Float> = emptyMap(),
     val emptySpots: Set<SpotId> = emptySet(),
+    /** I terminali richiusi dall'Agente X: sbloccarli di nuovo richiede più tempo. */
+    val lockedTerminals: Set<SpotId> = emptySet(),
+    /** L'ultima stanza in cui è comparsa: non torna due volte di fila nella stessa. */
+    val lastRivalRoom: Int? = null,
     val searching: Spot? = null,
     val notice: Notice? = null,
     val noticeSeconds: Float = 0f,
@@ -37,11 +41,17 @@ data class GameState(
 
     /** Quanto manca, da 0 a 1, alla fine della ricerca in corso. */
     val searchProgress: Float
-        get() = searching?.let { (searchSeconds[SpotId(roomIndex, it)] ?: 0f) / it.secondsNeeded } ?: 0f
+        get() = searching?.let { SpotId(roomIndex, it) }?.let { (searchSeconds[it] ?: 0f) / secondsNeeded(it) } ?: 0f
 
     /** Il mobile, terminale o console che l'agente può usare da dove si trova. */
     val reachableSpot: Spot?
         get() = room.map.spots.find { it.isReachableBy(room.agent) && SpotId(roomIndex, it) !in emptySpots }
+
+    internal fun secondsNeeded(id: SpotId): Float = when {
+        id.spot.kind == Cell.FURNITURE -> Tuning.SEARCH_SECONDS
+        id in lockedTerminals -> Tuning.LOCKED_TERMINAL_SECONDS
+        else -> Tuning.TERMINAL_SECONDS
+    }
 
     internal fun withNotice(notice: Notice) =
         copy(notice = notice, noticeSeconds = Tuning.NOTICE_SECONDS, timeChange = 0)
@@ -54,9 +64,6 @@ data class GameState(
         return withNotice(notice).copy(stepsLeft = steps, timeChange = change)
     }
 }
-
-internal val Spot.secondsNeeded: Float
-    get() = if (kind == Cell.FURNITURE) Tuning.SEARCH_SECONDS else Tuning.TERMINAL_SECONDS
 
 fun Spot.isReachableBy(agent: Agent): Boolean =
     agent.onGround && agent.y == floor && abs(agent.x - x) <= Tuning.SEARCH_REACH

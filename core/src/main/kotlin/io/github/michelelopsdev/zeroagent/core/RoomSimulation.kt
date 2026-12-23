@@ -1,14 +1,20 @@
 package io.github.michelelopsdev.zeroagent.core
 
-/** Un passo della stanza: prima i robot, poi il montacarichi o l'agente. */
+/** Un passo della stanza: prima i robot e l'Agente X, poi il montacarichi o l'agente. */
 fun Room.step(input: GameInput): Room {
-    val room = copy(robots = robots.map { it.advance(Tuning.ROBOT_SPEED * Game.STEP_SECONDS) })
+    val room = moveOthers()
     val lift = room.currentLift ?: return room.copy(agent = room.moveAgent(input))
     if (lift.isMoving) return room.rideLift(lift)
 
     val stop = if (input.vertical != 0 && input.horizontal == 0) lift.nextStop(input.vertical) else null
     return if (stop == null) room.copy(agent = room.moveAgent(input)) else room.rideLift(lift.copy(target = stop))
 }
+
+private fun Room.moveOthers(): Room = copy(
+    robots = if (robotStopSeconds > 0f) robots else robots.map { it.advance(Tuning.ROBOT_SPEED * Game.STEP_SECONDS) },
+    robotStopSeconds = (robotStopSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
+    rival = rival?.step(isTerminalGuarded = rival.terminal.isReachableBy(agent)),
+)
 
 /** Durante il viaggio l'agente resta fermo sul montacarichi, lontano dalle pareti del pozzo. */
 private fun Room.rideLift(lift: Lift): Room {
@@ -22,4 +28,5 @@ private fun Room.rideLift(lift: Lift): Room {
 }
 
 val Room.isAgentCaught: Boolean
-    get() = agent.y > RoomPlan.ROWS + Agent.HEIGHT || robots.any { it.box.overlaps(agent.box) }
+    get() = agent.y > RoomPlan.ROWS + Agent.HEIGHT ||
+        (robotStopSeconds == 0f && robots.any { it.box.overlaps(agent.box) })

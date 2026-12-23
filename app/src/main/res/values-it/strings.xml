@@ -12,10 +12,12 @@
     <string name="button_search">CERCA</string>
     <string name="notice_fragment_found">Frammento del cifrario trovato!</string>
     <string name="notice_nothing_found">Qui non c\'è niente</string>
-    <string name="notice_lifts_reset">Montacarichi di nuovo a posto</string>
+    <string name="notice_terminal_unlocked">Robot fermi per 20 s, montacarichi a posto</string>
+    <string name="notice_terminal_locked">Terminale richiuso: i robot ripartono</string>
+    <string name="notice_rival_coming">L\'Agente X viene a chiudere il terminale!</string>
     <string name="notice_door_locked">Porta sigillata: servono tutti i frammenti</string>
     <string name="notice_caught">Preso! %1$d s</string>
-    <string name="intro">Aprile 1961. Cerca nei mobili i 12 frammenti del cifrario ed evita i robot. Quando li hai tutti, vai nella sala trasmissioni. Se un robot ti prende perdi un minuto.\n\nScorri il pollice sulla metà sinistra dello schermo per correre, o in su e in giù sul montacarichi. Tieni premuto CERCA vicino a un mobile.</string>
+    <string name="intro">Aprile 1961. Cerca nei mobili i 12 frammenti del cifrario ed evita i robot. Quando li hai tutti, vai nella sala trasmissioni. Se un robot ti prende perdi un minuto.\n\nScorri il pollice sulla metà sinistra dello schermo per correre, o in su e in giù sul montacarichi. Tieni premuto CERCA vicino a un mobile. Un terminale ferma i robot per un po\', ma l\'Agente X può venire a richiuderlo.</string>
     <string name="tap_to_start">Tocca per iniziare</string>
     <string name="pause">Pausa</string>
     <string name="pause_text">Il tempo è fermo.</string>

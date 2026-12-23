@@ -49,13 +49,21 @@ class Game(private val rooms: List<RoomMap>, seed: Long) {
 
     private fun play(current: GameState, input: GameInput): GameState {
         if (current.stepsLeft <= 0) return current.copy(phase = Phase.TIME_OVER, stepsLeft = 0)
-        val moved = current.copy(room = current.room.step(input), searching = null)
+        val moved = current.copy(room = current.room.step(input), searching = null).lockedByRival(current.room.rival)
         return when {
             moved.room.isAgentCaught -> capture(moved)
             moved.room.agent.isOutside -> moved.copy(phase = Phase.IN_ELEVATOR, notice = null)
             input.search && input.horizontal == 0 -> search(moved)
             else -> moved
         }
+    }
+
+    /** L'Agente X ha appena richiuso il terminale: i robot ripartono. */
+    private fun GameState.lockedByRival(before: Rival?): GameState {
+        val rival = room.rival ?: return this
+        if (!rival.hasLocked || before?.hasLocked == true) return this
+        val locked = lockedTerminals + SpotId(roomIndex, rival.terminal)
+        return copy(room = room.copy(robotStopSeconds = 0f), lockedTerminals = locked).withNotice(Notice.TERMINAL_LOCKED)
     }
 
     private fun GameState.tick(isClockRunning: Boolean): GameState {
@@ -99,17 +107,35 @@ class Game(private val rooms: List<RoomMap>, seed: Long) {
         val id = SpotId(current.roomIndex, spot)
         val seconds = (current.searchSeconds[id] ?: 0f) + STEP_SECONDS
         val searched = current.copy(searching = spot, searchSeconds = current.searchSeconds + (id to seconds))
-        return if (seconds < spot.secondsNeeded) searched else finishSearch(searched, id)
+        return if (seconds < current.secondsNeeded(id)) searched else finishSearch(searched, id)
     }
 
     private fun finishSearch(current: GameState, id: SpotId): GameState = when (id.spot.kind) {
         Cell.CONSOLE -> current.copy(phase = Phase.WON)
-        Cell.TERMINAL -> current.copy(
-            room = current.room.copy(lifts = current.room.map.shafts.map { Lift(it) }),
-            searchSeconds = current.searchSeconds - id,
-        ).withNotice(Notice.LIFTS_RESET)
+        Cell.TERMINAL -> unlockTerminal(current, id)
         else -> openFurniture(current.copy(emptySpots = current.emptySpots + id), contents[id])
     }
+
+    /** Montacarichi a posto e robot fermi. A volte l'Agente X viene a richiuderlo. */
+    private fun unlockTerminal(current: GameState, id: SpotId): GameState {
+        val room = current.room.copy(
+            lifts = current.room.map.shafts.map { Lift(it) },
+            robotStopSeconds = Tuning.ROBOT_STOP_SECONDS,
+        )
+        val unlocked = current.copy(
+            room = room,
+            searchSeconds = current.searchSeconds - id,
+            lockedTerminals = current.lockedTerminals - id,
+        )
+        if (!isRivalComing(current)) return unlocked.withNotice(Notice.TERMINAL_UNLOCKED)
+        val rival = Rival(id.spot, doorX = room.map.serviceDoorFor(id.spot))
+        return unlocked.copy(room = room.copy(rival = rival), lastRivalRoom = current.roomIndex).withNotice(Notice.RIVAL_COMING)
+    }
+
+    private fun isRivalComing(current: GameState): Boolean =
+        current.visitedRooms.size >= Tuning.RIVAL_FIRST_ROOM &&
+            current.roomIndex != current.lastRivalRoom &&
+            random.nextFloat() < Tuning.RIVAL_CHANCE
 
     private fun openFurniture(current: GameState, content: Content?): GameState = when (content) {
         Content.FRAGMENT -> current.copy(fragmentsFound = current.fragmentsFound + 1).withNotice(Notice.FRAGMENT_FOUND)

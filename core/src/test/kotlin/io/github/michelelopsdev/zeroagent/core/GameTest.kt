@@ -133,6 +133,64 @@ class GameTest {
         assertEquals(1200 + game.state.secondsLeft, game.state.score)
     }
 
+    @Test
+    fun `un terminale ferma i robot e può far arrivare l'Agente X, che non torna subito nella stessa stanza`() {
+        val withTerminal = List(6) { room(16 to "..MMMMM...T..").map } + rooms.last()
+        val arrivals = (1L..60L).count { seed ->
+            val game = Game(withTerminal, seed)
+            for (roomIndex in 0..1) { game.enter(roomIndex); game.leave() }
+            game.enter(2)
+            game.unlockTerminal()
+            assertTrue(game.state.room.robotStopSeconds > 0f)
+            val hasCome = game.state.room.rival != null
+            if (hasCome) {
+                game.stepUntil(wait) { it.room.rival == null }
+                game.repeat(300, search)
+                assertEquals(null, game.state.room.rival)
+            }
+            hasCome
+        }
+        assertTrue(arrivals in 15..45)
+    }
+
+    @Test
+    fun `nelle prime due stanze l'Agente X non compare`() {
+        val withTerminal = List(6) { room(16 to "..MMMMM...T..").map } + rooms.last()
+        for (seed in 1L..30L) {
+            val game = Game(withTerminal, seed)
+            game.enter(0)
+            game.unlockTerminal()
+            assertEquals(null, game.state.room.rival)
+        }
+    }
+
+    @Test
+    fun `se l'Agente X richiude il terminale i robot ripartono e riaprirlo richiede più tempo`() {
+        val withTerminal = List(6) { room(16 to "..MMMMM...T..").map } + rooms.last()
+        val game = (1L..60L).firstNotNullOf { seed ->
+            Game(withTerminal, seed).takeIf { game ->
+                for (roomIndex in 0..1) { game.enter(roomIndex); game.leave() }
+                game.enter(2)
+                game.unlockTerminal()
+                game.state.room.rival != null
+            }
+        }
+        game.walkTo(game.state.room.map.spots.first())
+        game.stepUntil(wait) { it.notice == Notice.TERMINAL_LOCKED }
+        assertEquals(0f, game.state.room.robotStopSeconds)
+        game.stepUntil(wait) { it.notice == null }
+        game.walkTo(game.state.room.map.spots.single { it.kind == Cell.TERMINAL })
+        game.repeat(200, search)
+        assertEquals(1, game.state.lockedTerminals.size)
+        game.repeat(45, search)
+        assertEquals(0, game.state.lockedTerminals.size)
+    }
+
+    private fun Game.unlockTerminal() {
+        walkTo(state.room.map.spots.single { it.kind == Cell.TERMINAL })
+        stepUntil(search) { it.notice != null }
+    }
+
     private fun Game.searchEverything(onFound: (GameState) -> Unit) {
         for (roomIndex in 0 until rooms.lastIndex) {
             enter(roomIndex)

@@ -17,6 +17,8 @@ import io.github.michelelopsdev.zeroagent.core.Agent
 import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Phase
+import io.github.michelelopsdev.zeroagent.core.Rival
+import io.github.michelelopsdev.zeroagent.core.RivalAction
 import io.github.michelelopsdev.zeroagent.core.Robot
 import io.github.michelelopsdev.zeroagent.core.Spot
 import io.github.michelelopsdev.zeroagent.core.SpotId
@@ -29,6 +31,7 @@ private const val EMPTY_ALPHA = 0.35f
 private const val BLINK_NANOS = 100_000_000L
 private const val SEARCH_POSE_NANOS = 250_000_000L
 private const val RUN_POSES_PER_CELL = 2.4f
+private const val WARNING_SECONDS = 3f
 
 /** Tutto ciò che cambia a ogni fotogramma: mobili, montacarichi, robot e agente. */
 fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
@@ -41,17 +44,42 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, viewport: RoomViewpor
     state.room.lifts.forEachIndexed { index, lift ->
         drawLift(lift.shaft.column, lerp(before.lifts[index].y, lift.y, loop.blend), viewport)
     }
+    // I robot fermi non hanno luce; negli ultimi secondi lampeggia, per avvisare che ripartono.
+    val stopSeconds = state.room.robotStopSeconds
+    val hasLight = stopSeconds == 0f || (stopSeconds < WARNING_SECONDS && isBlinkOn(frameNanos))
     state.room.robots.forEachIndexed { index, robot ->
         val x = lerp(before.robots[index].x, robot.x, loop.blend)
-        drawSight(robot, x, robot.sees(state.room.agent), viewport)
+        if (hasLight) drawSight(robot, x, robot.sees(state.room.agent), viewport)
         drawSprite(sprites.robot, x, robot.patrol.y, ROBOT_SCALE, viewport, isFlipped = robot.facing > 0)
+    }
+    state.room.rival?.let { rival ->
+        drawRival(rival, x = lerp(before.rival?.x ?: rival.x, rival.x, loop.blend), sprites, viewport, frameNanos)
     }
     val agent = state.room.agent
     val x = lerp(before.agent.x, agent.x, loop.blend)
     val y = lerp(before.agent.y, agent.y, loop.blend)
     // Dopo una cattura lampeggia, finché non si riparte.
-    val isVisible = state.phase != Phase.CAUGHT || frameNanos / BLINK_NANOS % 2 == 0L
+    val isVisible = state.phase != Phase.CAUGHT || isBlinkOn(frameNanos)
     if (isVisible) drawAgent(agent.copy(x = x, y = y), state, sprites, viewport, frameNanos)
+}
+
+private fun isBlinkOn(frameNanos: Long) = frameNanos / BLINK_NANOS % 2 == 0L
+
+/** L'Agente X e la porta di servizio da cui passa, che lampeggia finché si apre. */
+private fun DrawScope.drawRival(rival: Rival, x: Float, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
+    val cell = viewport.cell.toFloat()
+    val topLeft = Offset(viewport.x(rival.doorX - 0.6f), viewport.y(rival.terminal.floor - 2f))
+    val size = Size(cell * 1.2f, cell * 2f)
+    val isArriving = rival.action == RivalAction.ARRIVING
+    drawRect(BunkerColors.Outline, topLeft, size)
+    if (!isArriving || isBlinkOn(frameNanos)) drawRect(BunkerColors.Alarm, topLeft, size, style = Stroke(cell * 0.08f))
+    if (isArriving) return
+
+    val image = when (rival.action) {
+        RivalAction.LOCKING -> sprites.rivalLock[(frameNanos / SEARCH_POSE_NANOS % 2).toInt()]
+        else -> sprites.rivalRun[floor(x * RUN_POSES_PER_CELL).toInt().mod(sprites.rivalRun.size)]
+    }
+    drawSprite(image, x, rival.terminal.floor, AGENT_SCALE, viewport, isFlipped = rival.facing < 0)
 }
 
 private fun DrawScope.drawSpot(spot: Spot, index: Int, state: GameState, sprites: Sprites, viewport: RoomViewport) {

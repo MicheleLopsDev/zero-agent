@@ -42,6 +42,17 @@ object Tuning {
     const val TERMINAL_SECONDS = 2f
     const val SEARCH_REACH = 0.9f
 
+    // Terminale sbloccato: ferma i robot per un po'. Richiuso dall'Agente X, si riapre più lentamente
+    const val ROBOT_STOP_SECONDS = 20f
+    const val LOCKED_TERMINAL_SECONDS = 4f
+
+    // Agente X. Può comparire dalla terza stanza visitata, quando si sblocca un terminale
+    const val RIVAL_FIRST_ROOM = 3
+    const val RIVAL_CHANCE = 0.5f
+    const val RIVAL_ARRIVAL_SECONDS = 2f
+    const val RIVAL_LOCK_SECONDS = 2f
+    const val RIVAL_PATIENCE_SECONDS = 5f
+
     // Stanza
     const val LIFT_SPEED = 4f
     const val ROBOT_SPEED = 2.5f

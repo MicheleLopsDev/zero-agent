@@ -12,10 +12,12 @@
     <string name="button_search">BUSCAR</string>
     <string name="notice_fragment_found">¡Fragmento de la clave encontrado!</string>
     <string name="notice_nothing_found">Aquí no hay nada</string>
-    <string name="notice_lifts_reset">Montacargas de nuevo en su sitio</string>
+    <string name="notice_terminal_unlocked">Robots parados 20 s, montacargas en su sitio</string>
+    <string name="notice_terminal_locked">Terminal bloqueado: los robots se mueven</string>
+    <string name="notice_rival_coming">¡La Agente X viene a cerrar el terminal!</string>
     <string name="notice_door_locked">Puerta sellada: faltan fragmentos</string>
     <string name="notice_caught">¡Atrapado! %1$d s</string>
-    <string name="intro">Abril de 1961. Busca en los muebles los 12 fragmentos de la clave y evita a los robots. Cuando los tengas todos, ve a la sala de transmisiones. Si un robot te atrapa, pierdes un minuto.\n\nDesliza el pulgar por la mitad izquierda de la pantalla para correr, o arriba y abajo en el montacargas. Mantén pulsado BUSCAR junto a un mueble.</string>
+    <string name="intro">Abril de 1961. Busca en los muebles los 12 fragmentos de la clave y evita a los robots. Cuando los tengas todos, ve a la sala de transmisiones. Si un robot te atrapa, pierdes un minuto.\n\nDesliza el pulgar por la mitad izquierda de la pantalla para correr, o arriba y abajo en el montacargas. Mantén pulsado BUSCAR junto a un mueble. Un terminal para los robots un rato, pero la Agente X puede venir a cerrarlo.</string>
     <string name="tap_to_start">Toca para empezar</string>
     <string name="pause">Pausa</string>
     <string name="pause_text">El tiempo está parado.</string>

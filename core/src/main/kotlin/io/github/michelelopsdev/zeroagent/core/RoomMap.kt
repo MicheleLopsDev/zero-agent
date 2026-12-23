@@ -40,6 +40,13 @@ class RoomMap(val plan: RoomPlan) {
         }
     }
 
+    /** Da dove entra l'Agente X: l'estremità più lontana del piano su cui si trova il terminale. */
+    fun serviceDoorFor(terminal: Spot): Float {
+        val floor = patrolFrom(terminal.column, terminal.row)
+        val farthest = if (terminal.x - floor.from > floor.to - terminal.x) floor.from else floor.to
+        return farthest.coerceIn(1.5f, RoomPlan.COLUMNS - 1.5f)
+    }
+
     private fun patrolFrom(column: Int, row: Int): Patrol {
         fun walkable(it: Int) = !isSolid(it, row) && isSolid(it, row + 1)
         val from = generateSequence(column) { it - 1 }.takeWhile(::walkable).last()

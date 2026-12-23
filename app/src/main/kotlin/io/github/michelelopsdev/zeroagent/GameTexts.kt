@@ -21,7 +21,9 @@ fun noticeText(notice: Notice): Int = when (notice) {
     Notice.EXTRA_TIME -> R.string.notice_extra_time
     Notice.ALARM -> R.string.notice_alarm
     Notice.NOTHING_FOUND -> R.string.notice_nothing_found
-    Notice.LIFTS_RESET -> R.string.notice_lifts_reset
+    Notice.TERMINAL_UNLOCKED -> R.string.notice_terminal_unlocked
+    Notice.TERMINAL_LOCKED -> R.string.notice_terminal_locked
+    Notice.RIVAL_COMING -> R.string.notice_rival_coming
     Notice.DOOR_LOCKED -> R.string.notice_door_locked
     Notice.CAUGHT -> R.string.notice_caught
 }

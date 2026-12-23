@@ -12,10 +12,12 @@
     <string name="button_search">SUCHEN</string>
     <string name="notice_fragment_found">Fragment des Codes gefunden!</string>
     <string name="notice_nothing_found">Hier ist nichts</string>
-    <string name="notice_lifts_reset">Aufzüge wieder in Position</string>
+    <string name="notice_terminal_unlocked">Roboter stehen 20 s, Aufzüge in Position</string>
+    <string name="notice_terminal_locked">Terminal gesperrt: Die Roboter fahren wieder</string>
+    <string name="notice_rival_coming">Agentin X will das Terminal sperren!</string>
     <string name="notice_door_locked">Tür versiegelt: Es fehlen Fragmente</string>
     <string name="notice_caught">Erwischt! %1$d s</string>
-    <string name="intro">April 1961. Durchsuche die Möbel nach den 12 Fragmenten des Codes und weiche den Robotern aus. Wenn du alle hast, geh in den Senderaum. Erwischt dich ein Roboter, verlierst du eine Minute.\n\nWische mit dem Daumen auf der linken Bildschirmhälfte, um zu laufen, oder auf dem Aufzug nach oben und unten. Halte SUCHEN neben einem Möbelstück gedrückt.</string>
+    <string name="intro">April 1961. Durchsuche die Möbel nach den 12 Fragmenten des Codes und weiche den Robotern aus. Wenn du alle hast, geh in den Senderaum. Erwischt dich ein Roboter, verlierst du eine Minute.\n\nWische mit dem Daumen auf der linken Bildschirmhälfte, um zu laufen, oder auf dem Aufzug nach oben und unten. Halte SUCHEN neben einem Möbelstück gedrückt. Ein Terminal hält die Roboter kurz an, aber Agentin X kann es wieder sperren.</string>
     <string name="tap_to_start">Tippen zum Starten</string>
     <string name="pause">Pause</string>
     <string name="pause_text">Die Zeit steht still.</string>

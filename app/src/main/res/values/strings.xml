@@ -15,10 +15,12 @@
     <string name="button_search">SEARCH</string>
     <string name="notice_fragment_found">Cipher fragment found!</string>
     <string name="notice_nothing_found">Nothing here</string>
-    <string name="notice_lifts_reset">Lifts back in place</string>
+    <string name="notice_terminal_unlocked">Robots stopped for 20 s, lifts back in place</string>
+    <string name="notice_terminal_locked">Terminal locked: the robots are moving</string>
+    <string name="notice_rival_coming">Agent X is coming for the terminal!</string>
     <string name="notice_door_locked">Sealed door: you need all the fragments</string>
     <string name="notice_caught">Caught! %1$d s</string>
-    <string name="intro">April 1961. Search the furniture for the 12 fragments of the cipher and avoid the robots. When you have them all, go to the transmission room. If a robot catches you, you lose one minute.\n\nSlide your thumb on the left half of the screen to run, or up and down on a lift. Hold SEARCH next to furniture.</string>
+    <string name="intro">April 1961. Search the furniture for the 12 fragments of the cipher and avoid the robots. When you have them all, go to the transmission room. If a robot catches you, you lose one minute.\n\nSlide your thumb on the left half of the screen to run, or up and down on a lift. Hold SEARCH next to furniture. A terminal stops the robots for a while, but Agent X may come and lock it.</string>
     <string name="tap_to_start">Tap to start</string>
     <string name="pause">Pause</string>
     <string name="pause_text">The clock is stopped.</string>

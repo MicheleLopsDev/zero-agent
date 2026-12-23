@@ -16,6 +16,11 @@ class Sprites(private val resources: Resources) {
     val jump = load(R.drawable.agent_jump)
     val roll = load(R.drawable.agent_roll)
     val search = listOf(load(R.drawable.agent_search_1), load(R.drawable.agent_search_2))
+    val rivalRun = listOf(
+        R.drawable.rival_run_1, R.drawable.rival_run_2, R.drawable.rival_run_3, R.drawable.rival_run_4,
+        R.drawable.rival_run_5, R.drawable.rival_run_6, R.drawable.rival_run_7, R.drawable.rival_run_8,
+    ).map(::load)
+    val rivalLock = listOf(load(R.drawable.rival_lock_1), load(R.drawable.rival_lock_2))
     val robot = load(R.drawable.robot)
     val terminal = load(R.drawable.terminal)
     val furniture = listOf(
