@@ -1,3 +1,4 @@
+// La versione Android: solo l'avvio, l'icona e il manifest. Il gioco è in :ui.
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
@@ -17,11 +18,6 @@ android {
         versionName = libs.versions.app.version.get()
     }
 
-    androidResources {
-        // Fa comparire le cinque lingue nelle impostazioni dell'app, da Android 13.
-        generateLocaleConfig = true
-    }
-
     buildTypes {
         release {
             // Provvisoria: serve solo a installare la release sul telefono. Google Play non accetta la chiave di debug.
@@ -35,11 +31,7 @@ kotlin {
 }
 
 dependencies {
-    implementation(project(":core"))
-    implementation(project(":data"))
-    implementation(platform(libs.compose.bom))
-    implementation(libs.compose.foundation)
+    implementation(project(":ui"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.datastore.preferences)
-    testImplementation(libs.kotlin.test.junit)
 }

@@ -12,7 +12,7 @@
         <list>
           <option value=":core:test" />
           <option value=":data:test" />
-          <option value=":app:testDebugUnitTest" />
+          <option value=":ui:jvmTest" />
         </list>
       </option>
       <option name="vmOptions" />

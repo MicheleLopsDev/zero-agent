@@ -1,0 +1,276 @@
+package io.github.michelelopsdev.zeroagent
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.CacheDrawScope
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import io.github.michelelopsdev.zeroagent.core.Phase
+import io.github.michelelopsdev.zeroagent.core.RoomMap
+import io.github.michelelopsdev.zeroagent.core.Side
+import io.github.michelelopsdev.zeroagent.resources.Res
+import io.github.michelelopsdev.zeroagent.resources.app_name
+import io.github.michelelopsdev.zeroagent.resources.button_search
+import io.github.michelelopsdev.zeroagent.resources.buttons_lock
+import io.github.michelelopsdev.zeroagent.resources.buttons_unlock
+import io.github.michelelopsdev.zeroagent.resources.elevator
+import io.github.michelelopsdev.zeroagent.resources.elevator_help
+import io.github.michelelopsdev.zeroagent.resources.elevator_help_keys
+import io.github.michelelopsdev.zeroagent.resources.help_keys
+import io.github.michelelopsdev.zeroagent.resources.help_touch
+import io.github.michelelopsdev.zeroagent.resources.ic_lock
+import io.github.michelelopsdev.zeroagent.resources.ic_lock_open
+import io.github.michelelopsdev.zeroagent.resources.ic_pause
+import io.github.michelelopsdev.zeroagent.resources.intro
+import io.github.michelelopsdev.zeroagent.resources.lost_text
+import io.github.michelelopsdev.zeroagent.resources.lost_title
+import io.github.michelelopsdev.zeroagent.resources.pause
+import io.github.michelelopsdev.zeroagent.resources.pause_text
+import io.github.michelelopsdev.zeroagent.resources.press_to_restart
+import io.github.michelelopsdev.zeroagent.resources.press_to_resume
+import io.github.michelelopsdev.zeroagent.resources.press_to_start
+import io.github.michelelopsdev.zeroagent.resources.tap_to_restart
+import io.github.michelelopsdev.zeroagent.resources.tap_to_resume
+import io.github.michelelopsdev.zeroagent.resources.tap_to_start
+import io.github.michelelopsdev.zeroagent.resources.won_text
+import io.github.michelelopsdev.zeroagent.resources.won_title
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+
+/** Senza tocco ([hasTouch] falso) si gioca con la tastiera, letta da [GameViewModel.onKey]. */
+@Composable
+fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
+    val loop = model.loop
+    val controls = remember { TouchControls() }
+    var hud by remember(loop) { mutableStateOf(loop.current.toHud()) }
+    // Si legge solo mentre si disegna: a ogni fotogramma si ridisegna, senza ricomporre la schermata.
+    var frame by remember { mutableLongStateOf(0L) }
+    var elevatorFloor by remember(loop) { mutableFloatStateOf(loop.current.elevator.floor) }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+        model.isPaused = true
+        model.keys.release()
+    }
+    LaunchedEffect(loop, model.isPaused) {
+        controls.release()
+        loop.forgetTime()
+        while (!model.isPaused) withFrameNanos { nanos ->
+            loop.advanceTo(nanos, if (hasTouch) controls::read else model.keys::read)
+            hud = loop.current.toHud()
+            elevatorFloor = loop.current.elevator.floor
+            frame = nanos
+        }
+    }
+
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val viewport = RoomViewport.fit(constraints.maxWidth, constraints.maxHeight)
+        val isInElevator = hud.phase == Phase.IN_ELEVATOR
+        if (isInElevator) {
+            ElevatorLayer(model, hud, viewport, hasTouch) { elevatorFloor }
+        } else {
+            RoomCanvas(loop, model.sprites, loop.current.room.map, hud.openSides, viewport) { frame }
+        }
+        val place = if (isInElevator) Res.string.elevator else roomName(loop.current.room.map.plan.id)
+        Hud(stringResource(place), hud, viewport)
+        when {
+            model.areControlsUnlocked -> MoveControlsLayer(model)
+            isInElevator -> Unit
+            hasTouch -> TouchLayer(model, controls, hud)
+            // Gli avvisi compaiono nello stesso punto.
+            hud.canSearch && hud.notice == null -> SearchHint(Modifier.align(Alignment.TopCenter).padding(top = viewport.topDp + 40.dp))
+        }
+        CornerIcons(model, viewport, hasTouch)
+        Messages(model, hud, hasTouch)
+    }
+}
+
+/** Lo sfondo si ridisegna solo quando cambiano la stanza o le porte: è la parte più lenta. */
+@Composable
+private fun RoomCanvas(
+    loop: GameLoop,
+    sprites: Sprites?,
+    map: RoomMap,
+    openSides: Set<Side>,
+    viewport: RoomViewport,
+    readFrame: () -> Long,
+) {
+    Box(
+        Modifier.fillMaxSize().drawWithCache {
+            val background = drawToImage(map, openSides, viewport)
+            onDrawBehind {
+                drawImage(background)
+                if (sprites != null) drawActors(loop, sprites, viewport, frameNanos = readFrame())
+            }
+        },
+    )
+}
+
+private fun CacheDrawScope.drawToImage(map: RoomMap, openSides: Set<Side>, viewport: RoomViewport): ImageBitmap {
+    // Una finestra ridotta a icona può misurare zero.
+    val image = ImageBitmap(size.width.toInt().coerceAtLeast(1), size.height.toInt().coerceAtLeast(1))
+    CanvasDrawScope().draw(this, layoutDirection, Canvas(image), size) { drawBunker(map, openSides, viewport) }
+    return image
+}
+
+@Composable
+private fun ElevatorLayer(model: GameViewModel, hud: HudState, viewport: RoomViewport, hasTouch: Boolean, readFloor: () -> Float) {
+    val rooms = remember(model.loop, hud) { model.rooms() }
+    ElevatorScreen(
+        rooms,
+        selected = if (hasTouch) null else model.selectedRoom,
+        // L'avviso compare nello stesso punto.
+        help = when {
+            hud.notice != null -> ""
+            hasTouch -> stringResource(Res.string.elevator_help)
+            else -> stringResource(Res.string.elevator_help_keys)
+        },
+        readFloor,
+        onChoose = model.loop::chooseRoom,
+        Modifier.fillMaxSize().background(BunkerColors.Background).windowInsetsPadding(WindowInsets.displayCutout)
+            .padding(top = viewport.topDp),
+    )
+}
+
+@Composable
+private fun TouchLayer(model: GameViewModel, controls: TouchControls, hud: HudState) {
+    DisposableEffect(Unit) { onDispose(controls::release) }
+    ControlLayer(model.controlSettings) { layout ->
+        Box(
+            Modifier.fillMaxSize().excludeBackGesture().pointerInput(layout) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val fingers = awaitPointerEvent().changes.filter { it.pressed }
+                        controls.onTouch(fingers.associate { it.id.value to it.position }, layout)
+                    }
+                }
+            },
+        )
+        GameControls(layout, controls, hud.canSearch)
+    }
+}
+
+@Composable
+private fun MoveControlsLayer(model: GameViewModel) {
+    Box(Modifier.fillMaxSize().background(BunkerColors.Background.copy(alpha = 0.7f)))
+    ControlLayer(model.controlSettings) { layout ->
+        val onMove = remember(layout.width, layout.height) {
+            // Le scelte si rileggono ogni volta: tra due fotogrammi possono arrivare più spostamenti.
+            { button: GameButton, drag: Offset -> model.controlSettings = layout.copy(settings = model.controlSettings).move(button, drag) }
+        }
+        ControlOptions(layout.settings.hasStick, model::changeStick, model::resetControls, Modifier.align(Alignment.Center))
+        MovableControls(layout.areas, onMove, onMoved = model::saveControls)
+    }
+}
+
+/** La parte di schermo per i comandi: tutta, tranne il foro della fotocamera. */
+@Composable
+private fun ControlLayer(settings: ControlSettings, content: @Composable BoxScope.(ControlLayout) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout)) {
+        val density = LocalDensity.current.density
+        val layout = remember(constraints, density, settings) {
+            ControlLayout(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), density, settings)
+        }
+        content(layout)
+    }
+}
+
+@Composable
+private fun Hud(place: String, hud: HudState, viewport: RoomViewport) {
+    Box(Modifier.offset { IntOffset(viewport.left, viewport.top) }) {
+        val width = with(LocalDensity.current) { viewport.width.toDp() }
+        StatusBar(hud, place, Modifier.width(width).padding(top = 4.dp))
+        hud.notice?.let { NoticeText(it, hud.timeChange, Modifier.align(Alignment.TopCenter).padding(top = 40.dp)) }
+    }
+}
+
+private val RoomViewport.topDp: Dp
+    @Composable get() = with(LocalDensity.current) { top.toDp() }
+
+@Composable
+private fun SearchHint(modifier: Modifier) {
+    GameText(
+        "E · " + stringResource(Res.string.button_search),
+        modifier.background(BunkerColors.Outline.copy(alpha = 0.85f)).padding(horizontal = 14.dp, vertical = 6.dp),
+        color = BunkerColors.Light,
+    )
+}
+
+/** Pausa e, con il tocco, lucchetto: in alto a destra. */
+@Composable
+private fun CornerIcons(model: GameViewModel, viewport: RoomViewport, hasTouch: Boolean) {
+    Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout), contentAlignment = Alignment.TopEnd) {
+        Column(Modifier.padding(top = viewport.topDp + 24.dp, end = 12.dp)) {
+            CornerIcon(Res.drawable.ic_pause, Res.string.pause, onClick = model::pause)
+            when {
+                !hasTouch -> Unit
+                model.areControlsUnlocked -> CornerIcon(Res.drawable.ic_lock_open, Res.string.buttons_lock, onClick = model::lockControls)
+                else -> CornerIcon(Res.drawable.ic_lock, Res.string.buttons_unlock, onClick = model::unlockControls)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CornerIcon(icon: DrawableResource, description: StringResource, onClick: () -> Unit) {
+    Image(painterResource(icon), stringResource(description), Modifier.size(48.dp).clickable(onClick = onClick).padding(13.dp))
+}
+
+@Composable
+private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
+    val restart = if (hasTouch) Res.string.tap_to_restart else Res.string.press_to_restart
+    when {
+        model.isIntroVisible -> MessageScreen(
+            stringResource(Res.string.app_name),
+            stringResource(Res.string.intro) + "\n\n" + stringResource(if (hasTouch) Res.string.help_touch else Res.string.help_keys),
+            stringResource(if (hasTouch) Res.string.tap_to_start else Res.string.press_to_start),
+            onTap = model::confirm,
+        )
+        hud.phase == Phase.WON ->
+            MessageScreen(stringResource(Res.string.won_title), stringResource(Res.string.won_text, hud.score), stringResource(restart), model::confirm)
+        hud.phase == Phase.TIME_OVER ->
+            MessageScreen(stringResource(Res.string.lost_title), stringResource(Res.string.lost_text, hud.fragmentsFound), stringResource(restart), model::confirm)
+        model.isPaused && !model.areControlsUnlocked -> MessageScreen(
+            stringResource(Res.string.pause),
+            stringResource(Res.string.pause_text) + if (hasTouch) "" else "\n\n" + stringResource(Res.string.help_keys),
+            stringResource(if (hasTouch) Res.string.tap_to_resume else Res.string.press_to_resume),
+            onTap = model::confirm,
+        )
+    }
+}

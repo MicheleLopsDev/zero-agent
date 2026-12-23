@@ -2,7 +2,11 @@ package io.github.michelelopsdev.zeroagent.core
 
 import kotlin.math.abs
 
-enum class Phase { IN_ELEVATOR, PLAYING, CAUGHT, WON, TIME_OVER }
+enum class Phase {
+    IN_ELEVATOR, PLAYING, CAUGHT, WON, TIME_OVER;
+
+    val isOver get() = this == WON || this == TIME_OVER
+}
 
 enum class Notice { FRAGMENT_FOUND, EXTRA_TIME, ALARM, NOTHING_FOUND, TERMINAL_UNLOCKED, TERMINAL_LOCKED, RIVAL_COMING, DOOR_LOCKED, CAUGHT }
 

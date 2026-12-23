@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inglese: la lingua usata anche per tutte quelle non tradotte. -->
+<resources>
+    <string name="app_name" translatable="false">Zero Agent</string>
+    <string name="room_protocollo">Protocol</string>
+    <string name="room_archivio_verticale">Vertical archive</string>
+    <string name="room_telescriventi">Teleprinters</string>
+    <string name="room_centrale_elettrica">Power station</string>
+    <string name="room_sala_cartografica">Map room</string>
+    <string name="room_deposito_microfilm">Microfilm store</string>
+    <string name="room_sala_trasmissioni">Transmission room</string>
+    <string name="fragments">Fragments %1$d/%2$d</string>
+    <string name="button_jump">JUMP</string>
+    <string name="button_search">SEARCH</string>
+    <string name="notice_fragment_found">Cipher fragment found!</string>
+    <string name="notice_nothing_found">Nothing here</string>
+    <string name="notice_terminal_unlocked">Robots stopped for 20 s, lifts back in place</string>
+    <string name="notice_terminal_locked">Terminal locked: the robots are moving</string>
+    <string name="notice_rival_coming">Agent X is coming for the terminal!</string>
+    <string name="notice_door_locked">Sealed door: you need all the fragments</string>
+    <string name="notice_caught">Caught! %1$d s</string>
+    <string name="intro">April 1961. Search the furniture for the 12 fragments of the cipher and avoid the robots. When you have them all, go to the transmission room. If a robot catches you, you lose one minute.</string>
+    <string name="help_touch">Slide your thumb on the left half of the screen to run, or up and down on a lift. Hold SEARCH next to furniture. A terminal stops the robots for a while, but Agent X may come and lock it.</string>
+    <string name="help_keys">Arrow keys or WASD to run and to ride the lifts, Space to jump, hold E next to furniture to search. Esc pauses, F11 is full screen. A terminal stops the robots for a while, but Agent X may come and lock it.</string>
+    <string name="tap_to_start">Tap to start</string>
+    <string name="press_to_start">Press Enter to start</string>
+    <string name="pause">Pause</string>
+    <string name="pause_text">The clock is stopped.</string>
+    <string name="tap_to_resume">Tap to resume</string>
+    <string name="press_to_resume">Press Enter to resume</string>
+    <string name="buttons_unlock">Controls</string>
+    <string name="buttons_lock">Lock the controls</string>
+    <string name="buttons_help">Drag the buttons where you like, then tap the lock.</string>
+    <string name="buttons_reset">Initial positions</string>
+    <string name="won_title">TRANSMISSION SENT</string>
+    <string name="won_text">The plans have reached Havana. Score: %1$d</string>
+    <string name="lost_title">TIME IS UP</string>
+    <string name="lost_text">Fragments found: %1$d of 12</string>
+    <string name="tap_to_restart">Tap to play again</string>
+    <string name="press_to_restart">Press Enter to play again</string>
+    <string name="notice_extra_time">Forged pass: +%1$d s</string>
+    <string name="notice_alarm">Alarm! %1$d s</string>
+    <string name="elevator">Elevator</string>
+    <string name="elevator_help">Tap a room to go there. The clock is stopped.</string>
+    <string name="elevator_help_keys">Choose a room with the arrows and Enter, or click it. The clock is stopped.</string>
+    <string name="map_searched">Searched %1$d/%2$d</string>
+    <string name="map_sealed">Sealed</string>
+    <string name="map_open">Open</string>
+    <string name="move_with_touch">Movement: touch</string>
+    <string name="move_with_stick">Movement: joystick</string>
+</resources>

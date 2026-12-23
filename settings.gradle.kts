@@ -21,4 +21,6 @@ dependencyResolutionManagement {
 
 include(":core")
 include(":data")
+include(":ui")
 include(":app")
+include(":desktop")
