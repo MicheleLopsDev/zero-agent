@@ -81,12 +81,13 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **52 test verdi**, lint senza segnalazioni.
+- **53 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). **I robot non sono considerati.**
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
 - Schermate simulate: ascensore, tocco, joystick, opzioni, le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.
 
-- **Sul telefono del maintainer** (motorola razr 60 ultra, Android 17), con la prima versione del prototipo: si avvia in circa 0,2 secondi, nessun errore, partita conservata uscendo e rientrando. In due prove da un minuto a 60 Hz, il 2,2% e il 3,1% dei fotogrammi era in ritardo, con punte di 70-77 millesimi. La causa trovata: lo sfondo si ridisegnava a ogni secondo del cronometro. Ora si ridisegna solo quando cambiano la stanza o le porte. Rimisurato per un minuto: nessun fotogramma in ritardo su 3647, il più lento di 11 millesimi. Passando alla seconda stanza due fotogrammi hanno superato i 100 millesimi, probabilmente per lo sfondo nuovo; le altre stanze non sono ancora misurate.
+- **Sul telefono del maintainer** (motorola razr 60 ultra, Android 17), con ascensore e tocco, prima dell'Agente X: tutte le 6 stanze si aprono; tocco, joystick, ricerca, montacarichi, terminale, allarme, cattura e tempo fermo in ascensore funzionano; nessun errore. In una stanza, 0 fotogrammi in ritardo su 3771 in un minuto. Entrando in una stanza un paio di fotogrammi sono lenti, fino a 113 millesimi. Non provati: correre e saltare con due dita, il lasciapassare, la fine della partita.
+- **Con la prima versione del prototipo**, sullo stesso telefono: si avvia in circa 0,2 secondi, nessun errore, partita conservata uscendo e rientrando. In due prove da un minuto a 60 Hz, il 2,2% e il 3,1% dei fotogrammi era in ritardo, con punte di 70-77 millesimi. La causa trovata: lo sfondo si ridisegnava a ogni secondo del cronometro. Ora si ridisegna solo quando cambiano la stanza o le porte. Rimisurato per un minuto: nessun fotogramma in ritardo su 3647, il più lento di 11 millesimi. Passando alla seconda stanza due fotogrammi hanno superato i 100 millesimi, probabilmente per lo sfondo nuovo; le altre stanze non sono ancora misurate.
 
 **Da giudicare giocando:** prontezza dei comandi, comodità dei tasti, difficoltà dei robot.
 

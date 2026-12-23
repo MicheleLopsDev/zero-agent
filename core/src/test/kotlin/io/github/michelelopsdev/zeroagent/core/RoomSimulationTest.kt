@@ -85,6 +85,14 @@ class RoomSimulationTest {
     }
 
     @Test
+    fun `un robot non vede oltre un muro`() {
+        val room = room(15 to "............#", 16 to "..........R.#", 17 to "=".repeat(30))
+        val robot = room.robots.single()
+        assertTrue(robot.sees(room.agent.copy(x = robot.x + 1f)))
+        assertFalse(robot.sees(room.agent.copy(x = robot.x + 3f)))
+    }
+
+    @Test
     fun `il contatto con un robot è una cattura, saltarlo no`() {
         val room = room(16 to "..........R", 17 to "=".repeat(30))
         val robot = room.robots.single()

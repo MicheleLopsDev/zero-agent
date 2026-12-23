@@ -18,10 +18,11 @@ data class Robot(val patrol: Patrol, val x: Float = patrol.start, val facing: In
         }
     }
 
-    /** Per ora serve solo ad avvisare il giocatore: il robot non cambia percorso. */
+    /** Vede solo lungo il suo tratto, che finisce dove c'è un muro. Per ora serve ad avvisare il giocatore. */
     fun sees(agent: Agent): Boolean {
         val ahead = (agent.x - x) * facing
-        return ahead in 0f..Tuning.ROBOT_SIGHT && abs(agent.y - patrol.y) < 1f
+        val isOnPatrol = agent.x in patrol.from - 0.5f..patrol.to + 0.5f
+        return isOnPatrol && ahead in 0f..Tuning.ROBOT_SIGHT && abs(agent.y - patrol.y) < 1f
     }
 
     companion object {

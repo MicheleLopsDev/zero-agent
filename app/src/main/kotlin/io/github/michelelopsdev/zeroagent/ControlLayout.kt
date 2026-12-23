@@ -60,6 +60,6 @@ data class ControlLayout(val width: Float, val height: Float, val unit: Float, v
 
     private companion object {
         const val TOUCH_MARGIN = 1.3f
-        const val FREE_REACH = 28f
+        const val FREE_REACH = 20f
     }
 }
