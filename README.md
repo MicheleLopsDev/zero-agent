@@ -59,7 +59,7 @@ L'obiettivo è tenere insieme codice semplice e 60 fotogrammi al secondo stabili
 | Fase | Cosa |
 | --- | --- |
 | 0 | Analisi e documenti (fatta) |
-| 1-4 | **Prototipo giocabile:** movimento, robot, ricerca, ascensore con mappa |
+| 1-4 | **Prototipo giocabile:** movimento, robot, ricerca, ascensore con mappa, Agente X |
 | 5-6 | MVP: cifrario, due strumenti, salvataggio, storia |
 | 7 | Gioco completo: altre stanze, robot, strumenti e seconda modalità |
 | 8 | Pubblicazione su itch.io, per PC e Android; poi Google Play |

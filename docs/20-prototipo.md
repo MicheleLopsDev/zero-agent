@@ -16,10 +16,15 @@
 6. Si perde solo a tempo scaduto.
 
 7. **Il tempo cambia.** Nei mobili ci sono anche 6 lasciapassare falsi, un minuto in più l'uno, e 4 allarmi, 30 secondi in meno. Contando tutto, una partita non dura mai più di 25 minuti. In ascensore il cronometro è fermo.
+8. **Un terminale ferma i robot** per 20 secondi. Dalla terza stanza, però, può arrivare l'**Agente X** a richiuderlo ([regole](08-stanze-mappa-e-robot.md#8-lagente-x-nelle-stanze)).
 
 ![La mappa dell'ascensore: le stanze ai due lati del pozzo, con i mobili cercati in ognuna](immagini/ascensore.png)
 
 *Schermata simulata, con tutte le stanze già visitate. All'inizio sono punti di domanda.*
+
+![L'Agente X richiude il terminale della stanza Protocollo, mentre i robot sono fermi](immagini/agente-x.png)
+
+*Schermata simulata: l'Agente X al terminale, con la porta di servizio da cui è entrata.*
 
 ## 2. Comandi
 
@@ -36,13 +41,12 @@
 
 **Spostare i tasti.** Toccando il lucchetto si apre, il gioco si ferma e compaiono i tasti. Si trascinano dove si vuole, senza poter uscire dallo schermo. *Posizioni iniziali* li rimette a posto. Un altro tocco sul lucchetto li blocca e lascia il gioco in pausa, per riprendere con calma. Le scelte restano salvate anche chiudendo l'app.
 
-I terminali riportano i montacarichi alla posizione iniziale. Il cono di luce del robot diventa rosso quando vede l'agente: per ora è solo un avviso.
+I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di luce del robot diventa rosso quando vede l'agente: per ora è solo un avviso.
 
 ## 3. Cosa manca
 
 | Manca | Arriva in |
 | --- | --- |
-| **Agente X** che richiude i terminali ([regole](08-stanze-mappa-e-robot.md#8-lagente-x-nelle-stanze)) | Prossima versione del prototipo |
 | Cifrario da ruotare: qui basta trovare i frammenti | Fase 5 |
 | EMP, Scanner e batterie | Fase 5 |
 | Salvataggio: se Android chiude l'app, la partita si perde | Fase 5 |
@@ -63,6 +67,7 @@ I terminali riportano i montacarichi alla posizione iniziale. Il cono di luce de
 | `:core` | `Agent`, `AgentMovement`, `Box`, `Lift`, `Robot`, `RoomSimulation` | Movimento e contatti, un passo alla volta |
 | `:core` | `Game`, `GameState`, `GameInput`, `Content` | La partita: ricerca, contenuto dei mobili, cattura, tempo |
 | `:core` | `Elevator`, `RoomPlace` | Posizione delle stanze e cabina |
+| `:core` | `Rival` | L'Agente X, dall'arrivo all'uscita |
 | `:core` | `Tuning` | **Tutti i numeri del bilanciamento** |
 | `:data` | `RoomLibrary`, `rooms.json` | Le 7 stanze |
 | `:app` | `GameLoop`, `GameViewModel` | Passi fissi, 60 al secondo, e partita conservata quando la schermata si ricrea |
@@ -76,7 +81,7 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **46 test verdi**, lint senza segnalazioni.
+- **52 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). **I robot non sono considerati.**
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
 - Schermate simulate: ascensore, tocco, joystick, opzioni, le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.
@@ -93,6 +98,7 @@ Difetto noto: sugli schermi 16:9 non ci sono fasce laterali, quindi i tasti, tra
 - **Comandi**: meglio il tocco o il joystick? Rispondono subito?
 - **Ascensore**: la mappa si capisce al primo sguardo?
 - **Fluidità**: ci sono scatti? Si misura con la configurazione **installa release**.
+- **Agente X**: dà tensione o dà fastidio? Compare troppo spesso?
 - **Robot**: troppo facili, troppo difficili, troppo veloci?
 - **Tempo**: 20 minuti sono pochi o troppi? Lasciapassare e allarmi si sentono?
 - **Stanze**: ce n'è una confusa o noiosa?

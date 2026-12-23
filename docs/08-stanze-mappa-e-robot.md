@@ -134,20 +134,20 @@ Con le piante fisse, i punti 2 e 3 si controllano una volta sola, in un test, pa
 
 ## 8. L'Agente X nelle stanze
 
-**Deciso dal maintainer il 23 dicembre 2026:** in alcune stanze può comparire l'Agente X, che corre a richiudere i terminali sbloccati da Zero. Non è ancora nel prototipo.
+**Deciso dal maintainer il 23 dicembre 2026:** in alcune stanze può comparire l'Agente X, che corre a richiudere i terminali sbloccati da Zero.
 
-**Proposta** per le regole, da provare:
+Le regole precise sono una **proposta** dell'assistente, già nel [prototipo](20-prototipo.md) per poterle provare. I numeri stanno in `Tuning.kt`.
 
 | Domanda | Regola |
 | --- | --- |
-| A cosa serve sbloccare un terminale | Rimette a posto i montacarichi, come adesso, e in più ferma i robot della stanza per 20 secondi |
-| Quando compare | Dalla terza stanza visitata, circa una volta su tre, mai in due stanze di fila. Entra solo se il terminale è sbloccato |
-| Come si annuncia | La porta dell'ascensore lampeggia in rosso per 2 secondi, con un avviso in alto |
-| Che cosa fa | Corre al terminale e lo richiude in 2 secondi, poi esce dalla stessa porta |
+| A cosa serve sbloccare un terminale | Rimette a posto i montacarichi e ferma i robot della stanza per 20 secondi. Da fermi non catturano; negli ultimi 3 secondi la loro luce lampeggia |
+| Quando compare X | Dalla terza stanza visitata, una volta su due quando si sblocca un terminale. Mai due volte di fila nella stessa stanza |
+| Come si annuncia | Un avviso in alto e una porta di servizio che lampeggia in rosso per 2 secondi |
+| Che cosa fa | Entra sullo stesso piano del terminale, dal lato più lontano, corre a richiuderlo in 2 secondi ed esce da dove è venuta |
 | Se ci riesce | I robot ripartono subito. Il terminale si può sbloccare di nuovo, ma servono 4 secondi invece di 2 |
 | Come si ferma | Restando davanti al terminale: X aspetta 5 secondi e se ne va. Nessuna violenza |
 | Se tocca Zero | Niente: si passano accanto, senza cattura né tempo perso |
 
-**La partita resta sempre completabile.** X non tocca mobili, frammenti, montacarichi in moto o porte, e un terminale richiuso si può sempre riaprire.
+**La partita resta sempre completabile.** X non tocca mobili, frammenti, montacarichi o porte, e un terminale richiuso si può sempre riaprire.
 
-Da risolvere prima del codice: il percorso di X in ogni stanza, perché corre e salta come Zero. La strada più semplice è scriverlo nella pianta, stanza per stanza.
+**Perché una porta di servizio.** Farla arrivare dall'ascensore avrebbe richiesto un percorso fatto di salti e montacarichi, diverso in ogni stanza. Così corre sempre in piano e la regola vale per qualunque stanza nuova.

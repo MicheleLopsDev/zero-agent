@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccan
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-23 | Agente X nelle stanze: richiude i terminali, che ora fermano i robot | [Prototipo](20-prototipo.md) |
 | 2026-12-23 | Movimento con il tocco o joystick, ascensore con mappa e stanze in posizione casuale, tempo che cambia, agente animato | [Prototipo](20-prototipo.md) |
 | 2026-12-23 | Prototipo giocabile: 7 stanze, agente, robot, montacarichi, ricerca, tempo, cinque lingue. Da provare sul telefono | [Prototipo](20-prototipo.md) |
 | 2026-12-23 | Documentazione numerata, studio di fattibilità, README e licenza GPLv3 | [Indice](README.md) |
@@ -40,8 +41,7 @@ Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccan
 
 1. Il maintainer guarda le [piante delle stanze](13-stanze-dell-mvp.md), gli [strumenti](14-abilita-e-strumenti.md), la [seconda modalità](15-modalita-e-progressione.md), il [cifrario](17-cifrario.md) e il [bilanciamento](18-bilanciamento.md) e dice cosa cambiare.
 2. Il maintainer [gioca il prototipo](20-prototipo.md#7-cosa-guardare-giocando) e dice cosa non va in salto, comandi, fluidità e robot.
-3. Prossima versione del prototipo: l'[Agente X nelle stanze](08-stanze-mappa-e-robot.md#8-lagente-x-nelle-stanze).
-4. Il maintainer legge il documento sulla [versione PC e itch.io](21-versione-pc-e-itch.md) e dice quando prepararla.
+3. Versione PC: si divide il codice tra telefono e PC, come descritto in [Versione PC e itch.io](21-versione-pc-e-itch.md#8-quando-farlo).
 
 Le [scelte ancora aperte](01-decisioni.md#scelte-aperte) non bloccano questi passi.
 
