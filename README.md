@@ -89,11 +89,21 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 
 ## Compilare
 
-Serve Android Studio Quail 4 (2026.1.4) o [più recente](https://developer.android.com/build/releases/about-agp). Si apre la cartella del progetto e si avvia la configurazione **app**. Da terminale, su Windows:
+Serve Android Studio Quail 4 (2026.1.4) o [più recente](https://developer.android.com/build/releases/about-agp). Si apre la cartella del progetto e si sceglie una configurazione dal menu in alto:
 
-```
-.\gradlew.bat build
-```
+| Configurazione | Cosa fa | Da terminale, su Windows |
+| --- | --- | --- |
+| **app** | Installa e avvia sul telefono; la crea Android Studio | |
+| **installa** | Installa la versione di prova, senza avviarla | `.\gradlew.bat :app:installDebug` |
+| **installa release** | Installa la versione release, senza debug: serve per misurare la fluidità | `.\gradlew.bat :app:installRelease` |
+| **test** | Tutti i test, sul PC | `.\gradlew.bat test` |
+| **lint** | Controllo automatico del codice | `.\gradlew.bat :app:lintDebug` |
+| **apk** | APK di prova, in `app/build/outputs/apk/debug` | `.\gradlew.bat :app:assembleDebug` |
+| **apk release** | APK release, in `app/build/outputs/apk/release` | `.\gradlew.bat :app:assembleRelease` |
+| **build completo** | Compila tutto, con test e lint | `.\gradlew.bat build` |
+| **pulisci** | Cancella i file generati | `.\gradlew.bat clean` |
+
+La versione release è firmata con la chiave di prova: va bene per il proprio telefono, non per Google Play.
 
 ## Contribuire
 

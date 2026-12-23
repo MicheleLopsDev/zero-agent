@@ -38,7 +38,7 @@ Pacchetto e identificativo dell'app: `io.github.michelelopsdev.zeroagent`, con `
 | `gradlew`, `gradlew.bat`, `gradle/wrapper/` | Wrapper di Gradle |
 | `.gitignore` | Da completare: oggi esclude solo `doc/temp/`. Si aggiungono build, Android Studio, `local.properties` e chiavi di firma |
 | `.gitattributes` | Fine riga giusti per il wrapper, su Windows e su Linux |
-| `.run/` | La configurazione **test** per Android Studio; **app** la crea Android Studio all'apertura del progetto |
+| `.run/` | Le [configurazioni per Android Studio](../README.md#compilare): test, lint, APK, installazione, build completo e pulizia; **app** la crea Android Studio all'apertura del progetto |
 
 ## 3. Versioni
 

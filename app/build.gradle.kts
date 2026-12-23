@@ -16,6 +16,13 @@ android {
         versionCode = 1
         versionName = libs.versions.app.version.get()
     }
+
+    buildTypes {
+        release {
+            // Provvisoria: serve solo a installare la release sul telefono. Google Play non accetta la chiave di debug.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
 }
 
 kotlin {
