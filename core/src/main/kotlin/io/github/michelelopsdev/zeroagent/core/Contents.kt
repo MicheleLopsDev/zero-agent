@@ -14,9 +14,20 @@ enum class Bonus(val isAutomatic: Boolean) {
     JAMMER(isAutomatic = false),
 }
 
+/** Un potenziamento: funziona da solo dal momento in cui si trova alla fine del livello, senza occupare il posto del bonus. */
+enum class Upgrade {
+    /** I terminali si sbloccano più in fretta. */
+    DECODER,
+
+    /** SEARCH, dove non c'è niente da cercare, chiama il montacarichi al proprio piano. */
+    LIFT_REMOTE,
+}
+
 /** Cosa si può trovare in un mobile. */
-enum class Content(val bonus: Bonus? = null) {
-    EXTRA_TIME, BATTERY, MAP, ALARM, SHIELD(Bonus.SHIELD), GRAPPLE(Bonus.GRAPPLE), JAMMER(Bonus.JAMMER);
+enum class Content(val bonus: Bonus? = null, val upgrade: Upgrade? = null) {
+    EXTRA_TIME, BATTERY, MAP, ALARM,
+    SHIELD(Bonus.SHIELD), GRAPPLE(Bonus.GRAPPLE), JAMMER(Bonus.JAMMER),
+    DECODER(upgrade = Upgrade.DECODER), LIFT_REMOTE(upgrade = Upgrade.LIFT_REMOTE);
 
     companion object {
         fun of(bonus: Bonus): Content = entries.first { it.bonus == bonus }
@@ -36,7 +47,7 @@ internal fun fillFurniture(rooms: List<RoomMap>, random: Random): Furniture {
     val batteries = free.flatMap { it.take(Tuning.BATTERIES_PER_ROOM) }.shuffled(random).take(Tuning.BATTERIES)
     val rest = (free.flatten() - batteries.toSet()).shuffled(random)
     val grapple = rest.find { rooms[it.roomIndex].hasVoid }
-    val others = List(Tuning.MAPS) { Content.MAP } + List(Tuning.SHIELDS) { Content.SHIELD } +
+    val others = listOf(Content.DECODER, Content.LIFT_REMOTE) + List(Tuning.MAPS) { Content.MAP } + List(Tuning.SHIELDS) { Content.SHIELD } +
         List(Tuning.JAMMERS) { Content.JAMMER } + List(Tuning.ALARMS) { Content.ALARM }
     val contents = times.associateWith { Content.EXTRA_TIME } +
         batteries.associateWith { Content.BATTERY } +

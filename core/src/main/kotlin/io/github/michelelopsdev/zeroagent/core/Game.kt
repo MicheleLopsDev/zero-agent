@@ -100,11 +100,17 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
     }
 
     private fun search(current: GameState): GameState {
-        val spot = current.reachableSpot ?: return current
+        val spot = current.reachableSpot ?: return callLift(current)
         val id = SpotId(current.roomIndex, spot)
         val seconds = (current.searchSeconds[id] ?: 0f) + STEP_SECONDS
         val searched = current.copy(searching = spot, searchSeconds = current.searchSeconds + (id to seconds))
         return if (seconds < current.secondsNeeded(id)) searched else finishSearch(searched.copy(isSearchFinished = true), id)
+    }
+
+    /** Una pressione, una chiamata: per un'altra bisogna lasciare SEARCH. */
+    private fun callLift(current: GameState): GameState {
+        val lift = current.callableLift ?: return current
+        return current.copy(room = current.room.callLift(lift), isSearchFinished = true)
     }
 
     private fun finishSearch(current: GameState, id: SpotId): GameState = when (id.spot.kind) {

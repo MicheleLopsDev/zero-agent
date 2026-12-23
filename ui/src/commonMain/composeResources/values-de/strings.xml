@@ -61,6 +61,8 @@
     <string name="map_bonuses">Bonus %1$d</string>
     <string name="map_done">Geschafft</string>
     <string name="help_more">Der Doppelsalto verbraucht eine Batterieladung. Ein EMP-Schuss verbraucht alle: Je mehr es waren, desto länger bleibt der Roboter aus. Die Batterie lädt sich selbst auf, mit jeder gefundenen Batterie schneller.\nAn einer Kante: nach oben zum Hochklettern, nach unten zum Loslassen.\nNach einer Weile kommt dein Rivale, um die Terminals zu sperren: Bleib davor stehen, dann gibt er auf.\nMit dem Störsender in der Hand hältst du %1$s gedrückt, um zur EMP-Pistole zu wechseln.</string>
+    <string name="notice_decoder_found">Decoder: Terminals öffnen sich in der halben Zeit</string>
+    <string name="notice_lift_remote_found">Fernbedienung: SUCHEN ruft den Aufzug auf deine Etage</string>
     <string name="action_unlock">ENTSPERREN</string>
     <string name="action_transmit">SENDEN</string>
     <string name="rival_x">Agentin X</string>

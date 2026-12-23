@@ -61,6 +61,8 @@
     <string name="map_bonuses">Bonus %1$d</string>
     <string name="map_done">Completata</string>
     <string name="help_more">La doppia capriola usa una tacca di batteria. Un colpo EMP le usa tutte: più erano, più a lungo il robot resta spento. La batteria si ricarica da sola, più in fretta per ogni batteria che trovi.\nAppeso a un bordo: su per salire, giù per lasciarti cadere.\nDopo un po' il rivale viene a richiudere i terminali: se resti davanti, rinuncia.\nCon il disturbo radio in mano, tieni premuto %1$s per tornare alla pistola EMP.</string>
+    <string name="notice_decoder_found">Decodificatore: ora i terminali si sbloccano in metà tempo</string>
+    <string name="notice_lift_remote_found">Telecomando: con CERCA il montacarichi viene al tuo piano</string>
     <string name="action_unlock">SBLOCCA</string>
     <string name="action_transmit">TRASMETTI</string>
     <string name="rival_x">L'Agente X</string>

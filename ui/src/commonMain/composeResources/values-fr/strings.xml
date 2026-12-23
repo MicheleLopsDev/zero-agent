@@ -61,6 +61,8 @@
     <string name="map_bonuses">Bonus %1$d</string>
     <string name="map_done">Terminée</string>
     <string name="help_more">La double galipette utilise une charge de batterie. Un tir EMP les utilise toutes : plus il y en avait, plus le robot reste éteint. La batterie se recharge seule, plus vite pour chaque batterie trouvée.\nAccroché à un rebord : haut pour monter, bas pour lâcher.\nAprès un moment, ton rival vient refermer les terminaux : reste devant, il renonce.\nAvec le brouilleur radio en main, maintiens %1$s pour revenir au pistolet EMP.</string>
+    <string name="notice_decoder_found">Décodeur : les terminaux se déverrouillent deux fois plus vite</string>
+    <string name="notice_lift_remote_found">Télécommande : FOUILLE appelle le monte-charge à ton étage</string>
     <string name="action_unlock">DÉVERROUILLER</string>
     <string name="action_transmit">TRANSMETTRE</string>
     <string name="rival_x">L'Agente X</string>

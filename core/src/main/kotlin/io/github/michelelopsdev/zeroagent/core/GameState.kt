@@ -12,6 +12,7 @@ enum class Phase {
 enum class Notice {
     EXTRA_TIME, ALARM, NOTHING_FOUND, MAP_FOUND, BATTERY_FOUND, BATTERY_EMPTY, KEEP_STILL,
     SHIELD_FOUND, GRAPPLE_FOUND, JAMMER_FOUND, HANDS_FULL, SHIELD_USED, GRAPPLE_USED, JAMMER_USED, JAMMER_USELESS,
+    DECODER_FOUND, LIFT_REMOTE_FOUND,
     TERMINAL_UNLOCKED, ROOM_DONE, TERMINAL_LOCKED, RIVAL_NEAR, RIVAL_COMING, DOOR_LOCKED, HINT_USED, CAUGHT,
 }
 
@@ -38,6 +39,7 @@ data class GameState(
     val bonus: Bonus? = null,
     /** Falso se, con un bonus da attivare in mano, si è scelto il potere personale. */
     val isBonusReady: Boolean = true,
+    val upgrades: Set<Upgrade> = emptySet(),
     /** In ordine di visita. */
     val visitedRooms: Set<Int> = emptySet(),
     /** Le stanze in cui si sono sbloccati tutti i terminali insieme: i loro frammenti non si perdono più. */
@@ -103,12 +105,18 @@ data class GameState(
     internal fun secondsNeeded(id: SpotId): Float = when {
         id in openedSpots -> Tuning.SWAP_SECONDS
         id.spot.kind == Cell.FURNITURE -> Tuning.SEARCH_SECONDS
-        id in lockedTerminals -> Tuning.LOCKED_TERMINAL_SECONDS
-        else -> Tuning.TERMINAL_SECONDS
+        else -> {
+            val seconds = if (id in lockedTerminals) Tuning.LOCKED_TERMINAL_SECONDS else Tuning.TERMINAL_SECONDS
+            if (Upgrade.DECODER in upgrades) seconds * Tuning.DECODER_TIME_FACTOR else seconds
+        }
     }
 
-    internal fun withNotice(notice: Notice) =
-        copy(notice = notice, noticeSeconds = Tuning.NOTICE_SECONDS, timeChange = 0)
+    /** Il montacarichi che SEARCH chiamerebbe adesso: solo con il telecomando e dove non c'è niente da cercare. */
+    val callableLift: Lift?
+        get() = if (Upgrade.LIFT_REMOTE in upgrades && phase == Phase.PLAYING && reachableSpot == null) room.callableLift else null
+
+    internal fun withNotice(notice: Notice, seconds: Float = Tuning.NOTICE_SECONDS) =
+        copy(notice = notice, noticeSeconds = seconds, timeChange = 0)
 
     internal fun withTimeChange(notice: Notice, seconds: Int): GameState {
         val steps = (stepsLeft + seconds * Game.STEPS_PER_SECOND).coerceAtLeast(0)

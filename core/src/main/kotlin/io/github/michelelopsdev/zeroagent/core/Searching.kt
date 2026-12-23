@@ -31,6 +31,8 @@ private fun GameState.receive(content: Content?): GameState = when (content) {
     ).withNotice(Notice.BATTERY_FOUND)
     // Ne basta una: l'altra non serve più, quindi il suo mobile resta vuoto.
     Content.MAP -> copy(hasMap = true, contents = contents.filterValues { it != Content.MAP }).withNotice(Notice.MAP_FOUND)
+    Content.DECODER -> copy(upgrades = upgrades + Upgrade.DECODER).withNotice(Notice.DECODER_FOUND, Tuning.UPGRADE_NOTICE_SECONDS)
+    Content.LIFT_REMOTE -> copy(upgrades = upgrades + Upgrade.LIFT_REMOTE).withNotice(Notice.LIFT_REMOTE_FOUND, Tuning.UPGRADE_NOTICE_SECONDS)
     else -> withNotice(Notice.NOTHING_FOUND)
 }
 

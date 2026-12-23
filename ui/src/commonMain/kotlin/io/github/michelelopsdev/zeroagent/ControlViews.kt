@@ -46,7 +46,7 @@ import org.jetbrains.compose.resources.stringResource
 fun GameControls(layout: ControlLayout, controls: TouchControls, hud: HudState) {
     for ((button, area) in layout.areas - GameButton.STICK) {
         val isUsable = when (button) {
-            GameButton.SEARCH -> hud.reachable != null
+            GameButton.SEARCH -> hud.reachable != null || hud.canCallLift
             GameButton.POWER -> hud.readyBonus != null || hud.energy > 0
             else -> true
         }

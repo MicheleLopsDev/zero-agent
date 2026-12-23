@@ -83,7 +83,18 @@ La batteria alimenta **solo i poteri personali**, doppia capriola compresa; i bo
 - dopo una cattura resta; finito il livello si perde;
 - ogni livello aggiunge un tipo nuovo, che da lì in poi si può trovare sempre. È lo "strumento nuovo per livello" della [progressione](15-livelli-e-progressione.md).
 
-Trovandone uno, una frase dice a cosa serve. Fermare il tempo con un'immagine la prima volta è un'idea per dopo.
+### Potenziamenti
+
+**Chiesti dal maintainer il 23 dicembre 2026.** Stanno nei mobili come i bonus, ma funzionano da soli da quando si trovano **fino alla fine del livello**, non occupano il posto del bonus e valgono per tutti e due gli agenti. Ce n'è uno per tipo in ogni livello.
+
+| Potenziamento | Che cosa cambia | Valori di partenza |
+| --- | --- | --- |
+| **Decodificatore** | I terminali si sbloccano più in fretta, anche quelli richiusi dal rivale | Metà del tempo: 1 secondo invece di 2, 2 invece di 4 |
+| **Telecomando** | I montacarichi si chiamano da lontano: `SEARCH`, dove non c'è niente da cercare, fa arrivare al proprio piano il più vicino che ci si ferma | Una pressione, una chiamata |
+
+Il telecomando funziona anche davanti a un mobile già vuoto. Non sposta il montacarichi verso altri piani: per quello ci si sale. Se l'agente è sotto, il montacarichi aspetta come sempre.
+
+Trovando un bonus o un potenziamento, una frase dice a cosa serve. Fermare il tempo con un'immagine la prima volta è un'idea per dopo.
 
 ## 4. I poteri
 

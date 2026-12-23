@@ -109,7 +109,7 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 | Mappa | 2, ma ne basta una: trovata la prima, l'altra sparisce | Mostra in ascensore e nelle stanze i mobili che contengono ancora un bonus |
 | [Bonus](14-abilita-e-strumenti.md#4-i-poteri) da usare con `POWER` | 5: 2 Scudi, 2 Disturbi radio, 1 Rampino | Uno alla volta, una volta sola. Il Rampino solo in una stanza con un vuoto |
 | Allarme | 3 | 30 secondi in meno |
-| Vuoto | 2 | |
+| [Potenziamento](14-abilita-e-strumenti.md#potenziamenti) | 2: Decodificatore e Telecomando | Vale fino alla fine del livello |
 
 ### Quanto tempo dare all'inizio
 

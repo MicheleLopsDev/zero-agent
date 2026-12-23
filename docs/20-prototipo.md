@@ -13,7 +13,7 @@
 3. Ogni stanza ha **2 terminali**. Quando sono sbloccati tutti e due insieme la stanza è completata e dà **2 frammenti** del cifrario, che non si perdono più. La spia è rossa se il terminale è chiuso, bianca se è sbloccato.
 4. Un terminale rimette anche a posto i montacarichi e ferma i robot per 20 secondi.
 5. **L'Agente X** arriva dopo 90 secondi passati in una stanza, con un avviso 10 secondi prima, e richiude l'ultimo terminale sbloccato. Mai nella prima stanza, né in quelle completate ([regole](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)).
-6. **Nei mobili ci sono bonus.** In ogni stanza due danno 75 secondi, e uno di questi ha una **spia accesa**. Gli altri: batterie, mappa, Scudo, Rampino, Disturbo radio, 3 allarmi ([elenco](18-bilanciamento.md#3-cosa-cè-nei-mobili)).
+6. **Nei mobili ci sono bonus.** In ogni stanza due danno 75 secondi, e uno di questi ha una **spia accesa**. Gli altri: batterie, mappa, Scudo, Rampino, Disturbo radio, 3 allarmi e due **potenziamenti** che durano fino alla fine: terminali sbloccati in metà tempo e montacarichi chiamati da lontano ([elenco](18-bilanciamento.md#3-cosa-cè-nei-mobili)).
 7. Toccare un robot o cadere nel vuoto costa un minuto e riporta all'ingresso della stanza. Ciò che si è fatto resta.
 8. In ascensore si risolve il [**cifrario**](17-cifrario.md): ogni frammento è un anello da ruotare finché le linee continuano. Con i 12 anelli a posto si apre la sala trasmissioni: lì si usa la console e si vince. Si perde solo a tempo scaduto.
 
@@ -54,9 +54,9 @@ Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **A
 | **EMP** | Sparare davanti a sé. Svuota la batteria anche se va a vuoto |
 | **RADIO**, al posto di EMP con il Disturbo radio in mano | Un tocco lo usa; tenuto premuto mezzo secondo si torna alla pistola |
 | **SPARISCI**, al posto di EMP con l'Agente X | Il suo potere, spiegato nella schermata iniziale |
-| **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console. Per un'altra ricerca bisogna lasciarlo e premerlo di nuovo |
+| **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console. Per un'altra ricerca bisogna lasciarlo e premerlo di nuovo. Con il Telecomando, dove non c'è niente da cercare, chiama il montacarichi |
 | Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
-| Lucchetto, sotto la pausa | Scegliere tocco o joystick e spostare i tasti |
+| Lucchetto, in alto a sinistra | Scegliere tocco o joystick e spostare i tasti |
 
 **Sul PC** si gioca con la tastiera: vedi [Versione PC](21-versione-pc-e-itch.md#4-comandi-sul-pc).
 
@@ -116,7 +116,7 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **123 test verdi**, lint senza segnalazioni.
+- **127 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con ognuno senza usare la batteria, con Zero e la doppia capriola, con X e i suoi movimenti in aria. **I robot non sono considerati.**
 - Una partita salvata e riletta è identica e continua allo stesso modo: provato con entrambi gli agenti in 300 momenti casuali.
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.

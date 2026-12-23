@@ -1,5 +1,7 @@
 package io.github.michelelopsdev.zeroagent.core
 
+import kotlin.math.abs
+
 /** Quanto possono essere affondati i piedi in un montacarichi che sale, perché li sollevi. */
 private const val PUSH_DEPTH = 0.5f
 
@@ -10,6 +12,14 @@ internal fun Room.startLift(input: GameInput): Room {
     val stop = lift.nextStop(input.vertical) ?: return this
     return withLift(lift.copy(target = stop))
 }
+
+/** Il montacarichi fermo più vicino che può arrivare al piano dell'agente e non c'è già. */
+internal val Room.callableLift: Lift?
+    get() = lifts.filter { agent.onGround && !it.isMoving && it.y != agent.y && agent.y.toInt() in it.shaft.stops }
+        .minByOrNull { abs(it.shaft.column + Lift.WIDTH / 2 - agent.x) }
+
+/** Fa venire [lift] al piano dell'agente. */
+internal fun Room.callLift(lift: Lift): Room = withLift(lift.copy(target = agent.y.toInt()))
 
 /** Un montacarichi partito arriva alla fermata anche se intanto l'agente salta o scende. */
 internal fun Room.moveLifts(): Room = lifts.filter { it.isMoving }.fold(this) { room, lift -> room.moveLift(lift) }

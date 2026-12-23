@@ -38,6 +38,7 @@ import io.github.michelelopsdev.zeroagent.core.Notice
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.core.Tuning
+import io.github.michelelopsdev.zeroagent.core.Upgrade
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.fragments
 import org.jetbrains.compose.resources.painterResource
@@ -56,7 +57,9 @@ data class HudState(
     val score: Int,
     /** Cosa si può usare da qui: un mobile, un terminale o la console. */
     val reachable: Cell?,
+    val canCallLift: Boolean,
     val energy: Int,
+    val upgrades: Set<Upgrade>,
     val bonus: Bonus?,
     val readyBonus: Bonus?,
     val cipher: Cipher,
@@ -75,7 +78,9 @@ fun GameState.toHud() = HudState(
     phase = phase,
     score = score,
     reachable = reachableSpot?.kind,
+    canCallLift = callableLift != null,
     energy = energy,
+    upgrades = upgrades,
     bonus = bonus,
     readyBonus = readyBonus,
     cipher = cipher,
@@ -93,6 +98,7 @@ fun StatusBar(hud: HudState, place: String, modifier: Modifier = Modifier) {
             size = 20.sp,
         )
         Row(Modifier.weight(1f), Arrangement.spacedBy(14.dp, Alignment.End), Alignment.CenterVertically) {
+            for (upgrade in hud.upgrades) Image(painterResource(upgradeIcon(upgrade)), contentDescription = null, Modifier.size(18.dp))
             hud.bonus?.let { bonus ->
                 // Pieno se POWER usa il bonus, o se scatta da solo; spento se si è scelto il potere personale.
                 val isReady = bonus.isAutomatic || hud.readyBonus != null

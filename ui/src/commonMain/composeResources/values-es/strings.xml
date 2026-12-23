@@ -61,6 +61,8 @@
     <string name="map_bonuses">Bonus %1$d</string>
     <string name="map_done">Completada</string>
     <string name="help_more">La doble voltereta gasta una carga de batería. Un disparo EMP las gasta todas: cuantas más había, más tiempo queda apagado el robot. La batería se recarga sola, más rápido por cada batería que encuentres.\nColgado de un borde: arriba para subir, abajo para soltarte.\nAl cabo de un rato tu rival viene a cerrar los terminales: si te quedas delante, se rinde.\nCon la interferencia de radio en la mano, mantén %1$s para volver a la pistola EMP.</string>
+    <string name="notice_decoder_found">Decodificador: los terminales se desbloquean en la mitad de tiempo</string>
+    <string name="notice_lift_remote_found">Mando: BUSCAR llama al montacargas a tu piso</string>
     <string name="action_unlock">DESBLOQUEAR</string>
     <string name="action_transmit">TRANSMITIR</string>
     <string name="rival_x">La Agente X</string>

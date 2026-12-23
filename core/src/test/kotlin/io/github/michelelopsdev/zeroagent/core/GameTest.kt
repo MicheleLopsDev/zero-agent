@@ -26,7 +26,7 @@ class GameTest {
             assertEquals((0..5).toSet(), furniture.lamps.map { it.roomIndex }.toSet())
             assertTrue(times.containsAll(furniture.lamps))
             val counts = furniture.contents.values.groupingBy { it }.eachCount()
-            assertEquals(listOf(6, 2, 2, 2, 3), listOf(Content.BATTERY, Content.MAP, Content.SHIELD, Content.JAMMER, Content.ALARM).map { counts[it] })
+            assertEquals(listOf(6, 2, 2, 2, 3, 1, 1), listOf(Content.BATTERY, Content.MAP, Content.SHIELD, Content.JAMMER, Content.ALARM, Content.DECODER, Content.LIFT_REMOTE).map { counts[it] })
             val grapples = furniture.contents.filterValues { it == Content.GRAPPLE }.keys
             // In rari casi le stanze con un vuoto sono già piene di tempo e batterie.
             assertTrue(grapples.size <= 1 && grapples.all { mixed[it.roomIndex].hasVoid })

@@ -77,6 +77,10 @@ object Tuning {
     const val ROBOT_STOP_SECONDS = 20f
     const val LOCKED_TERMINAL_SECONDS = 4f
 
+    // Potenziamenti, uno per tipo in ogni livello. Con il decodificatore i terminali richiedono metà del tempo
+    const val DECODER_TIME_FACTOR = 0.5f
+    const val UPGRADE_NOTICE_SECONDS = 4f
+
     // Rivale. Arriva dopo un po' che si è in una stanza, se c'è un terminale sbloccato; mai nella prima
     const val RIVAL_FIRST_SECONDS = 90f
     const val RIVAL_NEXT_SECONDS = 30f

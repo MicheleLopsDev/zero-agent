@@ -5,17 +5,21 @@ import io.github.michelelopsdev.zeroagent.core.Bonus
 import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.Content
 import io.github.michelelopsdev.zeroagent.core.Notice
+import io.github.michelelopsdev.zeroagent.core.Upgrade
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.action_transmit
 import io.github.michelelopsdev.zeroagent.resources.action_unlock
 import io.github.michelelopsdev.zeroagent.resources.button_search
+import io.github.michelelopsdev.zeroagent.resources.ic_decoder
 import io.github.michelelopsdev.zeroagent.resources.ic_grapple
 import io.github.michelelopsdev.zeroagent.resources.ic_jammer
+import io.github.michelelopsdev.zeroagent.resources.ic_lift_remote
 import io.github.michelelopsdev.zeroagent.resources.ic_shield
 import io.github.michelelopsdev.zeroagent.resources.notice_alarm
 import io.github.michelelopsdev.zeroagent.resources.notice_battery_empty
 import io.github.michelelopsdev.zeroagent.resources.notice_battery_found
 import io.github.michelelopsdev.zeroagent.resources.notice_caught
+import io.github.michelelopsdev.zeroagent.resources.notice_decoder_found
 import io.github.michelelopsdev.zeroagent.resources.notice_door_locked
 import io.github.michelelopsdev.zeroagent.resources.notice_extra_time
 import io.github.michelelopsdev.zeroagent.resources.notice_grapple_found
@@ -26,6 +30,7 @@ import io.github.michelelopsdev.zeroagent.resources.notice_jammer_found
 import io.github.michelelopsdev.zeroagent.resources.notice_jammer_used
 import io.github.michelelopsdev.zeroagent.resources.notice_jammer_useless
 import io.github.michelelopsdev.zeroagent.resources.notice_keep_still
+import io.github.michelelopsdev.zeroagent.resources.notice_lift_remote_found
 import io.github.michelelopsdev.zeroagent.resources.notice_map_found
 import io.github.michelelopsdev.zeroagent.resources.notice_nothing_found
 import io.github.michelelopsdev.zeroagent.resources.notice_rival_coming
@@ -72,6 +77,8 @@ fun noticeText(notice: Notice): StringResource = when (notice) {
     Notice.GRAPPLE_USED -> Res.string.notice_grapple_used
     Notice.JAMMER_USED -> Res.string.notice_jammer_used
     Notice.JAMMER_USELESS -> Res.string.notice_jammer_useless
+    Notice.DECODER_FOUND -> Res.string.notice_decoder_found
+    Notice.LIFT_REMOTE_FOUND -> Res.string.notice_lift_remote_found
     Notice.ROOM_DONE -> Res.string.notice_room_done
     Notice.RIVAL_NEAR -> Res.string.notice_rival_near
     Notice.ALARM -> Res.string.notice_alarm
@@ -98,6 +105,11 @@ fun bonusIcon(bonus: Bonus): DrawableResource = when (bonus) {
     Bonus.SHIELD -> Res.drawable.ic_shield
     Bonus.GRAPPLE -> Res.drawable.ic_grapple
     Bonus.JAMMER -> Res.drawable.ic_jammer
+}
+
+fun upgradeIcon(upgrade: Upgrade): DrawableResource = when (upgrade) {
+    Upgrade.DECODER -> Res.drawable.ic_decoder
+    Upgrade.LIFT_REMOTE -> Res.drawable.ic_lift_remote
 }
 
 /** Solo ciò che può restare in vista in un mobile aperto. */
