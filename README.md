@@ -83,6 +83,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | [Grafica, interfaccia e audio](docs/09-grafica-interfaccia-e-audio.md) | Stile, icona, comandi |
 | [Architettura](docs/10-architettura.md) | Moduli, versioni, dati, verifica |
 | [MVP e piano](docs/11-mvp-e-piano.md) | Prima versione giocabile e fasi |
+| [Pubblicazione sul Play Store](docs/12-pubblicazione-play-store.md) | Requisiti, prove, privacy, firma e scheda |
 
 ## Contribuire
 

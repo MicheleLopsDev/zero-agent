@@ -52,8 +52,8 @@ Aree aggiunte dopo l'analisi del vecchio gioco:
 ## 4. Costi
 
 - **Librerie e strumenti:** gratuiti.
-- **Google Play:** serve un account sviluppatore, che ha un costo di registrazione da verificare al momento dell'iscrizione.
-- **Prova chiusa:** se l'account è personale e creato dopo il 13 novembre 2023, servono 12 tester per 14 giorni. È il vincolo che pesa di più sulla data di uscita.
+- **Google Play:** il maintainer ha già un account, ma va controllato che sia ancora attivo ([requisiti](12-pubblicazione-play-store.md#2-account-sviluppatore)). Un account nuovo costa 25 dollari, una volta sola.
+- **Prova con volontari:** prevista comunque. Diventa obbligatoria, con 12 tester per 14 giorni, solo se serve un nuovo account personale.
 - **Tempi di sviluppo:** non stimati qui. Il lavoro è diviso in sessioni nel [piano](11-mvp-e-piano.md); una stima affidabile si può fare dopo le prime due, sul ritmo reale.
 
 ## 5. Conclusione

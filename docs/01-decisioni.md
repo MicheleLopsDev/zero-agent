@@ -6,6 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Il gioco si pubblica sul Play Store** ([12](12-pubblicazione-play-store.md)) | Obiettivo confermato dal maintainer |
 | 2026-12-23 | **Si copiano le meccaniche di Impossible Mission, ma niente di protetto da copyright** ([03](03-licenze-e-marchi.md#3-impossible-mission-cosa-è-tutelato)) | Regola del maintainer |
 | 2026-12-23 | **Codice semplice e pulito, ma il gioco deve essere fluido**, perché è un action | Requisito del maintainer; gli obiettivi misurabili proposti sono in [Architettura](10-architettura.md#5-fluidità) |
 | 2026-12-23 | **Agente tutto rosso**, cappello e impermeabile compresi | Scelta del maintainer tra le due varianti della tavola 02; l'altra era il solo contorno rosso |
@@ -42,3 +43,4 @@ Le prime cinque servono prima di disegnare le stanze. Le altre possono aspettare
 | 12 | Con cosa si disegna il gioco | Compose `Canvas`; `SurfaceView` con un thread dedicato; libGDX | **Compose `Canvas`**, con una misura sul telefono nella fase 2 ([10](10-architettura.md#4-con-cosa-si-disegna)) |
 | 13 | Colore di luce dei robot, schermi e ascensori | Giallo ambra; rosso, come nel documento base | **Giallo ambra**, così il rosso è solo dell'agente ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
 | 14 | Colori di dossier, schermate iniziali e finale di vittoria | Rossi, come nel documento base; blu come il bunker | **Rossi**: distinguono la storia dal gioco ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
+| 15 | Quale chiave firma l'app sul Play Store | Generata da Google; propria, uguale a quella degli APK su GitHub | **Generata da Google** ([12](12-pubblicazione-play-store.md#5-firma-dellapp)) |

@@ -48,7 +48,7 @@ Le meccaniche di gioco non sono protette come lo sono codice, grafica e testi:
 | Bandiere storiche di URSS e USA ammesse dentro il gioco (intro, mappe, dossier, finali), disegnate da zero in stile *Cold War Dossier* | Sono considerate di pubblico dominio |
 | Bandiere mai come soggetto principale dell'icona o degli screenshot di copertina | Evita blocchi, limiti geografici o revisioni lente |
 
-Requisiti verificati il 23 dicembre 2026:
+Requisiti verificati il 23 dicembre 2026; l'elenco completo è in [Pubblicazione sul Play Store](12-pubblicazione-play-store.md):
 
 - **Livello API:** le app nuove devono avere come target almeno Android 16, API 36, dal [31 agosto 2026](https://support.google.com/googleplay/android-developer/answer/11926878).
 - **Prova chiusa:** gli account personali creati dopo il 13 novembre 2023 devono fare una prova con [almeno 12 tester per 14 giorni consecutivi](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) prima della pubblicazione.

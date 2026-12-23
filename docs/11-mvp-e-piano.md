@@ -39,7 +39,7 @@ Ogni fase parte da un documento e finisce con una prova del maintainer.
 | 5 | Cifrario, EMP, Scanner, salvataggio | **Una partita intera** |
 | 6 | Schermate iniziali, finali, caricamento, audio, grafica definitiva | L'MVP completo |
 | 7 | Altre stanze, robot e strumenti, duello con l'Agente X | Il gioco completo |
-| 8 | Versioni di prova su GitHub, prova chiusa, Google Play | Il gioco pubblicato |
+| 8 | Versioni di prova su GitHub, prova chiusa, Google Play | Il gioco pubblicato ([requisiti](12-pubblicazione-play-store.md)) |
 
 La fase 2 usa grafica provvisoria: se il salto non convince o gli [obiettivi di fluidità](10-architettura.md#5-fluidità) non sono raggiunti, si corregge prima di andare avanti.
 
@@ -50,7 +50,7 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 **Consigliata la prima**, perché da essa dipendono robot, cifrario e strumenti. In ordine:
 
 1. scegliere tra piante fisse e stanze generate;
-2. `12-stanze-dell-mvp.md`: le piante, i robot e i mobili;
-3. `13-cifrario.md`: come si trovano e si uniscono i frammenti;
-4. `14-bilanciamento-e-gadget.md`: tempi, penalità, cariche e slot;
+2. `13-stanze-dell-mvp.md`: le piante, i robot e i mobili;
+3. `14-cifrario.md`: come si trovano e si uniscono i frammenti;
+4. `15-bilanciamento-e-gadget.md`: tempi, penalità, cariche e slot;
 5. il documento della sessione 1.
