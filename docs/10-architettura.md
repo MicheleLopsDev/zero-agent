@@ -29,14 +29,14 @@ Non servono dependency injection, database o libreria di navigazione: le scherma
 
 ## 3. Versioni
 
-Verificate il 23 dicembre 2026 su Google Maven, Maven Central e Gradle. Sono le ultime versioni stabili **compatibili tra loro**, da ricontrollare all'inizio della sessione 1.
+Verificate il 23 dicembre 2026 su Google Maven, Maven Central e Gradle. Sono le ultime versioni stabili **compatibili tra loro**, ricontrollate con una compilazione di prova per la [sessione 1](19-sessione-1-scheletro.md#3-versioni).
 
 | Componente | Versione | Note |
 | --- | --- | --- |
 | Kotlin | 2.5.0 | Con il plugin Compose Compiler alla stessa versione |
 | Android Gradle Plugin | 9.4.1 | Esiste la 9.5.3, ma Kotlin 2.5.0 è [supportato fino alla 9.4.1](https://kotlinlang.org/docs/gradle-configure-project.html) |
 | Gradle | 9.8.1 | Esiste la 9.9.4, ma Kotlin 2.5.0 è supportato fino alla 9.8.1 |
-| JDK | 17 o superiore | Richiesto dal plugin Android |
+| JDK | 21 | Come negli altri progetti; il plugin Android chiede almeno 17 |
 | Compose BOM | 2026.12.00 | Porta Compose 1.13.1 e Material 3 1.5.0 |
 | Activity Compose | 1.13.1 | |
 | Lifecycle Compose | 2.11.1 | |

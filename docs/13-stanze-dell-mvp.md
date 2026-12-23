@@ -242,7 +242,7 @@ La pianta resta uguale. Cambiano:
 
 - **la posizione nel bunker** e gli ascensori, con le regole del [percorso casuale](08-stanze-mappa-e-robot.md#2-percorso-casuale). Nell'MVP il bunker è una griglia di 3 piani per 3 colonne con 2 pozzi: 7 caselle occupate e 2 di roccia;
 - **l'ingresso usato**, a destra o a sinistra, secondo il lato dell'ascensore. Le stanze della colonna centrale si affacciano su entrambi i pozzi e si possono attraversare;
-- **il contenuto dei mobili**: i 12 frammenti si distribuiscono sui 30 mobili, da 1 a 3 per stanza. Così nessuna stanza è inutile e nessuna li ha quasi tutti. Gli altri mobili contengono [batterie](14-abilita-e-strumenti.md#2-energia) o niente; le quantità si decidono nel documento sul bilanciamento;
+- **il contenuto dei mobili**: i 12 frammenti si distribuiscono sui 30 mobili, da 1 a 3 per stanza. Così nessuna stanza è inutile e nessuna li ha quasi tutti. Gli altri mobili contengono [batterie](14-abilita-e-strumenti.md#2-energia) o niente, nelle quantità indicate in [Bilanciamento](18-bilanciamento.md#3-cosa-cè-nei-mobili);
 - **i terminali mappa**: ogni terminale riporta a posto i montacarichi; la prima volta dà anche un contenuto a caso: 1 su 6 lo Scanner, 2 la mappa, 3 una batteria ([dettagli](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti)).
 
 I robot dell'MVP fanno tutti la pattuglia: posizione e percorso sono fissi, cambia solo la direzione iniziale.
