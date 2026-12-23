@@ -6,7 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
-| 2026-12-23 | **Prima itch.io, con due versioni: PC e Android**; Google Play dopo ([12](12-pubblicazione-play-store.md)) | Scelta del maintainer. Come fare la versione PC è da analizzare in un documento suo |
+| 2026-12-23 | **Prima itch.io, con due versioni: PC e Android**; Google Play dopo ([12](12-pubblicazione-play-store.md)) | Scelta del maintainer. Come fare la versione PC è in [21](21-versione-pc-e-itch.md) |
 | 2026-12-23 | **Movimento con il tocco sulla metà sinistra dello schermo**; il joystick virtuale di Pagan Rebirth è l'alternativa, da scegliere nelle opzioni ([20](20-prototipo.md#2-comandi)) | Scelta del maintainer dopo la prova sul telefono. Supera le frecce |
 | 2026-12-23 | **Tra le stanze c'è l'ascensore, con la mappa del bunker**: ogni stanza si raggiunge da lì ([08](08-stanze-mappa-e-robot.md#2-percorso-casuale)) | Scelta del maintainer. Un solo pozzo, invece di più pozzi con corridoi, è una semplificazione dell'assistente |
 | 2026-12-23 | **Il tempo cambia giocando**: gli errori lo tolgono, ciò che si trova lo allunga o lo accorcia, e c'è una durata massima. In ascensore è fermo, almeno nella modalità base ([18](18-bilanciamento.md#2-tempi-e-penalità)) | Scelta del maintainer. I valori sono proposte |
@@ -73,3 +73,4 @@ Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue
 | 17 | Quante parti ha il dossier della seconda modalità | 3; 4; 5, sempre con una vittoria per parte | **4**, circa 3 ore di gioco ([15](15-modalita-e-progressione.md#2-la-progressione)) |
 | 18 | Cosa succede se si perde nella seconda modalità | Strumenti e parti restano; si perdono gli strumenti; si ricomincia da capo | **Restano**, si ripete solo la missione ([15](15-modalita-e-progressione.md#6-quando-si-perde)) |
 | 21 | Quanto dura una partita nell'MVP, che ha 6 stanze invece di 12 | 20 minuti che possono arrivare a 25; 30; 40 come il gioco completo | **Da 20 a 25 minuti** ([18](18-bilanciamento.md#1-quanto-dura-una-partita)) |
+| 22 | Quando preparare la versione PC | Dopo l'Agente X, prima del cifrario; alla fine dell'MVP | **Dopo l'Agente X** ([21](21-versione-pc-e-itch.md#8-quando-farlo)) |

@@ -91,6 +91,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 18 | [Bilanciamento](docs/18-bilanciamento.md) | Tempi, penalità, contenuto dei mobili |
 | 19 | [Sessione 1](docs/19-sessione-1-scheletro.md) | Scheletro del progetto e prima stanza |
 | 20 | [Prototipo](docs/20-prototipo.md) | Cosa si gioca adesso, comandi, cosa manca |
+| 21 | [Versione PC e itch.io](docs/21-versione-pc-e-itch.md) | Come fare la versione PC, pacchetti, requisiti di itch.io |
 | | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 
 ## Compilare

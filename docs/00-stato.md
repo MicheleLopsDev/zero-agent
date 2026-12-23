@@ -41,7 +41,7 @@ Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccan
 1. Il maintainer guarda le [piante delle stanze](13-stanze-dell-mvp.md), gli [strumenti](14-abilita-e-strumenti.md), la [seconda modalità](15-modalita-e-progressione.md), il [cifrario](17-cifrario.md) e il [bilanciamento](18-bilanciamento.md) e dice cosa cambiare.
 2. Il maintainer [gioca il prototipo](20-prototipo.md#7-cosa-guardare-giocando) e dice cosa non va in salto, comandi, fluidità e robot.
 3. Prossima versione del prototipo: l'[Agente X nelle stanze](08-stanze-mappa-e-robot.md#8-lagente-x-nelle-stanze).
-4. Documento sulla versione PC, per la pubblicazione su itch.io.
+4. Il maintainer legge il documento sulla [versione PC e itch.io](21-versione-pc-e-itch.md) e dice quando prepararla.
 
 Le [scelte ancora aperte](01-decisioni.md#scelte-aperte) non bloccano questi passi.
 

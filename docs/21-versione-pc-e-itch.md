@@ -1,0 +1,141 @@
+# Versione PC e itch.io
+
+*Scritto il 23 dicembre 2026.* Il gioco esce prima su itch.io, per PC e per Android. Questo documento dice come fare la versione PC e che cosa serve per pubblicare. È un'analisi: il codice del progetto non è cambiato.
+
+## Risposta breve
+
+- **Consigliato: Compose Multiplatform.** È lo stesso Compose che il gioco usa già, portato sul PC da JetBrains. Un solo codice, un solo linguaggio.
+- **La prova è riuscita.** Fuori dal progetto ho compilato per PC le regole, le stanze e 8 file di `:app` **senza cambiarne una riga**: la stanza si disegna uguale al telefono.
+- **Quando:** conviene dividere il codice presto, dopo la versione con l'Agente X e prima del cifrario. Ogni schermata nuova scritta prima è una schermata da spostare dopo.
+- **itch.io non chiede quasi nulla.** Gli ostacoli sono due avvisi: quello di Windows sulle app non firmate e, dal 2027, quello di Android sulle app di sviluppatori non verificati.
+
+## 1. Le alternative
+
+| Strada | Codice riusato | A favore | Contro |
+| --- | --- | --- | --- |
+| **Compose Multiplatform, app per PC** (consigliata) | Quasi tutto | Stesso linguaggio, stesse librerie, un solo disegno del gioco | Il pacchetto contiene Java: circa 60 MB |
+| Compose Multiplatform nel browser | Quasi tutto, ma anche `:core` e `:data` vanno adattati | Su itch.io si gioca senza scaricare nulla | Fluidità da misurare, primo caricamento lungo. Si può aggiungere in seguito |
+| libGDX | Solo `:core` e `:data` | Nato per i giochi, gamepad compreso | Schermate, testi e disegno da riscrivere, anche su Android |
+| Un'app PC separata | Solo `:core` e `:data` | Nessun cambiamento a quella Android | Ogni modifica va fatta due volte |
+
+## 2. La prova fatta
+
+Progetto temporaneo, buttato dopo la prova, con Compose Multiplatform 1.13.0 e Kotlin 2.5.0:
+
+- `:core` e `:data` funzionano così come sono: sono già Kotlin senza Android;
+- senza modifiche anche `ActorPainter`, `BunkerColors`, `BunkerPainter`, `ControlLayout`, `GameLoop`, `MoveTouch`, `RoomViewport` e `TouchControls`;
+- caricamento dei disegni e comandi da tastiera riscritti in poche righe;
+- il gioco pronto, con Java incluso, occupa 125 MB, 60 MB in un file zip.
+
+**Non provato:** Windows vero, fluidità, menu, testi, ascensore, salvataggio delle scelte. La prova girava su un computer Linux senza scheda grafica, quindi i suoi tempi non dicono nulla sulla fluidità.
+
+## 3. Come cambia il progetto
+
+| Modulo | Oggi | Dopo |
+| --- | --- | --- |
+| `:core`, `:data` | Regole e stanze | Uguali |
+| `:ui`, nuovo | | Tutto il gioco che si vede: disegno, ascensore, comandi, testi, immagini |
+| `:app` | Tutta l'app Android | Solo `MainActivity`, icona e manifest |
+| `:desktop`, nuovo | | Solo la finestra, la tastiera e il pacchetto per Windows |
+
+Che cosa va adattato spostando i file in `:ui`:
+
+| Cosa | Oggi | Dopo |
+| --- | --- | --- |
+| Testi nelle cinque lingue e immagini | Risorse Android | Risorse di Compose Multiplatform: gli stessi file, in un'altra cartella |
+| `Sprites` | Carica le immagini con Android | Le carica dalle risorse comuni. Da verificare che i bordi restino lisci |
+| `GameViewModel`, `ControlStore` | Usano classi Android | DataStore esiste anche per il PC: cambia solo dove si trova il file |
+| Tasto Indietro, pausa all'uscita | Android | Esc e perdita di fuoco della finestra |
+
+Nessuna regola del gioco cambia, e i test esistenti restano.
+
+## 4. Comandi sul PC
+
+**Proposta**, senza schermata di configurazione all'inizio:
+
+| Azione | Tastiera | Gamepad |
+| --- | --- | --- |
+| Correre, montacarichi | Frecce o WASD | Croce o levetta sinistra |
+| Saltare | Spazio | A |
+| Cercare | E o Invio | X |
+| Pausa | Esc | Start |
+| Scegliere la stanza in ascensore | Mouse, oppure frecce e Invio | Croce e A |
+
+`GameInput` contiene già solo direzione, salto e ricerca: tastiera e gamepad riempiono gli stessi campi del tocco. Sul PC i tasti disegnati sullo schermo non servono.
+
+**Il gamepad si può rimandare.** Compose non lo legge, serve una libreria. Una candidata è [input4j](https://gurkenlabs.github.io/input4j/), con licenza MIT, per Windows, Linux e Mac; richiede Java 22, quindi andrebbe usato un Java più recente nella versione PC. Su Android i gamepad funzionano senza librerie.
+
+## 5. Pacchetti
+
+| Sistema | Formato | Note |
+| --- | --- | --- |
+| **Windows** | Cartella pronta, in uno zip | Si scompatta e si avvia: nessuna installazione. In alternativa [`.msi` o `.exe`](https://kotlinlang.org/docs/multiplatform/compose-native-distribution.html) |
+| Linux | Cartella in uno zip, `.deb` | Facoltativo |
+| Mac | `.dmg` | Da lasciare fuori: senza firma e controllo di Apple le versioni recenti di macOS non aprono l'app |
+
+- Ogni pacchetto si crea **sul suo sistema**: quello per Windows sul PC del maintainer o con GitHub Actions, che ha computer Windows, Linux e Mac.
+- Compose Multiplatform per PC richiede Windows 10 o successivo, a 64 bit.
+- Chi gioca non deve installare Java: è dentro il pacchetto.
+
+## 6. Pubblicare su itch.io
+
+- **Formati:** per il PC uno zip, per Android l'APK. Da browser il limite è [1 GB per file](https://itch.io/t/1925786/what-is-the-maximum-file-size-you-can-put-in-itchio): il gioco ne usa meno di un decimo.
+- **Caricamento automatico:** facoltativo, con [butler](https://itch.io/docs/butler/pushing). Il nome del canale, per esempio `windows` o `android`, dice a itch.io per quale sistema è il file.
+- **Serve:** un account itch.io del maintainer, una descrizione, una copertina e alcune schermate.
+- **La GPLv3 va bene.** Nella pagina si mette il link al codice.
+- **Sull'APK:** la chiave di firma deve essere definitiva dal primo giorno. Se cambia, chi ha già il gioco deve disinstallarlo per aggiornarlo. La chiave di prova usata oggi non va bene.
+
+### L'avviso di Windows
+
+Un programma non firmato mostra *"PC protetto da Windows"* e parte solo scegliendo di eseguirlo comunque ([Microsoft](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)). Con il blocco intelligente delle app di Windows 11 può anche non partire.
+
+| Soluzione | Costo | Per questo progetto |
+| --- | --- | --- |
+| Nessuna firma, spiegazione sulla pagina | Zero | **Consigliata per iniziare**: su itch.io è comune |
+| [SignPath Foundation](https://signpath.org/terms), firma per progetti open source | Zero | Da chiedere **dopo la prima uscita**: vuole un progetto già pubblicato, con una certa reputazione e compilato in automatico |
+| Servizio di firma di Microsoft | 9,99 dollari al mese | [Non disponibile](https://learn.microsoft.com/windows/apps/package-and-deploy/code-signing-options) per i privati fuori da USA e Canada |
+| Certificato acquistato | 150-300 dollari l'anno | Sproporzionato. Inoltre l'avviso resta finché il programma non è diffuso |
+
+### La verifica degli sviluppatori Android
+
+Google sta introducendo una verifica dell'identità anche per le app **distribuite fuori dal Play Store**:
+
+| Quando | Dove |
+| --- | --- |
+| Dal 30 settembre 2026 | Brasile, Indonesia, Singapore e Thailandia, per gli [store aderenti](https://developer.android.com/developer-verification) |
+| Da gennaio 2027 | [Diffusione mondiale](https://developer.android.com/blog/posts/android-developer-verification-2027), a partire da sette store |
+| Nei mesi successivi del 2027 | Tutti i paesi e **tutte le fonti di installazione**, quindi anche gli APK di itch.io. Le date per paese non sono pubblicate |
+
+Riguarda i telefoni con i servizi Google. Le strade:
+
+| Strada | Costo | Effetto |
+| --- | --- | --- |
+| Nessuna registrazione | Zero | Il gioco si installa ancora, ma chi gioca deve attivare un [percorso avanzato](https://developer.android.com/developer-verification/guides/faq) con un giorno di attesa |
+| Account a distribuzione limitata | Zero, senza documento d'identità | Al massimo 50 telefoni autorizzati: va bene per i tester, non per itch.io |
+| Account completo fuori dal Play Store | 25 dollari, con verifica dell'identità | Installazione normale |
+| **Account Google Play Console** | 25 dollari una volta | Vale [anche per le app distribuite altrove](https://developer.android.com/developer-verification/guides/faq) |
+
+**Consiglio:** aprire direttamente l'account Google Play quando il gioco è vicino alla prima uscita Android. Serve comunque dopo, e con una sola spesa copre anche itch.io. Per la versione PC non serve nulla di tutto questo.
+
+## 7. Semplicità e fluidità
+
+- **Semplicità:** due moduli in più, ma piccoli. In cambio ogni modifica al gioco vale per entrambe le versioni.
+- **Rischio principale:** Compose Multiplatform segue le versioni di Jetpack Compose con qualche settimana di ritardo. Oggi sono allineate alla 1.13; in futuro si aggiorneranno insieme, aspettando la più lenta.
+- **Fluidità:** su un PC con scheda grafica non mi aspetto problemi, perché in una stanza si muovono pochi elementi. Va misurata su Windows prima di darla per buona, come sul telefono.
+- **Fluidità su Android:** l'app usa le stesse librerie di prima, ma dopo lo spostamento va rimisurata sul telefono.
+
+## 8. Quando farlo
+
+| | Subito dopo l'Agente X (consigliato) | Alla fine dell'MVP |
+| --- | --- | --- |
+| File da spostare | 17 | Anche cifrario, strumenti, storia e menu |
+| Si gioca sul PC | Da subito: prove più rapide, senza telefono | Solo alla fine |
+| Rischio | Rallenta di un passo il cifrario | Problemi scoperti tardi |
+
+**Proposta di lavoro**, in tre passi, ognuno provato prima di passare al successivo:
+
+1. spostare in `:ui` ciò che è comune, con l'app Android identica a prima;
+2. aggiungere `:desktop` con finestra, tastiera e mouse, e provarlo su Windows;
+3. creare lo zip per Windows; gamepad, Linux e browser solo dopo.
+
+Fino ad allora, nel codice nuovo si evitano librerie solo Android dove non servono.

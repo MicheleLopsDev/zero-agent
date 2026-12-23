@@ -24,6 +24,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 18. [Bilanciamento](18-bilanciamento.md): tempi, penalità, contenuto dei mobili e durata delle partite.
 19. [Sessione 1](19-sessione-1-scheletro.md): scheletro del progetto e prima stanza sul telefono, prima del codice.
 20. [Prototipo](20-prototipo.md): cosa si può giocare adesso, comandi, cosa manca e cosa provare.
+21. [Versione PC e itch.io](21-versione-pc-e-itch.md): alternative, prova fatta, pacchetti e requisiti per pubblicare.
 
 ## Da dove vengono i contenuti
 

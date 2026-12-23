@@ -49,7 +49,7 @@ La fase 2 usa grafica provvisoria: se il salto non convince o gli [obiettivi di 
 
 ## 4. Prossimi passi di analisi
 
-**Aggiunto il 23 dicembre 2026:** un documento sulla versione PC, che uscirà su itch.io insieme a quella Android.
+**Aggiunto il 23 dicembre 2026:** [Versione PC e itch.io](21-versione-pc-e-itch.md), scritto.
 
 Il documento base indica due strade: le regole del **generatore e della validazione delle stanze**, oppure la **matrice di bilanciamento e slot dei gadget**.
 
