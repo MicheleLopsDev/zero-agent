@@ -1,0 +1,38 @@
+package io.github.michelelopsdev.zeroagent
+
+import io.github.michelelopsdev.zeroagent.core.Game
+import io.github.michelelopsdev.zeroagent.core.GameInput
+import io.github.michelelopsdev.zeroagent.core.GameState
+
+private const val STEP_NANOS = 1_000_000_000L / Game.STEPS_PER_SECOND
+
+// Dopo una pausa lunga il tempo in eccesso si scarta, così il gioco non fa salti.
+private const val MAX_STEPS_PER_FRAME = 5
+
+/** Fa avanzare la partita a passi fissi, qualunque sia la velocità dello schermo. */
+class GameLoop(private val game: Game) {
+    private var lastFrameNanos: Long? = null
+    private var pendingNanos = 0L
+
+    /** Lo stato di un passo fa: con [blend] serve a disegnare le posizioni intermedie. */
+    var previous: GameState = game.state
+        private set
+    val current: GameState get() = game.state
+    val blend: Float get() = pendingNanos.toFloat() / STEP_NANOS
+
+    fun advanceTo(frameNanos: Long, readInput: () -> GameInput) {
+        pendingNanos += frameNanos - (lastFrameNanos ?: frameNanos)
+        pendingNanos = pendingNanos.coerceAtMost(STEP_NANOS * MAX_STEPS_PER_FRAME)
+        lastFrameNanos = frameNanos
+        while (pendingNanos >= STEP_NANOS) {
+            pendingNanos -= STEP_NANOS
+            previous = game.state
+            game.step(readInput())
+        }
+    }
+
+    /** Da chiamare quando il gioco riparte dopo una pausa. */
+    fun forgetTime() {
+        lastFrameNanos = null
+    }
+}

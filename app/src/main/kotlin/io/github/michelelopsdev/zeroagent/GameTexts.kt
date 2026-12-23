@@ -1,0 +1,25 @@
+package io.github.michelelopsdev.zeroagent
+
+import androidx.annotation.StringRes
+import io.github.michelelopsdev.zeroagent.core.Notice
+
+@StringRes
+fun roomName(id: String): Int = when (id) {
+    "protocollo" -> R.string.room_protocollo
+    "archivio-verticale" -> R.string.room_archivio_verticale
+    "telescriventi" -> R.string.room_telescriventi
+    "centrale-elettrica" -> R.string.room_centrale_elettrica
+    "sala-cartografica" -> R.string.room_sala_cartografica
+    "deposito-microfilm" -> R.string.room_deposito_microfilm
+    "sala-trasmissioni" -> R.string.room_sala_trasmissioni
+    else -> error("Manca il nome della stanza $id")
+}
+
+@StringRes
+fun noticeText(notice: Notice): Int = when (notice) {
+    Notice.FRAGMENT_FOUND -> R.string.notice_fragment_found
+    Notice.NOTHING_FOUND -> R.string.notice_nothing_found
+    Notice.LIFTS_RESET -> R.string.notice_lifts_reset
+    Notice.DOOR_LOCKED -> R.string.notice_door_locked
+    Notice.CAUGHT -> R.string.notice_caught
+}

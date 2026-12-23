@@ -2,12 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- L'icona provvisoria arriva nel blocco 1-4. -->
+    <!-- appCategory="game": senza, tablet e pieghevoli ignorano il blocco in orizzontale. -->
     <application
         android:appCategory="game"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@style/Theme.ZeroAgent"
-        tools:ignore="MissingApplicationIcon">
+        android:theme="@style/Theme.ZeroAgent">
 
         <!-- Orientamento fisso: i comandi e le stanze 16:9 funzionano solo in orizzontale. -->
         <activity

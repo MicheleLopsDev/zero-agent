@@ -1,0 +1,125 @@
+package io.github.michelelopsdev.zeroagent
+
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.util.lerp
+import io.github.michelelopsdev.zeroagent.core.Agent
+import io.github.michelelopsdev.zeroagent.core.Cell
+import io.github.michelelopsdev.zeroagent.core.GameState
+import io.github.michelelopsdev.zeroagent.core.Phase
+import io.github.michelelopsdev.zeroagent.core.Robot
+import io.github.michelelopsdev.zeroagent.core.Spot
+import io.github.michelelopsdev.zeroagent.core.SpotId
+import io.github.michelelopsdev.zeroagent.core.Tuning
+import kotlin.math.floor
+
+private const val AGENT_SCALE = 1 / 92f
+private const val ROBOT_SCALE = 1 / 150f
+private const val EMPTY_ALPHA = 0.35f
+private const val BLINK_NANOS = 100_000_000L
+
+/** Tutto ciò che cambia a ogni fotogramma: mobili, montacarichi, robot e agente. */
+fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
+    val state = loop.current
+    val previous = loop.previous
+    // Entrando in una stanza non c'è una posizione precedente da cui partire.
+    val before = if (previous.room.map === state.room.map && previous.phase == state.phase) previous.room else state.room
+
+    state.room.map.spots.forEachIndexed { index, spot -> drawSpot(spot, index, state, sprites, viewport) }
+    state.room.lifts.forEachIndexed { index, lift ->
+        drawLift(lift.shaft.column, lerp(before.lifts[index].y, lift.y, loop.blend), viewport)
+    }
+    state.room.robots.forEachIndexed { index, robot ->
+        val x = lerp(before.robots[index].x, robot.x, loop.blend)
+        drawSight(robot, x, robot.sees(state.room.agent), viewport)
+        drawSprite(sprites.robot, x, robot.patrol.y, ROBOT_SCALE, viewport, isFlipped = robot.facing > 0)
+    }
+    val agent = state.room.agent
+    val x = lerp(before.agent.x, agent.x, loop.blend)
+    val y = lerp(before.agent.y, agent.y, loop.blend)
+    // Dopo una cattura lampeggia, finché non si riparte.
+    val isVisible = state.phase != Phase.CAUGHT || frameNanos / BLINK_NANOS % 2 == 0L
+    if (isVisible) drawAgent(agent.copy(x = x, y = y), state, sprites, viewport)
+}
+
+private fun DrawScope.drawSpot(spot: Spot, index: Int, state: GameState, sprites: Sprites, viewport: RoomViewport) {
+    val image = if (spot.kind == Cell.FURNITURE) sprites.furniture[index % sprites.furniture.size] else sprites.terminal
+    val isEmpty = SpotId(state.roomIndex, spot) in state.emptySpots
+    drawSprite(image, spot.x, spot.floor, AGENT_SCALE, viewport, alpha = if (isEmpty) EMPTY_ALPHA else 1f)
+    if (spot != state.reachableSpot) return
+
+    val cell = viewport.cell.toFloat()
+    val topLeft = Offset(viewport.x(spot.x) - cell * 0.6f, viewport.y(spot.floor - 2.35f))
+    val size = Size(cell * 1.2f, cell * 0.22f)
+    drawRect(BunkerColors.Outline, topLeft, size)
+    drawRect(BunkerColors.Light, topLeft, size.copy(width = size.width * state.searchProgress.coerceIn(0f, 1f)))
+    drawRect(BunkerColors.Light, topLeft, size, style = Stroke(cell * 0.04f))
+}
+
+private fun DrawScope.drawSight(robot: Robot, x: Float, isAlarmed: Boolean, viewport: RoomViewport) {
+    val eye = Offset(viewport.x(x + robot.facing * 0.2f), viewport.y(robot.patrol.y - 0.95f))
+    val end = viewport.x(x + robot.facing * Tuning.ROBOT_SIGHT)
+        .coerceIn(viewport.x(robot.patrol.from - 0.5f), viewport.x(robot.patrol.to + 0.5f))
+    val cone = Path().apply {
+        moveTo(eye.x, eye.y)
+        lineTo(end, viewport.y(robot.patrol.y - 1.2f))
+        lineTo(end, viewport.y(robot.patrol.y))
+        close()
+    }
+    val color = if (isAlarmed) BunkerColors.Alarm else BunkerColors.Light
+    val fade = eye.x + robot.facing * Tuning.ROBOT_SIGHT * viewport.cell
+    drawPath(cone, Brush.horizontalGradient(0f to color.copy(alpha = 0.6f), 1f to Color.Transparent, startX = eye.x, endX = fade))
+}
+
+private fun DrawScope.drawAgent(agent: Agent, state: GameState, sprites: Sprites, viewport: RoomViewport) {
+    val rotation = if (agent.onGround) null else agent.rollDegrees()
+    val image = when {
+        state.searching != null -> sprites.search
+        rotation != null -> sprites.roll
+        !agent.onGround -> sprites.jump
+        agent.velocityX != 0f -> sprites.run[floor(agent.x * 1.3f).toInt().mod(sprites.run.size)]
+        else -> sprites.idle
+    }
+    drawSprite(image, agent.x, agent.y, AGENT_SCALE, viewport, isFlipped = agent.facing < 0, rotation = rotation ?: 0f)
+}
+
+/** Il giro della capriola, nella parte centrale di un salto. Null se l'agente è disteso o sta solo cadendo. */
+private fun Agent.rollDegrees(): Float? {
+    val hasJumped = secondsSinceGround >= Agent.NEVER
+    val progress = (secondsSinceGround - Agent.NEVER) / Tuning.JUMP_SECONDS
+    return if (hasJumped && progress in 0.15f..0.85f) (progress - 0.15f) / 0.7f * 360f else null
+}
+
+private fun DrawScope.drawSprite(
+    image: ImageBitmap,
+    x: Float,
+    floor: Float,
+    scale: Float,
+    viewport: RoomViewport,
+    alpha: Float = 1f,
+    isFlipped: Boolean = false,
+    rotation: Float = 0f,
+) {
+    val unit = viewport.cell * scale
+    val size = (Sprites.SIZE * unit).toInt()
+    val pivot = Offset(viewport.x(x), viewport.y(floor))
+    withTransform({
+        if (isFlipped) scale(-1f, 1f, pivot)
+        if (rotation != 0f) rotate(rotation, pivot - Offset(0f, ROLL_CENTER * unit))
+        translate(pivot.x - Sprites.SIZE / 2 * unit, pivot.y - Sprites.FEET * unit)
+    }) {
+        drawImage(image, dstOffset = IntOffset.Zero, dstSize = IntSize(size, size), alpha = alpha, filterQuality = FilterQuality.Medium)
+    }
+}
+
+private const val ROLL_CENTER = 48f
