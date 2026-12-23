@@ -112,7 +112,7 @@ Per tenerlo basso:
 | --- | --- | --- |
 | Titolo | [Massimo 30 caratteri](https://support.google.com/googleplay/android-developer/answer/9898842?hl=en), niente prezzi, classifiche o maiuscole inutili | "Zero Agent" ne usa 10 |
 | Descrizioni | Chiare e vere, senza parole chiave ripetute | Italiano e inglese; niente "Impossible Mission" |
-| Icona | [512×512 px](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en), PNG a 32 bit, massimo 1024 KB | Dall'icona in uso; è generata con IA: prima di pubblicare va indicato lo strumento e controllate le sue condizioni d'uso ([crediti](../CREDITI.md)) |
+| Icona | [512×512 px](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en), PNG a 32 bit, massimo 1024 KB | Dall'icona in uso; è generata con Gemini e si può usare ([controllo](03-licenze-e-marchi.md#7-immagini-generate-con-lia)) |
 | Immagine in evidenza | 1024×500 px, JPEG o PNG senza trasparenza | Elementi importanti al centro |
 | Schermate telefono | Da 2 a 8; per essere consigliati ai giocatori, almeno 3 in 16:9 da 1920×1080 | Schermate vere del gioco, non bozze |
 | Schermate pieghevoli | Da 3 a 8, con almeno una 1:1, una 4:3 o 3:4 e una 16:10 o 10:16 | Google le [rende obbligatorie da aprile 2027](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards) per le app nuove; da confermare per i giochi |

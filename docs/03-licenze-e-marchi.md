@@ -113,3 +113,20 @@ Quindi **le registrazioni originali degli anni '60 di regola non si usano**, sal
 I crediti compaiono anche dentro l'app. Le immagini storiche candidate sono in [Trama e dossier](16-trama-e-dossier.md#4-immagini-candidate).
 
 **Materiale solo di riferimento:** la cartella `doc/temp/` contiene schermate e pagine di terzi. Resta sul computer del maintainer ed è esclusa da git.
+
+## 7. Immagini generate con l'IA
+
+L'[icona dell'app](09-grafica-interfaccia-e-audio.md#3-icona) è stata generata dal maintainer con Gemini. Condizioni di Google controllate il 23 dicembre 2026.
+
+**Esito: si può usare nell'app, sul Play Store e nel repository.** Nelle condizioni non c'è un divieto di uso pubblico o commerciale.
+
+| Punto | Cosa dicono le fonti | Per Zero Agent |
+| --- | --- | --- |
+| Proprietà | Google [non rivendica la proprietà](https://policies.google.com/terms?hl=it) dei contenuti originali generati con i suoi servizi | Nessuna autorizzazione da chiedere a Google |
+| Origine | È vietato [ingannare sull'origine](https://policies.google.com/terms/generative-ai/use-policy?hl=en-IE) dell'immagine. La regola [cambia il 5 gennaio 2027](https://policies.google.com/terms/generative-ai/use-policy/update?hl=en-IE) e non parla più solo di inganno voluto | I [crediti](../CREDITI.md) dicono che è fatta con l'IA |
+| Diritti altrui | Chi usa l'immagine non deve violare i diritti di altri | A vista non ci sono loghi, sigle o personaggi noti. Una ricerca per immagini va fatta prima della pubblicazione |
+| Addestramento di modelli | Chi usa i servizi di Google non può usare i contenuti generati per sviluppare modelli di IA | Riguarda il rapporto con Google: non è una condizione che il progetto aggiunge alla GPL |
+
+**Il limite da conoscere.** Per l'[ufficio del copyright degli Stati Uniti](https://www.copyright.gov/newsnet/2025/1060.html) le sole istruzioni date a un'IA non bastano a rendere protetta un'immagine; lo possono essere le modifiche creative fatte da una persona. In altri Paesi le regole possono essere diverse. Quindi la GPL vale sull'icona solo per la parte su cui esistono diritti, e **potrebbe non essere possibile impedire ad altri di copiarla**. Per proteggere l'identità del gioco contano di più il nome e un eventuale marchio.
+
+Queste condizioni valgono per l'app Gemini. Chi genera immagini con altri strumenti deve controllare le loro.
