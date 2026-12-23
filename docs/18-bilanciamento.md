@@ -4,19 +4,22 @@
 
 ## In breve
 
-- I **40 minuti** decisi sono adatti al gioco completo, con 12 stanze a partita.
-- Per l'**MVP, che ha 6 stanze, sono troppi**: un giocatore medio finirebbe in circa 20 minuti. Si parte da **20 minuti**, che possono diventare al massimo 25.
+- Ogni [livello](15-livelli-e-progressione.md) dura circa **20 minuti**, che possono diventare al massimo 25. La stima per 6 stanze lo conferma.
 - Ciò che pesa di più sul tempo non è cercare né correre, ma **farsi catturare**.
-- Nell'MVP, su 30 mobili: 12 frammenti, 6 lasciapassare che allungano il tempo, 4 allarmi che lo accorciano e 8 vuoti.
+- Nel livello 1, su 30 mobili: 12 frammenti, 6 lasciapassare che allungano il tempo, 4 allarmi che lo accorciano e 8 vuoti.
+- **Stesso tempo per i due agenti**: con il secondo è più difficile, ed è voluto.
 
 | Cosa | Stato |
 | --- | --- |
-| Partita di circa 40 minuti, 12 frammenti, sconfitta solo a tempo scaduto | Deciso |
-| Il tempo si allunga e si accorcia giocando, con una durata massima; fermo in ascensore nella modalità base | Deciso |
-| 20 minuti all'inizio, 25 al massimo nell'MVP | Proposta, [scelta aperta 21](01-decisioni.md#scelte-aperte) |
+| Circa 20 minuti a livello, 12 frammenti, sconfitta solo a tempo scaduto | Deciso, numeri da provare |
+| Il tempo si allunga e si accorcia giocando, con una durata massima; fermo in ascensore | Deciso |
+| Zero più facile, secondo agente più difficile | Deciso |
+| I robot che ti vedono inseguono, più veloci che in ronda | Deciso |
 | Tutti gli altri valori | Proposta, da provare giocando |
 
 ## 1. Quanto dura una partita
+
+*Calcoli fatti prima della divisione in livelli: "MVP" è il livello 1. Le righe "gioco completo" descrivono una partita unica da 12 stanze, non più prevista, e restano solo per confronto.*
 
 ### Il minimo possibile
 
@@ -70,11 +73,11 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 
 | Regola | Valore |
 | --- | --- |
-| Tempo all'inizio, MVP | 20 minuti |
-| **Durata massima, MVP** | 25 minuti, contando il tempo già giocato e quello rimasto |
+| Tempo all'inizio, livello 1 | 20 minuti |
+| **Durata massima, livello 1** | 25 minuti, contando il tempo già giocato e quello rimasto |
 | Lasciapassare falso, trovato in un mobile | 1 minuto in più, senza superare la durata massima |
 | Allarme, scattato aprendo un mobile | 30 secondi in meno |
-| Durata, gioco completo | 40 minuti; [da 40 a 34](15-modalita-e-progressione.md#3-come-cresce-la-difficoltà) nella seconda modalità |
+| Durata dei livelli 2-4 | 20 minuti, massimo [da 25 a 23](15-livelli-e-progressione.md#3-come-cresce-la-difficoltà) |
 | Cattura o caduta nel vuoto | 1 minuto |
 | Suggerimento del cifrario | 1 minuto |
 | Ricerca in un mobile | 3 secondi |
@@ -83,7 +86,7 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 
 **Il tempo scorre** nelle stanze e mentre si risolve il cifrario.
 
-**Il tempo è fermo** in ascensore, davanti alla mappa: è deciso per la modalità base, per la seconda è da decidere. È fermo anche in pausa, nelle schermate di storia, quando si sceglie uno strumento e quando compare una spiegazione.
+**Il tempo è fermo** in ascensore, davanti alla mappa. È fermo anche in pausa, nelle schermate di storia, quando si sceglie uno strumento e quando compare una spiegazione.
 
 **Casi limite:**
 
@@ -93,18 +96,18 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 
 ## 3. Cosa c'è nei mobili
 
-| Contenuto | MVP, 30 mobili | Gioco completo, circa 52 mobili |
+| Contenuto | Livello 1, 30 mobili | Livelli 2-4, circa 25 mobili |
 | --- | --- | --- |
 | Frammento | 12 | 12 |
-| Lasciapassare falso, più tempo | 6 | circa 8 |
-| Allarme, meno tempo | 4 | circa 6 |
-| Batteria, 2 tacche | 6, con gli strumenti: oggi sono vuoti | 12 |
-| Vuoto | 2; 8 finché mancano le batterie | circa 14 |
-| **Frammenti per stanza** | Da 1 a 3 | Da 0 a 2 |
+| Lasciapassare falso, più tempo | 6 | 4 o 5 |
+| Allarme, meno tempo | 4 | 4 |
+| Batteria, 2 tacche | 6, con la pistola EMP: oggi sono vuoti | 4 |
+| Vuoto | 2; 8 finché mancano le batterie | Pochi |
+| **Frammenti per stanza** | Da 1 a 3 | Da 1 a 4 |
 | **Batterie per stanza** | Al massimo 2 | Al massimo 2 |
 
-- Le stanze dell'MVP hanno 5 mobili. Per le 16 nuove se ne propongono **4 o 5**: con 60 mobili in 12 stanze i vuoti sarebbero troppi.
-- Nel gioco completo alcune stanze restano **senza frammenti**. Così mappa e Scanner servono davvero: dicono dove non perdere tempo.
+- Tutte le stanze hanno **5 mobili**, comprese le 16 nuove.
+- Con pochi mobili vuoti lo Scanner serve soprattutto a distinguere gli allarmi: va deciso se mostrarli.
 - Un mobile vuoto si riconosce subito: si apre, mostra un fascicolo vuoto e resta segnato.
 
 **Come si distribuiscono**, dal *seed* della partita:
@@ -118,15 +121,15 @@ Il contenuto dei terminali è già in [Abilità e strumenti](14-abilita-e-strume
 
 ## 4. La batteria basta?
 
-| Tacche disponibili in una partita | MVP | Gioco completo |
+| Tacche disponibili | Livello 1 | Livelli 2-4 |
 | --- | --- | --- |
-| All'inizio | 4 | 4 |
-| Dai terminali | 6 | 10 |
-| Dai mobili | 12 | 24 |
-| **Totale massimo** | **22** | **38** |
-| **Per stanza** | circa 3,7 | circa 3,2 |
+| All'inizio | 4 | 4 o 3 |
+| Dai terminali | 8 | circa 4 |
+| Dai mobili | 12 | 8 |
+| **Totale massimo** | **24** | **circa 16** |
+| **Per stanza** | 4 | circa 3 |
 
-Sono al massimo uno o due EMP per stanza, trovando tutto. Lo strumento risolve i punti difficili ma non basta per attraversare ogni stanza senza pensare. La capienza di 6 tacche impedisce di accumularle per la fine.
+Un colpo di pistola costa una tacca: sono 3 o 4 robot spenti per stanza, trovando tutto. Nelle stanze attuali i robot sono 2 o 3, quindi nel livello 1 si può sbagliare qualche colpo. La capienza di 6 tacche impedisce di accumularle per la fine.
 
 ## 5. Punteggio
 
@@ -135,12 +138,12 @@ Sono al massimo uno o due EMP per stanza, trovando tutto. Lo strumento risolve i
 | Ogni frammento trovato | 100 |
 | Ogni secondo rimasto alla trasmissione | 1 |
 
-Chi perde ottiene solo i punti dei frammenti, quindi al massimo 1.200. Chi vince parte da 1.200 e aggiunge il tempo. I record sono separati per modalità, perché la durata cambia.
+Chi perde ottiene solo i punti dei frammenti, quindi al massimo 1.200. Chi vince parte da 1.200 e aggiunge il tempo. I record sono separati per livello e per agente.
 
 ## 6. Aiuti per chi è in difficoltà
 
 - **Dopo una sconfitta** si vede quanto si era vicini, per esempio *10 frammenti su 12*, e si riparte con un tocco.
-- **Dopo 3 sconfitte di fila** si possono accettare 5 minuti in più. L'aiuto era previsto per la [seconda modalità](15-modalita-e-progressione.md#4-difficile-mai-impossibile): si propone di averlo in entrambe.
+- **Dopo 3 sconfitte di fila** si possono accettare 5 minuti in più. Vale in [ogni livello](15-livelli-e-progressione.md#4-difficile-mai-impossibile).
 - **La prima stanza** affacciata sul pozzo di partenza, nella prima partita in assoluto, è sempre *Protocollo*, la più facile.
 
 ## 7. Cosa cambiare se non funziona
@@ -150,9 +153,10 @@ Un solo valore alla volta, in quest'ordine:
 | Se succede questo | Prima si prova | Poi |
 | --- | --- | --- |
 | Si perde troppo spesso | Cattura da 60 a 45 secondi | 5 minuti in più |
-| Si vince senza tensione | 5 minuti in meno | Robot più veloci, [mai oltre 3 caselle al secondo](15-modalita-e-progressione.md#4-difficile-mai-impossibile) |
+| Si vince senza tensione | 5 minuti in meno | Robot più veloci, [mai oltre 3 caselle al secondo](15-livelli-e-progressione.md#4-difficile-mai-impossibile) |
 | Cercare annoia | Ricerca da 3 a 2,5 secondi | Meno mobili vuoti |
-| Gli strumenti restano inutilizzati | Due batterie in più nei mobili | EMP a 1 tacca |
+| Gli strumenti restano inutilizzati | Due batterie in più nei mobili | Batteria piena a inizio livello |
+| Si viene catturati sempre dopo essere stati visti | Inseguimento da 4,5 a 4 caselle al secondo | Mezzo secondo di avviso in più |
 | Gli strumenti risolvono tutto | Due batterie in meno | EMP da 5 a 4 secondi |
 
 **Un solo posto per i numeri.** I valori già in uso nel [prototipo](20-prototipo.md) stanno tutti in `Tuning.kt`, in `:core`: per correggere il bilanciamento si cambia un numero lì. Un file di dati separato servirà solo se arriveranno più livelli di difficoltà.
@@ -167,5 +171,6 @@ Con **10 partite vere** si sostituiscono le ipotesi del punto 1 e si ricalcolano
 
 - I tre giocatori sono inventati: i risultati valgono come ordine di grandezza.
 - I robot entrano solo nel numero di catture, non sono simulati uno per uno.
-- Per il gioco completo si sono usati i tempi delle 6 stanze note: le 16 nuove possono essere più lente.
+- Le 16 stanze nuove possono essere più lente delle 6 note.
+- L'inseguimento e l'arrampicata non sono nei calcoli: il primo allunga la partita, la seconda la accorcia.
 - L'effetto degli strumenti non è calcolato.

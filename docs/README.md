@@ -17,8 +17,8 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 11. [MVP e piano](11-mvp-e-piano.md): cosa entra nella prima versione giocabile e in che ordine.
 12. [Pubblicazione sul Play Store](12-pubblicazione-play-store.md): requisiti di Google, prove obbligatorie, privacy, firma, scheda e cosa deve fare il maintainer.
 13. [Stanze dell'MVP](13-stanze-dell-mvp.md): le piante delle sei stanze e della stanza finale, con i controlli fatti.
-14. [Abilità e strumenti](14-abilita-e-strumenti.md): movimenti, i cinque strumenti, energia, comandi e combinazioni.
-15. [Modalità e progressione](15-modalita-e-progressione.md): le due modalità, difficoltà e salvataggi.
+14. [Abilità e strumenti](14-abilita-e-strumenti.md): movimenti, strumenti, energia, comandi e combinazioni.
+15. [Livelli e progressione](15-livelli-e-progressione.md): i 4 livelli, i due agenti, difficoltà e salvataggi.
 16. [Fatti e immagini](16-fatti-e-immagini.md): vero e inventato, immagini d'epoca e uso della sigla CIA.
 17. [Il cifrario](17-cifrario.md): come si trovano e si uniscono i 12 frammenti.
 18. [Bilanciamento](18-bilanciamento.md): tempi, penalità, contenuto dei mobili e durata delle partite.

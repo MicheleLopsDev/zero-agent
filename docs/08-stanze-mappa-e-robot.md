@@ -28,18 +28,19 @@ Il confronto da cui nasce la scelta:
 
 **Deciso dal maintainer il 23 dicembre 2026:** il gioco completo avrà circa **22 stanze**, comprese le 6 dell'MVP. La stanza finale è in più.
 
-**Proposta** di ripartizione:
+**Deciso:** divise nei [4 livelli](15-livelli-e-progressione.md), ognuno con le proprie.
 
-| Gruppo | Stanze | A cosa servono |
+| Livello | Stanze | A cosa servono |
 | --- | --- | --- |
-| Movimenti di base | 3 | Imparare corsa, salto e montacarichi |
-| Un solo strumento | 10 | 2 per ognuno dei 5 strumenti: una facile che lo insegna, una difficile che lo mette alla prova |
-| Due strumenti insieme | 9 | Combinazioni diverse, per chi ha già pratica |
+| 1 | Le 6 dell'MVP | Imparare movimenti, robot, terminali e pistola EMP |
+| 2 | 5 | Due percorsi, uno per agente; imparare lo Scanner |
+| 3 | 5 | Raggi e Decoy |
+| 4 | 6 | Override e combinazioni |
 
-**Proposte da provare giocando:**
-
-- **12 stanze estratte a caso in ogni partita** nel gioco completo. In 40 minuti fanno circa 3 minuti a stanza; con tutte e 22 sarebbero meno di 2. Nell'MVP si usano sempre tutte e 6. La seconda modalità estrae [più stanze difficili](15-modalita-e-progressione.md#3-come-cresce-la-difficoltà).
-- **Nessuna stanza è impossibile senza un certo strumento.** Lo strumento apre la via più rapida o più sicura, quindi l'estrazione non blocca mai la partita.
+- **Nel livello si visitano tutte le sue stanze**: posizione e contenuti cambiano a ogni tentativo. È superata l'estrazione di 12 stanze per partita.
+- **Nessuna stanza è impossibile senza uno strumento da trovare.**
+- **Stesse stanze per i due agenti** (deciso). Dove serve ci sono due strade: bordi da scalare per Zero e un passaggio diverso per l'altro. Disegnarle doppie costerebbe quasi il doppio.
+- **Il livello 1 non cambia**, perché si gioca solo con Zero.
 
 Le 16 stanze che mancano si disegnano nella fase 7, quando salti e robot funzionano bene sul telefono.
 
@@ -113,12 +114,29 @@ Robot cingolati con cono visivo, rosso nel documento base e giallo ambra nella [
 
 | Comportamento | Cosa fa | Quando |
 | --- | --- | --- |
-| Pattuglia | Va avanti e indietro sulla sua piattaforma | MVP |
-| Sentinella | Sta ferma e si gira a intervalli | Dopo l'MVP |
-| Inseguitore | Se vede l'agente, accelera verso di lui | Dopo l'MVP |
-| Raggio | Emette una scarica a intervalli regolari | Dopo l'MVP |
+| Ronda | Va avanti e indietro sulla sua piattaforma | Già nel prototipo |
+| **Inseguimento** | Se vede l'agente lo insegue, più veloce che in ronda | MVP, insieme alla pistola EMP |
+| Sentinella | Sta ferma e si gira a intervalli | Livello 2 |
+| Raggio | Emette una scarica a intervalli regolari | Livello 3 |
 
-Da definire: cosa succede quando il cono visivo tocca l'agente. **Proposta:** nell'MVP il cono avvisa soltanto e il robot si ferma un istante; la cattura avviene al contatto.
+### Quando un robot ti vede
+
+**Deciso dal maintainer il 23 dicembre 2026:** i robot inseguono chi vedono, restando sul loro piano, e inseguendo vanno più veloci. Con Zero si spara o si scappa.
+
+**Proposta** per le regole:
+
+| Domanda | Regola |
+| --- | --- |
+| Quando ti vede | Se sei davanti a lui, entro 5 caselle, sul suo tratto di piattaforma. Da sospesi non si è visti |
+| Come avvisa | Si ferma mezzo secondo e la luce diventa rossa. Poi parte |
+| Quanto corre | 4,5 caselle al secondo: più della ronda, 2,5, meno dell'agente, 6 |
+| Dove arriva | Fino alla fine della sua piattaforma, mai oltre |
+| Quando smette | Dopo 1,5 secondi senza vederti. Poi torna in ronda da dove si trova |
+| Quanto costa | **Essere visti non costa tempo.** Costa solo il contatto, 1 minuto come sempre |
+
+**Nessuna doppia punizione.** L'allarme che toglie 30 secondi scatta aprendo certi mobili e non fa partire i robot. Rientrando dopo una cattura, i robot sono tutti in ronda e non inseguono per 2 secondi.
+
+Si realizza **insieme alla pistola EMP**: da solo renderebbe troppo difficili le stanze attuali ([conti](14-abilita-e-strumenti.md#7-nessuno-strumento-è-obbligatorio)).
 
 ## 7. Controllo di risolvibilità
 
@@ -127,10 +145,10 @@ Percorso e contenuti nascono da un numero, il *seed*: dallo stesso seed nasce se
 1. ogni stanza, compresa quella finale, sia raggiungibile dalla partenza con ascensori e corridoi;
 2. ogni mobile con un frammento sia raggiungibile dall'ingresso della stanza;
 3. nessun frammento richieda uno strumento: ogni mobile si raggiunge anche senza;
-4. i frammenti siano esattamente i 12 del cifrario e stiano **tutti nelle stanze estratte** per quella partita;
+4. i frammenti siano esattamente i 12 del cifrario e stiano **tutti nelle stanze del livello**;
 5. la stanza finale si apra solo a cifrario completo.
 
-Con le piante fisse, i punti 2 e 3 si controllano una volta sola, in un test, partendo da ciascuno dei due ingressi e senza usare strumenti. Per il punto 4 si estraggono prima le stanze e poi si distribuiscono i frammenti solo tra i loro mobili. Il punto 1 è una semplice visita della griglia, eseguita a ogni nuova partita. Un test automatico prova anche molti seed diversi; se un controllo fallisce durante il gioco, si passa al seed successivo.
+Con le piante fisse, i punti 2 e 3 si controllano una volta sola, in un test, partendo da ciascuno dei due ingressi e senza usare strumenti. **Dal livello 2 il controllo si ripete per ognuno dei due agenti**: ciascuno sa fare cose che l'altro non sa fare. Il punto 1 è una semplice visita della griglia, eseguita a ogni nuova partita. Un test automatico prova anche molti seed diversi; se un controllo fallisce durante il gioco, si passa al seed successivo.
 
 ## 8. L'Agente X nelle stanze
 

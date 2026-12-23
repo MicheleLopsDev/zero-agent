@@ -1,6 +1,6 @@
 # Architettura
 
-*Scritto il 23 dicembre 2026. Solo analisi: non c'è ancora codice.*
+*Scritto il 23 dicembre 2026, prima del codice; aggiornato con la versione PC.*
 
 ## 1. Moduli
 
@@ -8,18 +8,20 @@
 | --- | --- | --- | --- |
 | `:core` | Kotlin puro, testabile senza Android | Stato deterministico, ciclo a passo fisso, fisica, macchina a stati dei robot, motore dei gadget, `roomGrid` immutabile, generatore e controllo di risolvibilità | Solo la libreria standard |
 | `:data` | Configurazioni e persistenza | Schemi JSON versionati per stanze, mobili, terminali e tabelle di *loot* e frammenti; salvataggio locale di record, impostazioni e seed | `:core`, kotlinx.serialization, DataStore |
-| `:app` | Android, Jetpack Compose | Schermata di avvio con *raster bars*, disegno minimale su `Canvas` (rosso nel documento base, ora bunker blu), console mappa sincronizzata, audio sintetico o CC0, controlli touch | `:core`, `:data` |
+| `:ui` | Android e PC, Compose Multiplatform | Tutto ciò che si vede: disegno su `Canvas`, ascensore, comandi, testi, immagini | `:core`, `:data` |
+| `:app` | Android | Avvio, icona e manifest | `:ui` |
+| `:desktop` | PC | Finestra, tastiera e pacchetto per Windows | `:ui` |
 
 Pacchetto base proposto, come negli altri progetti: `io.github.michelelopsdev.zeroagent`.
 
-I progetti Rebirth usano Kotlin Multiplatform perché girano anche sul PC. Qui il documento base prevede solo Android: si parte più semplici. `:core` in Kotlin puro lascia comunque la strada aperta.
+`:core` e `:data` sono Kotlin puro, senza Compose. In `:ui` il codice diverso tra Android e PC sta in un solo file, `Platform`.
 
 ## 2. Tecnologie
 
 | Serve per | Scelta | Perché |
 | --- | --- | --- |
 | Linguaggio e build | Kotlin, Gradle Kotlin DSL, version catalog | Come negli altri progetti |
-| Interfaccia e disegno | Jetpack Compose, `Canvas` | La via più semplice per un gioco 2D a schermata fissa; vedi il [punto 4](#4-con-cosa-si-disegna) |
+| Interfaccia e disegno | Compose Multiplatform, `Canvas` | Lo stesso Compose su Android e PC ([perché](21-versione-pc-e-itch.md#1-le-alternative)); la via più semplice per un gioco 2D a schermata fissa, vedi il [punto 4](#4-con-cosa-si-disegna) |
 | Dati | kotlinx.serialization (JSON) | Semplice e collaudata |
 | Persistenza | Jetpack DataStore | Scritture sicure, poco codice |
 | Effetti sonori | `SoundPool` di Android | Nessuna libreria in più |
@@ -37,9 +39,9 @@ Verificate il 23 dicembre 2026 su Google Maven, Maven Central e Gradle. Sono le 
 | Android Gradle Plugin | 9.4.1 | Esiste la 9.5.3, ma Kotlin 2.5.0 è [supportato fino alla 9.4.1](https://kotlinlang.org/docs/gradle-configure-project.html) |
 | Gradle | 9.8.1 | Esiste la 9.9.4, ma Kotlin 2.5.0 è supportato fino alla 9.8.1 |
 | JDK | 21 | Come negli altri progetti; il plugin Android chiede almeno 17 |
-| Compose BOM | 2026.12.00 | Porta Compose 1.13.1 e Material 3 1.5.0 |
+| Compose Multiplatform | 1.13.0 | Su Android usa Jetpack Compose 1.13; sostituisce il Compose BOM |
 | Activity Compose | 1.13.1 | |
-| Lifecycle Compose | 2.11.1 | |
+| Lifecycle, per Android e PC | 2.11.0 | Pubblicata da JetBrains, un passo dietro alla 2.11.1 solo Android |
 | DataStore | 1.3.0 | |
 | kotlinx.serialization | 1.13.0 | |
 | kotlinx.coroutines | 1.11.0 | |
@@ -106,12 +108,12 @@ La guida di Android consiglia di [seguire il tempo dello schermo](https://develo
 | --- | --- | --- |
 | Stanze, mobili, terminali, tabelle dei contenuti | Dentro l'app | JSON versionato; la pianta è una griglia di caratteri nel JSON |
 | Partita in corso | DataStore | JSON con numero di versione |
-| Progressi: vittorie, strumenti conservati, parti dei piani | DataStore | JSON con numero di versione; nell'MVP si usa solo il numero di vittorie ([dettagli](15-modalita-e-progressione.md#7-cosa-si-salva)) |
+| Progressi: livelli finiti, agente scelto, strumenti trovati | DataStore | JSON con numero di versione; nell'MVP si usa solo il numero di livelli finiti ([dettagli](15-livelli-e-progressione.md#7-cosa-si-salva)) |
 | Record, impostazioni, seed | DataStore | JSON |
 
 **Proposta:** salvataggio automatico a ogni uscita da una stanza e quando l'app va in secondo piano.
 
-**Scelta aperta:** i progetti Rebirth usano `java.util.Properties` per le impostazioni. Qui si consiglia DataStore, perché l'app è solo Android e lo stesso meccanismo salva anche la partita.
+**Scelta aperta:** i progetti Rebirth usano `java.util.Properties` per le impostazioni. Qui si consiglia DataStore, perché funziona su Android e PC e lo stesso meccanismo salva anche la partita.
 
 ## 7. Come si verifica
 

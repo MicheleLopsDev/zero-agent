@@ -6,16 +6,17 @@
 
 ## In breve
 
-- Zero Agent è un **action-puzzle con elementi roguelite**: percorso, contenuti, stanze e strumenti cambiano a ogni partita, ma non c'è la morte definitiva. Si perde solo a tempo scaduto.
-- I **movimenti** ci sono sempre. Gli **strumenti** sono 5: si parte con l'EMP e gli altri si trovano nei terminali.
-- **Nessuna stanza richiede uno strumento.** Uno strumento fa guadagnare tempo o sicurezza.
-- I pulsanti restano **cinque**, più due frecce che compaiono solo quando servono.
+- Zero Agent è un **action-puzzle con elementi roguelite**: percorso e contenuti cambiano a ogni tentativo, ma non c'è la morte definitiva. Si perde solo a tempo scaduto.
+- I **movimenti** ci sono sempre. Gli **strumenti** sono uno personale, che Zero ha da subito, e tre da trovare, uno per [livello](15-livelli-e-progressione.md).
+- **Nessuna stanza richiede uno strumento da trovare.** Uno strumento fa guadagnare tempo o sicurezza.
+- Questo documento descrive Zero. Dal livello 2 si può scegliere un [secondo agente](15-livelli-e-progressione.md#2-i-due-agenti), con doti diverse.
 
 | Cosa | Stato |
 | --- | --- |
-| 5 strumenti: EMP, Scanner, Decoy, Override, Schermo ottico | Deciso |
-| Si parte con l'EMP; gli altri si trovano nei terminali, in ordine casuale | Deciso |
-| Nella prima modalità gli strumenti si perdono a fine partita; nella [seconda](15-modalita-e-progressione.md) restano | Deciso |
+| Zero ha una **pistola EMP** e salti normali, con una doppia capriola in aria | Deciso |
+| Saltando si aggrappa ai bordi, può restare sospeso e arrampicarsi. Solo lui può farlo | Deciso |
+| Scanner, Decoy e Override si trovano nei livelli 2, 3 e 4, e poi restano | Deciso |
+| Lo Schermo ottico non si trova più: è una dotazione del secondo agente | Deciso |
 | Una sola batteria per tutti gli strumenti | Deciso |
 | Valori, comandi, effetti e combinazioni descritti qui | Proposta, da provare giocando |
 
@@ -26,12 +27,19 @@ Sempre disponibili, senza energia né tempi di attesa.
 | Movimento | A cosa serve | Comando | Valori di partenza | Limiti |
 | --- | --- | --- | --- | --- |
 | Corsa | Spostarsi e scappare dai robot | `<` o `>` tenuto premuto | 6 caselle al secondo; un robot in pattuglia ne fa 2,5 | Nessuna corsa lenta: una sola velocità |
-| Salto con capriola | Superare vuoti e robot | `JUMP` | 2 caselle in alto, 3 di vuoto, circa 0,7 secondi | La direzione si può correggere poco in volo |
-| Aggancio al bordo | Salvare un salto quasi giusto | Automatico | Entro mezza casella dal bordo | Solo su bordi con spazio libero sopra |
+| Salto con doppia capriola | Superare vuoti e robot | `JUMP` | 2 caselle in alto, 3 di vuoto, circa 0,7 secondi | La direzione si può correggere poco in volo |
+| Bordo quasi preso | Salvare un salto quasi giusto | Automatico | Entro mezza casella dai piedi | Già nel prototipo. Vale per tutti e due gli agenti |
+| **Aggrapparsi, solo Zero** | Salire di un piano senza montacarichi, sfuggire a un robot | Automatico: saltando verso un bordo. **Su** per salire, **giù** per lasciarsi cadere, `JUMP` per saltare via | Bordo fino a 4 caselle sopra i piedi; 0,8 secondi per salire | Non si può cercare né sparare |
 | Caduta | Scendere in fretta | Si cammina oltre il bordo | Nessun danno, da qualsiasi altezza | Nel vuoto si perde 1 minuto |
 | Ricerca | Aprire un mobile | `SEARCH` tenuto premuto | 3 secondi | Fermi ed esposti; se ci si interrompe, il progresso resta |
 | Uso di un terminale | Montacarichi a posto, più un contenuto la prima volta | `SEARCH` | 2 secondi | Come la ricerca |
 | Montacarichi | Cambiare piano nella stanza | Frecce su e giù | 4 caselle al secondo | Le frecce compaiono solo quando ci si è sopra |
+
+**Doppia capriola.** È l'animazione del salto: due giri in aria, con la stessa altezza e distanza di adesso. Il disegno è originale.
+
+**Restare sospesi.** Nessun limite di durata: il tempo della partita corre già. Da sospeso Zero non è visto e i robot, che restano sul loro piano, non lo toccano. Dopo essersi lasciato cadere non si riaggancia allo stesso bordo finché non tocca terra.
+
+**Quanto in alto arriva: da provare.** È il valore che conta di più. Controllando le 6 stanze attuali, con 3 caselle non ci sarebbe **nessun** bordo nuovo da raggiungere, quindi nel livello 1 l'abilità non si vedrebbe. Con 4, cioè un piano, i bordi utili sono 32, da 3 a 8 per stanza: Zero avrebbe scorciatoie vere, ma i montacarichi conterebbero meno. Consigliato **4**. Le piante non cambiano in nessun caso.
 
 La posizione accovacciata e la discesa nei condotti restano dopo l'MVP ([scelta aperta 9](01-decisioni.md#scelte-aperte)).
 
@@ -54,38 +62,37 @@ Scartate le cariche separate per ogni strumento, che danno 5 numeri da seguire, 
 
 ## 3. Come si trovano gli strumenti
 
-**Deciso:** l'EMP c'è dall'inizio. Gli altri strumenti sono nei terminali del bunker, in ordine casuale. Nella prima modalità si perdono a fine partita; nella [seconda](15-modalita-e-progressione.md#2-la-progressione) restano, e ogni missione ne contiene uno solo nuovo.
+**Deciso:** la pistola EMP c'è dall'inizio. Gli altri tre strumenti si trovano uno per livello, in un terminale: **Scanner** nel 2, **Decoy** nel 3, **Override** nel 4. Poi restano ([progressione](15-livelli-e-progressione.md#6-quando-si-perde)).
 
-**Proposta** per i contenuti nella prima modalità. Ogni terminale rimette sempre a posto i montacarichi. La prima volta che si usa dà anche una di queste cose:
+**Proposta** per i contenuti. Ogni terminale rimette sempre a posto i montacarichi e ferma i robot. La prima volta che si usa dà anche una di queste cose:
 
-| Contenuto | MVP, 6 terminali | Gioco completo, 12 terminali |
+| Contenuto | Livello 1, 8 terminali | Livelli 2-4, uno per stanza |
 | --- | --- | --- |
-| Strumento | 1 (Scanner) | 4 |
-| Mappa | 2 | 3 |
-| Batteria, 2 tacche | 3 | 5 |
-
-Una garanzia evita le partite sfortunate: **almeno uno strumento** si trova in una stanza affacciata sul pozzo di partenza.
+| Strumento | Nessuno | 1 |
+| Mappa | 2 | 2 |
+| Batteria, 2 tacche | 4 | 2 |
+| Solo montacarichi e robot | 2 | Gli altri |
 
 Ogni strumento trovato si presenta con una sola frase e un'immagine, mentre il tempo è fermo.
 
-## 4. I cinque strumenti
+## 4. Gli strumenti
 
 | Strumento | In una frase | Costo | Durata | Agisce su |
 | --- | --- | --- | --- | --- |
-| **EMP** | Ferma tutto per poco | 2 | 5 s | Tutti i robot della stanza |
+| **Pistola EMP**, personale | Spegne un robot da lontano | 1 | 5 s | Il primo robot davanti, sullo stesso piano |
 | **Scanner** | Dice dove vale la pena andare | 1 | 8 s | Mobili e robot della stanza |
 | **Decoy** | Sposta i robot dove vuoi tu | 1 | 6 s | I robot di una piattaforma |
 | **Override** | Rende innocuo un robot o richiama un montacarichi | 1 | 10 s | Un solo bersaglio |
-| **Schermo ottico** | Lascia passare i robot | 1 | Fino a 5 s | L'agente, solo da fermo |
 
-Non c'è tempo di ricarica: il limite è la batteria. Lo stesso strumento non si può riattivare finché il suo effetto è in corso.
+Non c'è tempo di ricarica: il limite è la batteria. Lo stesso strumento non si può riattivare finché il suo effetto è in corso; con la pistola si può invece spegnere un secondo robot.
 
-### 4.1 EMP
+### 4.1 Pistola EMP
 
-- **Serve a:** uscire dai guai e cercare in un punto sorvegliato.
-- **Effetto:** robot e raggi si spengono per 5 secondi. Un robot spento si può attraversare senza essere catturati.
-- **Limiti:** è il più caro. Non ferma i montacarichi e non ha effetti fisici sull'Agente X. I robot lampeggiano nell'ultimo secondo.
-- **Esempio:** in *Protocollo* si ferma il robot in alto a sinistra, si cerca il mobile sulla sua piattaforma e si torna al montacarichi.
+- **Serve a:** fermare un robot che [insegue](08-stanze-mappa-e-robot.md#6-robot) e cercare in un punto sorvegliato.
+- **Effetto:** l'impulso parte in orizzontale nella direzione in cui guarda Zero, fino a 8 caselle, e si ferma al primo robot o muro. Il robot si spegne per 5 secondi e si può attraversare. Un raggio colpito si spegne allo stesso modo.
+- **Limiti:** ogni colpo costa una tacca, anche se va a vuoto. Non si spara da sospesi. Il robot lampeggia nell'ultimo secondo.
+- **Nessuna violenza:** agisce solo sulle macchine e non ha effetto sulle persone.
+- **Cosa cambia:** prima l'EMP era un impulso che spegneva tutta la stanza e costava 2 tacche. Fermare tutti i robot insieme resta compito del **terminale**.
 
 ### 4.2 Scanner
 
@@ -113,12 +120,7 @@ I mobili già cercati restano segnati sempre, anche senza Scanner.
 
 Se il robot riparte verso l'agente non è un problema: durante l'effetto è innocuo.
 
-### 4.5 Schermo ottico
 
-- **Serve a:** restare fermi mentre passa un robot, soprattutto dove non si può saltare o scappare.
-- **Effetto:** l'agente diventa traslucido. I robot non lo vedono e gli passano davanti senza catturarlo.
-- **Limiti:** finisce appena ci si muove, si salta o si cerca. Non ferma i raggi.
-- **Esempio:** in *Sala cartografica*, dopo aver cercato in fondo alla piattaforma, si aspetta che il robot arrivi, si giri e se ne vada.
 
 ## 5. Comandi
 
@@ -128,7 +130,7 @@ Se il robot riparte verso l'agente non è un problema: durante l'effetto è inno
 | `JUMP` | In basso a destra | Salto |
 | `SEARCH` | In basso a destra | Mobili e terminali; è spento quando non c'è nulla da usare |
 | Strumento | In basso a destra | **Tocco:** usa lo strumento scelto. **Pressione lunga:** apre la scelta tra quelli trovati, con il tempo fermo |
-| Frecce su e giù | Accanto a `<` `>` | Solo sopra un montacarichi o in ascensore |
+| Su e giù | Con il tocco o il joystick | Montacarichi; da sospesi, salire o lasciarsi cadere |
 
 - Il pulsante dello strumento mostra la sua icona e le tacche di batteria. Se non bastano, è spento e non parte.
 - Con un solo strumento la pressione lunga non fa nulla: la scelta compare quando se ne trova un secondo.
@@ -137,24 +139,18 @@ Se il robot riparte verso l'agente non è un problema: durante l'effetto è inno
 
 ## 6. Combinazioni
 
-Si usa uno strumento alla volta, ma gli effetti si sommano. Le coppie possibili sono 10.
+Si usa uno strumento alla volta, ma gli effetti si sommano. Per Zero le coppie sono 6.
 
 | Coppia | Cosa permette | Costo |
 | --- | --- | --- |
-| EMP + Scanner | Prima si vede quale mobile è pieno, poi si ferma tutto e si va dritti lì | 3 |
-| EMP + Decoy | Si radunano i robot in un angolo; quando l'effetto finisce, l'EMP prolunga la via libera | 3 |
-| EMP + Override | Si richiama il montacarichi, poi si attraversa la stanza ferma fino a raggiungerlo | 3 |
-| EMP + Schermo ottico | Si cerca durante l'EMP e si aspetta il risveglio dei robot sotto lo schermo | 3 |
+| EMP + Scanner | Prima si vede quale mobile è pieno, poi si spegne il robot che lo sorveglia | 2 |
+| EMP + Decoy | Si radunano i robot in un angolo; quello che resta si spegne | 2 |
+| EMP + Override | Con due robot sulla stessa piattaforma, uno si spegne e l'altro si rende innocuo | 2 |
 | Scanner + Decoy | Si vede il percorso dei robot e si lancia il Decoy nel punto migliore | 2 |
 | Scanner + Override | Si sceglie il robot che sorveglia l'unico mobile pieno e lo si rende innocuo | 2 |
-| Scanner + Schermo ottico | Si conosce il momento del raggio e si aspetta nel punto sicuro | 2 |
 | Decoy + Override | Si attira il robot di spalle, poi si usa l'Override | 2 |
-| Decoy + Schermo ottico | Si attira un robot oltre la propria posizione e lo si lascia passare | 2 |
-| Override + Schermo ottico | Un robot reso innocuo, l'altro lasciato passare: utile con due robot sulla stessa piattaforma | 2 |
 
-Le [stanze per le combinazioni](08-stanze-mappa-e-robot.md#quante-stanze) previste sono 9 e le coppie 10: si parte dalle 9 che danno le stanze migliori. *EMP + Scanner* si può provare già nelle stanze dell'MVP.
-
-Poiché stanze e strumenti sono casuali, una stanza pensata per una coppia può capitare a chi non ce l'ha. Per questo vale la regola del prossimo punto.
+Il secondo agente ne ha altrettante, con il proprio strumento personale. Poiché gli strumenti arrivano in ordine fisso, ogni livello può avere stanze pensate per quelli già disponibili.
 
 ## 7. Nessuno strumento è obbligatorio
 
@@ -162,7 +158,7 @@ Regole per disegnare ogni stanza:
 
 1. ogni mobile, terminale e uscita si raggiunge con i soli movimenti;
 2. dove passa un robot c'è spazio per saltarlo;
-3. ogni mobile sulla piattaforma di un robot resta libero, tra un passaggio e l'altro, almeno per il tempo di una ricerca;
+3. ogni mobile sulla piattaforma di un robot si può cercare senza essere visti, anche in due volte: il progresso resta;
 4. un raggio lascia sempre un intervallo per passare;
 5. nessun frammento sta dietro uno strumento.
 
@@ -176,15 +172,17 @@ Regole per disegnare ogni stanza:
 
 Per rispettare la regola 3 è stato spostato un mobile in *Archivio verticale*, che lasciava solo 2,8 secondi.
 
-Il controllo vale per la **pattuglia**, l'unico robot dell'MVP, e conta un robot alla volta. Inseguitore e raggio vanno controllati quando si aggiungono, stanza per stanza. La difficoltà reale si scopre solo giocando.
+**Con l'inseguimento i conti cambiano.** I tempi della tabella valgono per il contatto. Per non essere **visti**, con uno sguardo di 5 caselle, il tempo libero più lungo va da 2,5 a 6,5 secondi. Cinque mobili sorvegliati su undici restano a 2,5, sotto i 3 di una ricerca: uno in *Archivio verticale*, uno in *Telescriventi*, uno in *Centrale elettrica*, due in *Sala cartografica*. Restano completabili, perché la ricerca si riprende da dove era arrivata, ma chiedono due passaggi, la pistola o il terminale.
+
+Il calcolo conta un robot alla volta. La difficoltà reale si scopre solo giocando.
 
 ## 8. Quando arriva cosa
 
 | Versione | Movimenti | Strumenti |
 | --- | --- | --- |
 | Fase 2 | Corsa, salto, aggancio | Nessuno |
-| Fase 5, MVP | Tutti quelli del punto 1 | EMP dall'inizio, Scanner in un terminale |
-| Fase 7 | Eventuali aggiunte | Decoy, Override, Schermo ottico |
+| Fase 5, MVP | Tutti quelli del punto 1, arrampicata compresa | Pistola EMP, insieme all'inseguimento dei robot |
+| Fase 7 | Secondo agente | Scanner, Decoy, Override |
 
 Se nelle prove uno strumento non cambia il modo di affrontare le stanze, si toglie ([regola 5](04-vecchio-e-nuovo-gioco.md#15-seguiti-e-riedizioni-gli-errori-da-non-ripetere)).
 
@@ -192,6 +190,7 @@ Se nelle prove uno strumento non cambia il modo di affrontare le stanze, si togl
 
 - La corsa a 6 caselle al secondo è controllabile con il touch?
 - Tre secondi di ricerca creano tensione o noia?
-- L'EMP a 2 tacche viene usato, o si tiene sempre da parte?
+- La pistola a una tacca viene usata sempre, o si tiene da parte?
+- Un bordo a 4 caselle rende inutili i montacarichi?
 - La pressione lunga per cambiare strumento è comoda durante la fuga?
 - Con quante tacche si finisce in media una partita?

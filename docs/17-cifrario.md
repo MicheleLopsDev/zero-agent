@@ -6,7 +6,7 @@
 
 | Cosa | Stato |
 | --- | --- |
-| 12 frammenti, in una partita di circa 40 minuti | Deciso |
+| 12 frammenti, in ogni livello | Deciso |
 | 4 dischi con 3 anelli ciascuno, da ruotare finché le linee combaciano | Deciso |
 | Valori, aiuti e regole descritti qui | Proposta, da provare giocando |
 
@@ -18,18 +18,18 @@ Il cifrario è fatto di **4 dischi**, come quelli delle vecchie macchine cifrant
 
 Sugli anelli sono incise delle linee che si interrompono ai bordi. Il giocatore ruota gli anelli finché le linee proseguono senza interruzioni dalla cornice al centro. A quel punto il disco si accende e rivela una riga dei piani.
 
-| Disco | Riga rivelata nella prima modalità |
+| Disco | Riga rivelata nel livello 1 |
 | --- | --- |
 | **Luogo** | *Baia dei Porci, costa sud di Cuba* |
 | **Data** | *17 aprile 1961* |
 | **Forze** | *Circa 1.400 uomini* |
 | **Unità** | *Brigata 2506* |
 
-Sono i [fatti storici](06-ambientazione-e-missione.md#2-quando-si-svolge-la-missione) già verificati. Nella [seconda modalità](15-modalita-e-progressione.md) i quattro dischi rivelano invece righe del dossier di quella missione.
+Sono i [fatti storici](06-ambientazione-e-missione.md#2-quando-si-svolge-la-missione) già verificati. Nei [livelli successivi](15-livelli-e-progressione.md) i quattro dischi rivelano invece righe del dossier di quel livello.
 
 ## 2. Come si trovano i frammenti
 
-1. I 12 frammenti stanno nei mobili, solo nelle stanze estratte per la partita. Nell'MVP sono da 1 a 3 per stanza.
+1. I 12 frammenti stanno nei mobili, solo nelle stanze del livello. Nel primo sono da 1 a 3 per stanza.
 2. Un frammento trovato va **da solo al suo posto**: disco e anello giusti. Non si può sbagliare abbinamento.
 3. La barra in alto mostra quanti ne sono stati trovati, per esempio `7/12`.
 4. Un frammento trovato non si perde mai, nemmeno dopo una cattura.
@@ -73,11 +73,11 @@ Disegni e rotazioni iniziali nascono dal *seed* della partita. Alla partenza nes
 
 ## 6. Quanto dura
 
-Stima da verificare: 30-45 secondi per disco, quindi **2-3 minuti in tutto** su una partita di 40. Il cifrario è una pausa di ragionamento tra le stanze, non un secondo gioco.
+Stima da verificare: 30-45 secondi per disco, quindi **2-3 minuti in tutto** su un livello di 20. Il cifrario è una pausa di ragionamento tra le stanze, non un secondo gioco.
 
-## 7. Nella seconda modalità
+## 7. Nei livelli successivi
 
-| | Prima modalità, missioni 1 e 2 | Missioni 3 e 4 |
+| | Livelli 1 e 2 | Livelli 3 e 4 |
 | --- | --- | --- |
 | Posizioni di ogni anello | 8 | 12 |
 | Linee su ogni bordo | 3 | 5 |
@@ -87,7 +87,7 @@ Cambiano solo due numeri: regole e schermata restano le stesse.
 
 ## 8. Cosa si salva
 
-Bastano pochi dati nella [partita in corso](15-modalita-e-progressione.md#7-cosa-si-salva): il *seed*, i frammenti trovati e la posizione attuale di ogni anello. I disegni si ricreano dal *seed*.
+Bastano pochi dati nella [partita in corso](15-livelli-e-progressione.md#7-cosa-si-salva): il *seed*, i frammenti trovati e la posizione attuale di ogni anello. I disegni si ricreano dal *seed*.
 
 ## 9. Alternative considerate
 

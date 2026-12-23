@@ -6,11 +6,18 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **4 livelli al posto delle due modalità**: 22 stanze divise in 6, 5, 5 e 6, circa 20 minuti l'uno, uno strumento nuovo per livello, se si perde si ripete solo quel livello ([15](15-livelli-e-progressione.md)) | Scelta del maintainer: più semplice da capire e da realizzare. I numeri sono da provare |
+| 2026-12-23 | **Dopo il livello 1 si sceglie l'agente** con cui continuare. I due hanno doti diverse; Zero è il più facile ([15](15-livelli-e-progressione.md#2-i-due-agenti)) | Scelta del maintainer: la scelta deve cambiare il modo di giocare |
+| 2026-12-23 | **Zero ha una pistola EMP, si aggrappa ai bordi, resta sospeso e si arrampica** ([14](14-abilita-e-strumenti.md#1-movimenti)) | Scelta del maintainer. Raggio, costo e altezza sono proposte |
+| 2026-12-23 | **I robot inseguono chi vedono**, sul loro piano e più veloci che in ronda ([08](08-stanze-mappa-e-robot.md#6-robot)) | Scelta del maintainer. Si realizza insieme alla pistola EMP |
+| 2026-12-23 | **Stesse stanze per i due agenti**, con due percorsi dove serve ([08](08-stanze-mappa-e-robot.md#quante-stanze)) | Approvato dal maintainer: disegnarle doppie costerebbe quasi il doppio |
+| 2026-12-23 | **Tocco confermato come comando standard**, joystick come alternativa ([20](20-prototipo.md#2-comandi)) | Il maintainer l'ha provato: funziona bene |
+| 2026-12-23 | **Via alla versione PC** con Compose Multiplatform: moduli `:ui` e `:desktop` ([21](21-versione-pc-e-itch.md)) | Scelta del maintainer |
 | 2026-12-23 | **La versione PC si prepara dopo l'Agente X**, prima del cifrario ([21](21-versione-pc-e-itch.md#8-quando-farlo)) | Scelta del maintainer: oggi i file da spostare sono pochi |
 | 2026-12-23 | **Prima itch.io, con due versioni: PC e Android**; Google Play dopo ([12](12-pubblicazione-play-store.md)) | Scelta del maintainer. Come fare la versione PC è in [21](21-versione-pc-e-itch.md) |
 | 2026-12-23 | **Movimento con il tocco sulla metà sinistra dello schermo**; il joystick virtuale di Pagan Rebirth è l'alternativa, da scegliere nelle opzioni ([20](20-prototipo.md#2-comandi)) | Scelta del maintainer dopo la prova sul telefono. Supera le frecce |
 | 2026-12-23 | **Tra le stanze c'è l'ascensore, con la mappa del bunker**: ogni stanza si raggiunge da lì ([08](08-stanze-mappa-e-robot.md#2-percorso-casuale)) | Scelta del maintainer. Un solo pozzo, invece di più pozzi con corridoi, è una semplificazione dell'assistente |
-| 2026-12-23 | **Il tempo cambia giocando**: gli errori lo tolgono, ciò che si trova lo allunga o lo accorcia, e c'è una durata massima. In ascensore è fermo, almeno nella modalità base ([18](18-bilanciamento.md#2-tempi-e-penalità)) | Scelta del maintainer. I valori sono proposte |
+| 2026-12-23 | **Il tempo cambia giocando**: gli errori lo tolgono, ciò che si trova lo allunga o lo accorcia, e c'è una durata massima. In ascensore è fermo ([18](18-bilanciamento.md#2-tempi-e-penalità)) | Scelta del maintainer. I valori sono proposte |
 | 2026-12-23 | **Meccaniche vicine a quelle di Impossible Mission**, senza copiare nulla di protetto | Indicazione del maintainer |
 | 2026-12-23 | **L'Agente X può comparire in alcune stanze** e correre a richiudere i terminali sbloccati ([08](08-stanze-mappa-e-robot.md#8-lagente-x-nelle-stanze)) | Idea del maintainer; le regole precise sono proposte, già nel prototipo per provarle |
 | 2026-12-23 | **Niente anticipazioni nel repository**: la trama completa e i finali non si scrivono nei documenti | Scelta del maintainer: chi visita il progetto non deve perdere il gusto di giocare |
@@ -29,12 +36,12 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 | 2026-12-23 | **Zero e l'Agente X sono di sesso opposto**: Zero uomo, Agente X donna ([06](06-ambientazione-e-missione.md#7-i-due-agenti)) | Il sesso opposto è una scelta del maintainer; l'assegnazione è dell'assistente, per non rifare i disegni di Zero |
 | 2026-12-23 | **Solo materiale aperto** per immagini, musiche e suoni, con un [registro dei crediti](../CREDITI.md) ([03](03-licenze-e-marchi.md#6-solo-materiale-aperto)) | Regola del maintainer; il progetto è open source |
 | 2026-12-23 | **La storia si lega a eventi storici e operazioni CIA plausibili**, raccontati con testo e immagini statiche dell'epoca ([16](16-fatti-e-immagini.md)) | Scelta del maintainer |
-| 2026-12-23 | **Due modalità**: la seconda si sblocca dopo la prima partita, è più difficile, conserva gli strumenti trovati e a ogni completamento rivela una parte della storia ([15](15-modalita-e-progressione.md)) | Scelta del maintainer. "Finire" è interpretato come vincere |
-| 2026-12-23 | **Gli strumenti si trovano a ogni partita**, nella prima modalità: si parte con l'EMP, gli altri sono nei terminali in ordine casuale e non restano da una partita all'altra ([14](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti)) | Scelta del maintainer; ogni partita chiede una strategia diversa. Il gioco è un action-puzzle con elementi roguelite |
-| 2026-12-23 | **Circa 22 stanze nel gioco completo**, più quella finale ([08](08-stanze-mappa-e-robot.md#quante-stanze)) | Scelta del maintainer. L'MVP resta a 6; ripartizione ed estrazione di 12 stanze per partita sono proposte da provare |
+| 2026-12-23 | **Due modalità**, la seconda sbloccata dopo la prima partita. *Superata lo stesso giorno dai 4 livelli* | Scelta del maintainer. "Finire" è interpretato come vincere |
+| 2026-12-23 | **Gli strumenti si trovano giocando**: si parte con l'EMP. *Aggiornata lo stesso giorno: uno per livello, in ordine fisso, e poi restano* ([14](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti)) | Scelta del maintainer; ogni partita chiede una strategia diversa. Il gioco è un action-puzzle con elementi roguelite |
+| 2026-12-23 | **Circa 22 stanze nel gioco completo**, più quella finale ([08](08-stanze-mappa-e-robot.md#quante-stanze)) | Scelta del maintainer. L'MVP resta a 6. Superata l'estrazione di 12 stanze per partita |
 | 2026-12-23 | **Console mappa solo in corridoi, ascensori e terminali mappa** ([08](08-stanze-mappa-e-robot.md#4-console-mappa)) | Scelta del maintainer; dentro le stanze lo schermo resta libero per i comandi. Scartata la console fissa in basso |
 | 2026-12-23 | **Si perde solo a tempo scaduto**; ogni cattura riporta all'ingresso e toglie tempo ([07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta)) | Scelta del maintainer; la tensione viene dal tempo. Superata la sconfitta per agente neutralizzato |
-| 2026-12-23 | **12 frammenti e partite di circa 40 minuti** ([07](07-gameplay-e-gadget.md#3-il-cifrario)) | Scelta del maintainer; durata adatta al telefono. Scartati i 36 frammenti in 6 ore del mock |
+| 2026-12-23 | **12 frammenti e partite di circa 40 minuti**. *Aggiornata lo stesso giorno: 20 minuti a livello* ([07](07-gameplay-e-gadget.md#3-il-cifrario)) | Scelta del maintainer; durata adatta al telefono. Scartati i 36 frammenti in 6 ore del mock |
 | 2026-12-23 | **5 strumenti**, con i doppioni uniti ([07](07-gameplay-e-gadget.md#6-doppioni-e-riduzione)) | Scelta del maintainer; meno lavoro e strumenti tutti utili. Scartate le 16 voci separate |
 | 2026-12-23 | **Stanze con pianta decisa prima e contenuti casuali** ([08](08-stanze-mappa-e-robot.md#1-stanze-fisse-contenuti-casuali)) | Scelta del maintainer; ogni stanza resta un puzzle pensato. Scartate le stanze generate dal codice |
 | 2026-12-23 | **Percorso casuale a ogni partita**: cambiano la posizione delle stanze nel bunker e gli ascensori che le collegano ([08](08-stanze-mappa-e-robot.md#2-percorso-casuale)) | Scelta del maintainer; la partita deve restare sempre completabile |
@@ -57,7 +64,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 ## Scelte aperte
 
-Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue la consigliata. Le scelte dalla 1 alla 5, la 16, la 19, la 20 e la 22 sono già state prese; i numeri delle altre restano gli stessi per non confondere i riferimenti.
+Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue la consigliata. Le scelte dalla 1 alla 5, la 16, la 17, la 18, la 19, la 20, la 21 e la 22 sono già state prese; i numeri delle altre restano gli stessi per non confondere i riferimenti.
 
 | N. | Domanda | Opzioni | Consigliata |
 | --- | --- | --- | --- |
@@ -71,6 +78,4 @@ Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue
 | 13 | Colore di luce dei robot, schermi e ascensori | Giallo ambra; rosso, come nel documento base | **Giallo ambra**, così il rosso resta ai due agenti ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
 | 14 | Colori di dossier, schermate iniziali e di vittoria | Rossi, come nel documento base; blu come il bunker | **Rossi**: distinguono la storia dal gioco ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
 | 15 | Quale chiave firma l'app sul Play Store | Generata da Google; propria, uguale a quella degli APK su GitHub | **Generata da Google** ([12](12-pubblicazione-play-store.md#5-firma-dellapp)) |
-| 17 | Quante parti ha il dossier della seconda modalità | 3; 4; 5, sempre con una vittoria per parte | **4**, circa 3 ore di gioco ([15](15-modalita-e-progressione.md#2-la-progressione)) |
-| 18 | Cosa succede se si perde nella seconda modalità | Strumenti e parti restano; si perdono gli strumenti; si ricomincia da capo | **Restano**, si ripete solo la missione ([15](15-modalita-e-progressione.md#6-quando-si-perde)) |
-| 21 | Quanto dura una partita nell'MVP, che ha 6 stanze invece di 12 | 20 minuti che possono arrivare a 25; 30; 40 come il gioco completo | **Da 20 a 25 minuti** ([18](18-bilanciamento.md#1-quanto-dura-una-partita)) |
+| 23 | Fino a che altezza Zero si aggrappa a un bordo | 3 caselle: nel livello 1 non cambia nulla; 4 caselle: un piano, con scorciatoie in ogni stanza | **4** ([14](14-abilita-e-strumenti.md#1-movimenti)) |

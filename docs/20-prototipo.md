@@ -32,10 +32,12 @@
 | --- | --- |
 | **Pollice sulla metà sinistra** dello schermo, scorrendo di lato | Correre. Basta poco per cambiare verso, perché il punto di partenza segue il dito |
 | Lo stesso, in su o in giù, solo sul montacarichi | Salire e scendere |
-| **SALTA** | Saltare: un tocco breve fa un salto basso, uno lungo un salto alto |
+| **SALTA** | Saltare. L'altezza è sempre la stessa, anche tenendo premuto |
 | **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console |
 | Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
 | Lucchetto, sotto la pausa | Scegliere tocco o joystick e spostare i tasti |
+
+**Sul PC** si gioca con la tastiera: vedi [Versione PC](21-versione-pc-e-itch.md#4-comandi-sul-pc).
 
 **Tocco o joystick.** Il tocco è quello iniziale. Il joystick è lo stick virtuale di Pagan Rebirth, dello stesso autore: ha un posto fisso, che si può spostare. Si cambia toccando *Movimento* con il lucchetto aperto.
 
@@ -47,8 +49,8 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 
 | Manca | Arriva in |
 | --- | --- |
+| Pistola EMP, batterie, robot che inseguono, arrampicata sui bordi | Fase 5 |
 | Cifrario da ruotare: qui basta trovare i frammenti | Fase 5 |
-| EMP, Scanner e batterie | Fase 5 |
 | Salvataggio: se Android chiude l'app, la partita si perde | Fase 5 |
 | Suoni, storia, grafica definitiva | Fase 6 |
 
@@ -56,7 +58,7 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 
 - **Sempre in orizzontale**, in entrambi i versi. Da Android 16 il sistema ignora questa richiesta sugli schermi grandi, [tranne per i giochi](https://developer.android.com/about/versions/17/changes/ff-restrictions-ignored): per questo il manifest dichiara `appCategory="game"`. Se la finestra è comunque verticale, la stanza resta intera, con i comandi sotto.
 - **Cinque lingue**: inglese, spagnolo, francese, tedesco e italiano, nomi delle stanze compresi. L'app segue la lingua del telefono; per tutte le altre usa l'inglese. Dalle impostazioni di Android 13 o successivo si può scegliere una lingua solo per il gioco.
-- **Nessun testo nel codice**: sono tutti in `app/src/main/res/values*/strings.xml`. Le traduzioni sono dell'assistente e vanno rilette da chi parla la lingua.
+- **Nessun testo nel codice**: sono tutti in `ui/src/commonMain/composeResources/values*/strings.xml`. Le traduzioni sono dell'assistente e vanno rilette da chi parla la lingua.
 
 ## 5. Il codice
 
@@ -70,18 +72,21 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 | `:core` | `Rival` | L'Agente X, dall'arrivo all'uscita |
 | `:core` | `Tuning` | **Tutti i numeri del bilanciamento** |
 | `:data` | `RoomLibrary`, `rooms.json` | Le 7 stanze |
-| `:app` | `GameLoop`, `GameViewModel` | Passi fissi, 60 al secondo, e partita conservata quando la schermata si ricrea |
-| `:app` | `TouchControls`, `MoveTouch`, `ControlLayout`, `ControlViews`, `ControlStore` | Tocco, joystick e tasti: lettura, posizioni, disegno e salvataggio con DataStore |
-| `:app` | `ElevatorScreen` | La mappa dell'ascensore |
-| `:app` | `Hud`, `GameTexts` | Barra in alto, messaggi |
-| `:app` | `RoomViewport`, `BunkerPainter`, `ActorPainter`, `Sprites`, `BunkerColors` | Disegno |
-| `:app` | `GameScreen`, `MainActivity` | Mettono insieme il tutto |
+| `:ui` | `GameLoop`, `GameViewModel` | Passi fissi, 60 al secondo, e partita conservata quando la schermata si ricrea |
+| `:ui` | `TouchControls`, `MoveTouch`, `ControlLayout`, `ControlViews`, `ControlStore` | Tocco, joystick e tasti: lettura, posizioni, disegno e salvataggio con DataStore |
+| `:ui` | `ElevatorScreen` | La mappa dell'ascensore |
+| `:ui` | `Hud`, `GameTexts` | Barra in alto, messaggi |
+| `:ui` | `RoomViewport`, `BunkerPainter`, `ActorPainter`, `Sprites`, `BunkerColors` | Disegno |
+| `:ui` | `KeyControls` | Tastiera, per il PC |
+| `:ui` | `GameScreen` | Mette insieme il tutto |
+| `:app` | `MainActivity` | Avvio su Android |
+| `:desktop` | `Main` | Finestra del PC |
 
 Per provare un salto più alto o un robot più lento si cambia un numero in `core/src/main/kotlin/io/github/michelelopsdev/zeroagent/core/Tuning.kt`.
 
 ## 6. Verifiche
 
-- **54 test verdi**, lint senza segnalazioni.
+- **64 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). **I robot non sono considerati.**
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
 - Schermate simulate: ascensore, tocco, joystick, opzioni, le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.

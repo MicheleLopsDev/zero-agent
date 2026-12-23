@@ -48,7 +48,7 @@ Stile dossier e C64, testo a macchina da scrivere, un tocco per saltare.
 
 I colori di queste schermate vengono dal documento base e non sono stati ridiscussi dopo la scelta del bunker blu: è la [scelta aperta 14](01-decisioni.md#scelte-aperte).
 
-La [seconda modalità](15-modalita-e-progressione.md) continua la storia. Che cosa racconta non è scritto in questi documenti.
+I [livelli successivi](15-livelli-e-progressione.md) continuano la storia. Che cosa racconta non è scritto in questi documenti.
 
 ## 6. Da ricordare
 

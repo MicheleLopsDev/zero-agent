@@ -81,7 +81,7 @@ L'*Operatore Zero*, agente del KGB, entra in un archivio americano nei giorni pr
 | Storia | Scienziato pazzo | Guerra Fredda, aprile 1961 | Come il documento base |
 | Protagonista | Agente disarmato | Operatore Zero, non violento | Come il documento base |
 | Stanze | 32, piante preparate | Generazione procedurale di mappa, mobili e frammenti | Piante preparate, contenuti e percorso casuali (deciso); 6 nell'MVP, poi circa 22 |
-| Tempo | 6 ore | Limite globale, durata non indicata | Circa 40 minuti, con salvataggio automatico |
+| Tempo | 6 ore | Limite globale, durata non indicata | 4 livelli da circa 20 minuti, con salvataggio automatico |
 | Cattura | Meno 10 minuti | "Agente neutralizzato" porta alla sconfitta | Si riparte dall'ingresso e si perde circa 1 minuto |
 | Puzzle | 36 pezzi da ruotare e colorare | Cifrario a frammenti, regole non definite | 12 frammenti, 3 per ognuna di 4 parti, senza combinazioni ingannevoli |
 | Robot | Un modello, abilità casuali | Robot cingolati con cono visivo | Un modello, 4 comportamenti |
@@ -111,7 +111,7 @@ L'*Operatore Zero*, agente del KGB, entra in un archivio americano nei giorni pr
 | Punto mancante | Proposta di partenza | Dettagli |
 | --- | --- | --- |
 | Cosa succede quando un robot tocca l'agente | Si riparte dall'ingresso della stanza e si perde tempo | [07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta) |
-| Durata della partita e penalità | 40 minuti, 1 minuto per cattura | [07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta) |
+| Durata della partita e penalità | 20 minuti a livello, 1 minuto per cattura | [07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta) |
 | Cadute nel vuoto | Stessa penalità della cattura | [07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta) |
 | Regole del cifrario | 12 frammenti in 4 parti | [07](07-gameplay-e-gadget.md#3-il-cifrario) |
 | Piattaforme mobili e loro ripristino | Inserirle: sono metà del puzzle di ogni stanza | [08](08-stanze-mappa-e-robot.md#3-come-è-fatta-una-stanza) |

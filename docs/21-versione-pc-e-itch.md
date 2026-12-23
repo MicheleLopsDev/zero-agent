@@ -1,6 +1,8 @@
 # Versione PC e itch.io
 
-*Scritto il 23 dicembre 2026.* Il gioco esce prima su itch.io, per PC e per Android. Questo documento dice come fare la versione PC e che cosa serve per pubblicare. È un'analisi: il codice del progetto non è cambiato.
+*Scritto il 23 dicembre 2026.* Il gioco esce prima su itch.io, per PC e per Android. Questo documento dice come è fatta la versione PC e che cosa serve per pubblicare.
+
+**Aggiornato lo stesso giorno:** la versione PC è scritta. [Che cosa c'è](#9-che-cosa-cè-adesso).
 
 ## Risposta breve
 
@@ -51,14 +53,15 @@ Nessuna regola del gioco cambia, e i test esistenti restano.
 
 ## 4. Comandi sul PC
 
-**Proposta**, senza schermata di configurazione all'inizio:
+Senza schermata di configurazione. La tastiera c'è già, il gamepad è una proposta:
 
 | Azione | Tastiera | Gamepad |
 | --- | --- | --- |
 | Correre, montacarichi | Frecce o WASD | Croce o levetta sinistra |
 | Saltare | Spazio | A |
-| Cercare | E o Invio | X |
+| Cercare | E o Invio, tenuto premuto | X |
 | Pausa | Esc | Start |
+| Schermo intero | F11 | |
 | Scegliere la stanza in ascensore | Mouse, oppure frecce e Invio | Croce e A |
 
 `GameInput` contiene già solo direzione, salto e ricerca: tastiera e gamepad riempiono gli stessi campi del tocco. Sul PC i tasti disegnati sullo schermo non servono.
@@ -139,3 +142,25 @@ Riguarda i telefoni con i servizi Google. Le strade:
 3. creare lo zip per Windows; gamepad, Linux e browser solo dopo.
 
 Fino ad allora, nel codice nuovo si evitano librerie solo Android dove non servono.
+
+## 9. Che cosa c'è adesso
+
+![La versione PC: la mappa dell'ascensore, con la stanza scelta da tastiera evidenziata](immagini/versione-pc.png)
+
+*Schermata vera della versione PC, su Linux.*
+
+| Modulo | Che cosa contiene |
+| --- | --- |
+| `:ui` | Tutto il gioco che si vede, uguale per Android e PC. Le differenze sono due funzioni, in `Platform` |
+| `:app` | `MainActivity`, icona, manifest |
+| `:desktop` | `Main.kt`: finestra, icona, tastiera, F11 |
+
+- **Provare:** configurazione **gioca su PC**, oppure `.\gradlew.bat :desktop:run`.
+- **Creare lo zip:** configurazione **zip PC**, oppure `.\gradlew.bat :desktop:zipForPlayers`. Il file esce in `desktop/build/zip`, per il sistema su cui si compila. Contiene anche licenza e crediti.
+- **Testi e icone crescono con la finestra**, come se fosse sempre lo schermo di un telefono.
+- **Se la finestra perde il fuoco** il gioco va in pausa.
+- **Provato su Linux**, con lo zip: introduzione, ascensore con le frecce, corsa, salto, terminale, pausa, schermo intero.
+- **I disegni si caricano una volta sola**, all'avvio e fuori dal thread della schermata; prima si rileggevano a ogni ingresso in una stanza. Vale anche per Android.
+- **Una differenza su Android:** se la prima lingua del telefono non è tra le cinque del gioco, i testi sono in inglese anche quando la seconda lingua lo sarebbe.
+
+**Mancano:** gamepad, dimensione della finestra ricordata, versioni Linux e browser.

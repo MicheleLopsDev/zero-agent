@@ -17,14 +17,14 @@
 
 | Tema | Nell'MVP | Dopo |
 | --- | --- | --- |
-| Stanze | 6 con piante fisse, più la stanza finale | Circa 22 più quella finale, 12 estratte per partita ([dettagli](08-stanze-mappa-e-robot.md#quante-stanze)) |
-| Durata | Da 20 a 25 minuti, con il tempo che cambia giocando ([perché](18-bilanciamento.md#1-quanto-dura-una-partita)) | 40 minuti |
+| Stanze | Le 6 del livello 1, con piante fisse, più la stanza finale | 22 in 4 livelli, più quella finale ([dettagli](08-stanze-mappa-e-robot.md#quante-stanze)) |
+| Durata | Da 20 a 25 minuti, con il tempo che cambia giocando ([perché](18-bilanciamento.md#1-quanto-dura-una-partita)) | Lo stesso, per ogni livello |
 | Partita | Percorso e contenuti casuali; un seed fisso e validato per sviluppo e test | Più stanze, quindi più varietà |
 | Cifrario | 12 frammenti in 4 parti | Eventuali livelli di difficoltà |
-| Robot | Pattuglia | Sentinella, inseguitore, raggio |
-| Strumenti | EMP e Scanner | Decoy, Override, schermo ottico |
-| Modalità | Solo la prima; si salva già il numero di vittorie | [Seconda modalità](15-modalita-e-progressione.md) in 4 missioni |
-| Storia | 4 schermate iniziali, vittoria e sconfitta | Il dossier della seconda modalità |
+| Robot | Ronda e inseguimento | Sentinella, raggio |
+| Strumenti | Pistola EMP. Zero si arrampica sui bordi | Scanner, Decoy, Override |
+| Livelli | Il primo, con Zero; si salva già il numero di livelli finiti | Altri tre, con [scelta dell'agente](15-livelli-e-progressione.md) |
+| Storia | 4 schermate iniziali, vittoria e sconfitta | Una pagina di dossier per livello |
 | Lingue | Inglese, spagnolo, francese, tedesco e italiano | Rilettura delle traduzioni, prima della versione pubblica |
 
 ## 3. Il piano, passo passo
@@ -38,9 +38,9 @@ Ogni fase parte da un documento e finisce con una prova del maintainer.
 | 2 | Agente: corsa, salto, bordi, comandi touch | **Si prova se il salto diverte e si misura la fluidità** |
 | 3 | Robot, cattura, tempo, ricerca nei mobili | Una stanza giocabile |
 | 4 | Ascensori, 6 stanze, percorso casuale, mappa, controllo di risolvibilità | Si gira un bunker diverso a ogni partita |
-| 5 | Cifrario, EMP, Scanner, salvataggio | **Una partita intera** |
+| 5 | **Versione PC (fatta, da provare)**; pistola EMP, inseguimento e arrampicata; cifrario; salvataggio | **Un livello intero** |
 | 6 | Schermate iniziali, finali, caricamento, audio, grafica definitiva | L'MVP completo; intanto registrazione al Play Store e ricerca dei volontari |
-| 7 | Altre 16 stanze, robot e strumenti, seconda modalità | Il gioco completo |
+| 7 | Livelli 2, 3 e 4: 16 stanze, secondo agente, robot e strumenti | Il gioco completo |
 | 8 | **Prima itch.io**, con le versioni PC e Android; poi prova chiusa e Google Play | Il gioco pubblicato ([requisiti](12-pubblicazione-play-store.md)) |
 
 **A che punto siamo:** il [prototipo](20-prototipo.md) copre le fasi da 1 a 4: ascensore, posizioni casuali e mappa compresi. La prova del maintainer dice se si può andare avanti.
@@ -58,7 +58,7 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 1. ~~scegliere tra piante fisse e stanze generate~~: deciso, [piante fisse e percorso casuale](08-stanze-mappa-e-robot.md#1-stanze-fisse-contenuti-casuali);
 2. [Stanze dell'MVP](13-stanze-dell-mvp.md), scritto: le piante, i robot, i mobili e la griglia del bunker;
 3. [Abilità e strumenti](14-abilita-e-strumenti.md), scritto: movimenti, strumenti, energia e combinazioni;
-4. [Modalità e progressione](15-modalita-e-progressione.md), scritto: seconda modalità, difficoltà e salvataggi;
+4. [Livelli e progressione](15-livelli-e-progressione.md), scritto: livelli, agenti, difficoltà e salvataggi;
 5. [Fatti e immagini](16-fatti-e-immagini.md), scritto: fatti storici e immagini d'epoca;
 6. [Il cifrario](17-cifrario.md), scritto: come si trovano e si uniscono i frammenti;
 7. [Bilanciamento](18-bilanciamento.md), scritto: tempi, penalità e contenuto dei mobili;

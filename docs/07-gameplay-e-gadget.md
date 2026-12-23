@@ -12,11 +12,11 @@ Il ciclo di gioco: scegliere una stanza, studiarla, raggiungere mobili e termina
 
 Il documento base prevede un limite di tempo globale e la sconfitta a tempo scaduto o con l'agente neutralizzato, senza dire quando questo accade.
 
-**Deciso il 23 dicembre 2026:** si perde solo a tempo scaduto, in una partita di circa 40 minuti. I valori precisi sono di partenza, da provare giocando:
+**Deciso il 23 dicembre 2026:** si perde solo a tempo scaduto. Il gioco è diviso in [4 livelli](15-livelli-e-progressione.md) da circa 20 minuti. I valori precisi sono di partenza, da provare giocando:
 
 | Regola | Valore di partenza |
 | --- | --- |
-| Durata della partita | 40 minuti nel gioco completo; proposti 25 nell'MVP, che ha metà delle stanze |
+| Durata di un livello | 20 minuti, che trovando oggetti arrivano al massimo a 25 |
 | Contatto con un robot o un raggio | Si riparte dall'ingresso della stanza e si perde 1 minuto |
 | Caduta nel vuoto | Come sopra |
 | Sconfitta | Solo a tempo scaduto |
@@ -78,18 +78,18 @@ In tutto sono 16 voci: 4 movimenti, 4 abilità tattiche, 2 upgrade e 6 gadget. M
 | Strumento | Unisce | Quando |
 | --- | --- | --- |
 | **EMP** | Pistola EMP, impulso EMP tascabile | MVP |
-| **Scanner** | Scanner termico, *Sync Scan*, *Blueprint Peek* | MVP |
-| **Decoy** | Distrattore audio, decoy acustico / ologramma | Dopo l'MVP |
-| **Override** | Riprogrammazione temporanea, grimaldello criptografico | Dopo l'MVP |
-| **Schermo ottico** | Invisibilità statica, schermo ottico | Dopo l'MVP |
+| **Scanner** | Scanner termico, *Sync Scan*, *Blueprint Peek* | Livello 2 |
+| **Decoy** | Distrattore audio, decoy acustico / ologramma | Livello 3 |
+| **Override** | Riprogrammazione temporanea, grimaldello criptografico | Livello 4 |
+| **Schermo ottico** | Invisibilità statica, schermo ottico | Dotazione personale del secondo agente |
 
 I movimenti sono ancora una proposta:
 
 | Movimento | Proposta |
 | --- | --- |
 | Capriola | È il salto dell'agente, senza un pulsante in più |
-| Aggrapparsi al bordo | Sempre automatico |
+| Aggrapparsi al bordo | **Deciso:** solo Zero, saltando; può restare sospeso e arrampicarsi |
 | Accovacciata, discesa nei condotti | Dopo l'MVP |
 | Rampino / stabilizzatore di caduta | Da scartare o rivalutare: cambierebbe il disegno di tutte le stanze |
 
-**Deciso il 23 dicembre 2026:** l'EMP è disponibile da subito, gli altri strumenti si trovano nei terminali in ordine casuale. Nella prima modalità non restano da una partita all'altra; nella [seconda](15-modalita-e-progressione.md) sì. Effetti, energia, comandi e combinazioni sono in [Abilità e strumenti](14-abilita-e-strumenti.md).
+**Deciso il 23 dicembre 2026:** Zero ha da subito la **pistola EMP**, che spegne i robot e non ha effetto sulle persone. Scanner, Decoy e Override si trovano uno per livello e poi restano. Effetti, energia, comandi e combinazioni sono in [Abilità e strumenti](14-abilita-e-strumenti.md).

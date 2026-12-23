@@ -1,10 +1,10 @@
 # Zero Agent
 
-Gioco action-puzzle originale per **Android**, gratuito e open source: un agente segreto, un bunker pieno di robot e un cifrario da ricomporre prima che scada il tempo. È ambientato nell'aprile 1961, nei giorni prima dello sbarco della Baia dei Porci.
+Gioco action-puzzle originale per **Android e PC**, gratuito e open source: un agente segreto, un bunker pieno di robot e un cifrario da ricomporre prima che scada il tempo. È ambientato nell'aprile 1961, nei giorni prima dello sbarco della Baia dei Porci.
 
-*An original, free and open source action-puzzle game for Android, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
+*An original, free and open source action-puzzle game for Android and PC, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
 
-> **Stato del progetto:** c'è un [primo prototipo giocabile](docs/20-prototipo.md), con 7 stanze, robot e ricerca dei frammenti. Le stanze si raggiungono dall'ascensore, in posti diversi a ogni partita. Mancano cifrario, strumenti, storia e suoni. A che punto siamo: [Stato del progetto](docs/00-stato.md).
+> **Stato del progetto:** c'è un [primo prototipo giocabile](docs/20-prototipo.md), con 7 stanze, robot e ricerca dei frammenti. Le stanze si raggiungono dall'ascensore, in posti diversi a ogni partita. Gira su Android e, da poco, anche su PC. Mancano cifrario, strumenti, storia e suoni. A che punto siamo: [Stato del progetto](docs/00-stato.md).
 
 ![Bozza grafica: l'Agente Zero in rosso con contorno azzurro, l'Agente X in blu con contorno rosso, il robot e i mobili del bunker blu](docs/immagini/bozza-grafica.png)
 
@@ -16,14 +16,15 @@ Gioco action-puzzle originale per **Android**, gratuito e open source: un agente
 
 ## Il gioco
 
-Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo a Langley, trovare i 12 frammenti di un cifrario e trasmettere a L'Avana i piani d'invasione. Hai circa 40 minuti, ma gli errori ne tolgono e ciò che trovi può allungarli.
+Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo a Langley, trovare i 12 frammenti di un cifrario e trasmettere a L'Avana i piani d'invasione. Hai circa 20 minuti a livello, ma gli errori ne tolgono e ciò che trovi può allungarli.
 
 - **Osserva e scegli il momento:** ogni stanza è una schermata fissa, con robot di pattuglia da studiare ed evitare.
-- **Nessuna violenza:** si evita, si distrae e si inganna, non si spara.
+- **Nessuna violenza:** la pistola a impulsi spegne le macchine e non ha effetto sulle persone.
+- **Robot che inseguono:** se ti vedono accelerano. Si scappa, si spegne o ci si appende a un bordo.
 - **Ogni partita è diversa:** le piante delle stanze sono fisse, il percorso e i contenuti cambiano.
-- **Cinque strumenti, una sola batteria:** si parte con un impulso che blocca i robot, gli altri si trovano nel bunker.
+- **Pochi strumenti, una sola batteria:** si parte con la pistola a impulsi, gli altri si trovano uno per livello.
 - **Un cifrario da ruotare:** i frammenti sono anelli di quattro dischi, da girare finché le linee combaciano.
-- **Due modalità:** la seconda si sblocca dopo la prima vittoria, è più difficile e continua la storia.
+- **Quattro livelli:** dopo il primo scegli con quale agente continuare. Si muovono e giocano in modo diverso.
 - **Una rivale:** l'Agente X, che corre a richiudere i terminali che sblocchi.
 - **Storia vera alle spalle:** testi e immagini d'epoca. Il resto si scopre giocando.
 
@@ -39,18 +40,20 @@ Riportare su telefono la tensione dei giochi a stanze degli anni '80, come *Impo
 | --- | --- |
 | Linguaggio | Kotlin 2.5.0 |
 | Build | Gradle 9.8.1 con Kotlin DSL e version catalog, Android Gradle Plugin 9.4.1 |
-| Interfaccia e disegno | Jetpack Compose con `Canvas` (BOM 2026.12.00) |
+| Interfaccia e disegno | Compose Multiplatform 1.13.0 con `Canvas`: su Android è Jetpack Compose |
 | Dati | kotlinx.serialization e Jetpack DataStore |
 | Android | target API 37; minimo proposto Android 8.0 (API 26); sempre in orizzontale |
 | Lingue | Inglese, spagnolo, francese, tedesco, italiano |
 
-Versioni verificate il 23 dicembre 2026. Il progetto ha tre moduli:
+Versioni verificate il 23 dicembre 2026. Il progetto ha cinque moduli:
 
 | Modulo | Ruolo |
 | --- | --- |
 | `:core` | Regole del gioco in Kotlin puro, senza Android: si provano con test veloci |
 | `:data` | Stanze in JSON, salvataggi, record e impostazioni |
-| `:app` | App Android: disegno, comandi touch, audio e schermate |
+| `:ui` | Tutto ciò che si vede, comune ad Android e PC: disegno, comandi, testi |
+| `:app` | Versione Android: avvio, icona, manifest |
+| `:desktop` | Versione PC: finestra, tastiera, pacchetto |
 
 L'obiettivo è tenere insieme codice semplice e 60 fotogrammi al secondo stabili. Dettagli in [Architettura](docs/10-architettura.md).
 
@@ -60,8 +63,8 @@ L'obiettivo è tenere insieme codice semplice e 60 fotogrammi al secondo stabili
 | --- | --- |
 | 0 | Analisi e documenti (fatta) |
 | 1-4 | **Prototipo giocabile:** movimento, robot, ricerca, ascensore con mappa, Agente X |
-| 5-6 | MVP: cifrario, due strumenti, salvataggio, storia |
-| 7 | Gioco completo: altre stanze, robot, strumenti e seconda modalità |
+| 5-6 | Livello 1 completo: pistola EMP, robot che inseguono, cifrario, salvataggio, storia |
+| 7 | Livelli 2, 3 e 4, con il secondo agente |
 | 8 | Pubblicazione su itch.io, per PC e Android; poi Google Play |
 
 Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
@@ -84,8 +87,8 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 11 | [MVP e piano](docs/11-mvp-e-piano.md) | Prima versione giocabile e fasi |
 | 12 | [Pubblicazione sul Play Store](docs/12-pubblicazione-play-store.md) | Requisiti, prove, privacy, firma e scheda |
 | 13 | [Stanze dell'MVP](docs/13-stanze-dell-mvp.md) | Le piante delle prime sei stanze |
-| 14 | [Abilità e strumenti](docs/14-abilita-e-strumenti.md) | Movimenti, i cinque strumenti, batteria |
-| 15 | [Modalità e progressione](docs/15-modalita-e-progressione.md) | Seconda modalità, difficoltà, salvataggi |
+| 14 | [Abilità e strumenti](docs/14-abilita-e-strumenti.md) | Movimenti, strumenti, batteria |
+| 15 | [Livelli e progressione](docs/15-livelli-e-progressione.md) | Livelli, scelta dell'agente, difficoltà, salvataggi |
 | 16 | [Fatti e immagini](docs/16-fatti-e-immagini.md) | Vero e inventato, immagini d'epoca |
 | 17 | [Il cifrario](docs/17-cifrario.md) | Il rompicapo dei 12 frammenti |
 | 18 | [Bilanciamento](docs/18-bilanciamento.md) | Tempi, penalità, contenuto dei mobili |
@@ -103,7 +106,9 @@ Serve Android Studio Quail 4 (2026.1.4) o [più recente](https://developer.andro
 | **app** | Installa e avvia sul telefono; la crea Android Studio | |
 | **installa** | Installa la versione di prova, senza avviarla | `.\gradlew.bat :app:installDebug` |
 | **installa release** | Installa la versione release, senza debug: serve per misurare la fluidità | `.\gradlew.bat :app:installRelease` |
-| **test** | Tutti i test, sul PC | `.\gradlew.bat test` |
+| **gioca su PC** | Avvia la versione PC | `.\gradlew.bat :desktop:run` |
+| **zip PC** | Crea lo zip per PC, in `desktop/build/zip` | `.\gradlew.bat :desktop:zipForPlayers` |
+| **test** | Tutti i test, sul PC | `.\gradlew.bat :core:test :data:test :ui:jvmTest` |
 | **lint** | Controllo automatico del codice | `.\gradlew.bat :app:lintDebug` |
 | **apk** | APK di prova, in `app/build/outputs/apk/debug` | `.\gradlew.bat :app:assembleDebug` |
 | **apk release** | APK release, in `app/build/outputs/apk/release` | `.\gradlew.bat :app:assembleRelease` |
