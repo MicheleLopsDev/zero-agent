@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Pareti, piattaforme, mobili, robot | Toni di blu, con dettagli chiari | Deciso il blu del bunker; i toni sono quelli della tavola 02 |
 | Agente Zero | Rosso | Deciso |
-| Agente X, solo nel vero finale | Crema, senza rosso | Proposta ([chi è](06-trama-e-finali.md#7-i-due-agenti)) |
+| Agente X, solo nel vero finale | Blu, più chiaro e acceso del bunker, con contorno chiaro | Deciso il blu; tono e contorno sono proposte ([chi è](06-trama-e-finali.md#7-i-due-agenti)) |
 | Luce dei robot, schermi, ascensori | Giallo ambra | Proposta |
 | Dossier, schermate iniziali, finale di vittoria | Rosso, come nel documento base | Da confermare |
 

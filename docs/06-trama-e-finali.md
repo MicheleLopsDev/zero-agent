@@ -66,14 +66,15 @@ Questi sono i finali della prima modalità. La seconda porta al **vero finale**,
 | --- | --- | --- |
 | Chi è | Agente del KGB, giocabile | Agente americana, rivale nel vero finale |
 | Sesso | Uomo | Donna |
-| Aspetto | Cappello e impermeabile, tutto rosso (deciso) | **Proposta:** impermeabile chiaro color crema, sagoma diversa da Zero, senza rosso |
+| Aspetto | Cappello e impermeabile, tutto rosso (deciso) | Vestita di **blu** (deciso). **Proposta:** blu elettrico chiaro con un contorno quasi bianco, sagoma diversa da Zero |
 | Carattere | Silenzioso, agisce da solo | **Proposta:** fredda e precisa, un passo avanti a Zero |
 
 **Proposte per l'Agente X:**
 
 - È brava quanto Zero: conosce l'archivio e usa gli stessi tipi di strumenti contro di lui.
 - Non è un personaggio romantico né da salvare, e i due non si affrontano con la violenza.
-- Si riconosce subito dalla sagoma, anche su uno schermo piccolo. Il crema stacca sia dal blu del bunker sia dal rosso di Zero.
+- Si riconosce subito dalla sagoma, anche su uno schermo piccolo.
+- **Blu su blu:** anche il bunker è blu, quindi senza accorgimenti si confonderebbe con lo sfondo. Il suo blu è molto più chiaro e acceso di quello delle pareti, ha un contorno chiaro, e la stanza finale durante il duello si fa più scura. Il contrasto si prova con un disegno prima della fase 7.
 - Il suo nome resta segreto fino alla fine: nei documenti compare solo la *X*.
 
 Il disegno si fa quando riparte la grafica; serve solo per la fase 7.

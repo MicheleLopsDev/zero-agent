@@ -6,6 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Agente X in blu** ([06](06-trama-e-finali.md#7-i-due-agenti)) | Scelta del maintainer: rosso contro blu. Tono chiaro e contorno, per staccare dal bunker, sono proposte |
 | 2026-12-23 | **Zero e l'Agente X sono di sesso opposto**: Zero uomo, Agente X donna ([06](06-trama-e-finali.md#7-i-due-agenti)) | Il sesso opposto è una scelta del maintainer; l'assegnazione è dell'assistente, per non rifare i disegni di Zero |
 | 2026-12-23 | **Solo materiale aperto** per immagini, musiche e suoni, con un [registro dei crediti](../CREDITI.md) ([03](03-licenze-e-marchi.md#6-solo-materiale-aperto)) | Regola del maintainer; il progetto è open source |
 | 2026-12-23 | **I piani speciali si legano a eventi storici e operazioni CIA plausibili**, raccontati con testo e immagini statiche dell'epoca ([16](16-trama-e-dossier.md)) | Scelta del maintainer |
