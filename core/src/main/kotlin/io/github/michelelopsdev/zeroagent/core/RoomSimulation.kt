@@ -2,19 +2,27 @@ package io.github.michelelopsdev.zeroagent.core
 
 import kotlin.math.floor
 
-/** Un passo della stanza: prima i robot e l'Agente X, poi il montacarichi o l'agente. */
-fun Room.step(input: GameInput): Room = moveOthers().moveAgentOrLift(input).rememberFooting()
+/** Un passo della stanza: prima i robot e il rivale, poi il montacarichi o l'agente. [canDash]: X ha batteria per lo scatto. */
+fun Room.step(input: GameInput, canDash: Boolean = false): Room =
+    moveOthers().stayInvisible(input).moveAgentOrLift(input, canDash).rememberFooting()
+
+/** L'invisibilità finisce appena si fa qualcosa. */
+private fun Room.stayInvisible(input: GameInput): Room {
+    if (!agent.isInvisible) return this
+    val seconds = if (input.isIdle) (agent.invisibleSeconds - Game.STEP_SECONDS).coerceAtLeast(0f) else 0f
+    return copy(agent = agent.copy(invisibleSeconds = seconds))
+}
 
 /** I montacarichi non contano: intanto potrebbero spostarsi. */
 private fun Room.rememberFooting(): Room =
     if (agent.onGround && map.isSolid(floor(agent.x).toInt(), agent.y.toInt())) copy(lastFooting = agent) else this
 
-private fun Room.moveAgentOrLift(input: GameInput): Room {
-    val lift = currentLift ?: return copy(agent = moveAgent(input))
+private fun Room.moveAgentOrLift(input: GameInput, canDash: Boolean): Room {
+    val lift = currentLift ?: return copy(agent = moveAgent(input, canDash))
     if (lift.isMoving) return rideLift(lift)
 
     val stop = if (input.vertical != 0 && input.horizontal == 0) lift.nextStop(input.vertical) else null
-    return if (stop == null) copy(agent = moveAgent(input)) else rideLift(lift.copy(target = stop))
+    return if (stop == null) copy(agent = moveAgent(input, canDash)) else rideLift(lift.copy(target = stop))
 }
 
 private fun Room.moveOthers(): Room = copy(
@@ -48,6 +56,6 @@ internal fun Room.pushRobotsBack(): Room {
 
 /** Il rampino riporta l'agente dove era in piedi prima di cadere. */
 internal fun Room.pullAgentUp(): Room = copy(
-    agent = Agent(lastFooting.x, lastFooting.y, facing = lastFooting.facing, jumpHeld = agent.jumpHeld),
+    agent = Agent(lastFooting.x, lastFooting.y, agent.kind, facing = lastFooting.facing, jumpHeld = agent.jumpHeld),
     safeSeconds = Tuning.GRAPPLE_SAFE_SECONDS,
 )

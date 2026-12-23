@@ -41,6 +41,11 @@ object Tuning {
     const val HANG_HEIGHT = 1.3f
     const val CLIMB_SECONDS = 0.8f
 
+    // Lo scatto in aria dell'Agente X, in cima al salto, e l'invisibilità
+    const val DASH_DISTANCE = 3f
+    const val DASH_SECONDS = 0.35f
+    const val INVISIBLE_SECONDS = 5f
+
     // Batteria, in tacche, e pistola EMP
     const val MAX_ENERGY = 6
     const val START_ENERGY = 4
@@ -59,11 +64,11 @@ object Tuning {
     const val TERMINAL_SECONDS = 2f
     const val SEARCH_REACH = 0.9f
 
-    // Terminale sbloccato: ferma i robot per un po'. Richiuso dall'Agente X, si riapre più lentamente
+    // Terminale sbloccato: ferma i robot per un po'. Richiuso dal rivale, si riapre più lentamente
     const val ROBOT_STOP_SECONDS = 20f
     const val LOCKED_TERMINAL_SECONDS = 4f
 
-    // Agente X. Arriva dopo un po' che si è in una stanza, se c'è un terminale sbloccato; mai nella prima
+    // Rivale. Arriva dopo un po' che si è in una stanza, se c'è un terminale sbloccato; mai nella prima
     const val RIVAL_FIRST_SECONDS = 90f
     const val RIVAL_NEXT_SECONDS = 30f
     const val RIVAL_WARNING_SECONDS = 10f

@@ -12,17 +12,26 @@ internal fun GameState.usePower(input: GameInput): GameState {
     val canSwitch = bonus != null && !bonus.isAutomatic
     return when {
         room.agent.isHanging -> next
-        !canSwitch -> if (isPressed) next.shootEmp() else next
-        isReleased && isTap -> if (isBonusReady) next.jamRadio() else next.shootEmp()
+        !canSwitch -> if (isPressed) next.usePersonalPower(input) else next
+        isReleased && isTap -> if (isBonusReady) next.jamRadio() else next.usePersonalPower(input)
         isTap && next.powerSeconds >= Tuning.SWITCH_POWER_SECONDS -> next.copy(isBonusReady = !isBonusReady)
         else -> next
     }
 }
 
-private fun GameState.shootEmp(): GameState =
-    if (energy == 0) withNotice(Notice.BATTERY_EMPTY) else copy(energy = energy - 1, room = room.shoot())
+/** La pistola EMP di Zero o l'invisibilità di X, che funziona solo da ferma. */
+private fun GameState.usePersonalPower(input: GameInput): GameState {
+    val agent = room.agent
+    return when {
+        agent.isInvisible -> this
+        energy == 0 -> withNotice(Notice.BATTERY_EMPTY)
+        agent.kind == AgentKind.ZERO -> copy(energy = energy - 1, room = room.shoot())
+        !agent.onGround || !input.isIdle || room.currentLift?.isMoving == true -> withNotice(Notice.KEEP_STILL)
+        else -> copy(energy = energy - 1, room = room.copy(agent = agent.copy(invisibleSeconds = Tuning.INVISIBLE_SECONDS)))
+    }
+}
 
-/** L'Agente X se ne va, o arriva più tardi. Dove non può arrivare il bonus non si spreca. */
+/** Il rivale se ne va, o arriva più tardi. Dove non può arrivare il bonus non si spreca. */
 private fun GameState.jamRadio(): GameState {
     if (!canRivalCome) return withNotice(Notice.JAMMER_USELESS)
     val seconds = secondsToRival.coerceAtLeast(0f) + Tuning.JAMMER_SECONDS

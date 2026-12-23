@@ -1,0 +1,106 @@
+package io.github.michelelopsdev.zeroagent.core
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class AgentXTest {
+    private val empty = room().withX(5f)
+    private val jumpRight = GameInput(horizontal = 1, jump = true)
+    private val power = GameInput(power = true)
+
+    @Test
+    fun `tenendo premuto JUMP scatta di 3 caselle in cima al salto, senza salire di più`() {
+        val normal = jump(empty, hold = 1)
+        val dash = jump(empty, hold = 60)
+        assertEquals(normal.minOf { it.agent.y }, dash.minOf { it.agent.y }, 0.01f)
+        val dashing = dash.filter { it.agent.isDashing }
+        assertEquals(1, dashing.map { it.agent.y }.distinct().size)
+        assertEquals(3f, dashing.last().agent.x - dashing.first().agent.x, 0.2f)
+        assertTrue(dash.last().agent.x - normal.last().agent.x in 2f..4f)
+    }
+
+    @Test
+    fun `senza batteria, senza direzione o al posto di Zero non c'è nessuno scatto`() {
+        assertTrue(jump(empty, hold = 60, canDash = false).none { it.agent.isDashing })
+        assertTrue(jump(empty, hold = 60, input = GameInput(jump = true)).none { it.agent.isDashing })
+        assertTrue(jump(room().copy(agent = Agent(5f, 17f)), hold = 60).none { it.agent.isDashing })
+    }
+
+    @Test
+    fun `un muro ferma lo scatto`() {
+        val walled = room(14 to ".........#", 15 to ".........#", 16 to ".........#").withX(7f)
+        val steps = jump(walled, hold = 60)
+        assertTrue(steps.any { it.agent.isDashing })
+        assertTrue(steps.all { it.agent.x < 10f })
+        assertEquals(17f, steps.last().agent.y)
+    }
+
+    @Test
+    fun `X non si aggrappa ai bordi e non fa la doppia capriola`() {
+        val platform = room(13 to "..........=====").withX(9.5f)
+        val steps = generateSequence(platform.step(jumpRight).after(12)) { it.step(jumpRight) }.take(60).toList()
+        assertTrue(steps.none { it.agent.isHanging })
+        assertTrue(steps.minOf { it.agent.y } > 14.6f)
+    }
+
+    @Test
+    fun `lo scatto costa una tacca`() {
+        val game = Game(List(2) { room(16 to "..M..T").map }, seed = 1, AgentKind.X)
+        game.chooseRoom(0)
+        while (game.state.phase != Phase.PLAYING) game.step(GameInput())
+        val away = GameInput(horizontal = game.state.room.agent.facing, jump = true)
+        repeat(60) { game.step(away) }
+        assertEquals(Tuning.START_ENERGY - 1, game.state.energy)
+        assertEquals(AgentKind.X, game.state.agentKind)
+    }
+
+    @Test
+    fun `da invisibile i robot la attraversano senza prenderla e smettono di inseguirla`() {
+        val withRobot = room(16 to "..............R").withX(19f)
+        val hidden = state(withRobot.after(45)).usePower(power).room
+        assertEquals(RobotMode.CHASE, hidden.robots.single().mode)
+        val steps = generateSequence(hidden) { it.step(GameInput()) }.take(290).toList()
+        assertTrue(steps.none { it.isAgentCaught })
+        assertTrue(steps.any { it.robots.single().box.overlaps(it.agent.box) })
+        assertEquals(RobotMode.PATROL, steps.last().robots.single().mode)
+    }
+
+    @Test
+    fun `l'invisibilità dura 5 secondi e finisce appena si muove, salta o cerca`() {
+        val hidden = state(empty).usePower(power).room
+        assertTrue(hidden.after(295).agent.isInvisible)
+        assertFalse(hidden.after(305).agent.isInvisible)
+        for (input in listOf(GameInput(horizontal = 1), GameInput(vertical = 1), GameInput(jump = true), GameInput(search = true))) {
+            assertFalse(hidden.step(input).agent.isInvisible)
+        }
+    }
+
+    @Test
+    fun `in movimento non si diventa invisibili e la batteria non si consuma`() {
+        val used = state(empty).usePower(GameInput(horizontal = 1, power = true))
+        assertFalse(used.room.agent.isInvisible)
+        assertEquals(Tuning.START_ENERGY, used.energy)
+        assertEquals(Notice.KEEP_STILL, used.notice)
+        assertNull(state(empty).usePower(power).usePower(power).notice)
+    }
+
+    @Test
+    fun `il rampino non cambia agente`() {
+        assertEquals(AgentKind.X, empty.after(1).pullAgentUp().agent.kind)
+    }
+
+    private fun Room.withX(x: Float) = Agent(x, 17f, AgentKind.X).let { copy(agent = it, lastFooting = it) }
+
+    private fun state(room: Room) =
+        GameState(listOf(RoomPlace(0, Side.LEFT)), Elevator(0f), roomIndex = 0, room, phase = Phase.PLAYING, visitedRooms = setOf(0))
+
+    /** Un salto verso destra, con JUMP premuto per [hold] passi, fino all'atterraggio. */
+    private fun jump(from: Room, hold: Int, canDash: Boolean = true, input: GameInput = jumpRight): List<Room> {
+        val steps = mutableListOf(from.step(input, canDash))
+        while (!steps.last().agent.onGround) steps += steps.last().step(input.copy(jump = steps.size < hold), canDash)
+        return steps
+    }
+}

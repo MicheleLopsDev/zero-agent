@@ -28,7 +28,7 @@ data class Room(
 
     /** I robot che lo stanno toccando. Fermi o spenti non catturano. */
     val catchingRobots: List<Robot>
-        get() = if (robotStopSeconds > 0f || safeSeconds > 0f) emptyList() else robots.filter { !it.isOff && it.box.overlaps(agent.box) }
+        get() = if (robotStopSeconds > 0f || safeSeconds > 0f || agent.isInvisible) emptyList() else robots.filter { !it.isOff && it.box.overlaps(agent.box) }
 
     fun isBlocked(box: Box): Boolean = topOfObstacle(box) != null
 

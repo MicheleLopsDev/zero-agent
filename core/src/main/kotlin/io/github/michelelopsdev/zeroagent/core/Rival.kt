@@ -5,8 +5,8 @@ import kotlin.math.abs
 enum class RivalAction { ARRIVING, RUNNING, LOCKING, LEAVING }
 
 /**
- * L'Agente X. Esce da una porta di servizio sullo stesso piano del [terminal] sbloccato, lo richiude e se ne va.
- * Se Zero resta davanti al terminale non può farlo: aspetta un po' e rinuncia.
+ * Il rivale: l'agente con cui non si gioca. Esce da una porta di servizio sullo stesso piano del [terminal] sbloccato, lo richiude e se ne va.
+ * Se l'agente resta davanti al terminale non può farlo: aspetta un po' e rinuncia.
  */
 data class Rival(
     val terminal: Spot,
@@ -18,7 +18,7 @@ data class Rival(
     val waitedSeconds: Float = 0f,
     val hasLocked: Boolean = false,
 ) {
-    /** Si ferma un passo prima del terminale, così si vede anche se Zero è lì davanti. */
+    /** Si ferma un passo prima del terminale, così si vede anche se l'agente è lì davanti. */
     private val stopX: Float
         get() = if (doorX > terminal.x) terminal.x + STOP_DISTANCE else terminal.x - STOP_DISTANCE
 

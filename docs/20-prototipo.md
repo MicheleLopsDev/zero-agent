@@ -29,6 +29,13 @@
 
 *Schermata simulata: l'Agente X al terminale, con la porta di servizio da cui è entrata.*
 
+### Il secondo agente, in prova
+
+Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **Agente X · prova**. È **provvisorio**: nel gioco finito il primo livello si gioca solo con Zero ([livelli](15-livelli-e-progressione.md#1-i-livelli)). Per cambiare agente a metà partita: pausa, poi *Nuova partita*.
+
+- Stanze, tempo, batteria e bonus sono gli stessi. A richiudere i terminali viene l'altro agente.
+- X non ha pistola, doppia capriola né arrampicata. Cosa sa fare lo dice la schermata iniziale.
+
 ## 2. Comandi
 
 | Comando | Cosa fa |
@@ -40,6 +47,7 @@
 | **SALTA** di nuovo, in aria | Doppia capriola, una casella più in alto. Appesi a un bordo, stacca dalla parete |
 | **EMP** | Sparare davanti a sé. Usa una tacca anche se va a vuoto |
 | **RADIO**, al posto di EMP con il Disturbo radio in mano | Un tocco lo usa; tenuto premuto mezzo secondo si torna alla pistola |
+| **SPARISCI**, al posto di EMP con l'Agente X | Il suo potere, spiegato nella schermata iniziale |
 | **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console. Per un'altra ricerca bisogna lasciarlo e premerlo di nuovo |
 | Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
 | Lucchetto, sotto la pausa | Scegliere tocco o joystick e spostare i tasti |
@@ -76,8 +84,9 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 | `:core` | `Agent`, `AgentMovement`, `Box`, `Lift`, `Robot`, `RoomSimulation` | Movimento e contatti, un passo alla volta |
 | `:core` | `Game`, `GameState`, `GameInput`, `Content` | La partita: ricerca, contenuto dei mobili, cattura, tempo |
 | `:core` | `Elevator`, `RoomPlace` | Posizione delle stanze e cabina |
-| `:core` | `Rival`, `RivalVisits` | L'Agente X, dall'arrivo all'uscita, e quando compare |
+| `:core` | `Rival`, `RivalVisits` | Il rivale, cioè l'agente con cui non si gioca: dall'arrivo all'uscita, e quando compare |
 | `:core` | `Climbing`, `Shot`, `Power` | Bordi, pistola EMP, tasto POWER con Scudo, Rampino e Disturbo radio |
+| `:core` | `Dash` | Il movimento in aria dell'Agente X |
 | `:core` | `Contents`, `Searching` | Cosa c'è nei mobili e cosa succede aprendoli |
 | `:core` | `Tuning` | **Tutti i numeri del bilanciamento** |
 | `:data` | `RoomLibrary`, `rooms.json` | Le 7 stanze |
@@ -95,8 +104,8 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **93 test verdi**, lint senza segnalazioni.
-- Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). **I robot non sono considerati.**
+- **103 test verdi**, lint senza segnalazioni.
+- Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con Zero, con X senza usare la batteria, con X e i suoi movimenti in aria. **I robot non sono considerati.**
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
 - Schermate simulate: ascensore, tocco, joystick, opzioni, le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.
 
@@ -123,4 +132,5 @@ Difetto noto: sugli schermi 16:9 non ci sono fasce laterali, quindi i tasti, tra
 - **Robot**: troppo facili, troppo difficili, troppo veloci?
 - **Tempo**: 9 minuti più quelli nei mobili bastano? La spia aiuta a decidere dove cercare?
 - **Bonus**: tenerne uno solo è una scelta interessante o una seccatura?
+- **Agente X**: si sente diverso da Zero? È più difficile, ma non frustrante?
 - **Stanze**: ce n'è una confusa o noiosa?

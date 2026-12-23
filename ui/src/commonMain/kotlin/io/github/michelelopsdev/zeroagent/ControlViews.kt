@@ -29,8 +29,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Bonus
 import io.github.michelelopsdev.zeroagent.resources.Res
+import io.github.michelelopsdev.zeroagent.resources.button_hide
 import io.github.michelelopsdev.zeroagent.resources.button_jump
 import io.github.michelelopsdev.zeroagent.resources.button_search
 import io.github.michelelopsdev.zeroagent.resources.buttons_help
@@ -41,15 +43,15 @@ import org.jetbrains.compose.resources.stringResource
 
 /** I comandi durante il gioco. Sono trasparenti: possono coprire un pezzo di stanza, dove passa l'agente. */
 @Composable
-fun GameControls(layout: ControlLayout, controls: TouchControls, canSearch: Boolean, readyBonus: Bonus?, hasEnergy: Boolean) {
+fun GameControls(layout: ControlLayout, controls: TouchControls, hud: HudState) {
     for ((button, area) in layout.areas - GameButton.STICK) {
         val isUsable = when (button) {
-            GameButton.SEARCH -> canSearch
-            GameButton.POWER -> readyBonus != null || hasEnergy
+            GameButton.SEARCH -> hud.reachable != null
+            GameButton.POWER -> hud.readyBonus != null || hud.energy > 0
             else -> true
         }
         RoundButton(
-            buttonLabel(button, readyBonus), area,
+            buttonLabel(button, hud.agentKind, hud.readyBonus), area,
             Modifier.alpha(if (isUsable) 0.7f else 0.3f),
             fill = if (button in controls.held) BunkerColors.PlatformTop.copy(alpha = 0.5f) else Color.Transparent,
         )
@@ -75,7 +77,7 @@ private const val FREE_STICK_RADIUS = 48
 
 /** I comandi a lucchetto aperto: si trascinano. */
 @Composable
-fun MovableControls(areas: Map<GameButton, ButtonArea>, onMove: (GameButton, Offset) -> Unit, onMoved: () -> Unit) {
+fun MovableControls(areas: Map<GameButton, ButtonArea>, agentKind: AgentKind, onMove: (GameButton, Offset) -> Unit, onMoved: () -> Unit) {
     for ((button, area) in areas) {
         val drag = Modifier.pointerInput(onMove) {
             detectDragGestures(onDragEnd = onMoved, onDragCancel = onMoved) { change, amount ->
@@ -83,7 +85,7 @@ fun MovableControls(areas: Map<GameButton, ButtonArea>, onMove: (GameButton, Off
                 onMove(button, amount)
             }
         }
-        RoundButton(buttonLabel(button), area, drag, fill = BunkerColors.Steel)
+        RoundButton(buttonLabel(button, agentKind), area, drag, fill = BunkerColors.Steel)
     }
 }
 
@@ -97,12 +99,13 @@ fun ControlOptions(hasStick: Boolean, onChangeStick: () -> Unit, onReset: () -> 
     }
 }
 
+/** Una scelta da toccare; se [isSelected] è piena. */
 @Composable
-private fun Option(text: String, onClick: () -> Unit) {
+fun Option(text: String, onClick: () -> Unit, isSelected: Boolean = false) {
     GameText(
         text,
-        Modifier.border(1.dp, BunkerColors.Light).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
-        color = BunkerColors.Light, size = 16.sp, maxLines = 2,
+        Modifier.background(if (isSelected) BunkerColors.Light else Color.Transparent).border(1.dp, BunkerColors.Light).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        color = if (isSelected) BunkerColors.Outline else BunkerColors.Light, size = 16.sp, maxLines = 2,
     )
 }
 
@@ -130,10 +133,14 @@ private fun RoundButton(label: String, area: ButtonArea, modifier: Modifier, fil
 }
 
 @Composable
-private fun buttonLabel(button: GameButton, readyBonus: Bonus? = null): String = when (button) {
+private fun buttonLabel(button: GameButton, agentKind: AgentKind, readyBonus: Bonus? = null): String = when (button) {
     GameButton.STICK -> "◀ ▶"
     GameButton.JUMP -> stringResource(Res.string.button_jump)
     GameButton.SEARCH -> stringResource(Res.string.button_search)
-    // Queste parole sono uguali in tutte le lingue.
-    GameButton.POWER -> if (readyBonus == Bonus.JAMMER) "RADIO" else "EMP"
+    GameButton.POWER -> when {
+        // RADIO ed EMP sono uguali in tutte le lingue.
+        readyBonus == Bonus.JAMMER -> "RADIO"
+        agentKind == AgentKind.ZERO -> "EMP"
+        else -> stringResource(Res.string.button_hide)
+    }
 }

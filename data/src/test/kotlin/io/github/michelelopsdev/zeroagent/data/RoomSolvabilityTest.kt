@@ -1,5 +1,6 @@
 package io.github.michelelopsdev.zeroagent.data
 
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.GameInput
 import io.github.michelelopsdev.zeroagent.core.Lift
@@ -17,21 +18,24 @@ import kotlin.test.assertEquals
 /**
  * Esplora ogni stanza con i movimenti veri dell'agente, senza robot. La stanza può capitare da un lato o dall'altro
  * dell'ascensore: da ognuno dei due ingressi si deve raggiungere ogni punto e poter sempre tornare indietro.
- * Deve valere anche senza doppia capriola e bordi, che saranno solo di Zero.
+ * Deve valere per tutti e due gli agenti, e per l'Agente X anche con la batteria scarica.
  */
 class RoomSolvabilityTest {
 
     @Test
-    fun `con il solo salto normale si raggiunge tutto e si può sempre tornare in ascensore`() = checkRooms(MOVES, canHang = false)
+    fun `con Zero si raggiunge tutto e si può sempre tornare in ascensore`() = checkRooms(AgentKind.ZERO, MOVES + DOUBLE_JUMPS)
 
     @Test
-    fun `con doppia capriola e bordi non si resta mai bloccati`() = checkRooms(MOVES + DOUBLE_JUMPS, canHang = true)
+    fun `con l'Agente X senza batteria si raggiunge tutto e si può sempre tornare in ascensore`() = checkRooms(AgentKind.X, MOVES)
 
-    private fun checkRooms(allMoves: List<Move>, canHang: Boolean) {
+    @Test
+    fun `con l'Agente X e lo scatto non si resta mai bloccati`() = checkRooms(AgentKind.X, MOVES + DASHES)
+
+    private fun checkRooms(kind: AgentKind, allMoves: List<Move>) {
         for (map in RoomLibrary.load().map(::RoomMap)) {
             for (entrance in Side.entries) {
-                val start = Position(Room(map, setOf(entrance), map.agentAt(entrance), robots = emptyList()))
-                val moves = explore(start) { room -> allMoves.mapNotNull { perform(room, it, canHang) } }
+                val start = Position(Room(map, setOf(entrance), map.agentAt(entrance, kind), robots = emptyList()))
+                val moves = explore(start) { room -> allMoves.mapNotNull { perform(room, it) } }
                 val missing = map.spots.filter { spot -> moves.keys.none { spot.isReachableBy(it.room.agent) } }
                 assertEquals(emptyList(), missing, "${map.plan.id}, da $entrance: punti mai raggiunti")
 
@@ -69,24 +73,23 @@ class RoomSolvabilityTest {
         return reached
     }
 
-    /** Esegue la mossa e aspetta che l'agente sia fermo. Null se è caduto nel vuoto. Se [canHang] è falso lascia subito i bordi. */
-    private fun perform(start: Room, move: Move, canHang: Boolean): Position? {
-        var room = start
+    /** Esegue la mossa e aspetta che l'agente sia fermo. Null se è caduto nel vuoto. */
+    private fun perform(start: Room, move: Move): Position? {
+        var room = start.step(GameInput()) // tra una mossa e l'altra si lasciano i tasti
         for (step in 0 until MAX_STEPS) {
             val isHeld = step < move.heldSteps
             val isHanging = room.agent.isHanging && room.agent.climbSeconds == 0f
             val isStill = room.agent.onGround && room.currentLift?.isMoving != true
-            if (!isHeld && (isStill || (isHanging && canHang))) return Position(room)
-            val input = if (isHeld) move.inputAt(step) else GameInput()
-            room = room.step(if (isHanging && !canHang) GameInput(vertical = 1) else input)
+            if (!isHeld && (isStill || isHanging)) return Position(room)
+            room = room.step(if (isHeld) move.inputAt(step) else GameInput(), canDash = move.isJumpHeld)
             if (room.isAgentCaught) return null
             if (Position(room).isOutside) return Position(room)
         }
         error("La mossa $move non finisce mai")
     }
 
-    private class Move(val direction: Int, val vertical: Int, val jumps: Boolean, val delay: Int, val heldSteps: Int, val secondJump: Int? = null) {
-        fun inputAt(step: Int) = GameInput(if (step >= delay) direction else 0, vertical, jumps && (step == 0 || step == secondJump))
+    private class Move(val direction: Int, val vertical: Int, val jumps: Boolean, val delay: Int, val heldSteps: Int, val secondJump: Int? = null, val isJumpHeld: Boolean = false) {
+        fun inputAt(step: Int) = GameInput(if (step >= delay) direction else 0, vertical, jumps && (step == 0 || step == secondJump || isJumpHeld))
     }
 
     /** Due posizioni quasi uguali contano come una sola. */
@@ -110,6 +113,10 @@ class RoomSolvabilityTest {
         }
         val DOUBLE_JUMPS = listOf(-1, 1).flatMap { direction ->
             listOf(0, 12, 24).map { delay -> Move(direction, 0, jumps = true, delay, heldSteps = 60, secondJump = 12) }
+        }
+        // Lo scatto parte in cima al salto; poi si può lasciare la direzione subito o continuare.
+        val DASHES = listOf(-1, 1).flatMap { direction ->
+            listOf(0, 12).flatMap { delay -> listOf(30, 60).map { Move(direction, 0, jumps = true, delay, heldSteps = it, isJumpHeld = true) } }
         }
     }
 }

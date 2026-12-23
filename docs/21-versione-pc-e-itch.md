@@ -60,10 +60,11 @@ Senza schermata di configurazione. La tastiera c'è già, il gamepad è una prop
 | Correre, montacarichi, bordi | Frecce o WASD | Croce o levetta sinistra |
 | Saltare | Spazio | A |
 | Doppia capriola | Spazio, un'altra volta in aria | A |
-| Pistola EMP o bonus | Q o Maiusc; tenuto premuto cambia | Y |
+| Potere dell'agente o bonus | Q o Maiusc; tenuto premuto cambia | Y |
 | Cercare | E o Invio, tenuto premuto | X |
 | Pausa | Esc | Start |
 | Schermo intero | F11 | |
+| Scegliere l'agente nella schermata iniziale | Mouse, oppure frecce sinistra e destra | Croce |
 | Scegliere la stanza in ascensore | Mouse, oppure frecce e Invio | Croce e A |
 
 `GameInput` contiene già solo direzione, salto, ricerca e potere: tastiera e gamepad riempiono gli stessi campi del tocco. Sul PC i tasti disegnati sullo schermo non servono.

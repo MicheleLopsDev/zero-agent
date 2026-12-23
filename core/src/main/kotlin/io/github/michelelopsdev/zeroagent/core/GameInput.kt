@@ -7,4 +7,8 @@ data class GameInput(
     val jump: Boolean = false,
     val search: Boolean = false,
     val power: Boolean = false,
-)
+) {
+    /** Vero se l'agente non sta facendo niente; POWER non conta. */
+    val isIdle: Boolean
+        get() = horizontal == 0 && vertical == 0 && !jump && !search
+}

@@ -33,17 +33,17 @@ class RoomMap(val plan: RoomPlan) {
     }
 
     /** L'agente appena entrato dalla porta di quel lato. */
-    fun agentAt(side: Side): Agent {
+    fun agentAt(side: Side, kind: AgentKind = AgentKind.ZERO): Agent {
         val column = if (side == Side.LEFT) 0 else RoomPlan.COLUMNS - 1
         val doorRow = (0 until RoomPlan.ROWS).last { plan.cellAt(column, it) == Cell.DOOR }
         return if (side == Side.LEFT) {
-            Agent(x = 1.5f, y = doorRow + 1f)
+            Agent(x = 1.5f, y = doorRow + 1f, kind)
         } else {
-            Agent(x = RoomPlan.COLUMNS - 1.5f, y = doorRow + 1f, facing = -1)
+            Agent(x = RoomPlan.COLUMNS - 1.5f, y = doorRow + 1f, kind, facing = -1)
         }
     }
 
-    /** Da dove entra l'Agente X: l'estremità più lontana del piano su cui si trova il terminale. */
+    /** Da dove entra il rivale: l'estremità più lontana del piano su cui si trova il terminale. */
     fun serviceDoorFor(terminal: Spot): Float {
         val floor = patrolFrom(terminal.column, terminal.row)
         val farthest = if (terminal.x - floor.from > floor.to - terminal.x) floor.from else floor.to

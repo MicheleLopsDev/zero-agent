@@ -3,10 +3,12 @@ package io.github.michelelopsdev.zeroagent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,12 +42,15 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.Content
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.resources.Res
+import io.github.michelelopsdev.zeroagent.resources.agent_x_trial
+import io.github.michelelopsdev.zeroagent.resources.agent_zero
 import io.github.michelelopsdev.zeroagent.resources.app_name
 import io.github.michelelopsdev.zeroagent.resources.buttons_lock
 import io.github.michelelopsdev.zeroagent.resources.buttons_unlock
@@ -53,14 +58,18 @@ import io.github.michelelopsdev.zeroagent.resources.elevator
 import io.github.michelelopsdev.zeroagent.resources.elevator_help
 import io.github.michelelopsdev.zeroagent.resources.elevator_help_keys
 import io.github.michelelopsdev.zeroagent.resources.help_keys
+import io.github.michelelopsdev.zeroagent.resources.help_keys_x
 import io.github.michelelopsdev.zeroagent.resources.help_more
+import io.github.michelelopsdev.zeroagent.resources.help_more_x
 import io.github.michelelopsdev.zeroagent.resources.help_touch
+import io.github.michelelopsdev.zeroagent.resources.help_touch_x
 import io.github.michelelopsdev.zeroagent.resources.ic_lock
 import io.github.michelelopsdev.zeroagent.resources.ic_lock_open
 import io.github.michelelopsdev.zeroagent.resources.ic_pause
 import io.github.michelelopsdev.zeroagent.resources.intro
 import io.github.michelelopsdev.zeroagent.resources.lost_text
 import io.github.michelelopsdev.zeroagent.resources.lost_title
+import io.github.michelelopsdev.zeroagent.resources.new_game
 import io.github.michelelopsdev.zeroagent.resources.pause
 import io.github.michelelopsdev.zeroagent.resources.pause_text
 import io.github.michelelopsdev.zeroagent.resources.press_to_restart
@@ -70,6 +79,7 @@ import io.github.michelelopsdev.zeroagent.resources.tap_to_restart
 import io.github.michelelopsdev.zeroagent.resources.tap_to_resume
 import io.github.michelelopsdev.zeroagent.resources.tap_to_start
 import io.github.michelelopsdev.zeroagent.resources.won_text
+import io.github.michelelopsdev.zeroagent.resources.won_text_x
 import io.github.michelelopsdev.zeroagent.resources.won_title
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -185,7 +195,7 @@ private fun TouchLayer(model: GameViewModel, controls: TouchControls, hud: HudSt
                 }
             },
         )
-        GameControls(layout, controls, canSearch = hud.reachable != null, hud.readyBonus, hasEnergy = hud.energy > 0)
+        GameControls(layout, controls, hud)
     }
 }
 
@@ -198,7 +208,7 @@ private fun MoveControlsLayer(model: GameViewModel) {
             { button: GameButton, drag: Offset -> model.controlSettings = layout.copy(settings = model.controlSettings).move(button, drag) }
         }
         ControlOptions(layout.settings.hasStick, model::changeStick, model::resetControls, Modifier.align(Alignment.Center))
-        MovableControls(layout.areas, onMove, onMoved = model::saveControls)
+        MovableControls(layout.areas, model.agentKind, onMove, onMoved = model::saveControls)
     }
 }
 
@@ -219,7 +229,7 @@ private fun Hud(place: String, hud: HudState, viewport: RoomViewport) {
     Box(Modifier.offset { IntOffset(viewport.left, viewport.top) }) {
         val width = with(LocalDensity.current) { viewport.width.toDp() }
         StatusBar(hud, place, Modifier.width(width).padding(top = 4.dp))
-        hud.notice?.let { NoticeText(it, hud.timeChange, Modifier.align(Alignment.TopCenter).padding(top = 40.dp)) }
+        hud.notice?.let { NoticeText(it, hud.timeChange, hud.agentKind.rival, Modifier.align(Alignment.TopCenter).padding(top = 40.dp)) }
     }
 }
 
@@ -258,30 +268,55 @@ private fun CornerIcon(icon: DrawableResource, description: StringResource, onCl
 
 @Composable
 private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
-    val restart = if (hasTouch) Res.string.tap_to_restart else Res.string.press_to_restart
+    val restart = stringResource(if (hasTouch) Res.string.tap_to_restart else Res.string.press_to_restart)
+    val agentChoice = @Composable { AgentChoice(model.agentKind, onChoose = { model.agentKind = it }) }
     when {
         model.isIntroVisible -> MessageScreen(
             stringResource(Res.string.app_name),
-            stringResource(Res.string.intro) + "\n\n" + stringResource(if (hasTouch) Res.string.help_touch else Res.string.help_keys),
+            stringResource(Res.string.intro) + "\n\n" + stringResource(helpText(model.agentKind, hasTouch)),
             stringResource(if (hasTouch) Res.string.tap_to_start else Res.string.press_to_start),
+            options = agentChoice,
             onTap = model::confirm,
         )
-        hud.phase == Phase.WON ->
+        hud.phase == Phase.WON -> {
+            val text = if (hud.agentKind == AgentKind.ZERO) Res.string.won_text else Res.string.won_text_x
             MessageScreen(
-                stringResource(Res.string.won_title), stringResource(Res.string.won_text, hud.score), stringResource(restart),
-                titleColor = BunkerColors.Light, onTap = model::confirm,
+                stringResource(Res.string.won_title), stringResource(text, hud.score), restart,
+                titleColor = BunkerColors.Light, options = agentChoice, onTap = model::confirm,
             )
-        hud.phase == Phase.TIME_OVER ->
-            MessageScreen(stringResource(Res.string.lost_title), stringResource(Res.string.lost_text, hud.fragmentsFound), stringResource(restart), onTap = model::confirm)
+        }
+        hud.phase == Phase.TIME_OVER -> MessageScreen(
+            stringResource(Res.string.lost_title), stringResource(Res.string.lost_text, hud.fragmentsFound), restart,
+            options = agentChoice, onTap = model::confirm,
+        )
         model.isPaused && !model.areControlsUnlocked -> MessageScreen(
             stringResource(Res.string.pause),
             listOfNotNull(
                 stringResource(Res.string.pause_text),
-                if (hasTouch) null else stringResource(Res.string.help_keys),
-                stringResource(Res.string.help_more, if (hasTouch) "RADIO" else "Q"),
+                if (hasTouch) null else stringResource(helpText(hud.agentKind, hasTouch = false)),
+                stringResource(
+                    if (hud.agentKind == AgentKind.ZERO) Res.string.help_more else Res.string.help_more_x,
+                    if (hasTouch) "RADIO" else "Q",
+                ),
             ).joinToString("\n\n"),
             stringResource(if (hasTouch) Res.string.tap_to_resume else Res.string.press_to_resume),
+            options = { Option(stringResource(Res.string.new_game), model::askNewGame) },
             onTap = model::confirm,
         )
     }
+}
+
+@Composable
+private fun AgentChoice(chosen: AgentKind, onChoose: (AgentKind) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        for (kind in AgentKind.entries) {
+            val name = if (kind == AgentKind.ZERO) Res.string.agent_zero else Res.string.agent_x_trial
+            Option(stringResource(name), onClick = { onChoose(kind) }, isSelected = kind == chosen)
+        }
+    }
+}
+
+private fun helpText(agentKind: AgentKind, hasTouch: Boolean): StringResource = when (agentKind) {
+    AgentKind.ZERO -> if (hasTouch) Res.string.help_touch else Res.string.help_keys
+    AgentKind.X -> if (hasTouch) Res.string.help_touch_x else Res.string.help_keys_x
 }

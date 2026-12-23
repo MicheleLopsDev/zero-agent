@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Bonus
 import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.GameState
@@ -43,6 +44,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /** La parte della partita scritta sullo schermo. Cambia di rado, così Compose lavora poco durante il gioco. */
 data class HudState(
+    val agentKind: AgentKind,
     val roomIndex: Int,
     val openSides: Set<Side>,
     val secondsLeft: Int,
@@ -59,6 +61,7 @@ data class HudState(
 )
 
 fun GameState.toHud() = HudState(
+    agentKind = agentKind,
     roomIndex = roomIndex,
     openSides = room.openSides,
     secondsLeft = secondsLeft,
@@ -94,7 +97,7 @@ fun StatusBar(hud: HudState, place: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** Una tacca per ogni colpo della pistola EMP. */
+/** Una tacca per ogni potere usato. */
 @Composable
 private fun Battery(energy: Int) {
     val color = if (energy == 0) BunkerColors.Alarm else BunkerColors.Light
@@ -106,18 +109,25 @@ private fun Battery(energy: Int) {
 }
 
 @Composable
-fun NoticeText(notice: Notice, timeChange: Int, modifier: Modifier = Modifier) {
+fun NoticeText(notice: Notice, timeChange: Int, rival: AgentKind, modifier: Modifier = Modifier) {
     GameText(
-        stringResource(noticeText(notice), timeChange),
+        stringResource(noticeText(notice), timeChange, stringResource(rivalName(rival))),
         modifier.background(BunkerColors.Outline.copy(alpha = 0.85f)).padding(horizontal = 14.dp, vertical = 6.dp),
         color = if (timeChange < 0) BunkerColors.Alarm else BunkerColors.Light,
         maxLines = 2,
     )
 }
 
-/** Un messaggio a tutto schermo; un tocco qualsiasi va avanti. */
+/** Un messaggio a tutto schermo; un tocco fuori dalle [options] va avanti. */
 @Composable
-fun MessageScreen(title: String, text: String, action: String, titleColor: Color = BunkerColors.Alarm, onTap: () -> Unit) {
+fun MessageScreen(
+    title: String,
+    text: String,
+    action: String,
+    titleColor: Color = BunkerColors.Alarm,
+    options: @Composable () -> Unit = {},
+    onTap: () -> Unit,
+) {
     Column(
         Modifier.fillMaxSize().background(BunkerColors.Background.copy(alpha = 0.9f)).clickable(onClick = onTap)
             .verticalScroll(rememberScrollState()).padding(16.dp),
@@ -126,6 +136,7 @@ fun MessageScreen(title: String, text: String, action: String, titleColor: Color
     ) {
         GameText(title, color = titleColor, size = 28.sp, maxLines = 2)
         GameText(text, Modifier.widthIn(max = 760.dp), size = 16.sp, maxLines = Int.MAX_VALUE)
+        options()
         GameText(action, color = BunkerColors.Light, size = 16.sp, maxLines = 2)
     }
 }

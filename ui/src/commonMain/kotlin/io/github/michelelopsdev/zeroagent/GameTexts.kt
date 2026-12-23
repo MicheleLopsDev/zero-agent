@@ -1,5 +1,6 @@
 package io.github.michelelopsdev.zeroagent
 
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Bonus
 import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.Content
@@ -25,6 +26,7 @@ import io.github.michelelopsdev.zeroagent.resources.notice_hands_full
 import io.github.michelelopsdev.zeroagent.resources.notice_jammer_found
 import io.github.michelelopsdev.zeroagent.resources.notice_jammer_used
 import io.github.michelelopsdev.zeroagent.resources.notice_jammer_useless
+import io.github.michelelopsdev.zeroagent.resources.notice_keep_still
 import io.github.michelelopsdev.zeroagent.resources.notice_map_found
 import io.github.michelelopsdev.zeroagent.resources.notice_nothing_found
 import io.github.michelelopsdev.zeroagent.resources.notice_rival_coming
@@ -34,6 +36,8 @@ import io.github.michelelopsdev.zeroagent.resources.notice_shield_found
 import io.github.michelelopsdev.zeroagent.resources.notice_shield_used
 import io.github.michelelopsdev.zeroagent.resources.notice_terminal_locked
 import io.github.michelelopsdev.zeroagent.resources.notice_terminal_unlocked
+import io.github.michelelopsdev.zeroagent.resources.rival_x
+import io.github.michelelopsdev.zeroagent.resources.rival_zero
 import io.github.michelelopsdev.zeroagent.resources.room_archivio_verticale
 import io.github.michelelopsdev.zeroagent.resources.room_centrale_elettrica
 import io.github.michelelopsdev.zeroagent.resources.room_deposito_microfilm
@@ -60,6 +64,7 @@ fun noticeText(notice: Notice): StringResource = when (notice) {
     Notice.BATTERY_FOUND -> Res.string.notice_battery_found
     Notice.BATTERY_FULL -> Res.string.notice_battery_full
     Notice.BATTERY_EMPTY -> Res.string.notice_battery_empty
+    Notice.KEEP_STILL -> Res.string.notice_keep_still
     Notice.MAP_FOUND -> Res.string.notice_map_found
     Notice.SHIELD_FOUND -> Res.string.notice_shield_found
     Notice.GRAPPLE_FOUND -> Res.string.notice_grapple_found
@@ -79,6 +84,9 @@ fun noticeText(notice: Notice): StringResource = when (notice) {
     Notice.DOOR_LOCKED -> Res.string.notice_door_locked
     Notice.CAUGHT -> Res.string.notice_caught
 }
+
+/** Il nome con cui gli avvisi annunciano il rivale. */
+fun rivalName(rival: AgentKind): StringResource = if (rival == AgentKind.ZERO) Res.string.rival_zero else Res.string.rival_x
 
 /** Cosa si fa tenendo premuto il tasto di ricerca. */
 fun searchLabel(reachable: Cell): StringResource = when (reachable) {

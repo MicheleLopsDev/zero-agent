@@ -63,7 +63,7 @@ data class Robot(
     fun sees(agent: Agent): Boolean {
         val ahead = (agent.x - x) * facing
         val isOnPatrol = agent.x in patrol.from - 0.5f..patrol.to + 0.5f
-        return !agent.isHanging && isOnPatrol && ahead in 0f..Tuning.ROBOT_SIGHT && abs(agent.y - patrol.y) < 1f
+        return !agent.isHanging && !agent.isInvisible && isOnPatrol && ahead in 0f..Tuning.ROBOT_SIGHT && abs(agent.y - patrol.y) < 1f
     }
 
     companion object {

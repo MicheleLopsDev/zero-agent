@@ -3,10 +3,19 @@ package io.github.michelelopsdev.zeroagent.core
 /** L'angolo di una piattaforma a cui ci si aggrappa: la casella e, in [side], da che parte sta rispetto all'agente. */
 data class Ledge(val column: Int, val row: Int, val side: Int)
 
+/** Zero affronta i robot e si arrampica, X li evita e scatta in aria. Chi non si sceglie diventa il rivale. */
+enum class AgentKind {
+    ZERO, X;
+
+    val rival: AgentKind
+        get() = if (this == ZERO) X else ZERO
+}
+
 /** L'agente. [x] è il centro, [y] l'altezza dei piedi: sopra una piattaforma alla riga 9, y vale 9. */
 data class Agent(
     val x: Float,
     val y: Float,
+    val kind: AgentKind = AgentKind.ZERO,
     val velocityX: Float = 0f,
     val velocityY: Float = 0f,
     val onGround: Boolean = true,
@@ -14,8 +23,12 @@ data class Agent(
     val secondsSinceGround: Float = 0f,
     val secondsSinceJumpPress: Float = NEVER,
     val jumpHeld: Boolean = false,
-    /** La doppia capriola si può fare una volta sola per salto. */
-    val hasJumpedTwice: Boolean = false,
+    /** La doppia capriola di Zero o lo scatto di X: una volta sola per salto. */
+    val hasUsedAirMove: Boolean = false,
+    /** Quanto manca alla fine dello scatto. */
+    val dashSeconds: Float = 0f,
+    /** Per quanto resta invisibile, se non si muove. */
+    val invisibleSeconds: Float = 0f,
     /** Il bordo a cui è aggrappato. */
     val ledge: Ledge? = null,
     /** Da quanto si sta arrampicando; 0 se è sospeso e fermo. */
@@ -28,6 +41,12 @@ data class Agent(
 
     val isHanging: Boolean
         get() = ledge != null
+
+    val isDashing: Boolean
+        get() = dashSeconds > 0f
+
+    val isInvisible: Boolean
+        get() = invisibleSeconds > 0f
 
     companion object {
         const val HALF_WIDTH = 0.3f

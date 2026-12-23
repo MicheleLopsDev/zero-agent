@@ -46,7 +46,8 @@ Durata totale: circa 80 minuti senza errori, da 2 a 3 ore con i tentativi fallit
 
 - **Non sono equilibrati, ed è voluto.** Evitare e aspettare costa tempo.
 - **Stesse stanze per entrambi**, con due percorsi dove serve. Il livello 1 è solo di Zero, quindi le stanze già disegnate non cambiano.
-- **Il controllo automatico si fa due volte**, una per agente: nessuno dei due può fare tutto ciò che fa l'altro.
+- **Il controllo automatico si fa due volte**, una per agente: nessuno dei due può fare tutto ciò che fa l'altro. Le 6 stanze del livello 1 si completano già con tutti e due, anche a batteria scarica.
+- **In prova, provvisorio:** finché mancano i livelli 2-4, il secondo agente si può scegliere già all'avvio del [prototipo](20-prototipo.md#il-secondo-agente-in-prova), nelle stanze del livello 1.
 - Le abilità di Zero sono in [Abilità e poteri](14-abilita-e-strumenti.md). Quelle del secondo agente si scoprono giocando.
 
 ## 3. Come cresce la difficoltà

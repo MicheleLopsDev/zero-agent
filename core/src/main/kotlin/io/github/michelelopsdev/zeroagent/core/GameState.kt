@@ -9,7 +9,7 @@ enum class Phase {
 }
 
 enum class Notice {
-    EXTRA_TIME, ALARM, NOTHING_FOUND, MAP_FOUND, BATTERY_FOUND, BATTERY_FULL, BATTERY_EMPTY,
+    EXTRA_TIME, ALARM, NOTHING_FOUND, MAP_FOUND, BATTERY_FOUND, BATTERY_FULL, BATTERY_EMPTY, KEEP_STILL,
     SHIELD_FOUND, GRAPPLE_FOUND, JAMMER_FOUND, HANDS_FULL, SHIELD_USED, GRAPPLE_USED, JAMMER_USED, JAMMER_USELESS,
     TERMINAL_UNLOCKED, ROOM_DONE, TERMINAL_LOCKED, RIVAL_NEAR, RIVAL_COMING, DOOR_LOCKED, CAUGHT,
 }
@@ -24,7 +24,7 @@ data class GameState(
     val phase: Phase = Phase.IN_ELEVATOR,
     val stepsLeft: Int = Tuning.GAME_SECONDS * Game.STEPS_PER_SECOND,
     val captures: Int = 0,
-    /** Le tacche della batteria: ogni colpo della pistola EMP ne usa una. */
+    /** Le tacche della batteria: ogni colpo della pistola EMP, scatto o invisibilità ne usa una. */
     val energy: Int = Tuning.START_ENERGY,
     /** Da quanto si tiene premuto POWER; 0 se è lasciato. */
     val powerSeconds: Float = 0f,
@@ -47,9 +47,9 @@ data class GameState(
     val hasMap: Boolean = false,
     /** I terminali sbloccati, dal primo all'ultimo. */
     val unlockedTerminals: Set<SpotId> = emptySet(),
-    /** I terminali richiusi dall'Agente X: sbloccarli di nuovo richiede più tempo. */
+    /** I terminali richiusi dal rivale: sbloccarli di nuovo richiede più tempo. */
     val lockedTerminals: Set<SpotId> = emptySet(),
-    /** Quanto manca, stanza per stanza, all'arrivo dell'Agente X. Scorre solo mentre si è lì. */
+    /** Quanto manca, stanza per stanza, all'arrivo del rivale. Scorre solo mentre si è lì. */
     val rivalSeconds: Map<Int, Float> = emptyMap(),
     val searching: Spot? = null,
     /** Finita una ricerca bisogna lasciare SEARCH prima di cominciarne un'altra. */
@@ -62,6 +62,9 @@ data class GameState(
 ) {
     val secondsLeft: Int
         get() = (stepsLeft + Game.STEPS_PER_SECOND - 1) / Game.STEPS_PER_SECOND
+
+    val agentKind: AgentKind
+        get() = room.agent.kind
 
     val fragmentsFound: Int
         get() = finishedRooms.size * Tuning.FRAGMENTS_PER_ROOM

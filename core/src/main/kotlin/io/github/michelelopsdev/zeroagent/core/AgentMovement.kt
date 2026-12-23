@@ -9,9 +9,11 @@ private const val JUMP_SPEED = GRAVITY * Tuning.JUMP_SECONDS / 2
 private const val LAST_SECOND_JUMP_SPEED = JUMP_SPEED - GRAVITY * Tuning.EARLY_JUMP_SECONDS
 
 /** Corsa, salti, caduta e bordi, per un passo di gioco. */
-internal fun Room.moveAgent(input: GameInput): Agent {
+internal fun Room.moveAgent(input: GameInput, canDash: Boolean): Agent {
     val ready = agent.withTimers(input)
-    val ledge = ready.ledge ?: return ready.run(input).jump().moveSideways(this).moveVertically(this).hangIfPossible(input, this)
+    if (ready.isDashing) return ready.dash(this)
+    val ledge = ready.ledge ?: return ready.run(input).jump().moveSideways(this).moveVertically(this)
+        .hangIfPossible(input, this).dashIfPossible(input, canDash, before = agent)
     return ready.hang(input, ledge)
 }
 
@@ -33,7 +35,7 @@ private fun Agent.jump(): Agent {
     val canJump = onGround || secondsSinceGround <= Tuning.LATE_JUMP_SECONDS
     return when {
         wantsToJump && canJump -> takeOff()
-        secondsSinceJumpPress == 0f && !hasJumpedTwice && velocityY < LAST_SECOND_JUMP_SPEED -> jumpAgain()
+        kind == AgentKind.ZERO && secondsSinceJumpPress == 0f && !hasUsedAirMove && velocityY < LAST_SECOND_JUMP_SPEED -> jumpAgain()
         else -> this
     }
 }
@@ -50,7 +52,7 @@ private fun Agent.jumpAgain(): Agent {
     val upwards = velocityY.coerceAtMost(0f)
     return takeOff().copy(
         velocityY = -sqrt(upwards * upwards + 2 * GRAVITY * Tuning.SECOND_JUMP_HEIGHT),
-        hasJumpedTwice = true,
+        hasUsedAirMove = true,
     )
 }
 
@@ -81,4 +83,4 @@ private fun Agent.moveVertically(room: Room): Agent {
     }
 }
 
-internal fun Agent.landed() = copy(onGround = true, hasJumpedTwice = false, releasedLedge = null)
+internal fun Agent.landed() = copy(onGround = true, hasUsedAirMove = false, dashSeconds = 0f, releasedLedge = null)

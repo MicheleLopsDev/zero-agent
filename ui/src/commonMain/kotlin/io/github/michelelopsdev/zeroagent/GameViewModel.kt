@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.Game
 import io.github.michelelopsdev.zeroagent.core.Phase
@@ -24,6 +25,8 @@ class GameViewModel(private val controlStore: ControlStore) : ViewModel() {
     private val roomIds = rooms.map { it.plan.id }
     private val terminalCounts = rooms.map { room -> room.spots.count { it.kind == Cell.TERMINAL } }
 
+    /** Con chi si gioca la prossima partita. Poterlo scegliere da subito è provvisorio. */
+    var agentKind by mutableStateOf(AgentKind.ZERO)
     var loop by mutableStateOf(newLoop())
         private set
     var isPaused by mutableStateOf(true)
@@ -59,6 +62,11 @@ class GameViewModel(private val controlStore: ControlStore) : ViewModel() {
         isPaused = false
     }
 
+    /** Dalla pausa: si torna alla schermata iniziale, dove si può cambiare agente. */
+    fun askNewGame() {
+        isIntroVisible = true
+    }
+
     fun pause() {
         isPaused = true
         lockControls()
@@ -70,7 +78,9 @@ class GameViewModel(private val controlStore: ControlStore) : ViewModel() {
     fun onKey(key: Key, isDown: Boolean) {
         val isNewPress = keys.onKey(key, isDown)
         if (!isNewPress) return
+        val canChooseAgent = isIntroVisible || loop.current.phase.isOver
         when {
+            canChooseAgent && key in KeyControls.LEFT + KeyControls.RIGHT -> agentKind = agentKind.rival
             isPaused || loop.current.phase.isOver -> if (key in CONFIRM_KEYS || (key == Key.Escape && !isIntroVisible)) confirm()
             key == Key.Escape -> pause()
             loop.current.phase == Phase.IN_ELEVATOR -> onElevatorKey(key)
@@ -114,7 +124,7 @@ class GameViewModel(private val controlStore: ControlStore) : ViewModel() {
         viewModelScope.launch { controlStore.save(controlSettings) }
     }
 
-    private fun newLoop() = GameLoop(Game(rooms, seed = Random.nextLong()))
+    private fun newLoop() = GameLoop(Game(rooms, seed = Random.nextLong(), agentKind))
 
     private companion object {
         val CONFIRM_KEYS = setOf(Key.Enter, Key.NumPadEnter)

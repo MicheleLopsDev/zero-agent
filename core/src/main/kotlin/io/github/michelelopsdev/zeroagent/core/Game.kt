@@ -6,7 +6,7 @@ import kotlin.random.Random
  * Una partita. Avanza a passi fissi: stesse stanze, stesso seed e stessi comandi danno sempre la stessa partita.
  * Si passa da una stanza all'altra con l'ascensore. L'ultima stanza della lista si apre con tutti i frammenti.
  */
-class Game(private val rooms: List<RoomMap>, seed: Long) {
+class Game(private val rooms: List<RoomMap>, seed: Long, private val agentKind: AgentKind = AgentKind.ZERO) {
     var state: GameState = start(Random(seed))
         private set
 
@@ -55,7 +55,10 @@ class Game(private val rooms: List<RoomMap>, seed: Long) {
 
     private fun play(current: GameState, input: GameInput): GameState {
         if (current.stepsLeft <= 0) return current.copy(phase = Phase.TIME_OVER, stepsLeft = 0)
-        val moved = current.copy(room = current.room.step(input), searching = null, isSearchFinished = current.isSearchFinished && input.search)
+        val room = current.room.step(input, canDash = current.energy > 0)
+        val hasDashed = room.agent.isDashing && !current.room.agent.isDashing
+        val energy = if (hasDashed) current.energy - 1 else current.energy
+        val moved = current.copy(room = room, energy = energy, searching = null, isSearchFinished = current.isSearchFinished && input.search)
             .lockedByRival(current.room.rival).usePower(input).expectRival()
         return when {
             moved.room.isAgentCaught -> moved.savedByBonus() ?: capture(moved)
@@ -84,7 +87,7 @@ class Game(private val rooms: List<RoomMap>, seed: Long) {
     /** Si apre solo la porta verso l'ascensore. */
     private fun roomAt(roomIndex: Int, entrance: Side): Room {
         val map = rooms[roomIndex]
-        return Room(map, openSides = setOf(entrance), agent = map.agentAt(entrance), calmSeconds = Tuning.ROBOT_CALM_SECONDS)
+        return Room(map, openSides = setOf(entrance), agent = map.agentAt(entrance, agentKind), calmSeconds = Tuning.ROBOT_CALM_SECONDS)
     }
 
     private val Agent.isOutside: Boolean

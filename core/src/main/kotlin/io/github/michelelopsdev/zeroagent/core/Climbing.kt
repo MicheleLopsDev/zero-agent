@@ -11,7 +11,7 @@ private const val WALL_GAP = 0.05f
  * Se il bordo è ancora più vicino ai piedi l'agente ci sale direttamente: vedi `grabLedge`.
  */
 internal fun Agent.hangIfPossible(input: GameInput, room: Room): Agent {
-    if (onGround || velocityY < 0f || input.horizontal == 0) return this
+    if (kind != AgentKind.ZERO || onGround || velocityY < 0f || input.horizontal == 0) return this
     val side = input.horizontal
     val column = floor(x + side * HALF_REACH).toInt()
     val row = ceil(y - Tuning.HANG_HEIGHT).toInt()
@@ -37,7 +37,7 @@ private fun Agent.climb(ledge: Ledge): Agent {
 }
 
 private fun Agent.release(ledge: Ledge) =
-    copy(ledge = null, releasedLedge = ledge, hasJumpedTwice = false, secondsSinceGround = 2 * Tuning.LATE_JUMP_SECONDS)
+    copy(ledge = null, releasedLedge = ledge, hasUsedAirMove = false, secondsSinceGround = 2 * Tuning.LATE_JUMP_SECONDS)
 
 private val Ledge.hangingX: Float
     get() = if (side > 0) column - Agent.HALF_WIDTH - WALL_GAP else column + 1 + Agent.HALF_WIDTH + WALL_GAP

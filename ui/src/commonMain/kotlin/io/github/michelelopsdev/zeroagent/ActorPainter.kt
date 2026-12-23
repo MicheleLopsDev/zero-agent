@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.util.lerp
 import io.github.michelelopsdev.zeroagent.core.Agent
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Bonus
 import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.Content
@@ -35,6 +36,7 @@ import kotlin.math.floor
 private const val AGENT_SCALE = 1 / 92f
 private const val ROBOT_SCALE = 1 / 150f
 private const val EMPTY_ALPHA = 0.35f
+private const val INVISIBLE_ALPHA = 0.4f
 private const val BLINK_NANOS = 100_000_000L
 private const val SEARCH_POSE_NANOS = 250_000_000L
 private const val RUN_POSES_PER_CELL = 2.4f
@@ -42,6 +44,7 @@ private const val GUN_LENGTH = 0.65f
 private const val GUN_RISE = 0.25f
 private const val STOP_WARNING_SECONDS = 3f
 private const val EMP_WARNING_SECONDS = 1f
+private const val INVISIBLE_WARNING_SECONDS = 1f
 
 /** Tutto ciò che cambia a ogni fotogramma: mobili, montacarichi, robot e agente. */
 fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, icons: Map<Content, Painter>, viewport: RoomViewport, frameNanos: Long) {
@@ -62,7 +65,7 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, icons: Map<Content, P
         drawSprite(sprites.robot, x, robot.patrol.y, ROBOT_SCALE, viewport, isFlipped = robot.facing > 0)
     }
     state.room.rival?.let { rival ->
-        drawRival(rival, x = lerp(before.rival?.x ?: rival.x, rival.x, loop.blend), sprites, viewport, frameNanos)
+        drawRival(rival, x = lerp(before.rival?.x ?: rival.x, rival.x, loop.blend), sprites.of(state.agentKind.rival), viewport, frameNanos)
     }
     val agent = state.room.agent
     val x = lerp(before.agent.x, agent.x, loop.blend)
@@ -102,8 +105,8 @@ private fun DrawScope.drawShot(shot: Shot, viewport: RoomViewport) {
 
 private fun isBlinkOn(frameNanos: Long) = frameNanos / BLINK_NANOS % 2 == 0L
 
-/** L'Agente X e la porta di servizio da cui passa, che lampeggia finché si apre. */
-private fun DrawScope.drawRival(rival: Rival, x: Float, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
+/** Il rivale e la porta di servizio da cui passa, che lampeggia finché si apre. */
+private fun DrawScope.drawRival(rival: Rival, x: Float, sprites: AgentSprites, viewport: RoomViewport, frameNanos: Long) {
     val cell = viewport.cell.toFloat()
     val topLeft = Offset(viewport.x(rival.doorX - 0.6f), viewport.y(rival.terminal.floor - 2f))
     val size = Size(cell * 1.2f, cell * 2f)
@@ -113,11 +116,13 @@ private fun DrawScope.drawRival(rival: Rival, x: Float, sprites: Sprites, viewpo
     if (isArriving) return
 
     val image = when (rival.action) {
-        RivalAction.LOCKING -> sprites.rivalLock[(frameNanos / SEARCH_POSE_NANOS % 2).toInt()]
-        else -> sprites.rivalRun[floor(x * RUN_POSES_PER_CELL).toInt().mod(sprites.rivalRun.size)]
+        RivalAction.LOCKING -> sprites.search[(frameNanos / SEARCH_POSE_NANOS % 2).toInt()]
+        else -> sprites.runAt(x)
     }
     drawSprite(image, x, rival.terminal.floor, AGENT_SCALE, viewport, isFlipped = rival.facing < 0)
 }
+
+private fun AgentSprites.runAt(x: Float) = run[floor(x * RUN_POSES_PER_CELL).toInt().mod(run.size)]
 
 private fun DrawScope.drawSpot(spot: Spot, index: Int, state: GameState, sprites: Sprites, icons: Map<Content, Painter>, viewport: RoomViewport) {
     val image = if (spot.kind == Cell.FURNITURE) sprites.furniture[index % sprites.furniture.size] else sprites.terminal
@@ -176,16 +181,31 @@ private fun DrawScope.drawSight(robot: Robot, x: Float, isAlarmed: Boolean, view
 
 private fun DrawScope.drawAgent(agent: Agent, state: GameState, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
     agent.ledge?.let { return drawHangingAgent(agent, it, sprites, viewport) }
-    val rotation = if (agent.onGround || state.room.shot != null) null else agent.rollDegrees()
+    val poses = sprites.of(agent.kind)
+    val rotation = if (agent.kind != AgentKind.ZERO || agent.onGround || state.room.shot != null) null else agent.rollDegrees()
     val image = when {
-        state.searching != null -> sprites.search[(frameNanos / SEARCH_POSE_NANOS % 2).toInt()]
+        state.searching != null -> poses.search[(frameNanos / SEARCH_POSE_NANOS % 2).toInt()]
         state.room.shot != null -> sprites.shoot
         rotation != null -> sprites.roll
-        !agent.onGround -> sprites.jump
-        agent.velocityX != 0f -> sprites.run[floor(agent.x * RUN_POSES_PER_CELL).toInt().mod(sprites.run.size)]
-        else -> sprites.idle
+        agent.isDashing -> sprites.dash
+        !agent.onGround -> poses.jump
+        agent.velocityX != 0f -> poses.runAt(agent.x)
+        else -> poses.idle
     }
-    drawSprite(image, agent.x, agent.y, AGENT_SCALE, viewport, isFlipped = agent.facing < 0, rotation = rotation ?: 0f)
+    if (agent.isDashing) drawDashTrail(agent, viewport)
+    // Prima di tornare visibile lampeggia, per avvisare.
+    val isTransparent = agent.isInvisible && (agent.invisibleSeconds > INVISIBLE_WARNING_SECONDS || isBlinkOn(frameNanos))
+    val alpha = if (isTransparent) INVISIBLE_ALPHA else 1f
+    drawSprite(image, agent.x, agent.y, AGENT_SCALE, viewport, alpha, isFlipped = agent.facing < 0, rotation = rotation ?: 0f)
+}
+
+/** Le scie dietro all'Agente X mentre scatta. */
+private fun DrawScope.drawDashTrail(agent: Agent, viewport: RoomViewport) {
+    val cell = viewport.cell.toFloat()
+    for ((height, length) in listOf(0.55f to 1.6f, 0.8f to 2.2f, 1.05f to 1.4f)) {
+        val from = Offset(viewport.x(agent.x - agent.facing * 0.8f), viewport.y(agent.y - height))
+        drawLine(BunkerColors.PlatformTop, from, from - Offset(agent.facing * length * cell, 0f), cell * 0.08f, alpha = 0.7f)
+    }
 }
 
 /** Sospeso al bordo; mentre si arrampica prima sale, poi si sposta sopra la piattaforma. */
