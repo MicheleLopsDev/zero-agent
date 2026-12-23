@@ -125,7 +125,7 @@ D.........==...S...............D
 
 ### 3. Centralino
 
-**Difficoltà:** media · **Mobili:** 5 · **Terminali:** 2 · **Robot di ronda:** 2 · **Sentinelle:** 2 · **Raggi:** 1
+**Difficoltà:** media · **Mobili:** 5 · **Terminali:** 2 · **Robot di ronda:** 2 · **Sentinelle:** 1 · **Raggi:** 1
 
 Tre corsie sfalsate. In quella di mezzo il raggio si ferma contro il blocco: dietro si è al riparo.
 
@@ -146,7 +146,7 @@ D.....T...L...==..M............#
 #=ee==....========ee========EE=#
 #..............................#
 #......==......................D
-#......==..M..........S.M......D
+#......==..M............M......D
 #=EE==============EE===========#
 ```
 
@@ -179,7 +179,7 @@ D..........M.R.T..S..M.........#
 
 ### 5. Caveau
 
-**Difficoltà:** difficile · **Mobili:** 5 · **Terminali:** 3 · **Robot di ronda:** 2 · **Sentinelle:** 1 · **Raggi:** 2
+**Difficoltà:** difficile · **Mobili:** 5 · **Terminali:** 3 · **Robot di ronda:** 2 · **Sentinelle:** 1 · **Raggi:** 1
 
 Due muri la dividono in tre settori. A quello centrale si arriva dal piano più alto o dal più basso; ai lati salgono i due montacarichi, con quattro fermate ciascuno.
 
@@ -200,7 +200,7 @@ Due muri la dividono in tre settori. A quello centrale si arriva dal piano più 
 #=ee=====##...=======##=====ee=#
 #........##..........##........#
 D...........=..................#
-D......L....=...R...S..........#
+D...........=...R...S..........#
 #=EE========================ee=#
 ```
 
