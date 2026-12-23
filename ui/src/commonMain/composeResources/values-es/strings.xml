@@ -108,4 +108,17 @@
     <string name="disk_date_text_2">9 de octubre de 1961</string>
     <string name="disk_forces_text_2">Un solo agente</string>
     <string name="disk_unit_text_2">Ninguna: oficialmente no existe</string>
+    <string name="room_sala_macchine">Sala de máquinas</string>
+    <string name="room_cisterna">Cisterna</string>
+    <string name="room_centralino">Centralita</string>
+    <string name="room_hangar">Hangar</string>
+    <string name="room_caveau">Cámara acorazada</string>
+    <string name="room_posto_di_comando">Puesto de mando</string>
+    <string name="notice_lure_found">Señuelo: lánzalo para atraer a los robots de un piso</string>
+    <string name="notice_lure_used">Señuelo lanzado: los robots van hacia él</string>
+    <string name="notice_lure_useless">Aquí delante no hay dónde lanzarlo</string>
+    <string name="disk_place_text_3">Estación de bombeo, bajo el viejo depósito</string>
+    <string name="disk_date_text_3">3 de marzo de 1962</string>
+    <string name="disk_forces_text_3">Nueve hombres, turno de noche</string>
+    <string name="disk_unit_text_3">Sección de correos, sin insignias</string>
 </resources>

@@ -17,11 +17,17 @@ object Tuning {
     const val EXTRA_TIMES_PER_ROOM = 2
     const val EXTRA_TIME_SECONDS = 75
     const val BATTERIES_PER_ROOM = 2
-    val SUPPLIES = listOf(
-        Supplies(batteries = 6, maps = 2, shields = 2, jammers = 2, scanners = 0, alarms = 3),
-        Supplies(batteries = 4, maps = 1, shields = 1, jammers = 1, scanners = 2, alarms = 3),
-    )
     const val ALARM_SECONDS = 30
+
+    // Cosa cambia da un livello all'altro
+    val LEVELS = listOf(
+        LevelRules(Supplies(batteries = 6, maps = 2, shields = 2, jammers = 2, scanners = 0, lures = 0, alarms = 3)),
+        LevelRules(Supplies(batteries = 4, maps = 1, shields = 1, jammers = 1, scanners = 2, lures = 0, alarms = 3)),
+        LevelRules(
+            Supplies(batteries = 4, maps = 1, shields = 1, jammers = 1, scanners = 1, lures = 2, alarms = 2),
+            gameSeconds = 8 * 60, startEnergy = 3, robotPace = 1.07f,
+        ),
+    )
 
     // Ascensore, in piani al secondo. Il cronometro fermo vale per la modalità base.
     const val ELEVATOR_SPEED = 2.5f
@@ -93,6 +99,9 @@ object Tuning {
     const val SHIELD_ROBOT_OFF_SECONDS = 4f
     const val GRAPPLE_SAFE_SECONDS = 1f
     const val JAMMER_SECONDS = 60f
+    const val LURE_REACH = 5
+    const val LURE_FLIGHT_SECONDS = 0.3f
+    const val LURE_SECONDS = 6f
 
     // Stanza
     const val LIFT_SPEED = 4f
@@ -105,7 +114,21 @@ object Tuning {
     const val ROBOT_WARNING_SECONDS = 0.5f
     const val ROBOT_MEMORY_SECONDS = 1.5f
     const val ROBOT_CALM_SECONDS = 2f
+
+    // Il robot con il raggio: cammina, carica e spara
+    const val BEAM_REACH = 6f
+    const val BEAM_PAUSE_SECONDS = 3f
+    const val BEAM_CHARGE_SECONDS = 1f
+    const val BEAM_SECONDS = 0.4f
 }
 
 /** Quante cose di ogni tipo ci sono nei mobili di un livello, oltre al tempo, a un rampino e ai due potenziamenti. */
-class Supplies(val batteries: Int, val maps: Int, val shields: Int, val jammers: Int, val scanners: Int, val alarms: Int)
+class Supplies(val batteries: Int, val maps: Int, val shields: Int, val jammers: Int, val scanners: Int, val lures: Int, val alarms: Int)
+
+/** Le regole di un livello. [robotPace] moltiplica le velocità dei robot. */
+class LevelRules(
+    val supplies: Supplies,
+    val gameSeconds: Int = Tuning.GAME_SECONDS,
+    val startEnergy: Int = Tuning.START_ENERGY,
+    val robotPace: Float = 1f,
+)

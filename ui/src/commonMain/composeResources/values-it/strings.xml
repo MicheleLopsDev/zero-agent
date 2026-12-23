@@ -108,4 +108,17 @@
     <string name="disk_date_text_2">9 ottobre 1961</string>
     <string name="disk_forces_text_2">Un agente solo</string>
     <string name="disk_unit_text_2">Nessuna: ufficialmente non esiste</string>
+    <string name="room_sala_macchine">Sala macchine</string>
+    <string name="room_cisterna">Cisterna</string>
+    <string name="room_centralino">Centralino</string>
+    <string name="room_hangar">Hangar</string>
+    <string name="room_caveau">Caveau</string>
+    <string name="room_posto_di_comando">Posto di comando</string>
+    <string name="notice_lure_found">Esca: lanciala per attirare i robot di un piano</string>
+    <string name="notice_lure_used">Esca lanciata: i robot la raggiungono</string>
+    <string name="notice_lure_useless">Qui davanti non c'è dove lanciarla</string>
+    <string name="disk_place_text_3">Stazione di pompaggio, sotto il vecchio serbatoio</string>
+    <string name="disk_date_text_3">3 marzo 1962</string>
+    <string name="disk_forces_text_3">Nove uomini, turno di notte</string>
+    <string name="disk_unit_text_3">Sezione corrieri, senza insegne</string>
 </resources>

@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 23 dicembre 2026
-**Fase attuale:** [prototipo giocabile](20-prototipo.md) su Android, con i [livelli 1 e 2](15-livelli-e-progressione.md); [versione PC](21-versione-pc-e-itch.md) scritta e provata su Windows.
+**Fase attuale:** [prototipo giocabile](20-prototipo.md) su Android, con i [livelli 1, 2 e 3](15-livelli-e-progressione.md); [versione PC](21-versione-pc-e-itch.md) scritta e provata su Windows.
 
 Questo documento dice a che punto è il progetto e si aggiorna a ogni passo. I dettagli stanno nei documenti elencati nell'[indice](README.md).
 
@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-23 | Livello 3 giocabile: 5 stanze, robot con il raggio ed Esca. Tutti i livelli aperti durante le prove | [Stanze del livello 3](23-stanze-del-livello-3.md) |
 | 2026-12-23 | Livello 2 giocabile: 5 stanze, sentinelle e Scanner | [Stanze del livello 2](22-stanze-del-livello-2.md) |
 | 2026-12-23 | Due potenziamenti nei mobili: terminali più veloci e montacarichi da lontano | [Potenziamenti](14-abilita-e-strumenti.md#potenziamenti) |
 | 2026-12-23 | La batteria si ricarica da sola; la doppia capriola la usa | [Abilità e poteri](14-abilita-e-strumenti.md#2-energia) |
@@ -50,7 +51,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 ## Prossimi passi
 
 1. Prove del livello 1 completo e ritocchi ai [valori](18-bilanciamento.md).
-2. Livelli 2, 3 e 4 ([progressione](15-livelli-e-progressione.md)).
+2. Livello 4 ([progressione](15-livelli-e-progressione.md)).
 
 Le [scelte ancora aperte](01-decisioni.md#scelte-aperte) non bloccano questi passi.
 

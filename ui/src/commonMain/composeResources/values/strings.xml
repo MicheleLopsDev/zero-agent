@@ -110,4 +110,17 @@
     <string name="disk_date_text_2">9 October 1961</string>
     <string name="disk_forces_text_2">A single agent</string>
     <string name="disk_unit_text_2">None: officially it does not exist</string>
+    <string name="room_sala_macchine">Engine room</string>
+    <string name="room_cisterna">Cistern</string>
+    <string name="room_centralino">Switchboard</string>
+    <string name="room_hangar">Hangar</string>
+    <string name="room_caveau">Vault</string>
+    <string name="room_posto_di_comando">Command post</string>
+    <string name="notice_lure_found">Decoy: throw it to attract the robots of a floor</string>
+    <string name="notice_lure_used">Decoy thrown: the robots are going to it</string>
+    <string name="notice_lure_useless">There is no floor to throw it on</string>
+    <string name="disk_place_text_3">Pumping station, below the old reservoir</string>
+    <string name="disk_date_text_3">3 March 1962</string>
+    <string name="disk_forces_text_3">Nine men, night shift</string>
+    <string name="disk_unit_text_3">Courier section, no insignia</string>
 </resources>

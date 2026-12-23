@@ -143,8 +143,9 @@ Trovando un bonus o un potenziamento, una frase dice a cosa serve. Fermare il te
 
 ### 4.6 Esca
 
+- **Già nel prototipo**, dal [livello 3](23-stanze-del-livello-3.md#3-lesca).
 - **Effetto:** si lancia in avanti fino a 5 caselle e cade sulla prima piattaforma. Per 6 secondi i robot di quella piattaforma la raggiungono e ci restano accanto, anche se stavano inseguendo.
-- **Limiti:** i robot delle altre piattaforme non la sentono. Se finisce nel vuoto è persa.
+- **Limiti:** i robot delle altre piattaforme non la sentono. Non si perde nel vuoto: cade nel punto più lontano che ha un pavimento sotto.
 
 ### 4.7 Passe-partout
 

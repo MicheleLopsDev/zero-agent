@@ -21,9 +21,9 @@ class RoomLibraryTest {
     private val levels = RoomLibrary.load()
 
     @Test
-    fun `il primo livello ha sette stanze e il secondo sei, tutte con identificativi diversi`() {
-        assertEquals(listOf(7, 6), levels.map { it.size })
-        assertEquals(13, levels.flatten().distinctBy { it.id }.size)
+    fun `il primo livello ha sette stanze e gli altri sei, tutte con identificativi diversi`() {
+        assertEquals(listOf(7, 6, 6), levels.map { it.size })
+        assertEquals(19, levels.flatten().distinctBy { it.id }.size)
     }
 
     @Test
@@ -36,10 +36,12 @@ class RoomLibraryTest {
     }
 
     @Test
-    fun `le sentinelle arrivano nel secondo livello, una per stanza`() {
-        assertEquals(0, levels.first().sumOf { it.count(Cell.SENTINEL) })
-        for (room in levels[1]) assertEquals(1, room.count(Cell.SENTINEL), room.id)
-        assertEquals(listOf(15, 10), levels.map { rooms -> rooms.dropLast(1).sumOf { it.count(Cell.ROBOT) } })
+    fun `le sentinelle arrivano nel secondo livello e i raggi nel terzo, uno per stanza`() {
+        fun robots(cell: Cell) = levels.map { rooms -> rooms.dropLast(1).sumOf { it.count(cell) } }
+        assertEquals(listOf(15, 10, 10), robots(Cell.ROBOT))
+        assertEquals(listOf(0, 5, 5), robots(Cell.SENTINEL))
+        assertEquals(listOf(0, 0, 5), robots(Cell.BEAMER))
+        for (room in levels[2]) assertEquals(1, room.count(Cell.BEAMER), room.id)
     }
 
     @Test

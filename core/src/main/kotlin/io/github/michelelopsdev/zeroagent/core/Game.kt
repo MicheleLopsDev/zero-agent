@@ -80,7 +80,7 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
     private fun enter(roomIndex: Int, current: GameState): GameState = current.copy(
         phase = Phase.PLAYING,
         roomIndex = roomIndex,
-        room = rooms[roomIndex].enteredFrom(current.places[roomIndex].entrance, current.agentKind),
+        room = rooms[roomIndex].enteredFrom(current.places[roomIndex].entrance, current.agentKind, Tuning.LEVELS[current.level - 1].robotPace),
         elevator = current.elevator.copy(destination = null),
         visitedRooms = current.visitedRooms + roomIndex,
         notice = null,

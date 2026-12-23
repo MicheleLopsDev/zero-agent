@@ -12,7 +12,7 @@ import io.github.michelelopsdev.zeroagent.data.GameJson
 import kotlinx.coroutines.flow.first
 
 // Il numero si aumenta quando le partite salvate prima non valgono più: per esempio se cambia la pianta di una stanza.
-private val gameKey = stringPreferencesKey("game_1")
+private val gameKey = stringPreferencesKey("game_2")
 private val levelsDoneKey = intPreferencesKey("levels_done")
 
 /** Conserva la partita in corso e quanti livelli si sono finiti. */

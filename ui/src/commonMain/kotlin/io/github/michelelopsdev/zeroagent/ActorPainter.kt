@@ -22,10 +22,12 @@ import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.Content
 import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Ledge
+import io.github.michelelopsdev.zeroagent.core.Lure
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.Rival
 import io.github.michelelopsdev.zeroagent.core.RivalAction
 import io.github.michelelopsdev.zeroagent.core.Robot
+import io.github.michelelopsdev.zeroagent.core.RobotKind
 import io.github.michelelopsdev.zeroagent.core.RobotMode
 import io.github.michelelopsdev.zeroagent.core.Shot
 import io.github.michelelopsdev.zeroagent.core.Spot
@@ -42,6 +44,8 @@ private const val SEARCH_POSE_NANOS = 250_000_000L
 private const val RUN_POSES_PER_CELL = 2.4f
 private const val GUN_LENGTH = 0.65f
 private const val GUN_RISE = 0.25f
+private const val LURE_ARC = 1f
+private const val LURE_WAVE_NANOS = 900_000_000L
 private const val STOP_WARNING_SECONDS = 3f
 private const val EMP_WARNING_SECONDS = 1f
 private const val INVISIBLE_WARNING_SECONDS = 1f
@@ -61,9 +65,13 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, icons: Map<Content, P
         val x = lerp(before.robots[index].x, robot.x, loop.blend)
         val hasLight = hasLight(state.room.robotStopSeconds, STOP_WARNING_SECONDS, frameNanos) &&
             hasLight(robot.offSeconds, EMP_WARNING_SECONDS, frameNanos)
-        if (hasLight) drawSight(robot, x, isAlarmed = robot.mode != RobotMode.PATROL, viewport)
+        val isBeamer = robot.patrol.kind == RobotKind.BEAMER
+        // Chi va verso un'esca non guarda nient'altro.
+        if (hasLight && !isBeamer && state.room.lure?.attracts(robot) != true) drawSight(robot, x, isAlarmed = robot.mode != RobotMode.PATROL, viewport)
         drawSprite(sprites.robot, x, robot.patrol.y, ROBOT_SCALE, viewport, isFlipped = robot.facing > 0)
+        if (isBeamer) drawBeamer(robot, x, hasLight, isStopped = state.room.robotStopSeconds > 0f, viewport, frameNanos)
     }
+    state.room.lure?.let { drawLure(it, icons.getValue(Content.LURE), viewport, frameNanos) }
     state.room.rival?.let { rival ->
         drawRival(rival, x = lerp(before.rival?.x ?: rival.x, rival.x, loop.blend), sprites.of(state.agentKind.rival), viewport, frameNanos)
     }
@@ -101,6 +109,38 @@ private fun DrawScope.drawShot(shot: Shot, viewport: RoomViewport) {
     drawLine(BunkerColors.PlatformTop, from, to, cell * 0.3f * strength)
     drawLine(BunkerColors.Paper, from, to, cell * 0.1f * strength)
     drawCircle(BunkerColors.Paper, cell * 0.35f * strength, to, alpha = 0.7f)
+}
+
+/** L'antenna che distingue il robot con il raggio. Mentre carica si accende e una linea sottile mostra dove colpirà. */
+private fun DrawScope.drawBeamer(robot: Robot, x: Float, hasLight: Boolean, isStopped: Boolean, viewport: RoomViewport, frameNanos: Long) {
+    val cell = viewport.cell.toFloat()
+    val top = Offset(viewport.x(x), viewport.y(robot.patrol.y - 1.45f))
+    val isCharging = robot.mode == RobotMode.WARNING && hasLight && !isStopped
+    val beam = robot.beam.takeIf { !isStopped }
+    val isLit = beam != null || (isCharging && isBlinkOn(frameNanos))
+    drawLine(BunkerColors.Platform, top + Offset(0f, cell * 0.55f), top, cell * 0.08f)
+    drawCircle(if (isLit) BunkerColors.Alarm else BunkerColors.Platform, cell * 0.16f, top)
+    if (isLit) drawCircle(BunkerColors.Alarm, cell * 0.36f, top, alpha = 0.35f)
+
+    val from = Offset(viewport.x(x + robot.facing * Robot.HALF_WIDTH), viewport.y(robot.patrol.y - Robot.BEAM_HEIGHT))
+    val to = Offset(viewport.x(robot.beamEnd), from.y)
+    if (isCharging) drawLine(BunkerColors.Alarm, from, to, cell * 0.04f, alpha = 0.6f)
+    if (beam != null) {
+        drawLine(BunkerColors.Alarm, from, to, cell * 0.34f, alpha = 0.5f)
+        drawLine(BunkerColors.Paper, from, to, cell * 0.12f)
+    }
+}
+
+/** L'esca: prima vola ad arco, poi manda onde da dove è caduta. */
+private fun DrawScope.drawLure(lure: Lure, icon: Painter, viewport: RoomViewport, frameNanos: Long) {
+    val cell = viewport.cell.toFloat()
+    val arc = LURE_ARC * 4 * lure.flight * (1 - lure.flight)
+    val center = Offset(viewport.x(lerp(lure.fromX, lure.x, lure.flight)), viewport.y(lerp(lure.fromY, lure.y - 0.45f, lure.flight) - arc))
+    if (lure.flight == 1f) {
+        val wave = frameNanos % LURE_WAVE_NANOS / LURE_WAVE_NANOS.toFloat()
+        drawCircle(BunkerColors.Light, cell * (0.4f + wave), center, alpha = 0.7f * (1 - wave), style = Stroke(cell * 0.06f))
+    }
+    translate(center.x - cell * 0.45f, center.y - cell * 0.45f) { with(icon) { draw(Size(cell * 0.9f, cell * 0.9f)) } }
 }
 
 private fun isBlinkOn(frameNanos: Long) = frameNanos / BLINK_NANOS % 2 == 0L

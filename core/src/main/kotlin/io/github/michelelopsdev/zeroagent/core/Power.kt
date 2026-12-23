@@ -41,8 +41,17 @@ private fun GameState.usePersonalPower(input: GameInput): GameState {
 }
 
 /** I bonus che si usano con POWER; gli altri scattano da soli. */
-private fun GameState.useBonus(): GameState =
-    if (bonus == Bonus.SCANNER) copy(scannedRoom = roomIndex, bonus = null).withNotice(Notice.SCANNER_USED) else jamRadio()
+private fun GameState.useBonus(): GameState = when (bonus) {
+    Bonus.SCANNER -> copy(scannedRoom = roomIndex, bonus = null).withNotice(Notice.SCANNER_USED)
+    Bonus.LURE -> throwLure()
+    else -> jamRadio()
+}
+
+/** Dove davanti c'è solo il vuoto l'esca non si spreca. */
+private fun GameState.throwLure(): GameState {
+    val lure = room.lureThrown() ?: return withNotice(Notice.LURE_USELESS)
+    return copy(room = room.copy(lure = lure), bonus = null).withNotice(Notice.LURE_USED)
+}
 
 /** Il rivale se ne va, o arriva più tardi. Dove non può arrivare il bonus non si spreca. */
 private fun GameState.jamRadio(): GameState {

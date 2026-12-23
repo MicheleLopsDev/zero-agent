@@ -13,6 +13,7 @@ enum class Bonus(val isAutomatic: Boolean) {
     GRAPPLE(isAutomatic = true),
     JAMMER(isAutomatic = false),
     SCANNER(isAutomatic = false),
+    LURE(isAutomatic = false),
 }
 
 /** Un potenziamento: funziona da solo dal momento in cui si trova alla fine del livello, senza occupare il posto del bonus. */
@@ -27,7 +28,7 @@ enum class Upgrade {
 /** Cosa si può trovare in un mobile. */
 enum class Content(val bonus: Bonus? = null, val upgrade: Upgrade? = null) {
     EXTRA_TIME, BATTERY, MAP, ALARM,
-    SHIELD(Bonus.SHIELD), GRAPPLE(Bonus.GRAPPLE), JAMMER(Bonus.JAMMER), SCANNER(Bonus.SCANNER),
+    SHIELD(Bonus.SHIELD), GRAPPLE(Bonus.GRAPPLE), JAMMER(Bonus.JAMMER), SCANNER(Bonus.SCANNER), LURE(Bonus.LURE),
     DECODER(upgrade = Upgrade.DECODER), LIFT_REMOTE(upgrade = Upgrade.LIFT_REMOTE);
 
     companion object {
@@ -49,6 +50,7 @@ internal fun fillFurniture(rooms: List<RoomMap>, random: Random, supplies: Suppl
     val rest = (free.flatten() - batteries.toSet()).shuffled(random)
     val grapple = rest.find { rooms[it.roomIndex].hasVoid }
     val others = listOf(Content.DECODER, Content.LIFT_REMOTE) + List(supplies.scanners) { Content.SCANNER } +
+        List(supplies.lures) { Content.LURE } +
         List(supplies.maps) { Content.MAP } + List(supplies.shields) { Content.SHIELD } +
         List(supplies.jammers) { Content.JAMMER } + List(supplies.alarms) { Content.ALARM }
     val contents = times.associateWith { Content.EXTRA_TIME } +

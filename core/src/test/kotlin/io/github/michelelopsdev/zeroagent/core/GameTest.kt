@@ -20,7 +20,7 @@ class GameTest {
         val withVoid = room(16 to "..MMMMM......T......T", 17 to "=========...=====").map
         val mixed = List(3) { rooms[0] } + List(3) { withVoid } + rooms.last()
         for (seed in 1..200) {
-            val furniture = fillFurniture(mixed, Random(seed), Tuning.SUPPLIES.first())
+            val furniture = fillFurniture(mixed, Random(seed), Tuning.LEVELS.first().supplies)
             val times = furniture.contents.filterValues { it == Content.EXTRA_TIME }.keys
             assertEquals(List(6) { 2 }, times.groupBy { it.roomIndex }.values.map { it.size })
             assertEquals((0..5).toSet(), furniture.lamps.map { it.roomIndex }.toSet())
@@ -31,8 +31,8 @@ class GameTest {
             // In rari casi le stanze con un vuoto sono già piene di tempo e batterie.
             assertTrue(grapples.size <= 1 && grapples.all { mixed[it.roomIndex].hasVoid })
         }
-        assertEquals(fillFurniture(rooms, Random(7), Tuning.SUPPLIES.first()).contents, fillFurniture(rooms, Random(7), Tuning.SUPPLIES.first()).contents)
-        assertNotEquals(fillFurniture(rooms, Random(7), Tuning.SUPPLIES.first()).contents, fillFurniture(rooms, Random(8), Tuning.SUPPLIES.first()).contents)
+        assertEquals(fillFurniture(rooms, Random(7), Tuning.LEVELS.first().supplies).contents, fillFurniture(rooms, Random(7), Tuning.LEVELS.first().supplies).contents)
+        assertNotEquals(fillFurniture(rooms, Random(7), Tuning.LEVELS.first().supplies).contents, fillFurniture(rooms, Random(8), Tuning.LEVELS.first().supplies).contents)
     }
 
     @Test
@@ -346,5 +346,15 @@ class GameTest {
         assertEquals(listOf(10, 4, 2, 1), listOf(Content.EXTRA_TIME, Content.BATTERY, Content.SCANNER, Content.MAP).map { counts[it] })
         level2.enter(0)
         assertTrue(level2.state.canRivalCome)
+    }
+
+    @Test
+    fun `nel terzo livello ci sono meno tempo, meno batteria, robot più veloci e le esche`() {
+        val level3 = Game(rooms.drop(1), seed = 1, level = 3)
+        assertEquals(8 * 60, level3.state.secondsLeft)
+        assertEquals(3, level3.state.energy)
+        assertEquals(2, level3.state.contents.values.count { it == Content.LURE })
+        level3.enter(0)
+        assertTrue(level3.state.room.robotPace > 1f)
     }
 }

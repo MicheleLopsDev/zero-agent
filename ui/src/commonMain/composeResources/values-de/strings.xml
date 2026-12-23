@@ -108,4 +108,17 @@
     <string name="disk_date_text_2">9. Oktober 1961</string>
     <string name="disk_forces_text_2">Ein einziger Agent</string>
     <string name="disk_unit_text_2">Keine: Offiziell gibt es sie nicht</string>
+    <string name="room_sala_macchine">Maschinenraum</string>
+    <string name="room_cisterna">Zisterne</string>
+    <string name="room_centralino">Telefonzentrale</string>
+    <string name="room_hangar">Hangar</string>
+    <string name="room_caveau">Tresorraum</string>
+    <string name="room_posto_di_comando">Kommandostand</string>
+    <string name="notice_lure_found">Köder: Wirf ihn, um die Roboter einer Ebene anzulocken</string>
+    <string name="notice_lure_used">Köder geworfen: Die Roboter laufen hin</string>
+    <string name="notice_lure_useless">Hier gibt es keinen Boden zum Werfen</string>
+    <string name="disk_place_text_3">Pumpstation, unter dem alten Speicher</string>
+    <string name="disk_date_text_3">3. März 1962</string>
+    <string name="disk_forces_text_3">Neun Mann, Nachtschicht</string>
+    <string name="disk_unit_text_3">Kuriertrupp, ohne Abzeichen</string>
 </resources>

@@ -34,9 +34,13 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
     var level by mutableIntStateOf(1)
     private var levelsDone by mutableIntStateOf(0)
 
-    /** I livelli che si possono scegliere: quelli finiti e il successivo. */
-    val levelsOpen: Int
+    /** Il primo livello ancora da finire. */
+    private val nextLevel: Int
         get() = (levelsDone + 1).coerceAtMost(levels.size)
+
+    /** I livelli che si possono scegliere: quelli finiti e il successivo, o tutti durante le prove. */
+    val levelsOpen: Int
+        get() = if (ARE_ALL_LEVELS_OPEN) levels.size else nextLevel
 
     /** Vero a livello vinto, se ce n'è un altro. */
     val hasNextLevel: Boolean
@@ -62,7 +66,7 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
         viewModelScope.launch { controlSettings = controlStore.load() }
         viewModelScope.launch {
             levelsDone = gameStore.loadLevelsDone()
-            level = levelsOpen
+            level = nextLevel
             gameStore.load()?.let(::resume)
         }
     }
@@ -209,6 +213,9 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
     private fun newLoop() = GameLoop(Game(levels[level - 1], seed = Random.nextLong(), agentKind, level))
 
     private companion object {
+        /** Provvisorio, per provare il prototipo: da mettere a false prima di pubblicare il gioco. */
+        const val ARE_ALL_LEVELS_OPEN = true
+
         val CONFIRM_KEYS = setOf(Key.Enter, Key.NumPadEnter)
     }
 }

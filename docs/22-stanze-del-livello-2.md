@@ -227,8 +227,8 @@ D.==..................R.....==.D
 
 - Vinto il livello 1, la schermata dice *Livello 1 completato* e propone il livello 2. Lì si può anche cambiare agente.
 - Se il tempo scade si ripete lo stesso livello, con posizioni e contenuti nuovi.
-- Dopo la prima vittoria, nella schermata iniziale si sceglie il livello: con un tocco, o con su e giù sulla tastiera.
-- Finito il livello 2, per ora si può solo rigiocarlo: i livelli 3 e 4 non ci sono ancora.
+- Dopo la prima vittoria, nella schermata iniziale si sceglie il livello: con un tocco, o con su e giù sulla tastiera. Durante le prove [sono tutti aperti da subito](23-stanze-del-livello-3.md#7-tutti-i-livelli-aperti-per-ora).
+- Finito il livello 2 si passa al [livello 3](23-stanze-del-livello-3.md).
 - Vittoria e chiusura della partita si salvano insieme, quindi non si perdono.
 - Le righe del cifrario sono diverse: quelle del livello 1 riguardano un fatto vero, quelle del livello 2 sono **inventate**.
 

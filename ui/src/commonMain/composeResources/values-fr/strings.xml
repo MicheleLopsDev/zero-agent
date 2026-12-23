@@ -108,4 +108,17 @@
     <string name="disk_date_text_2">9 octobre 1961</string>
     <string name="disk_forces_text_2">Un seul agent</string>
     <string name="disk_unit_text_2">Aucune : officiellement, elle n'existe pas</string>
+    <string name="room_sala_macchine">Salle des machines</string>
+    <string name="room_cisterna">Citerne</string>
+    <string name="room_centralino">Standard</string>
+    <string name="room_hangar">Hangar</string>
+    <string name="room_caveau">Chambre forte</string>
+    <string name="room_posto_di_comando">Poste de commandement</string>
+    <string name="notice_lure_found">Leurre : lance-le pour attirer les robots d'un étage</string>
+    <string name="notice_lure_used">Leurre lancé : les robots le rejoignent</string>
+    <string name="notice_lure_useless">Aucun sol devant toi pour le lancer</string>
+    <string name="disk_place_text_3">Station de pompage, sous l'ancien réservoir</string>
+    <string name="disk_date_text_3">3 mars 1962</string>
+    <string name="disk_forces_text_3">Neuf hommes, équipe de nuit</string>
+    <string name="disk_unit_text_3">Section des courriers, sans insigne</string>
 </resources>

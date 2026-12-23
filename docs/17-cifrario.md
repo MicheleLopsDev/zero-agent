@@ -77,6 +77,8 @@ Stima da verificare: 30-45 secondi per disco, quindi **2-3 minuti in tutto** su 
 
 ## 7. Nei livelli successivi
 
+Una proposta, non ancora nel gioco: per ora il livello 3 usa le regole dei primi due.
+
 | | Livelli 1 e 2 | Livelli 3 e 4 |
 | --- | --- | --- |
 | Posizioni di ogni anello | 8 | 12 |

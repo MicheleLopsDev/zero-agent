@@ -31,15 +31,19 @@ import io.github.michelelopsdev.zeroagent.resources.cipher_solved
 import io.github.michelelopsdev.zeroagent.resources.disk_date
 import io.github.michelelopsdev.zeroagent.resources.disk_date_text
 import io.github.michelelopsdev.zeroagent.resources.disk_date_text_2
+import io.github.michelelopsdev.zeroagent.resources.disk_date_text_3
 import io.github.michelelopsdev.zeroagent.resources.disk_forces
 import io.github.michelelopsdev.zeroagent.resources.disk_forces_text
 import io.github.michelelopsdev.zeroagent.resources.disk_forces_text_2
+import io.github.michelelopsdev.zeroagent.resources.disk_forces_text_3
 import io.github.michelelopsdev.zeroagent.resources.disk_place
 import io.github.michelelopsdev.zeroagent.resources.disk_place_text
 import io.github.michelelopsdev.zeroagent.resources.disk_place_text_2
+import io.github.michelelopsdev.zeroagent.resources.disk_place_text_3
 import io.github.michelelopsdev.zeroagent.resources.disk_unit
 import io.github.michelelopsdev.zeroagent.resources.disk_unit_text
 import io.github.michelelopsdev.zeroagent.resources.disk_unit_text_2
+import io.github.michelelopsdev.zeroagent.resources.disk_unit_text_3
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
@@ -49,6 +53,7 @@ private val DISK_TITLES = listOf(Res.string.disk_place, Res.string.disk_date, Re
 private val DISK_TEXTS = listOf(
     listOf(Res.string.disk_place_text, Res.string.disk_date_text, Res.string.disk_forces_text, Res.string.disk_unit_text),
     listOf(Res.string.disk_place_text_2, Res.string.disk_date_text_2, Res.string.disk_forces_text_2, Res.string.disk_unit_text_2),
+    listOf(Res.string.disk_place_text_3, Res.string.disk_date_text_3, Res.string.disk_forces_text_3, Res.string.disk_unit_text_3),
 )
 
 private const val SOLVED_DISK_MILLIS = 1200L

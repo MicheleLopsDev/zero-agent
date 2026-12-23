@@ -24,13 +24,17 @@ private fun Room.rememberFooting(): Room =
     if (agent.onGround && map.isSolid(floor(agent.x).toInt(), agent.y.toInt())) copy(lastFooting = agent) else this
 
 private fun Room.moveOthers(): Room = copy(
-    robots = if (robotStopSeconds > 0f) robots else robots.map { it.step(agent, isCalm = calmSeconds > 0f) },
+    robots = if (robotStopSeconds > 0f) robots else robots.map { moveRobot(it) },
     robotStopSeconds = (robotStopSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
     calmSeconds = (calmSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
     safeSeconds = (safeSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
     shot = shot?.step(),
+    lure = lure?.step(),
     rival = rival?.step(isTerminalGuarded = rival.terminal.isReachableBy(agent)),
 )
+
+private fun Room.moveRobot(robot: Robot): Robot =
+    if (lure?.attracts(robot) == true) robot.goTo(lure.x, robotPace) else robot.step(agent, isCalm = calmSeconds > 0f, robotPace)
 
 val Room.isAgentCaught: Boolean
     get() = hasAgentFallen || catchingRobots.isNotEmpty()

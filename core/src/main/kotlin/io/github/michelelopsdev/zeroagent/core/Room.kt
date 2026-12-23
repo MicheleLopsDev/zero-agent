@@ -25,6 +25,9 @@ data class Room(
     /** Per quanto i robot non possono prenderlo. */
     val safeSeconds: Float = 0f,
     val shot: Shot? = null,
+    val lure: Lure? = null,
+    /** Quanto sono veloci i robot rispetto al primo livello. */
+    val robotPace: Float = 1f,
 ) {
     val currentLift: Lift?
         get() = lifts.find { it.carries(agent) }
@@ -32,9 +35,9 @@ data class Room(
     val hasAgentFallen: Boolean
         get() = agent.y > RoomPlan.ROWS + Agent.HEIGHT
 
-    /** I robot che lo stanno toccando. Fermi o spenti non catturano. */
+    /** I robot che lo stanno toccando, con i cingoli o con il raggio. Fermi o spenti non catturano. L'invisibilità non ripara dal raggio. */
     val catchingRobots: List<Robot>
-        get() = if (robotStopSeconds > 0f || safeSeconds > 0f || agent.isInvisible) emptyList() else robots.filter { !it.isOff && it.box.overlaps(agent.box) }
+        get() = if (robotStopSeconds > 0f || safeSeconds > 0f) emptyList() else robots.filter { it.catches(agent) }
 
     fun isBlocked(box: Box): Boolean = topOfObstacle(box) != null
 
@@ -49,6 +52,11 @@ data class Room(
         }
         val liftTop = lifts.filter { it.box.overlaps(box) }.minOfOrNull { it.y }
         return listOfNotNull(top, liftTop).minOrNull()
+    }
+
+    private fun Robot.catches(agent: Agent): Boolean {
+        val isTouching = !isOff && !agent.isInvisible && box.overlaps(agent.box)
+        return isTouching || beam?.overlaps(agent.box) == true
     }
 
     private fun isSolid(column: Int, row: Int): Boolean = map.isSolid(column, row) || isClosedDoor(column, row)

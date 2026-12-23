@@ -27,8 +27,13 @@ class RoomMap(val plan: RoomPlan) {
     /** Vero se da qualche parte si può cadere fuori dalla stanza. */
     val hasVoid: Boolean = (0 until RoomPlan.COLUMNS).any { plan.cellAt(it, RoomPlan.ROWS - 1) == Cell.EMPTY }
 
-    val patrols: List<Patrol> = cells { it == Cell.ROBOT || it == Cell.SENTINEL }.map { (column, row) ->
-        patrolFrom(column, row).copy(isSentinel = plan.cellAt(column, row) == Cell.SENTINEL)
+    val patrols: List<Patrol> = cells { it == Cell.ROBOT || it == Cell.SENTINEL || it == Cell.BEAMER }.map { (column, row) ->
+        val kind = when (plan.cellAt(column, row)) {
+            Cell.SENTINEL -> RobotKind.SENTINEL
+            Cell.BEAMER -> RobotKind.BEAMER
+            else -> RobotKind.PATROL
+        }
+        patrolFrom(column, row).copy(kind = kind)
     }
 
     fun isSolid(column: Int, row: Int): Boolean = when {

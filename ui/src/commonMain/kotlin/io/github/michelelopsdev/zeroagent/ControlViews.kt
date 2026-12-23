@@ -138,9 +138,10 @@ private fun buttonLabel(button: GameButton, agentKind: AgentKind, readyBonus: Bo
     GameButton.JUMP -> stringResource(Res.string.button_jump)
     GameButton.SEARCH -> stringResource(Res.string.button_search)
     GameButton.POWER -> when {
-        // RADIO, SCAN ed EMP sono uguali in tutte le lingue.
+        // RADIO, SCAN, LURE ed EMP sono uguali in tutte le lingue.
         readyBonus == Bonus.JAMMER -> "RADIO"
         readyBonus == Bonus.SCANNER -> "SCAN"
+        readyBonus == Bonus.LURE -> "LURE"
         agentKind == AgentKind.ZERO -> "EMP"
         else -> stringResource(Res.string.button_hide)
     }

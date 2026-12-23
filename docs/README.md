@@ -26,6 +26,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 20. [Prototipo](20-prototipo.md): cosa si può giocare adesso, comandi, cosa manca e cosa provare.
 21. [Versione PC e itch.io](21-versione-pc-e-itch.md): alternative, prova fatta, pacchetti e requisiti per pubblicare.
 22. [Stanze del livello 2](22-stanze-del-livello-2.md): piante, sentinelle, Scanner e passaggio dal primo livello.
+23. [Stanze del livello 3](23-stanze-del-livello-3.md): piante, robot con il raggio, Esca e difficoltà.
 
 ## Da dove vengono i contenuti
 

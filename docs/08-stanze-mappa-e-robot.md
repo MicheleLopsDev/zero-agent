@@ -34,7 +34,7 @@ Il confronto da cui nasce la scelta:
 | --- | --- | --- |
 | 1 | Le 6 dell'MVP | Imparare movimenti, robot, terminali e pistola EMP |
 | 2 | 5 | Due percorsi, uno per agente; imparare lo Scanner |
-| 3 | 5 | Raggi ed Esca |
+| 3 | 5 | [Raggi ed Esca](23-stanze-del-livello-3.md) |
 | 4 | 6 | Passe-partout e combinazioni |
 
 - **Nel livello si visitano tutte le sue stanze**: posizione e contenuti cambiano a ogni tentativo. È superata l'estrazione di 12 stanze per partita.
@@ -42,7 +42,7 @@ Il confronto da cui nasce la scelta:
 - **Stesse stanze per i due agenti** (deciso). Dove serve ci sono due strade: bordi da scalare per Zero e un passaggio diverso per l'altro. Disegnarle doppie costerebbe quasi il doppio.
 - **Il livello 1 non cambia**, perché si gioca solo con Zero.
 
-Le 16 stanze che mancano si disegnano nella fase 7, quando salti e robot funzionano bene sul telefono.
+Mancano le 6 stanze del livello 4 e la sua sala finale.
 
 ## 2. Percorso casuale
 
@@ -117,7 +117,7 @@ Robot cingolati con cono visivo, rosso nel documento base e giallo ambra nella [
 | Ronda | Va avanti e indietro sulla sua piattaforma | Già nel prototipo |
 | **Inseguimento** | Se vede l'agente lo insegue, più veloce che in ronda | Già nel prototipo |
 | [Sentinella](22-stanze-del-livello-2.md#2-la-sentinella) | Sta ferma e si gira a intervalli | Livello 2, già nel prototipo |
-| Raggio | Emette una scarica a intervalli regolari | Livello 3 |
+| [Raggio](23-stanze-del-livello-3.md#2-il-robot-con-il-raggio) | Cammina, si ferma ed emette una scarica, a intervalli regolari. Non insegue | Livello 3, già nel prototipo |
 
 ### Quando un robot ti vede
 
