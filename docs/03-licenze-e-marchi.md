@@ -12,7 +12,7 @@ Zero Agent è distribuito sotto **GPL-3.0-or-later**, come gli altri progetti de
 
 - **Zero Agent** è il titolo scelto. Alternative univoche: *Zero Agent: Bunker 06* e *Zero Agent: Vault*.
 - **"Secret Agent" è stato scartato**: esiste un noto platform-shooter DOS di Apogee Software (1992) con remake HD su Steam (2021), che potrebbe creare confusione o attivare filtri sui marchi.
-- **Omonimie:** una ricerca web del 23 dicembre 2026 non ha trovato giochi chiamati esattamente "Zero Agent". Ci sono però nomi vicini: [Agent Zero!](https://apps.apple.com/us/app/agent-zero/id1534726235) su App Store, un [Agent Zero](https://tottadits.itch.io/agent-zero) su itch.io e [Zero Agency](https://store.steampowered.com/app/3079750) su Steam. Il controllo diretto su Google Play e nei registri dei marchi resta da fare prima della pubblicazione.
+- **Omonimie:** una ricerca web del 23 dicembre 2026 non ha trovato giochi chiamati esattamente "Zero Agent". Ci sono però nomi vicini: [Agent Zero!](https://apps.apple.com/us/app/agent-zero/id1534726235) su App Store, un [Agent Zero](https://tottadits.itch.io/agent-zero) su itch.io e [Zero Agency](https://store.steampowered.com/app/3079750) su Steam. Anche su Google Play non risulta nessuna app identica ([controlli](12-pubblicazione-play-store.md#10-il-nome-zero-agent)). Resta da fare il controllo nei registri dei marchi.
 
 ## 3. Impossible Mission: cosa è tutelato
 

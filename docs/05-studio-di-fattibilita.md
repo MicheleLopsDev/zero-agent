@@ -52,8 +52,8 @@ Aree aggiunte dopo l'analisi del vecchio gioco:
 ## 4. Costi
 
 - **Librerie e strumenti:** gratuiti.
-- **Google Play:** il maintainer ha già un account, ma va controllato che sia ancora attivo ([requisiti](12-pubblicazione-play-store.md#2-account-sviluppatore)). Un account nuovo costa 25 dollari, una volta sola.
-- **Prova con volontari:** prevista comunque. Diventa obbligatoria, con 12 tester per 14 giorni, solo se serve un nuovo account personale.
+- **Google Play:** serve un account sviluppatore, 25 dollari una volta sola ([requisiti](12-pubblicazione-play-store.md#2-account-sviluppatore)). La registrazione si fa più avanti.
+- **Prova con volontari:** obbligatoria per un account personale nuovo, con almeno 12 tester per 14 giorni consecutivi.
 - **Tempi di sviluppo:** non stimati qui. Il lavoro è diviso in sessioni nel [piano](11-mvp-e-piano.md); una stima affidabile si può fare dopo le prime due, sul ritmo reale.
 
 ## 5. Conclusione

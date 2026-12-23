@@ -6,10 +6,7 @@
 
 **Zero Agent si può pubblicare sul Play Store**, gratis e con licenza GPLv3. Il gioco non ha pubblicità, acquisti né raccolta di dati, quindi gran parte dei moduli è semplice.
 
-**La cosa più urgente è controllare l'account sviluppatore.** Il maintainer ne ha uno creato prima del 13 novembre 2023, ma non ha mai pubblicato nulla. Google chiude gli account di questo tipo, quindi il suo potrebbe essere già chiuso o in chiusura.
-
-- **Se è ancora attivo**, la prova chiusa con 12 tester non è obbligatoria.
-- **Se è chiuso**, un nuovo account personale costa altri 25 dollari e richiede 12 tester per 14 giorni consecutivi.
+Il maintainer non ha ancora un account sviluppatore e si registrerà più avanti. Con un account personale nuovo il vincolo che pesa di più è la **prova chiusa**: almeno 12 tester per 14 giorni consecutivi. Tra la registrazione e l'uscita va quindi messo in conto **almeno un mese**.
 
 ## 1. Cosa deve fare il maintainer di persona
 
@@ -17,58 +14,45 @@ Queste cose richiedono la sua identità, la sua carta o una sua decisione.
 
 | N. | Cosa | Quando |
 | --- | --- | --- |
-| 1 | **Aprire Play Console** e controllare se l'account è attivo, se è personale o di un'organizzazione, e se ci sono avvisi o scadenze. Controllare anche le email di Google, compreso lo spam | **Subito** |
-| 2 | Se è attivo: verificare email e telefono in **Dettagli account > Dati di contatto** e completare la verifica dell'identità, se richiesta | Subito |
-| 3 | Se è attivo: decidere come tenerlo aperto ([punto 2](#2-account-sviluppatore)) | Subito |
-| 4 | Se è chiuso: decidere se aprirne uno nuovo e quando | Prima della prova chiusa |
-| 5 | Scegliere il nome sviluppatore e l'email pubblica, e dichiarare se è un commerciante (*trader*) | Entro il 1° febbraio 2027 per un account esistente |
-| 6 | Cercare "Zero Agent" su Google Play e nei registri dei marchi | Prima di disegnare l'icona definitiva |
-| 7 | Trovare volontari per la prova; almeno 12, meglio qualcuno in più, se l'account è nuovo | Dalla fase 5 |
-| 8 | Creare e conservare la chiave di caricamento, con una copia sicura | Prima del primo caricamento |
-| 9 | Confermare età, questionari e testi della scheda | Fase 8 |
-| 10 | Premere "pubblica" | Alla fine |
+| 1 | Creare l'account sviluppatore: 18 anni compiuti, 25 dollari una sola volta, documento e carta a proprio nome | Inizio della fase 6 |
+| 2 | Verificare l'identità e un telefono Android con l'app Play Console | Subito dopo |
+| 3 | Scegliere il nome sviluppatore e un'email pubblica dedicata | Alla registrazione |
+| 4 | Dichiarare se è un commerciante (*trader*) | Alla registrazione |
+| 5 | Trovare i volontari: almeno 12, meglio 15 o più, perché chi esce prima non conta | Dalla fase 5 |
+| 6 | Cercare "Zero Agent" nei registri dei marchi | Prima dell'icona definitiva |
+| 7 | Creare e conservare la chiave di caricamento, con una copia sicura | Prima del primo caricamento |
+| 8 | Confermare età, questionari e testi della scheda | Fase 8 |
+| 9 | Premere "pubblica" | Alla fine |
 
 Documenti, testi, immagini e risposte ai questionari li prepara l'assistente.
 
 ## 2. Account sviluppatore
 
-### Il rischio di chiusura
-
-Google [chiude gli account inattivi](https://support.google.com/googleplay/android-developer/answer/11605267). Rientra tra questi chi ha creato l'account da più di un anno e **non ha mai inviato un'app in revisione**. È il caso del maintainer.
-
-- Google avvisa via email, con promemoria 60, 30 e 7 giorni prima.
-- La quota pagata non viene rimborsata.
-- Chi viene chiuso [può aprire un nuovo account](https://support.google.com/googleplay/android-developer/answer/9899234?hl=en).
-
-C'è un secondo motivo possibile di blocco: gli account creati prima di settembre 2023 dovevano [verificare l'identità](https://support.google.com/googleplay/android-developer/answer/14177239?hl=en) entro una scadenza assegnata a ciascuno. Data e stato si vedono nei dettagli dell'account.
-
-### I casi possibili
-
-| Caso | Cosa fare | Prova chiusa con 12 tester |
-| --- | --- | --- |
-| **A. Attivo, senza avvisi** | Verificare contatti e identità | Non obbligatoria |
-| **B. Attivo, con avviso di chiusura** | Verificare i contatti e caricare un'app entro la data indicata | Non obbligatoria, se si salva |
-| **C. Chiuso** | Aprire un nuovo account, quando il gioco è vicino alla prova | **Obbligatoria** per un account personale |
-
-**Come tenere aperto l'account.** Google chiede due cose: contatti verificati e un'app creata con un file caricato. La pagina cita le prove interne come modo per caricare senza pubblicare, ma non dice con chiarezza se bastano. Nel caso B conviene chiederlo all'assistenza di Google prima della scadenza. Caricare qualcosa richiede comunque un'app da caricare: se la data è vicina, si può anticipare lo scheletro della fase 1, su richiesta del maintainer.
-
-### Regole per ogni account
-
-- **Account nuovo:** [25 dollari una sola volta](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en), 18 anni compiuti, documento e carta a proprio nome (non prepagata) e verifica di un telefono Android.
+- **[Registrazione](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en):** 25 dollari, una volta sola. Le carte prepagate non sono accettate. Se i dati non sono validi la quota non viene rimborsata.
+- **Personale o organizzazione:** per un progetto amatoriale va bene l'account personale. Quello per organizzazioni richiede un numero D-U-N-S e documenti aziendali.
+- **Non registrarsi troppo presto:** Google [chiude gli account](https://support.google.com/googleplay/android-developer/answer/11605267) creati da più di un anno che non hanno mai inviato un'app in revisione, senza rimborso. Conviene farlo quando l'MVP è vicino.
 - **Cosa vedono tutti:** per un account personale sono pubblici [nome sviluppatore, nome legale, paese ed email](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en). L'indirizzo completo si mostra a chi guadagna con le app; in alcune regioni possono comparire anche telefono o indirizzo.
-- **Commerciante o no:** la [dichiarazione](https://support.google.com/googleplay/android-developer/answer/17594752?hl=en) è obbligatoria subito per gli account nuovi, ed entro il 1° febbraio 2027 per quelli esistenti. Un hobby personale gratuito di solito non è attività commerciale, ma Google lascia la valutazione al titolare. Un commerciante deve mostrare telefono e indirizzo.
+- **Commerciante o no:** la [dichiarazione](https://support.google.com/googleplay/android-developer/answer/17594752?hl=en) è obbligatoria alla creazione dell'account. Un hobby personale gratuito di solito non è attività commerciale, ma Google lascia la valutazione al titolare. Un commerciante deve mostrare telefono e indirizzo.
 
 ## 3. Prove prima della pubblicazione
 
-**In tutti i casi si fa una prova con volontari**, come vuole il maintainer. Serve a trovare problemi su telefoni diversi e a capire se il gioco è troppo difficile. Con un account ancora attivo numero di persone e durata sono liberi.
-
-**Solo per gli account personali creati dopo il 13 novembre 2023** la prova ha regole precise ([Google](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)):
+La prova con i volontari serve a trovare problemi su telefoni diversi e a capire se il gioco è troppo difficile. Per gli account personali nuovi [è anche obbligatoria](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en):
 
 1. **Prova interna**, facoltativa: pochi tester fidati, disponibile quasi subito.
 2. **Prova chiusa**, obbligatoria: almeno **12 tester iscritti per 14 giorni consecutivi**. Chi esce prima non conta.
 3. **Richiesta di pubblicazione**: domande sulla prova, sul gioco e sulle correzioni fatte. La risposta arriva di solito entro 7 giorni.
 
-In questo caso i tester devono giocare davvero: con poca attività Google può chiedere di prolungare la prova. Conviene sempre raccogliere i pareri in un modulo e annotare le correzioni.
+I tester devono giocare davvero: con poca attività Google può chiedere di prolungare la prova. Conviene raccogliere i pareri in un modulo e annotare le correzioni, perché servono per la richiesta.
+
+**Quanto tempo prevedere**
+
+| Passo | Tempo |
+| --- | --- |
+| Registrazione e verifica dell'identità | Variabile: tenere almeno una settimana di margine |
+| Prova chiusa | 14 giorni, di più se qualcuno esce |
+| Richiesta di pubblicazione | Di solito fino a 7 giorni |
+
+In tutto circa un mese, senza contare le correzioni.
 
 ## 4. Requisiti tecnici
 
@@ -139,7 +123,7 @@ Per tenerlo basso:
 
 **Si può fare.** I motivi:
 
-- **Il titolare del codice è il maintainer.** La GPL è una licenza che lui dà agli altri e [non limita lui](https://www.gnu.org/licenses/gpl-faq.html): può pubblicare il gioco dove vuole.
+- **Il titolare del codice è il maintainer.** La GPL è una licenza data agli altri e [non limita chi la concede](https://www.gnu.org/licenses/gpl-faq.html): il gioco si può pubblicare ovunque.
 - **Le librerie previste** (Kotlin, Jetpack) hanno licenza Apache 2.0, compatibile con la GPLv3.
 - **Il codice sorgente** di ogni versione pubblicata resta disponibile su GitHub, con il suo tag. La scheda e la schermata Informazioni lo indicano.
 
@@ -147,7 +131,7 @@ I punti a cui stare attenti:
 
 | Caso | Cosa fare |
 | --- | --- |
-| Codice, disegni o suoni di altri sotto GPL | Il maintainer non ne è più l'unico titolare e deve rispettare la GPL anche lui. Prima di accettare contributi va scelta una regola. **Proposta:** chi contribuisce accetta per iscritto la pubblicazione sugli store |
+| Codice, disegni o suoni di altri sotto GPL | Il maintainer non ne è più l'unico titolare e deve a sua volta rispettare la GPL. Prima di accettare contributi va scelta una regola. **Proposta:** chi contribuisce accetta per iscritto la pubblicazione sugli store |
 | Librerie proprietarie, come i servizi di Google Play Games | Non aggiungerle: possono essere incompatibili con la GPLv3 |
 | Copie del gioco | La GPL permette a chiunque di ripubblicarlo, anche a pagamento, rispettando la licenza. Nome e icona si possono tenere distinti dal codice |
 
@@ -159,16 +143,17 @@ Controlli del 23 dicembre 2026:
 | --- | --- |
 | Steam | Nei primi 50 risultati su 78 nessun titolo identico; i più vicini sono *Zero State Agent* e *Zero Agency* |
 | Ricerca web | Nessun gioco identico; esistono *Agent Zero!* su App Store e *Agent Zero*, anche per Android |
-| Google Play | **Non verificato**: il sito non è raggiungibile dall'ambiente di lavoro |
+| Google Play, Italia e Stati Uniti | Nessuna app identica tra i risultati mostrati; le più vicine sono *Agent Zero by TalkToAI* e *Agent Zer0*, che sono app di IA e non giochi |
+| App Store, Stati Uniti | Nessuna app identica nei primi 40 risultati; esiste *Agent Zero by AINCO* |
 | Registri dei marchi (EUIPO, UIBM, USPTO) | **Non verificati** |
 
-Il nome è utilizzabile per quanto visto finora, ma *Agent Zero* è vicino e può confondere nelle ricerche. Se il controllo su Google Play va male, restano *Zero Agent: Bunker 06* e *Zero Agent: Vault*.
+Il nome risulta libero negli store controllati, ma *Agent Zero* è vicino e può confondere nelle ricerche. Se dai registri dei marchi emerge un problema, restano *Zero Agent: Bunker 06* e *Zero Agent: Vault*.
 
 ## 11. Ordine consigliato
 
-1. **Adesso:** controllo dell'account e del nome, punti 1-3 e 6 della tabella iniziale.
-2. **Fase 5, partita intera giocabile:** prova interna con i primi volontari.
-3. **Fase 6, MVP completo:** informativa, moduli, scheda e prova chiusa. Se l'account è nuovo, almeno 12 tester per 14 giorni.
+1. **Fase 5, partita intera giocabile:** si cercano i volontari e si fa provare il gioco con le versioni su GitHub.
+2. **Inizio della fase 6:** registrazione dell'account, verifica dell'identità, controllo dei marchi.
+3. **Fine della fase 6, MVP completo:** informativa, moduli, scheda, poi prova chiusa di 14 giorni con almeno 12 tester.
 4. **Fase 8:** correzioni, richiesta di pubblicazione, uscita.
 
 La prova può partire già con l'MVP: non serve aspettare il gioco completo.

@@ -26,7 +26,8 @@ Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccan
 ## Prossimi passi
 
 1. Il maintainer decide le [scelte aperte](01-decisioni.md#scelte-aperte), a partire dalle stanze (la numero 1).
-2. **Urgente:** il maintainer apre Play Console e controlla se il suo account è ancora attivo; poi cerca il nome su Google Play ([12](12-pubblicazione-play-store.md#1-cosa-deve-fare-il-maintainer-di-persona)).
-3. Documento con le piante delle stanze dell'MVP.
-4. Documento con le regole del cifrario e i valori di tempo e penalità.
-5. Documento della sessione 1 (scheletro del progetto), poi il codice, quando il maintainer lo chiede.
+2. Documento con le piante delle stanze dell'MVP.
+3. Documento con le regole del cifrario e i valori di tempo e penalità.
+4. Documento della sessione 1 (scheletro del progetto), poi il codice, quando il maintainer lo chiede.
+
+Più avanti, all'inizio della fase 6: registrazione dell'account sviluppatore ([Pubblicazione](12-pubblicazione-play-store.md#11-ordine-consigliato)).

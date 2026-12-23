@@ -37,7 +37,7 @@ Ogni fase parte da un documento e finisce con una prova del maintainer.
 | 3 | Robot, cattura, tempo, ricerca nei mobili | Una stanza giocabile |
 | 4 | Ascensori, 6 stanze, mappa, controllo di risolvibilità | Si gira il bunker |
 | 5 | Cifrario, EMP, Scanner, salvataggio | **Una partita intera** |
-| 6 | Schermate iniziali, finali, caricamento, audio, grafica definitiva | L'MVP completo |
+| 6 | Schermate iniziali, finali, caricamento, audio, grafica definitiva | L'MVP completo; intanto registrazione al Play Store e ricerca dei volontari |
 | 7 | Altre stanze, robot e strumenti, duello con l'Agente X | Il gioco completo |
 | 8 | Versioni di prova su GitHub, prova chiusa, Google Play | Il gioco pubblicato ([requisiti](12-pubblicazione-play-store.md)) |
 
