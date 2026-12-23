@@ -20,6 +20,7 @@ class GameTest {
             assertEquals(12, fragments.size)
             assertTrue(fragments.groupBy { it.roomIndex }.values.all { it.size in 1..3 })
             assertEquals(Tuning.EXTRA_TIMES, contents.values.count { it == Content.EXTRA_TIME })
+            assertEquals(Tuning.BATTERIES, contents.values.count { it == Content.BATTERY })
             assertEquals(Tuning.ALARMS, contents.values.count { it == Content.ALARM })
         }
         assertEquals(placeContents(rooms, Random(7)), placeContents(rooms, Random(7)))
@@ -186,6 +187,56 @@ class GameTest {
         assertEquals(0, game.state.lockedTerminals.size)
     }
 
+    @Test
+    fun `ogni colpo usa una tacca, anche tenendo premuto POWER, e senza batteria non si spara`() {
+        val game = Game(rooms, seed = 1)
+        game.enter(0)
+        game.repeat(120, GameInput(power = true))
+        assertEquals(Tuning.START_ENERGY - 1, game.state.energy)
+        repeat(Tuning.START_ENERGY - 1) { game.pressPower() }
+        assertEquals(0, game.state.energy)
+        assertEquals(null, game.state.notice)
+        game.pressPower()
+        assertEquals(0, game.state.energy)
+        assertEquals(Notice.BATTERY_EMPTY, game.state.notice)
+    }
+
+    @Test
+    fun `una batteria ricarica due tacche, e a batteria piena resta nel mobile`() {
+        val game = Game(rooms, seed = 1)
+        var found = 0
+        game.searchFurnitureUntil { it.notice == Notice.BATTERY_FOUND && ++found == 1 }
+        assertEquals(Tuning.MAX_ENERGY, game.state.energy)
+        game.searchFurnitureUntil { it.notice == Notice.BATTERY_FULL }
+        val spot = game.state.reachableSpot
+        assertNotEquals(null, spot)
+        game.pressPower()
+        game.repeat(170, search)
+        game.stepUntil(search) { it.notice == Notice.BATTERY_FOUND }
+        assertEquals(Tuning.MAX_ENERGY, game.state.energy)
+        assertEquals(null, game.state.reachableSpot)
+    }
+
+    private fun Game.pressPower() {
+        repeat(10, wait)
+        step(GameInput(power = true))
+    }
+
+    /** Apre i mobili uno dopo l'altro, dalla stanza in cui si è, finché succede qualcosa. */
+    private fun Game.searchFurnitureUntil(isDone: (GameState) -> Boolean) {
+        for (roomIndex in 0 until rooms.lastIndex) {
+            if (state.phase == Phase.PLAYING) leave()
+            enter(roomIndex)
+            for (spot in state.room.map.spots.filter { SpotId(roomIndex, it) !in state.emptySpots }) {
+                walkTo(spot)
+                stepUntil(wait) { it.notice == null }
+                stepUntil(search) { it.notice != null }
+                if (isDone(state)) return
+            }
+        }
+        error("Non succede mai")
+    }
+
     private fun Game.unlockTerminal() {
         walkTo(state.room.map.spots.single { it.kind == Cell.TERMINAL })
         stepUntil(search) { it.notice != null }
@@ -196,6 +247,7 @@ class GameTest {
             enter(roomIndex)
             for (spot in state.room.map.spots) {
                 walkTo(spot)
+                if (state.energy == Tuning.MAX_ENERGY) pressPower()
                 repeat(170, search)
                 while (SpotId(roomIndex, spot) !in state.emptySpots) {
                     val before = state

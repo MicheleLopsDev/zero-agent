@@ -17,14 +17,21 @@ import kotlin.test.assertEquals
 /**
  * Esplora ogni stanza con i movimenti veri dell'agente, senza robot. La stanza può capitare da un lato o dall'altro
  * dell'ascensore: da ognuno dei due ingressi si deve raggiungere ogni punto e poter sempre tornare indietro.
+ * Deve valere anche senza doppia capriola e bordi, che saranno solo di Zero.
  */
 class RoomSolvabilityTest {
 
     @Test
-    fun `da ogni ingresso si raggiunge tutto e si può sempre tornare in ascensore`() {
+    fun `con il solo salto normale si raggiunge tutto e si può sempre tornare in ascensore`() = checkRooms(MOVES, canHang = false)
+
+    @Test
+    fun `con doppia capriola e bordi non si resta mai bloccati`() = checkRooms(MOVES + DOUBLE_JUMPS, canHang = true)
+
+    private fun checkRooms(allMoves: List<Move>, canHang: Boolean) {
         for (map in RoomLibrary.load().map(::RoomMap)) {
             for (entrance in Side.entries) {
-                val moves = explore(Position(Room(map, setOf(entrance), map.agentAt(entrance), robots = emptyList())))
+                val start = Position(Room(map, setOf(entrance), map.agentAt(entrance), robots = emptyList()))
+                val moves = explore(start) { room -> allMoves.mapNotNull { perform(room, it, canHang) } }
                 val missing = map.spots.filter { spot -> moves.keys.none { spot.isReachableBy(it.room.agent) } }
                 assertEquals(emptyList(), missing, "${map.plan.id}, da $entrance: punti mai raggiunti")
 
@@ -37,24 +44,22 @@ class RoomSolvabilityTest {
     }
 
     /** Tutte le posizioni possibili, ognuna con quelle che si raggiungono con una mossa. */
-    private fun explore(start: Position): Map<Position, List<Position>> {
+    private fun explore(start: Position, performAll: (Room) -> List<Position>): Map<Position, List<Position>> {
         val known = mutableMapOf(start to start)
         val moves = mutableMapOf<Position, List<Position>>()
         val toVisit = ArrayDeque(known.keys)
         while (toVisit.isNotEmpty()) {
             val position = toVisit.removeFirst()
-            val next = if (position.isOutside) emptyList() else nextPositions(position.room)
-            moves[position] = next.map { found -> known.getOrPut(found) { found.also(toVisit::add) } }
+            val next = if (position.isOutside) emptyList() else performAll(position.room) + listOfNotNull(afterTerminal(position.room))
+            moves[position] = next.distinct().map { found -> known.getOrPut(found) { found.also(toVisit::add) } }
         }
         return moves
     }
 
-    private fun nextPositions(room: Room): List<Position> {
-        val afterMoves = MOVES.mapNotNull { perform(room, it) }
+    /** Il terminale riporta i montacarichi alla partenza. */
+    private fun afterTerminal(room: Room): Position? {
         val isAtTerminal = room.map.spots.any { it.kind == Cell.TERMINAL && it.isReachableBy(room.agent) }
-        // Il terminale riporta i montacarichi alla partenza.
-        val afterTerminal = if (isAtTerminal) Position(room.copy(lifts = room.map.shafts.map { Lift(it) })) else null
-        return (afterMoves + listOfNotNull(afterTerminal)).distinct()
+        return if (isAtTerminal) Position(room.copy(lifts = room.map.shafts.map { Lift(it) })) else null
     }
 
     private fun reachable(from: List<Position>, moves: Map<Position, List<Position>>): Set<Position> {
@@ -64,26 +69,29 @@ class RoomSolvabilityTest {
         return reached
     }
 
-    /** Esegue la mossa e aspetta che l'agente sia fermo. Null se è caduto nel vuoto. */
-    private fun perform(start: Room, move: Move): Position? {
+    /** Esegue la mossa e aspetta che l'agente sia fermo. Null se è caduto nel vuoto. Se [canHang] è falso lascia subito i bordi. */
+    private fun perform(start: Room, move: Move, canHang: Boolean): Position? {
         var room = start
         for (step in 0 until MAX_STEPS) {
             val isHeld = step < move.heldSteps
-            if (!isHeld && room.agent.onGround && room.currentLift?.isMoving != true) return Position(room)
-            room = room.step(if (isHeld) move.inputAt(step) else GameInput())
+            val isHanging = room.agent.isHanging && room.agent.climbSeconds == 0f
+            val isStill = room.agent.onGround && room.currentLift?.isMoving != true
+            if (!isHeld && (isStill || (isHanging && canHang))) return Position(room)
+            val input = if (isHeld) move.inputAt(step) else GameInput()
+            room = room.step(if (isHanging && !canHang) GameInput(vertical = 1) else input)
             if (room.isAgentCaught) return null
             if (Position(room).isOutside) return Position(room)
         }
         error("La mossa $move non finisce mai")
     }
 
-    private class Move(val direction: Int, val vertical: Int, val jumps: Boolean, val delay: Int, val heldSteps: Int) {
-        fun inputAt(step: Int) = GameInput(if (step >= delay) direction else 0, vertical, jumps && step == 0)
+    private class Move(val direction: Int, val vertical: Int, val jumps: Boolean, val delay: Int, val heldSteps: Int, val secondJump: Int? = null) {
+        fun inputAt(step: Int) = GameInput(if (step >= delay) direction else 0, vertical, jumps && (step == 0 || step == secondJump))
     }
 
     /** Due posizioni quasi uguali contano come una sola. */
     private class Position(val room: Room) {
-        private val key = "${(room.agent.x * 2).roundToInt()} ${room.agent.y} ${room.lifts.map { it.target }}"
+        private val key = "${(room.agent.x * 2).roundToInt()} ${room.agent.y} ${room.lifts.map { it.target }} ${room.agent.ledge}"
         val isOutside get() = room.agent.x < 1f || room.agent.x > RoomPlan.COLUMNS - 1f
 
         override fun equals(other: Any?) = other is Position && other.key == key
@@ -99,6 +107,9 @@ class RoomSolvabilityTest {
                 add(Move(direction, 0, jumps = true, delay = 12, heldSteps = 30))
                 add(Move(0, direction, jumps = false, delay = 0, heldSteps = 2))
             }
+        }
+        val DOUBLE_JUMPS = listOf(-1, 1).flatMap { direction ->
+            listOf(0, 12, 24).map { delay -> Move(direction, 0, jumps = true, delay, heldSteps = 60, secondJump = 12) }
         }
     }
 }

@@ -3,6 +3,9 @@ package io.github.michelelopsdev.zeroagent
 import io.github.michelelopsdev.zeroagent.core.Notice
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.notice_alarm
+import io.github.michelelopsdev.zeroagent.resources.notice_battery_empty
+import io.github.michelelopsdev.zeroagent.resources.notice_battery_found
+import io.github.michelelopsdev.zeroagent.resources.notice_battery_full
 import io.github.michelelopsdev.zeroagent.resources.notice_caught
 import io.github.michelelopsdev.zeroagent.resources.notice_door_locked
 import io.github.michelelopsdev.zeroagent.resources.notice_extra_time
@@ -34,6 +37,9 @@ fun roomName(id: String): StringResource = when (id) {
 fun noticeText(notice: Notice): StringResource = when (notice) {
     Notice.FRAGMENT_FOUND -> Res.string.notice_fragment_found
     Notice.EXTRA_TIME -> Res.string.notice_extra_time
+    Notice.BATTERY_FOUND -> Res.string.notice_battery_found
+    Notice.BATTERY_FULL -> Res.string.notice_battery_full
+    Notice.BATTERY_EMPTY -> Res.string.notice_battery_empty
     Notice.ALARM -> Res.string.notice_alarm
     Notice.NOTHING_FOUND -> Res.string.notice_nothing_found
     Notice.TERMINAL_UNLOCKED -> Res.string.notice_terminal_unlocked

@@ -16,10 +16,13 @@ import androidx.compose.ui.util.lerp
 import io.github.michelelopsdev.zeroagent.core.Agent
 import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.GameState
+import io.github.michelelopsdev.zeroagent.core.Ledge
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.Rival
 import io.github.michelelopsdev.zeroagent.core.RivalAction
 import io.github.michelelopsdev.zeroagent.core.Robot
+import io.github.michelelopsdev.zeroagent.core.RobotMode
+import io.github.michelelopsdev.zeroagent.core.Shot
 import io.github.michelelopsdev.zeroagent.core.Spot
 import io.github.michelelopsdev.zeroagent.core.SpotId
 import io.github.michelelopsdev.zeroagent.core.Tuning
@@ -31,7 +34,10 @@ private const val EMPTY_ALPHA = 0.35f
 private const val BLINK_NANOS = 100_000_000L
 private const val SEARCH_POSE_NANOS = 250_000_000L
 private const val RUN_POSES_PER_CELL = 2.4f
-private const val WARNING_SECONDS = 3f
+private const val GUN_LENGTH = 0.65f
+private const val GUN_RISE = 0.25f
+private const val STOP_WARNING_SECONDS = 3f
+private const val EMP_WARNING_SECONDS = 1f
 
 /** Tutto ciò che cambia a ogni fotogramma: mobili, montacarichi, robot e agente. */
 fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
@@ -44,12 +50,11 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, viewport: RoomViewpor
     state.room.lifts.forEachIndexed { index, lift ->
         drawLift(lift.shaft.column, lerp(before.lifts[index].y, lift.y, loop.blend), viewport)
     }
-    // I robot fermi non hanno luce; negli ultimi secondi lampeggia, per avvisare che ripartono.
-    val stopSeconds = state.room.robotStopSeconds
-    val hasLight = stopSeconds == 0f || (stopSeconds < WARNING_SECONDS && isBlinkOn(frameNanos))
     state.room.robots.forEachIndexed { index, robot ->
         val x = lerp(before.robots[index].x, robot.x, loop.blend)
-        if (hasLight) drawSight(robot, x, robot.sees(state.room.agent), viewport)
+        val hasLight = hasLight(state.room.robotStopSeconds, STOP_WARNING_SECONDS, frameNanos) &&
+            hasLight(robot.offSeconds, EMP_WARNING_SECONDS, frameNanos)
+        if (hasLight) drawSight(robot, x, isAlarmed = robot.mode != RobotMode.PATROL, viewport)
         drawSprite(sprites.robot, x, robot.patrol.y, ROBOT_SCALE, viewport, isFlipped = robot.facing > 0)
     }
     state.room.rival?.let { rival ->
@@ -61,6 +66,23 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, viewport: RoomViewpor
     // Dopo una cattura lampeggia, finché non si riparte.
     val isVisible = state.phase != Phase.CAUGHT || isBlinkOn(frameNanos)
     if (isVisible) drawAgent(agent.copy(x = x, y = y), state, sprites, viewport, frameNanos)
+    state.room.shot?.let { drawShot(it, viewport) }
+}
+
+/** I robot fermi o spenti non hanno luce; prima di ripartire lampeggia, per avvisare. */
+private fun hasLight(stopSeconds: Float, warningSeconds: Float, frameNanos: Long) =
+    stopSeconds == 0f || (stopSeconds < warningSeconds && isBlinkOn(frameNanos))
+
+/** Il lampo della pistola EMP, dalla canna fino a dove arriva. */
+private fun DrawScope.drawShot(shot: Shot, viewport: RoomViewport) {
+    val cell = viewport.cell.toFloat()
+    val direction = if (shot.toX > shot.fromX) 1 else -1
+    val from = Offset(viewport.x(shot.fromX + direction * GUN_LENGTH), viewport.y(shot.y - GUN_RISE))
+    val to = Offset(viewport.x(shot.toX), from.y)
+    val strength = shot.seconds / Tuning.SHOT_SECONDS
+    drawLine(BunkerColors.PlatformTop, from, to, cell * 0.3f * strength)
+    drawLine(BunkerColors.Paper, from, to, cell * 0.1f * strength)
+    drawCircle(BunkerColors.Paper, cell * 0.35f * strength, to, alpha = 0.7f)
 }
 
 private fun isBlinkOn(frameNanos: Long) = frameNanos / BLINK_NANOS % 2 == 0L
@@ -112,9 +134,11 @@ private fun DrawScope.drawSight(robot: Robot, x: Float, isAlarmed: Boolean, view
 }
 
 private fun DrawScope.drawAgent(agent: Agent, state: GameState, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
-    val rotation = if (agent.onGround) null else agent.rollDegrees()
+    agent.ledge?.let { return drawHangingAgent(agent, it, sprites, viewport) }
+    val rotation = if (agent.onGround || state.room.shot != null) null else agent.rollDegrees()
     val image = when {
         state.searching != null -> sprites.search[(frameNanos / SEARCH_POSE_NANOS % 2).toInt()]
+        state.room.shot != null -> sprites.shoot
         rotation != null -> sprites.roll
         !agent.onGround -> sprites.jump
         agent.velocityX != 0f -> sprites.run[floor(agent.x * RUN_POSES_PER_CELL).toInt().mod(sprites.run.size)]
@@ -122,6 +146,17 @@ private fun DrawScope.drawAgent(agent: Agent, state: GameState, sprites: Sprites
     }
     drawSprite(image, agent.x, agent.y, AGENT_SCALE, viewport, isFlipped = agent.facing < 0, rotation = rotation ?: 0f)
 }
+
+/** Sospeso al bordo; mentre si arrampica prima sale, poi si sposta sopra la piattaforma. */
+private fun DrawScope.drawHangingAgent(agent: Agent, ledge: Ledge, sprites: Sprites, viewport: RoomViewport) {
+    val progress = agent.climbSeconds / Tuning.CLIMB_SECONDS
+    val x = lerp(agent.x, ledge.column + 0.5f, ((progress - CLIMB_TURN) / (1 - CLIMB_TURN)).coerceAtLeast(0f))
+    val y = lerp(agent.y, ledge.row.toFloat(), (progress / CLIMB_TURN).coerceAtMost(1f))
+    val image = if (progress < CLIMB_TURN) sprites.hang else sprites.climb
+    drawSprite(image, x, y, AGENT_SCALE, viewport, isFlipped = ledge.side < 0)
+}
+
+private const val CLIMB_TURN = 0.6f
 
 /** Il giro della capriola, nella parte centrale di un salto. Null se l'agente è disteso o sta solo cadendo. */
 private fun Agent.rollDegrees(): Float? {

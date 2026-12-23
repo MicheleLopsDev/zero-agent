@@ -40,9 +40,13 @@ import org.jetbrains.compose.resources.stringResource
 
 /** I comandi durante il gioco. Sono trasparenti: possono coprire un pezzo di stanza, dove passa l'agente. */
 @Composable
-fun GameControls(layout: ControlLayout, controls: TouchControls, canSearch: Boolean) {
+fun GameControls(layout: ControlLayout, controls: TouchControls, canSearch: Boolean, hasEnergy: Boolean) {
     for ((button, area) in layout.areas - GameButton.STICK) {
-        val isUsable = button != GameButton.SEARCH || canSearch
+        val isUsable = when (button) {
+            GameButton.SEARCH -> canSearch
+            GameButton.POWER -> hasEnergy
+            else -> true
+        }
         RoundButton(
             button, area,
             Modifier.alpha(if (isUsable) 0.7f else 0.3f),
@@ -129,4 +133,6 @@ private fun buttonLabel(button: GameButton): String = when (button) {
     GameButton.STICK -> "◀ ▶"
     GameButton.JUMP -> stringResource(Res.string.button_jump)
     GameButton.SEARCH -> stringResource(Res.string.button_search)
+    // La sigla è uguale in tutte le lingue.
+    GameButton.POWER -> "EMP"
 }

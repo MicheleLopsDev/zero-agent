@@ -6,4 +6,5 @@ data class GameInput(
     val vertical: Int = 0,
     val jump: Boolean = false,
     val search: Boolean = false,
+    val power: Boolean = false,
 )

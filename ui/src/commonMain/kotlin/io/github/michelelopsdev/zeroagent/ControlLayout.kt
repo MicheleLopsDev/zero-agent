@@ -20,6 +20,7 @@ data class ControlLayout(val width: Float, val height: Float, val unit: Float, v
         GameButton.STICK to ButtonArea(Offset(88 * unit, height - 120 * unit), 62 * unit),
         GameButton.JUMP to ButtonArea(Offset(width - 56 * unit, height - 104 * unit), 38 * unit),
         GameButton.SEARCH to ButtonArea(Offset(width - 56 * unit, height - 188 * unit), 34 * unit),
+        GameButton.POWER to ButtonArea(Offset(width - 144 * unit, height - 104 * unit), 34 * unit),
     )
 
     val areas: Map<GameButton, ButtonArea> = initial

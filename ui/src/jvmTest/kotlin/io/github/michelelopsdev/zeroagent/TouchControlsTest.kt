@@ -51,6 +51,12 @@ class TouchControlsTest {
     }
 
     @Test
+    fun `si salta e si spara nello stesso momento`() {
+        controls.onTouch(mapOf(1L to jump, 2L to free.areas.getValue(GameButton.POWER).center), free)
+        assertEquals(GameInput(jump = true, power = true), controls.read())
+    }
+
+    @Test
     fun `un tocco brevissimo su JUMP non si perde`() {
         controls.onTouch(mapOf(1L to jump), free)
         controls.onTouch(emptyMap(), free)

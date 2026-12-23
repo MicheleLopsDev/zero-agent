@@ -18,8 +18,8 @@
     <string name="notice_door_locked">Puerta sellada: faltan fragmentos</string>
     <string name="notice_caught">¡Atrapado! %1$d s</string>
     <string name="intro">Abril de 1961. Busca en los muebles los 12 fragmentos de la clave y evita a los robots. Cuando los tengas todos, ve a la sala de transmisiones. Si un robot te atrapa, pierdes un minuto.</string>
-    <string name="help_touch">Desliza el pulgar por la mitad izquierda de la pantalla para correr, o arriba y abajo en el montacargas. Mantén pulsado BUSCAR junto a un mueble. Un terminal para los robots un rato, pero la Agente X puede venir a cerrarlo.</string>
-    <string name="help_keys">Flechas o WASD para correr y usar los montacargas, Espacio para saltar, mantén E junto a un mueble para buscar. Esc pone la pausa, F11 es la pantalla completa. Un terminal para los robots un rato, pero la Agente X puede venir a cerrarlo.</string>
+    <string name="help_touch">Desliza el pulgar por la mitad izquierda de la pantalla para correr, o arriba y abajo en el montacargas. Mantén pulsado BUSCAR junto a un mueble.\n\nToca SALTAR dos veces para la doble voltereta: llegas a los bordes y te quedas colgado. Desliza hacia arriba para subir, hacia abajo para soltarte.\n\nLos robots persiguen a quien ven. EMP apaga el que tienes delante y gasta una barra de batería. Un terminal para los robots un rato, pero la Agente X puede venir a cerrarlo.</string>
+    <string name="help_keys">Flechas o WASD para correr y usar los montacargas, Espacio para saltar, mantén E junto a un mueble para buscar. Esc pone la pausa, F11 es la pantalla completa.\n\nPulsa Espacio dos veces para la doble voltereta: llegas a los bordes y te quedas colgado. Arriba para subir, abajo para soltarte.\n\nLos robots persiguen a quien ven. Q apaga el que tienes delante y gasta una barra de batería. Un terminal para los robots un rato, pero la Agente X puede venir a cerrarlo.</string>
     <string name="tap_to_start">Toca para empezar</string>
     <string name="press_to_start">Pulsa Intro para empezar</string>
     <string name="pause">Pausa</string>
@@ -46,4 +46,7 @@
     <string name="map_open">Abierta</string>
     <string name="move_with_touch">Movimiento: táctil</string>
     <string name="move_with_stick">Movimiento: joystick</string>
+    <string name="notice_battery_found">Batería: dos disparos más</string>
+    <string name="notice_battery_full">Batería ya llena: esta se queda aquí</string>
+    <string name="notice_battery_empty">Batería agotada: busca una en los muebles</string>
 </resources>

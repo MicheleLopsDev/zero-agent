@@ -11,7 +11,10 @@ data class Room(
     val robots: List<Robot> = map.patrols.map { Robot(it) },
     /** Per quanto restano fermi i robot. Da fermi non catturano. */
     val robotStopSeconds: Float = 0f,
+    /** Per quanto i robot non inseguono: si è appena entrati. */
+    val calmSeconds: Float = 0f,
     val rival: Rival? = null,
+    val shot: Shot? = null,
 ) {
     val currentLift: Lift?
         get() = lifts.find { it.carries(agent) }

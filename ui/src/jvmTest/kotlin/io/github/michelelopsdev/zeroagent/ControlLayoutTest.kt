@@ -13,7 +13,7 @@ class ControlLayoutTest {
     fun `all'inizio i comandi non si sovrappongono e stanno nello schermo`() {
         for (layout in listOf(ControlLayout(640f, 360f, 1f, withStick), phone, ControlLayout(1280f, 800f, 1f, withStick))) {
             val all = layout.areas.values.toList()
-            assertEquals(3, all.size)
+            assertEquals(4, all.size)
             all.forEach { assertInside(it, layout) }
             for (a in all) for (b in all) if (a !== b) assertTrue((a.center - b.center).getDistance() >= a.radius + b.radius)
         }

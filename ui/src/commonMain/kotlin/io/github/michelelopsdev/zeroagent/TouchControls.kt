@@ -6,7 +6,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import io.github.michelelopsdev.zeroagent.core.GameInput
 
-enum class GameButton { STICK, JUMP, SEARCH }
+enum class GameButton { STICK, JUMP, SEARCH, POWER }
+
+/** I tasti che valgono anche se toccati per meno di un passo di gioco. */
+private val QUICK_BUTTONS = setOf(GameButton.JUMP, GameButton.POWER)
 
 /** Trasforma le dita sullo schermo nei comandi del gioco. */
 class TouchControls {
@@ -15,7 +18,7 @@ class TouchControls {
     var move: MoveTouch? by mutableStateOf(null)
         private set
     private var knownFingers: Set<Long> = emptySet()
-    private var isJumpPending = false
+    private var pending: Set<GameButton> = emptySet()
 
     /** [fingers] sono le dita appoggiate in questo momento, ognuna con il suo numero. */
     fun onTouch(fingers: Map<Long, Offset>, layout: ControlLayout) {
@@ -25,20 +28,25 @@ class TouchControls {
         move = following ?: newFingers.firstNotNullOfOrNull { (finger, position) -> layout.startMove(finger, position) }
 
         val now = (fingers - setOfNotNull(move?.finger)).values.mapNotNull(layout::buttonAt).toSet()
-        if (GameButton.JUMP in now && GameButton.JUMP !in held) isJumpPending = true
+        pending += (now - held).intersect(QUICK_BUTTONS)
         if (now != held) held = now
     }
 
     fun release() {
         held = emptySet()
         move = null
-        isJumpPending = false
+        pending = emptySet()
     }
 
-    /** Un tocco più breve di un passo di gioco vale comunque come salto. */
     fun read(): GameInput {
-        val jump = isJumpPending || GameButton.JUMP in held
-        isJumpPending = false
-        return GameInput(move?.horizontal ?: 0, move?.vertical ?: 0, jump, search = GameButton.SEARCH in held)
+        val pressed = held + pending
+        pending = emptySet()
+        return GameInput(
+            move?.horizontal ?: 0,
+            move?.vertical ?: 0,
+            jump = GameButton.JUMP in pressed,
+            search = GameButton.SEARCH in pressed,
+            power = GameButton.POWER in pressed,
+        )
     }
 }

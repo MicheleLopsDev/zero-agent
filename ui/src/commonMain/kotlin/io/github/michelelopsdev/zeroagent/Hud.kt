@@ -1,13 +1,16 @@
 package io.github.michelelopsdev.zeroagent
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
@@ -44,6 +47,7 @@ data class HudState(
     val phase: Phase,
     val score: Int,
     val canSearch: Boolean,
+    val energy: Int,
 )
 
 fun GameState.toHud() = HudState(
@@ -56,6 +60,7 @@ fun GameState.toHud() = HudState(
     phase = phase,
     score = score,
     canSearch = reachableSpot != null,
+    energy = energy,
 )
 
 @Composable
@@ -67,7 +72,21 @@ fun StatusBar(hud: HudState, place: String, modifier: Modifier = Modifier) {
             color = if (hud.secondsLeft < 5 * 60) BunkerColors.Alarm else BunkerColors.Light,
             size = 20.sp,
         )
-        GameText(stringResource(Res.string.fragments, hud.fragmentsFound, Tuning.FRAGMENTS), Modifier.weight(1f), align = TextAlign.End)
+        Row(Modifier.weight(1f), Arrangement.spacedBy(14.dp, Alignment.End), Alignment.CenterVertically) {
+            Battery(hud.energy)
+            GameText(stringResource(Res.string.fragments, hud.fragmentsFound, Tuning.FRAGMENTS))
+        }
+    }
+}
+
+/** Una tacca per ogni colpo della pistola EMP. */
+@Composable
+private fun Battery(energy: Int) {
+    val color = if (energy == 0) BunkerColors.Alarm else BunkerColors.Light
+    Row(Modifier.border(1.dp, color).padding(2.dp), Arrangement.spacedBy(2.dp)) {
+        repeat(Tuning.MAX_ENERGY) { index ->
+            Box(Modifier.size(width = 5.dp, height = 10.dp).background(if (index < energy) color else Color.Transparent))
+        }
     }
 }
 

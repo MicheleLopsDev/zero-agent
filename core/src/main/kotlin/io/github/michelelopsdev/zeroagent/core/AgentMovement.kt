@@ -1,11 +1,19 @@
 package io.github.michelelopsdev.zeroagent.core
 
+import kotlin.math.sqrt
+
 private const val GRAVITY = 8 * Tuning.JUMP_HEIGHT / (Tuning.JUMP_SECONDS * Tuning.JUMP_SECONDS)
 private const val JUMP_SPEED = GRAVITY * Tuning.JUMP_SECONDS / 2
 
-/** Corsa, salto, caduta e aggancio al bordo, per un passo di gioco. */
-internal fun Room.moveAgent(input: GameInput): Agent =
-    agent.withTimers(input).run(input).jump().moveSideways(this).moveVertically(this)
+/** Oltre questa velocità la caduta sta finendo: chi preme JUMP vuole saltare di nuovo appena atterrato. */
+private const val LAST_SECOND_JUMP_SPEED = JUMP_SPEED - GRAVITY * Tuning.EARLY_JUMP_SECONDS
+
+/** Corsa, salti, caduta e bordi, per un passo di gioco. */
+internal fun Room.moveAgent(input: GameInput): Agent {
+    val ready = agent.withTimers(input)
+    val ledge = ready.ledge ?: return ready.run(input).jump().moveSideways(this).moveVertically(this).hangIfPossible(input, this)
+    return ready.hang(input, ledge)
+}
 
 private fun Agent.withTimers(input: GameInput): Agent = copy(
     secondsSinceGround = if (onGround) 0f else secondsSinceGround + Game.STEP_SECONDS,
@@ -23,12 +31,26 @@ private fun Agent.run(input: GameInput): Agent {
 private fun Agent.jump(): Agent {
     val wantsToJump = secondsSinceJumpPress <= Tuning.EARLY_JUMP_SECONDS
     val canJump = onGround || secondsSinceGround <= Tuning.LATE_JUMP_SECONDS
-    if (!wantsToJump || !canJump) return this
-    return copy(
-        velocityY = -JUMP_SPEED,
-        onGround = false,
-        secondsSinceGround = Agent.NEVER,
-        secondsSinceJumpPress = Agent.NEVER,
+    return when {
+        wantsToJump && canJump -> takeOff()
+        secondsSinceJumpPress == 0f && !hasJumpedTwice && velocityY < LAST_SECOND_JUMP_SPEED -> jumpAgain()
+        else -> this
+    }
+}
+
+internal fun Agent.takeOff() = copy(
+    velocityY = -JUMP_SPEED,
+    onGround = false,
+    secondsSinceGround = Agent.NEVER,
+    secondsSinceJumpPress = Agent.NEVER,
+)
+
+/** La doppia capriola: SECOND_JUMP_HEIGHT caselle più in alto di dove si sarebbe arrivati, in qualsiasi momento si prema. */
+private fun Agent.jumpAgain(): Agent {
+    val upwards = velocityY.coerceAtMost(0f)
+    return takeOff().copy(
+        velocityY = -sqrt(upwards * upwards + 2 * GRAVITY * Tuning.SECOND_JUMP_HEIGHT),
+        hasJumpedTwice = true,
     )
 }
 
@@ -45,7 +67,7 @@ private fun Agent.grabLedge(room: Room, nextX: Float): Agent? {
     val feet = Box(nextX - Agent.HALF_WIDTH, y - Tuning.LEDGE_GRAB, nextX + Agent.HALF_WIDTH, y)
     val ledge = room.topOfObstacle(feet) ?: return null
     val isReachable = ledge >= y - Tuning.LEDGE_GRAB && !room.isBlocked(Agent.boxAt(nextX, ledge))
-    return if (isReachable) copy(x = nextX, y = ledge, velocityY = 0f, onGround = true) else null
+    return if (isReachable) copy(x = nextX, y = ledge, velocityY = 0f).landed() else null
 }
 
 private fun Agent.moveVertically(room: Room): Agent {
@@ -54,7 +76,9 @@ private fun Agent.moveVertically(room: Room): Agent {
     val obstacle = room.topOfObstacle(Agent.boxAt(x, nextY))
     return when {
         obstacle == null -> copy(y = nextY, velocityY = velocity, onGround = false)
-        velocity > 0f -> copy(y = obstacle, velocityY = 0f, onGround = true)
+        velocity > 0f -> copy(y = obstacle, velocityY = 0f).landed()
         else -> copy(velocityY = 0f)
     }
 }
+
+internal fun Agent.landed() = copy(onGround = true, hasJumpedTwice = false, releasedLedge = null)

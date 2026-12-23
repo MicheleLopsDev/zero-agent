@@ -32,6 +32,20 @@ object Tuning {
     const val JUMP_SECONDS = 0.7f
     const val MAX_FALL_SPEED = 18f
 
+    // La doppia capriola alza il salto; i bordi si afferrano con le mani, HANG_HEIGHT sopra i piedi
+    const val SECOND_JUMP_HEIGHT = 1f
+    const val HANG_HEIGHT = 1.3f
+    const val CLIMB_SECONDS = 0.8f
+
+    // Batteria, in tacche, e pistola EMP
+    const val MAX_ENERGY = 6
+    const val START_ENERGY = 4
+    const val BATTERIES = 6
+    const val BATTERY_ENERGY = 2
+    const val EMP_REACH = 8f
+    const val EMP_SECONDS = 5f
+    const val SHOT_SECONDS = 0.15f
+
     // Tolleranze: con il touch il salto preciso è troppo difficile
     const val LEDGE_GRAB = 0.5f
     const val LATE_JUMP_SECONDS = 0.1f
@@ -57,4 +71,10 @@ object Tuning {
     const val LIFT_SPEED = 4f
     const val ROBOT_SPEED = 2.5f
     const val ROBOT_SIGHT = 5f
+
+    // Inseguimento: più veloce della ronda, più lento dell'agente
+    const val ROBOT_CHASE_SPEED = 4.5f
+    const val ROBOT_WARNING_SECONDS = 0.5f
+    const val ROBOT_MEMORY_SECONDS = 1.5f
+    const val ROBOT_CALM_SECONDS = 2f
 }

@@ -36,6 +36,14 @@ class KeyControlsTest {
     }
 
     @Test
+    fun aVeryShortPressStillUsesThePowerOnce() {
+        keys.onKey(Key.Q, isDown = true)
+        keys.onKey(Key.Q, isDown = false)
+        assertEquals(GameInput(power = true), keys.read())
+        assertEquals(GameInput(), keys.read())
+    }
+
+    @Test
     fun aRepeatedKeyIsNotANewPress() {
         assertTrue(keys.onKey(Key.Enter, isDown = true))
         assertFalse(keys.onKey(Key.Enter, isDown = true))

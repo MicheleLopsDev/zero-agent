@@ -6,7 +6,7 @@ import kotlin.random.Random
 data class SpotId(val roomIndex: Int, val spot: Spot)
 
 /** Cosa si può trovare in un mobile. */
-enum class Content { FRAGMENT, EXTRA_TIME, ALARM }
+enum class Content { FRAGMENT, EXTRA_TIME, BATTERY, ALARM }
 
 /** Riempie i mobili della partita. Quelli che non compaiono nel risultato sono vuoti. */
 internal fun placeContents(rooms: List<RoomMap>, random: Random): Map<SpotId, Content> {
@@ -14,7 +14,9 @@ internal fun placeContents(rooms: List<RoomMap>, random: Random): Map<SpotId, Co
         room.spots.filter { it.kind == Cell.FURNITURE }.map { SpotId(index, it) }
     }.filter { it.isNotEmpty() }
     val fragments = placeFragments(furniture, random)
-    val others = List(Tuning.EXTRA_TIMES) { Content.EXTRA_TIME } + List(Tuning.ALARMS) { Content.ALARM }
+    val others = List(Tuning.EXTRA_TIMES) { Content.EXTRA_TIME } +
+        List(Tuning.BATTERIES) { Content.BATTERY } +
+        List(Tuning.ALARMS) { Content.ALARM }
     val free = furniture.flatten() - fragments
     return fragments.associateWith { Content.FRAGMENT } + free.shuffled(random).zip(others)
 }

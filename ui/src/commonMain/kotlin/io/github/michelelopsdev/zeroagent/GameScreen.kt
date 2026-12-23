@@ -182,7 +182,7 @@ private fun TouchLayer(model: GameViewModel, controls: TouchControls, hud: HudSt
                 }
             },
         )
-        GameControls(layout, controls, hud.canSearch)
+        GameControls(layout, controls, hud.canSearch, hasEnergy = hud.energy > 0)
     }
 }
 

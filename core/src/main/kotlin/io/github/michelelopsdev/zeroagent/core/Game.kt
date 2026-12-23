@@ -49,12 +49,22 @@ class Game(private val rooms: List<RoomMap>, seed: Long) {
 
     private fun play(current: GameState, input: GameInput): GameState {
         if (current.stepsLeft <= 0) return current.copy(phase = Phase.TIME_OVER, stepsLeft = 0)
-        val moved = current.copy(room = current.room.step(input), searching = null).lockedByRival(current.room.rival)
+        val moved = current.copy(room = current.room.step(input), searching = null).lockedByRival(current.room.rival).usePower(input)
         return when {
             moved.room.isAgentCaught -> capture(moved)
             moved.room.agent.isOutside -> moved.copy(phase = Phase.IN_ELEVATOR, notice = null)
             input.search && input.horizontal == 0 -> search(moved)
             else -> moved
+        }
+    }
+
+    private fun GameState.usePower(input: GameInput): GameState {
+        val isNewPress = input.power && !isPowerHeld
+        val ready = copy(isPowerHeld = input.power)
+        return when {
+            !isNewPress || room.agent.isHanging -> ready
+            energy == 0 -> ready.withNotice(Notice.BATTERY_EMPTY)
+            else -> ready.copy(energy = energy - 1, room = room.shoot())
         }
     }
 
@@ -85,7 +95,7 @@ class Game(private val rooms: List<RoomMap>, seed: Long) {
     /** Si apre solo la porta verso l'ascensore. */
     private fun roomAt(roomIndex: Int, entrance: Side): Room {
         val map = rooms[roomIndex]
-        return Room(map, openSides = setOf(entrance), agent = map.agentAt(entrance))
+        return Room(map, openSides = setOf(entrance), agent = map.agentAt(entrance), calmSeconds = Tuning.ROBOT_CALM_SECONDS)
     }
 
     private val Agent.isOutside: Boolean
@@ -113,13 +123,20 @@ class Game(private val rooms: List<RoomMap>, seed: Long) {
     private fun finishSearch(current: GameState, id: SpotId): GameState = when (id.spot.kind) {
         Cell.CONSOLE -> current.copy(phase = Phase.WON)
         Cell.TERMINAL -> unlockTerminal(current, id)
-        else -> openFurniture(current.copy(emptySpots = current.emptySpots + id), contents[id])
+        else ->
+            if (contents[id] == Content.BATTERY && current.energy == Tuning.MAX_ENERGY) {
+                // La batteria resta nel mobile, per quando servirà.
+                current.copy(searchSeconds = current.searchSeconds - id).withNotice(Notice.BATTERY_FULL)
+            } else {
+                openFurniture(current.copy(emptySpots = current.emptySpots + id), contents[id])
+            }
     }
 
     /** Montacarichi a posto e robot fermi. A volte l'Agente X viene a richiuderlo. */
     private fun unlockTerminal(current: GameState, id: SpotId): GameState {
         val room = current.room.copy(
             lifts = current.room.map.shafts.map { Lift(it) },
+            robots = current.room.robots.map { it.calmed() },
             robotStopSeconds = Tuning.ROBOT_STOP_SECONDS,
         )
         val unlocked = current.copy(
@@ -140,6 +157,8 @@ class Game(private val rooms: List<RoomMap>, seed: Long) {
     private fun openFurniture(current: GameState, content: Content?): GameState = when (content) {
         Content.FRAGMENT -> current.copy(fragmentsFound = current.fragmentsFound + 1).withNotice(Notice.FRAGMENT_FOUND)
         Content.EXTRA_TIME -> current.withTimeChange(Notice.EXTRA_TIME, Tuning.EXTRA_TIME_SECONDS)
+        Content.BATTERY -> current.copy(energy = (current.energy + Tuning.BATTERY_ENERGY).coerceAtMost(Tuning.MAX_ENERGY))
+            .withNotice(Notice.BATTERY_FOUND)
         Content.ALARM -> current.withTimeChange(Notice.ALARM, -Tuning.ALARM_SECONDS)
         null -> current.withNotice(Notice.NOTHING_FOUND)
     }

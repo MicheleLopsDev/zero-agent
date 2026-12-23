@@ -18,8 +18,8 @@
     <string name="notice_door_locked">Porte scellée : il manque des fragments</string>
     <string name="notice_caught">Attrapé ! %1$d s</string>
     <string name="intro">Avril 1961. Fouille les meubles pour trouver les 12 fragments du code et évite les robots. Quand tu les as tous, va dans la salle de transmission. Si un robot t'attrape, tu perds une minute.</string>
-    <string name="help_touch">Fais glisser ton pouce sur la moitié gauche de l'écran pour courir, ou vers le haut et le bas sur le monte-charge. Maintiens FOUILLE près d'un meuble. Un terminal arrête les robots un moment, mais l'Agente X peut venir le refermer.</string>
-    <string name="help_keys">Flèches ou WASD pour courir et utiliser les monte-charges, Espace pour sauter, maintiens E près d'un meuble pour fouiller. Échap met en pause, F11 passe en plein écran. Un terminal arrête les robots un moment, mais l'Agente X peut venir le refermer.</string>
+    <string name="help_touch">Fais glisser ton pouce sur la moitié gauche de l'écran pour courir, ou vers le haut et le bas sur le monte-charge. Maintiens FOUILLE près d'un meuble.\n\nTouche SAUT deux fois pour le double saut périlleux : tu atteins les rebords et tu t'y accroches. Glisse vers le haut pour monter, vers le bas pour lâcher.\n\nLes robots poursuivent ceux qu'ils voient. EMP éteint celui qui est devant toi et utilise une barre de batterie. Un terminal arrête les robots un moment, mais l'Agente X peut venir le refermer.</string>
+    <string name="help_keys">Flèches ou WASD pour courir et utiliser les monte-charges, Espace pour sauter, maintiens E près d'un meuble pour fouiller. Échap met en pause, F11 passe en plein écran.\n\nAppuie deux fois sur Espace pour le double saut périlleux : tu atteins les rebords et tu t'y accroches. Haut pour monter, bas pour lâcher.\n\nLes robots poursuivent ceux qu'ils voient. Q éteint celui qui est devant toi et utilise une barre de batterie. Un terminal arrête les robots un moment, mais l'Agente X peut venir le refermer.</string>
     <string name="tap_to_start">Touche pour commencer</string>
     <string name="press_to_start">Appuie sur Entrée pour commencer</string>
     <string name="pause">Pause</string>
@@ -46,4 +46,7 @@
     <string name="map_open">Ouverte</string>
     <string name="move_with_touch">Déplacement : tactile</string>
     <string name="move_with_stick">Déplacement : joystick</string>
+    <string name="notice_battery_found">Batterie : deux tirs de plus</string>
+    <string name="notice_battery_full">Batterie déjà pleine : celle-ci reste ici</string>
+    <string name="notice_battery_empty">Batterie vide : cherche-en une dans les meubles</string>
 </resources>

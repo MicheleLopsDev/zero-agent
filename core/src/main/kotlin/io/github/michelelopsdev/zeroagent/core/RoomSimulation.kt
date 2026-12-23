@@ -11,8 +11,10 @@ fun Room.step(input: GameInput): Room {
 }
 
 private fun Room.moveOthers(): Room = copy(
-    robots = if (robotStopSeconds > 0f) robots else robots.map { it.advance(Tuning.ROBOT_SPEED * Game.STEP_SECONDS) },
+    robots = if (robotStopSeconds > 0f) robots else robots.map { it.step(agent, isCalm = calmSeconds > 0f) },
     robotStopSeconds = (robotStopSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
+    calmSeconds = (calmSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
+    shot = shot?.step(),
     rival = rival?.step(isTerminalGuarded = rival.terminal.isReachableBy(agent)),
 )
 
@@ -29,4 +31,4 @@ private fun Room.rideLift(lift: Lift): Room {
 
 val Room.isAgentCaught: Boolean
     get() = agent.y > RoomPlan.ROWS + Agent.HEIGHT ||
-        (robotStopSeconds == 0f && robots.any { it.box.overlaps(agent.box) })
+        (robotStopSeconds == 0f && robots.any { !it.isOff && it.box.overlaps(agent.box) })

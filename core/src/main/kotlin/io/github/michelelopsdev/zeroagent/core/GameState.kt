@@ -8,7 +8,10 @@ enum class Phase {
     val isOver get() = this == WON || this == TIME_OVER
 }
 
-enum class Notice { FRAGMENT_FOUND, EXTRA_TIME, ALARM, NOTHING_FOUND, TERMINAL_UNLOCKED, TERMINAL_LOCKED, RIVAL_COMING, DOOR_LOCKED, CAUGHT }
+enum class Notice {
+    FRAGMENT_FOUND, EXTRA_TIME, BATTERY_FOUND, BATTERY_FULL, BATTERY_EMPTY, ALARM, NOTHING_FOUND,
+    TERMINAL_UNLOCKED, TERMINAL_LOCKED, RIVAL_COMING, DOOR_LOCKED, CAUGHT,
+}
 
 data class GameState(
     /** La posizione di ogni stanza nel bunker, nell'ordine delle stanze. */
@@ -22,6 +25,10 @@ data class GameState(
     val stepsPlayed: Int = 0,
     val fragmentsFound: Int = 0,
     val captures: Int = 0,
+    /** Le tacche della batteria: ogni colpo della pistola EMP ne usa una. */
+    val energy: Int = Tuning.START_ENERGY,
+    /** Tenendo premuto POWER si spara una volta sola. */
+    val isPowerHeld: Boolean = false,
     val visitedRooms: Set<Int> = emptySet(),
     /** Secondi già passati a cercare in ogni punto: se ci si interrompe, il progresso resta. */
     val searchSeconds: Map<SpotId, Float> = emptyMap(),

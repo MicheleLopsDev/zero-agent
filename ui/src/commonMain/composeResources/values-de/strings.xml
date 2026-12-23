@@ -18,8 +18,8 @@
     <string name="notice_door_locked">Tür versiegelt: Es fehlen Fragmente</string>
     <string name="notice_caught">Erwischt! %1$d s</string>
     <string name="intro">April 1961. Durchsuche die Möbel nach den 12 Fragmenten des Codes und weiche den Robotern aus. Wenn du alle hast, geh in den Senderaum. Erwischt dich ein Roboter, verlierst du eine Minute.</string>
-    <string name="help_touch">Wische mit dem Daumen auf der linken Bildschirmhälfte, um zu laufen, oder auf dem Aufzug nach oben und unten. Halte SUCHEN neben einem Möbelstück gedrückt. Ein Terminal hält die Roboter kurz an, aber Agentin X kann es wieder sperren.</string>
-    <string name="help_keys">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen, E neben einem Möbelstück gedrückt halten zum Suchen. Esc pausiert, F11 schaltet auf Vollbild. Ein Terminal hält die Roboter kurz an, aber Agentin X kann es wieder sperren.</string>
+    <string name="help_touch">Wische mit dem Daumen auf der linken Bildschirmhälfte, um zu laufen, oder auf dem Aufzug nach oben und unten. Halte SUCHEN neben einem Möbelstück gedrückt.\n\nTippe zweimal auf SPRUNG für den Doppelsalto: So erreichst du Kanten und hältst dich fest. Nach oben wischen zum Hochklettern, nach unten zum Loslassen.\n\nRoboter verfolgen jeden, den sie sehen. EMP schaltet den vor dir ab und kostet einen Batteriebalken. Ein Terminal hält die Roboter kurz an, aber Agentin X kann es wieder sperren.</string>
+    <string name="help_keys">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen, E neben einem Möbelstück gedrückt halten zum Suchen. Esc pausiert, F11 schaltet auf Vollbild.\n\nZweimal Leertaste für den Doppelsalto: So erreichst du Kanten und hältst dich fest. Pfeil nach oben zum Hochklettern, nach unten zum Loslassen.\n\nRoboter verfolgen jeden, den sie sehen. Q schaltet den vor dir ab und kostet einen Batteriebalken. Ein Terminal hält die Roboter kurz an, aber Agentin X kann es wieder sperren.</string>
     <string name="tap_to_start">Tippen zum Starten</string>
     <string name="press_to_start">Eingabetaste zum Starten</string>
     <string name="pause">Pause</string>
@@ -46,4 +46,7 @@
     <string name="map_open">Offen</string>
     <string name="move_with_touch">Bewegung: Tippen</string>
     <string name="move_with_stick">Bewegung: Joystick</string>
+    <string name="notice_battery_found">Batterie: zwei Schüsse mehr</string>
+    <string name="notice_battery_full">Batterie schon voll: Diese bleibt hier</string>
+    <string name="notice_battery_empty">Batterie leer: Such eine in den Möbeln</string>
 </resources>

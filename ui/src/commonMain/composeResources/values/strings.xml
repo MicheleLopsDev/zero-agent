@@ -20,8 +20,8 @@
     <string name="notice_door_locked">Sealed door: you need all the fragments</string>
     <string name="notice_caught">Caught! %1$d s</string>
     <string name="intro">April 1961. Search the furniture for the 12 fragments of the cipher and avoid the robots. When you have them all, go to the transmission room. If a robot catches you, you lose one minute.</string>
-    <string name="help_touch">Slide your thumb on the left half of the screen to run, or up and down on a lift. Hold SEARCH next to furniture. A terminal stops the robots for a while, but Agent X may come and lock it.</string>
-    <string name="help_keys">Arrow keys or WASD to run and to ride the lifts, Space to jump, hold E next to furniture to search. Esc pauses, F11 is full screen. A terminal stops the robots for a while, but Agent X may come and lock it.</string>
+    <string name="help_touch">Slide your thumb on the left half of the screen to run, or up and down on a lift. Hold SEARCH next to furniture.\n\nTap JUMP twice for a double somersault: you reach ledges and hang on. Slide up to climb, down to let go.\n\nRobots chase whoever they see. EMP shuts down the one in front of you and uses one battery bar. A terminal stops the robots for a while, but Agent X may come and lock it.</string>
+    <string name="help_keys">Arrow keys or WASD to run and to ride the lifts, Space to jump, hold E next to furniture to search. Esc pauses, F11 is full screen.\n\nPress Space twice for a double somersault: you reach ledges and hang on. Up to climb, down to let go.\n\nRobots chase whoever they see. Q shuts down the one in front of you and uses one battery bar. A terminal stops the robots for a while, but Agent X may come and lock it.</string>
     <string name="tap_to_start">Tap to start</string>
     <string name="press_to_start">Press Enter to start</string>
     <string name="pause">Pause</string>
@@ -48,4 +48,7 @@
     <string name="map_open">Open</string>
     <string name="move_with_touch">Movement: touch</string>
     <string name="move_with_stick">Movement: joystick</string>
+    <string name="notice_battery_found">Battery: two more shots</string>
+    <string name="notice_battery_full">Battery already full: this one stays here</string>
+    <string name="notice_battery_empty">Battery empty: look for one in the furniture</string>
 </resources>

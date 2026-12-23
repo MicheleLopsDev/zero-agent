@@ -18,8 +18,8 @@
     <string name="notice_door_locked">Porta sigillata: servono tutti i frammenti</string>
     <string name="notice_caught">Preso! %1$d s</string>
     <string name="intro">Aprile 1961. Cerca nei mobili i 12 frammenti del cifrario ed evita i robot. Quando li hai tutti, vai nella sala trasmissioni. Se un robot ti prende perdi un minuto.</string>
-    <string name="help_touch">Scorri il pollice sulla metà sinistra dello schermo per correre, o in su e in giù sul montacarichi. Tieni premuto CERCA vicino a un mobile. Un terminale ferma i robot per un po', ma l'Agente X può venire a richiuderlo.</string>
-    <string name="help_keys">Frecce o WASD per correre e per usare i montacarichi, Spazio per saltare, E tenuto premuto vicino a un mobile per cercare. Esc mette in pausa, F11 è lo schermo intero. Un terminale ferma i robot per un po', ma l'Agente X può venire a richiuderlo.</string>
+    <string name="help_touch">Scorri il pollice sulla metà sinistra dello schermo per correre, o in su e in giù sul montacarichi. Tieni premuto CERCA vicino a un mobile.\n\nTocca SALTA due volte per la doppia capriola: arrivi ai bordi e resti appeso. Scorri in su per salire, in giù per lasciarti cadere.\n\nI robot inseguono chi vedono. EMP spegne quello che hai davanti e usa una tacca di batteria. Un terminale ferma i robot per un po', ma l'Agente X può venire a richiuderlo.</string>
+    <string name="help_keys">Frecce o WASD per correre e per usare i montacarichi, Spazio per saltare, E tenuto premuto vicino a un mobile per cercare. Esc mette in pausa, F11 è lo schermo intero.\n\nPremi Spazio due volte per la doppia capriola: arrivi ai bordi e resti appeso. Freccia su per salire, giù per lasciarti cadere.\n\nI robot inseguono chi vedono. Q spegne quello che hai davanti e usa una tacca di batteria. Un terminale ferma i robot per un po', ma l'Agente X può venire a richiuderlo.</string>
     <string name="tap_to_start">Tocca per iniziare</string>
     <string name="press_to_start">Premi Invio per iniziare</string>
     <string name="pause">Pausa</string>
@@ -46,4 +46,7 @@
     <string name="map_open">Aperta</string>
     <string name="move_with_touch">Movimento: tocco</string>
     <string name="move_with_stick">Movimento: joystick</string>
+    <string name="notice_battery_found">Batteria: due colpi in più</string>
+    <string name="notice_battery_full">Batteria già piena: questa resta qui</string>
+    <string name="notice_battery_empty">Batteria scarica: cercane una nei mobili</string>
 </resources>

@@ -105,10 +105,10 @@ class RoomSimulationTest {
         val room = room(17 to "...").copy(agent = Agent(x = 6f, y = 10f, onGround = false))
         assertTrue(room.after(120).isAgentCaught)
     }
-
-    private fun Room.after(steps: Int, input: GameInput = GameInput()): Room =
-        (1..steps).fold(this) { room, _ -> room.step(input) }
 }
+
+internal fun Room.after(steps: Int, input: GameInput = GameInput()): Room =
+    (1..steps).fold(this) { room, _ -> room.step(input) }
 
 /** Una stanza vuota con il pavimento alla riga 17; [rows] sostituisce l'inizio di alcune righe, dopo la parete. */
 internal fun room(vararg rows: Pair<Int, String>): Room {
