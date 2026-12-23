@@ -125,7 +125,7 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 - Schermate simulate: ascensore, tocco, joystick, opzioni, le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.
 
 - **Sul telefono del maintainer, il 23 dicembre 2026, prima dei potenziamenti e del livello 2:** batteria che si ricarica, EMP che la svuota, salto e corsa sui montacarichi, cifrario, partita ripresa dopo aver chiuso l'app e Agente X funzionano. Nessun fotogramma in ritardo su 2.288.
-- **Potenziamenti e livello 2** sono provati solo con i test e con schermate simulate.
+- **Potenziamenti e livello 2, sullo stesso telefono:** visitate tutte le stanze tranne la finale, che è sigillata; completate quattro stanze su cinque; Scanner, Decodificatore, Telecomando, sentinelle e ripresa della partita funzionano. 27 fotogrammi in ritardo su 53.102, nessun errore. Non provati: la Torre radio fino in fondo, il cifrario e la sala finale del livello 2. La schermata iniziale non ci stava tutta: ora scorre solo il testo e le scelte si vedono sempre.
 
 - **Una partita intera vinta su Windows**, con comandi mandati da uno script che conosce le mappe: 12 frammenti, circa 5 minuti usati e 10 rimasti. Non dice quanto è difficile per una persona. Bordi, terminali doppi, Agente X, scambio dei bonus e Rampino funzionano. Circa il 24% di un solo core, 305 MB, almeno 49 fotogrammi al secondo (limite del metodo di misura). Non visti: lo Scudo nel momento in cui salva, il Disturbo radio che ritarda l'Agente X.
 - **Agente X provato su Windows** a mano: scelta con frecce e mouse, movimenti, invisibilità, arrivo di Zero come rivale e *Nuova partita* funzionano. Non provata una partita intera con X.

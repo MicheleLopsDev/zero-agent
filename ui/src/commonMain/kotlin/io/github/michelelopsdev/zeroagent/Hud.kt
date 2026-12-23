@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -133,7 +134,7 @@ fun NoticeText(notice: Notice, timeChange: Int, rival: AgentKind, modifier: Modi
     )
 }
 
-/** Un messaggio a tutto schermo; un tocco fuori dalle [options] va avanti. */
+/** Un messaggio a tutto schermo; un tocco fuori dalle [options] va avanti. Se non ci sta, scorre solo il testo: le scelte si vedono sempre. */
 @Composable
 fun MessageScreen(
     title: String,
@@ -145,13 +146,19 @@ fun MessageScreen(
 ) {
     Column(
         Modifier.fillMaxSize().background(BunkerColors.Background.copy(alpha = 0.9f)).clickable(onClick = onTap)
-            .verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         GameText(title, color = titleColor, size = 28.sp, maxLines = 2)
-        GameText(text, Modifier.widthIn(max = 760.dp), size = 16.sp, maxLines = Int.MAX_VALUE)
-        options()
+        GameText(
+            text, Modifier.widthIn(max = 760.dp).weight(1f, fill = false).verticalScroll(rememberScrollState()),
+            size = 16.sp, maxLines = Int.MAX_VALUE,
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) { options() }
         GameText(action, color = BunkerColors.Light, size = 16.sp, maxLines = 2)
     }
 }
