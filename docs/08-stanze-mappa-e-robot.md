@@ -90,7 +90,7 @@ Il problema: anche i controlli touch stanno in basso, e su un telefono in orizzo
 
 Violare un terminale mappa illumina i riquadri della griglia e rivela:
 
-- le posizioni dei terminali USA (invisibilità parziale e pistola EMP);
+- le posizioni dei terminali USA (invisibilità parziale e pistola EMP nel documento base; ora tutti gli [strumenti da trovare](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti));
 - i frammenti mancanti del cifrario;
 - l'accesso al livello finale con l'Agente X.
 

@@ -16,6 +16,7 @@ Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccan
 | 2026-12-23 | Documentazione numerata, studio di fattibilità, README e licenza GPLv3 | [Indice](README.md) |
 | 2026-12-23 | Analisi di Impossible Mission e confronto con Zero Agent | [Il vecchio gioco e il nuovo](04-vecchio-e-nuovo-gioco.md) |
 | 2026-12-23 | Colori decisi: bunker blu, agente tutto rosso. Tavola di prova 02 con agente, robot e mobili, visibile nel README | [Grafica](09-grafica-interfaccia-e-audio.md) |
+| 2026-12-23 | Movimenti, strumenti, energia e combinazioni | [Abilità e strumenti](14-abilita-e-strumenti.md) |
 | 2026-12-23 | Piante delle sei stanze dell'MVP e della stanza finale, controllate in automatico | [Stanze dell'MVP](13-stanze-dell-mvp.md) |
 | 2026-12-23 | Decise mappa, sconfitta, durata e strumenti | [Decisioni](01-decisioni.md) |
 | 2026-12-23 | Stanze decise: piante fisse, contenuti e percorso casuali | [Stanze](08-stanze-mappa-e-robot.md) |
@@ -28,9 +29,9 @@ Zero Agent è un gioco action-puzzle originale per Android, ispirato alle meccan
 
 ## Prossimi passi
 
-1. Il maintainer guarda le [piante delle stanze](13-stanze-dell-mvp.md) e dice cosa cambiare.
-2. Documento 14: come si trovano e si uniscono i frammenti del cifrario.
-3. Documento 15: tempi, penalità, cariche e contenuto dei mobili.
+1. Il maintainer guarda le [piante delle stanze](13-stanze-dell-mvp.md) e gli [strumenti](14-abilita-e-strumenti.md) e dice cosa cambiare.
+2. Documento 15: come si trovano e si uniscono i frammenti del cifrario.
+3. Documento 16: tempi, penalità e contenuto dei mobili.
 4. Documento della sessione 1 (scheletro del progetto), poi il codice, quando il maintainer lo chiede.
 
 Le [scelte ancora aperte](01-decisioni.md#scelte-aperte) non bloccano questi passi.

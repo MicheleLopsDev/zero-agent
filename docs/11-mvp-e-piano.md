@@ -51,6 +51,7 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 
 1. ~~scegliere tra piante fisse e stanze generate~~: deciso, [piante fisse e percorso casuale](08-stanze-mappa-e-robot.md#1-stanze-fisse-contenuti-casuali);
 2. [Stanze dell'MVP](13-stanze-dell-mvp.md), scritto: le piante, i robot, i mobili e la griglia del bunker;
-3. `14-cifrario.md`: come si trovano e si uniscono i frammenti;
-4. `15-bilanciamento-e-gadget.md`: tempi, penalità, cariche e slot;
-5. il documento della sessione 1.
+3. [Abilità e strumenti](14-abilita-e-strumenti.md), scritto: movimenti, strumenti, energia e combinazioni;
+4. `15-cifrario.md`: come si trovano e si uniscono i frammenti;
+5. `16-bilanciamento.md`: tempi, penalità e contenuto dei mobili;
+6. il documento della sessione 1.

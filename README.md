@@ -1,6 +1,6 @@
 # Zero Agent
 
-Gioco action-puzzle originale per **Android**, gratuito e open source, ambientato nell'aprile 1961, nei giorni prima dello sbarco della Baia dei Porci. Le meccaniche si ispirano ai classici a stanze degli anni '80 come *Impossible Mission* (C64, 1984).
+Gioco action-puzzle originale con elementi roguelite, per **Android**, gratuito e open source, ambientato nell'aprile 1961, nei giorni prima dello sbarco della Baia dei Porci. Le meccaniche si ispirano ai classici a stanze degli anni '80 come *Impossible Mission* (C64, 1984).
 
 *An original, free and open source action-puzzle game for Android, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
 
@@ -28,7 +28,7 @@ Sei l'*Operatore Zero*, agente del KGB convocato in segreto da Nikita Chruščë
 
 - Stanze a schermata fissa collegate da ascensori.
 - Percorso nel bunker e contenuti delle stanze che cambiano a ogni partita.
-- Gadget non violenti, come un impulso che blocca i robot per qualche secondo.
+- Strumenti da trovare a ogni partita, tutti non violenti, come un impulso che blocca i robot per qualche secondo.
 - Grafica minimale in stile dossier della Guerra Fredda: bunker blu, agente rosso.
 
 Regole e contenuti sono in parte ancora da decidere: vedi le [scelte aperte](docs/01-decisioni.md#scelte-aperte).
@@ -81,6 +81,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | [Gameplay, abilità e gadget](docs/07-gameplay-e-gadget.md) | Regole e strumenti |
 | [Stanze, mappa e robot](docs/08-stanze-mappa-e-robot.md) | Bunker, terminali, contenuti e percorso casuali |
 | [Stanze dell'MVP](docs/13-stanze-dell-mvp.md) | Le piante delle prime sei stanze |
+| [Abilità e strumenti](docs/14-abilita-e-strumenti.md) | Movimenti, i cinque strumenti, combinazioni |
 | [Grafica, interfaccia e audio](docs/09-grafica-interfaccia-e-audio.md) | Stile, icona, comandi |
 | [Architettura](docs/10-architettura.md) | Moduli, versioni, dati, verifica |
 | [MVP e piano](docs/11-mvp-e-piano.md) | Prima versione giocabile e fasi |

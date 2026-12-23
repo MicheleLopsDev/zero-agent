@@ -97,7 +97,7 @@ D..............................D
 #======EE=========.............#
 #..............................#
 #...................==.........#
-#.............R..M..==.........#
+#............MR.....==.........#
 #...........===========EE======#
 ```
 
@@ -242,8 +242,8 @@ La pianta resta uguale. Cambiano:
 
 - **la posizione nel bunker** e gli ascensori, con le regole del [percorso casuale](08-stanze-mappa-e-robot.md#2-percorso-casuale). Nell'MVP il bunker è una griglia di 3 piani per 3 colonne con 2 pozzi: 7 caselle occupate e 2 di roccia;
 - **l'ingresso usato**, a destra o a sinistra, secondo il lato dell'ascensore. Le stanze della colonna centrale si affacciano su entrambi i pozzi e si possono attraversare;
-- **il contenuto dei mobili**: i 12 frammenti si distribuiscono sui 30 mobili, da 1 a 3 per stanza. Così nessuna stanza è inutile e nessuna li ha quasi tutti. Gli altri mobili contengono cariche EMP o niente; le quantità si decidono nel documento sul bilanciamento;
-- **i terminali mappa**: ogni terminale riporta a posto i montacarichi; in 2 stanze a caso su 6 rivela anche la mappa.
+- **il contenuto dei mobili**: i 12 frammenti si distribuiscono sui 30 mobili, da 1 a 3 per stanza. Così nessuna stanza è inutile e nessuna li ha quasi tutti. Gli altri mobili contengono [batterie](14-abilita-e-strumenti.md#2-energia) o niente; le quantità si decidono nel documento sul bilanciamento;
+- **i terminali mappa**: ogni terminale riporta a posto i montacarichi; la prima volta dà anche un contenuto a caso: 1 su 6 lo Scanner, 2 la mappa, 3 una batteria ([dettagli](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti)).
 
 I robot dell'MVP fanno tutti la pattuglia: posizione e percorso sono fissi, cambia solo la direzione iniziale.
 
@@ -259,7 +259,9 @@ Per ogni stanza, partendo da ciascuno dei due ingressi e con i montacarichi in o
 
 Tutte e sette passano. È stato usato uno script di prova, che non fa parte del progetto; quando ci sarà il codice, gli stessi controlli diventano test automatici in `:core`.
 
-**Non controllato:** velocità dei robot, durata delle ricerche, difficoltà reale, precisione del salto con il touch.
+Il tempo per cercare vicino ai robot è controllato a parte, con velocità di partenza ancora da provare ([Abilità e strumenti](14-abilita-e-strumenti.md#7-nessuno-strumento-è-obbligatorio)).
+
+**Non controllato:** difficoltà reale, precisione del salto con il touch.
 
 ## 6. Da provare nella fase 3 e 4
 

@@ -4,7 +4,7 @@
 
 ## 1. Filosofia
 
-Il gioco è **completamente non violento**. L'Agente Zero incontra solo robot di pattuglia, fino al duello finale con l'**Agente X** americano.
+Zero Agent è un **action-puzzle con elementi roguelite**: percorso, contenuti e strumenti cambiano a ogni partita, senza morte definitiva. Il gioco è **completamente non violento**. L'Agente Zero incontra solo robot di pattuglia, fino al duello finale con l'**Agente X** americano.
 
 Il ciclo di gioco: scegliere una stanza, studiarla, raggiungere mobili e terminali evitando i robot, cercare, uscire, ricomporre il cifrario.
 
@@ -90,7 +90,7 @@ I movimenti sono ancora una proposta:
 | Accovacciata, discesa nei condotti | Dopo l'MVP |
 | Rampino / stabilizzatore di caduta | Da scartare o rivalutare: cambierebbe il disegno di tutte le stanze |
 
-Resta da decidere se nell'MVP l'EMP è disponibile da subito o si sblocca a un terminale. **Proposta:** da subito, con una carica, per provare la meccanica.
+**Deciso il 23 dicembre 2026:** l'EMP è disponibile da subito, gli altri strumenti si trovano nei terminali in ordine casuale e non restano da una partita all'altra. Effetti, energia, comandi e combinazioni sono in [Abilità e strumenti](14-abilita-e-strumenti.md).
 
 ## 7. Scontro finale con l'Agente X
 
