@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-23 | Pistola EMP con batteria, robot che inseguono, doppia capriola e arrampicata sui bordi | [Prototipo](20-prototipo.md) |
 | 2026-12-23 | Versione PC: gioco comune in `:ui`, finestra e tastiera in `:desktop`, zip pronto da scompattare. Provata su Linux e su Windows | [Versione PC](21-versione-pc-e-itch.md) |
 | 2026-12-23 | Struttura in 4 livelli, scelta dell'agente, pistola EMP, arrampicata, robot che inseguono: solo documenti | [Livelli e progressione](15-livelli-e-progressione.md) |
 | 2026-12-23 | Agente X nelle stanze: richiude i terminali, che ora fermano i robot | [Prototipo](20-prototipo.md) |

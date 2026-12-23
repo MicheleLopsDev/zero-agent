@@ -57,14 +57,16 @@ Senza schermata di configurazione. La tastiera c'è già, il gamepad è una prop
 
 | Azione | Tastiera | Gamepad |
 | --- | --- | --- |
-| Correre, montacarichi | Frecce o WASD | Croce o levetta sinistra |
+| Correre, montacarichi, bordi | Frecce o WASD | Croce o levetta sinistra |
 | Saltare | Spazio | A |
+| Doppia capriola | Spazio, un'altra volta in aria | A |
+| Pistola EMP | Q o Maiusc | Y |
 | Cercare | E o Invio, tenuto premuto | X |
 | Pausa | Esc | Start |
 | Schermo intero | F11 | |
 | Scegliere la stanza in ascensore | Mouse, oppure frecce e Invio | Croce e A |
 
-`GameInput` contiene già solo direzione, salto e ricerca: tastiera e gamepad riempiono gli stessi campi del tocco. Sul PC i tasti disegnati sullo schermo non servono.
+`GameInput` contiene già solo direzione, salto, ricerca e potere: tastiera e gamepad riempiono gli stessi campi del tocco. Sul PC i tasti disegnati sullo schermo non servono.
 
 **Il gamepad si può rimandare.** Compose non lo legge, serve una libreria. Una candidata è [input4j](https://gurkenlabs.github.io/input4j/), con licenza MIT, per Windows, Linux e Mac; richiede Java 22, quindi andrebbe usato un Java più recente nella versione PC. Su Android i gamepad funzionano senza librerie.
 

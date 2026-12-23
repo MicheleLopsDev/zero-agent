@@ -129,7 +129,7 @@ Ho simulato 20.000 partite per ogni caso, con i tre giocatori immaginari del pun
 Che cosa se ne ricava:
 
 1. **Cercare alla cieca non conviene mai molto.** Aprire un mobile costa al giocatore medio circa 25 secondi, tra strada, ricerca e catture. Se non si sa dov'è il tempo, cercare ne consuma quanto ne dà.
-2. **Serve quindi un indizio.** Proposta: in ogni stanza **uno dei due mobili con il tempo ha una spia accesa**, sempre visibile. L'altro si trova con la mappa, con lo Scanner o per intuito.
+2. **Serve quindi un indizio.** Deciso: in ogni stanza **uno dei due mobili con il tempo ha una spia accesa**, sempre visibile. L'altro si trova con la mappa, con lo Scanner o per intuito.
 3. **La garanzia è nella distribuzione**: 2 bonus di tempo in ogni stanza, per qualunque *seed*. Un test controlla che il totale non scenda mai sotto i 15 minuti.
 4. **I bonus non sono nel conto.** Due Scudi usati bene evitano due catture, circa 3 minuti: il Rampino evita un minuto. Aiutano, ma non sostituiscono la ricerca del tempo.
 5. **Un esperto vince comunque**, anche con i soli terminali: per lui la sfida sono il punteggio e i livelli successivi.

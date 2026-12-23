@@ -17,6 +17,9 @@
 
 7. **Il tempo cambia.** Nei mobili ci sono anche 6 lasciapassare falsi, un minuto in più l'uno, e 4 allarmi, 30 secondi in meno. Contando tutto, una partita non dura mai più di 25 minuti. In ascensore il cronometro è fermo.
 8. **Un terminale ferma i robot** per 20 secondi. Dalla terza stanza, però, può arrivare l'**Agente X** a richiuderlo ([regole](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)).
+9. **I robot inseguono chi vedono**, restando sul loro piano: luce rossa, mezzo secondo di avviso, poi partono ([regole](08-stanze-mappa-e-robot.md#quando-un-robot-ti-vede)).
+10. **La pistola EMP** spegne per 5 secondi il primo robot davanti, fino a 8 caselle. Si parte con 4 tacche di batteria su 6; 6 mobili ne danno 2 l'uno.
+11. **Doppia capriola e bordi:** con due tocchi su SALTA si arriva a un bordo alto un piano, ci si resta appesi e si sale ([movimenti](14-abilita-e-strumenti.md#1-movimenti)).
 
 ![La mappa dell'ascensore: le stanze ai due lati del pozzo, con i mobili cercati in ognuna](immagini/ascensore.png)
 
@@ -31,8 +34,11 @@
 | Comando | Cosa fa |
 | --- | --- |
 | **Pollice sulla metà sinistra** dello schermo, scorrendo di lato | Correre. Basta poco per cambiare verso, perché il punto di partenza segue il dito |
-| Lo stesso, in su o in giù, solo sul montacarichi | Salire e scendere |
+| Lo stesso, in su o in giù, sul montacarichi | Salire e scendere |
+| In su o in giù, appesi a un bordo | Arrampicarsi o lasciarsi cadere |
 | **SALTA** | Saltare. L'altezza è sempre la stessa, anche tenendo premuto |
+| **SALTA** di nuovo, in aria | Doppia capriola, una casella più in alto. Appesi a un bordo, stacca dalla parete |
+| **EMP** | Sparare davanti a sé. Usa una tacca anche se va a vuoto |
 | **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console |
 | Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
 | Lucchetto, sotto la pausa | Scegliere tocco o joystick e spostare i tasti |
@@ -49,7 +55,7 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 
 | Manca | Arriva in |
 | --- | --- |
-| Pistola EMP, batterie, robot che inseguono, arrampicata sui bordi | Fase 5 |
+| Nuove regole di terminali, rivale e mobili, con gli altri [bonus](14-abilita-e-strumenti.md#4-i-poteri) | Fase 5 |
 | Cifrario da ruotare: qui basta trovare i frammenti | Fase 5 |
 | Salvataggio: se Android chiude l'app, la partita si perde | Fase 5 |
 | Suoni, storia, grafica definitiva | Fase 6 |
@@ -86,7 +92,7 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **64 test verdi**, lint senza segnalazioni.
+- **83 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). **I robot non sono considerati.**
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
 - Schermate simulate: ascensore, tocco, joystick, opzioni, le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.
@@ -106,6 +112,8 @@ Difetto noto: sugli schermi 16:9 non ci sono fasce laterali, quindi i tasti, tra
 - **Ascensore**: la mappa si capisce al primo sguardo?
 - **Fluidità**: ci sono scatti? Si misura con la configurazione **installa release**.
 - **Agente X**: dà tensione o dà fastidio? Compare troppo spesso?
+- **Inseguimento**: si fa in tempo a scappare o a sparare? 4 tacche bastano?
+- **Bordi**: ci si aggrappa quando si vuole, o anche quando non si vorrebbe?
 - **Robot**: troppo facili, troppo difficili, troppo veloci?
 - **Tempo**: 20 minuti sono pochi o troppi? Lasciapassare e allarmi si sentono?
 - **Stanze**: ce n'è una confusa o noiosa?

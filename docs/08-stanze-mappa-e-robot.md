@@ -115,7 +115,7 @@ Robot cingolati con cono visivo, rosso nel documento base e giallo ambra nella [
 | Comportamento | Cosa fa | Quando |
 | --- | --- | --- |
 | Ronda | Va avanti e indietro sulla sua piattaforma | Già nel prototipo |
-| **Inseguimento** | Se vede l'agente lo insegue, più veloce che in ronda | MVP, insieme alla pistola EMP |
+| **Inseguimento** | Se vede l'agente lo insegue, più veloce che in ronda | Già nel prototipo |
 | Sentinella | Sta ferma e si gira a intervalli | Livello 2 |
 | Raggio | Emette una scarica a intervalli regolari | Livello 3 |
 
@@ -123,7 +123,7 @@ Robot cingolati con cono visivo, rosso nel documento base e giallo ambra nella [
 
 **Deciso dal maintainer il 23 dicembre 2026:** i robot inseguono chi vedono, restando sul loro piano, e inseguendo vanno più veloci. Con Zero si spara o si scappa.
 
-**Proposta** per le regole:
+Regole **già nel prototipo**, con valori da provare giocando:
 
 | Domanda | Regola |
 | --- | --- |
@@ -134,9 +134,9 @@ Robot cingolati con cono visivo, rosso nel documento base e giallo ambra nella [
 | Quando smette | Dopo 1,5 secondi senza vederti. Poi torna in ronda da dove si trova |
 | Quanto costa | **Essere visti non costa tempo.** Costa solo il contatto, 1 minuto come sempre |
 
-**Nessuna doppia punizione.** L'allarme che toglie 30 secondi scatta aprendo certi mobili e non fa partire i robot. Rientrando dopo una cattura, i robot sono tutti in ronda e non inseguono per 2 secondi.
+**Nessuna doppia punizione.** L'allarme che toglie 30 secondi scatta aprendo certi mobili e non fa partire i robot. Entrando in una stanza, anche dopo una cattura, i robot sono tutti in ronda e non inseguono per 2 secondi.
 
-Si realizza **insieme alla pistola EMP**: da solo renderebbe troppo difficili le stanze attuali ([conti](14-abilita-e-strumenti.md#7-nessun-bonus-è-obbligatorio)).
+È arrivato **insieme alla pistola EMP**: da solo avrebbe reso troppo difficili le stanze attuali ([conti](14-abilita-e-strumenti.md#7-nessun-bonus-è-obbligatorio)).
 
 ## 7. Controllo di risolvibilità
 

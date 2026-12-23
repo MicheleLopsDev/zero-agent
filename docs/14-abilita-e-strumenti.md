@@ -18,6 +18,7 @@
 | Saltando si aggrappa ai bordi, può restare sospeso e arrampicarsi. Solo lui può farlo | Deciso |
 | Tre tasti: salto, cerca/aziona, potere | Deciso |
 | Esistono bonus comuni ai due agenti, usati con il terzo tasto | Deciso |
+| Se ne tiene uno solo alla volta | Deciso |
 | Quali sono, quanto durano, come si passa dall'uno all'altro | Proposta |
 | Una sola batteria | Deciso |
 | Valori ed effetti descritti qui | Proposta, da provare giocando |
@@ -40,9 +41,13 @@ Sempre disponibili, senza energia né tempi di attesa.
 
 **Doppia capriola.** Un tocco fa il salto di oggi, con un giro. Un secondo tocco in volo fa un altro giro e aggiunge una casella d'altezza. È una proposta: così i due gesti insieme, salto doppio e aggancio, valgono **un piano**, e nessuno dei due rende inutile l'altro. Il disegno sarà originale.
 
+**Quando si preme.** Il secondo tocco aggiunge sempre la stessa altezza, in qualsiasi momento della salita. Alla fine di una caduta il tocco vale invece per saltare di nuovo appena atterrati.
+
+**Anche i bordi dei vuoti si afferrano:** cadendo, spingendo verso il bordo, Zero può salvarsi.
+
 **Restare sospesi.** Nessun limite di durata: il tempo della partita corre già. Da sospeso Zero non è visto e i robot, che restano sul loro piano, non lo toccano. Dopo essersi lasciato cadere non si riaggancia allo stesso bordo finché non tocca terra.
 
-**Che cosa cambia nelle 6 stanze di adesso.** Conti fatti sulle piante, da confermare con il test automatico quando ci sarà il codice:
+**Che cosa cambia nelle 6 stanze di adesso.** Conti fatti sulle piante. Con il codice, un test prova tutti i movimenti in ogni stanza: i bordi si afferrano davvero e non si resta mai bloccati. Un altro controlla che tutto si raggiunga anche con il solo salto normale.
 
 | Con questo movimento | Nuove strade |
 | --- | --- |
@@ -70,7 +75,7 @@ La batteria alimenta **solo i poteri personali**; i bonus non ne consumano. È u
 
 ## 3. Come si trovano i bonus
 
-**Proposta:**
+**Uno solo alla volta è deciso**, il resto è una proposta:
 
 - stanno nei [mobili](18-bilanciamento.md#3-cosa-cè-nei-mobili), a caso;
 - se ne tiene **uno solo alla volta**;
@@ -198,8 +203,8 @@ Il calcolo conta un robot alla volta. La difficoltà reale si scopre solo giocan
 
 | Versione | Movimenti | Poteri |
 | --- | --- | --- |
-| Prototipo | Corsa, salto, bordo quasi preso | Nessuno |
-| Fase 5, livello 1 | Tutti quelli del punto 1 | Tasto `POWER`, pistola EMP, Scudo, Rampino, Disturbo radio |
+| Prototipo, oggi | Tutti quelli del punto 1 | Tasto `POWER` con la pistola EMP e la batteria |
+| Fase 5, livello 1 | Gli stessi | Scudo, Rampino, Disturbo radio |
 | Fase 7 | Secondo agente | Scanner, Esca, Passe-partout |
 
 Se nelle prove un bonus non cambia il modo di affrontare le stanze, si toglie ([regola 5](04-vecchio-e-nuovo-gioco.md#15-seguiti-e-riedizioni-gli-errori-da-non-ripetere)).
