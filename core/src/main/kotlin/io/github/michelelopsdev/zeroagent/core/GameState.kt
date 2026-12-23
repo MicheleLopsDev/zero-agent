@@ -10,7 +10,7 @@ enum class Phase {
 }
 
 enum class Notice {
-    EXTRA_TIME, ALARM, NOTHING_FOUND, MAP_FOUND, BATTERY_FOUND, BATTERY_FULL, BATTERY_EMPTY, KEEP_STILL,
+    EXTRA_TIME, ALARM, NOTHING_FOUND, MAP_FOUND, BATTERY_FOUND, BATTERY_EMPTY, KEEP_STILL,
     SHIELD_FOUND, GRAPPLE_FOUND, JAMMER_FOUND, HANDS_FULL, SHIELD_USED, GRAPPLE_USED, JAMMER_USED, JAMMER_USELESS,
     TERMINAL_UNLOCKED, ROOM_DONE, TERMINAL_LOCKED, RIVAL_NEAR, RIVAL_COMING, DOOR_LOCKED, HINT_USED, CAUGHT,
 }
@@ -27,8 +27,11 @@ data class GameState(
     val phase: Phase = Phase.IN_ELEVATOR,
     val stepsLeft: Int = Tuning.GAME_SECONDS * Game.STEPS_PER_SECOND,
     val captures: Int = 0,
-    /** Le tacche della batteria: ogni colpo della pistola EMP, scatto o invisibilità ne usa una. */
+    /** Le tacche della batteria: doppia capriola, scatto e invisibilità ne usano una, un colpo della pistola EMP tutte. */
     val energy: Int = Tuning.START_ENERGY,
+    /** A che punto è la ricarica della prossima tacca, da 0 a 1. */
+    val recharge: Float = 0f,
+    val batteriesFound: Int = 0,
     /** Da quanto si tiene premuto POWER; 0 se è lasciato. */
     val powerSeconds: Float = 0f,
     /** Il bonus in mano. */

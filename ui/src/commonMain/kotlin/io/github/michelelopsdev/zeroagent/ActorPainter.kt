@@ -193,8 +193,9 @@ private fun DrawScope.drawAgent(agent: Agent, state: GameState, sprites: Sprites
         else -> poses.idle
     }
     if (agent.isDashing) drawDashTrail(agent, viewport)
-    // Prima di tornare visibile lampeggia, per avvisare.
-    val isTransparent = agent.isInvisible && (agent.invisibleSeconds > INVISIBLE_WARNING_SECONDS || isBlinkOn(frameNanos))
+    // Quando la batteria sta per finire lampeggia, per avvisare.
+    val isEnding = state.energy == 0 && agent.invisibleSeconds < INVISIBLE_WARNING_SECONDS
+    val isTransparent = agent.isInvisible && (!isEnding || isBlinkOn(frameNanos))
     val alpha = if (isTransparent) INVISIBLE_ALPHA else 1f
     drawSprite(image, agent.x, agent.y, AGENT_SCALE, viewport, alpha, isFlipped = agent.facing < 0, rotation = rotation ?: 0f)
 }

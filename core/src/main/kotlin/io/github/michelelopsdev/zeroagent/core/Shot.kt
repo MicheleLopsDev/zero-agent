@@ -8,8 +8,8 @@ data class Shot(val fromX: Float, val toX: Float, val y: Float, val seconds: Flo
     internal fun step(): Shot? = copy(seconds = seconds - Game.STEP_SECONDS).takeIf { it.seconds > 0f }
 }
 
-/** L'impulso parte in orizzontale e si ferma al primo robot, che si spegne, o al primo muro. */
-internal fun Room.shoot(): Room {
+/** L'impulso parte in orizzontale e si ferma al primo robot, che resta spento per [offSeconds], o al primo muro. */
+internal fun Room.shoot(offSeconds: Float): Room {
     val y = agent.y - GUN_HEIGHT
     val reach = generateSequence(0f) { it + REACH_STEP }
         .takeWhile { it <= Tuning.EMP_REACH && !isBlocked(pointAt(agent.x + it * agent.facing, y)) }.last()
@@ -21,7 +21,7 @@ internal fun Room.shoot(): Room {
     )
     val target = robots.filter { !it.isOff && it.box.overlaps(beam) }.minByOrNull { (it.x - agent.x) * agent.facing }
     return copy(
-        robots = robots.map { if (it === target) it.turnedOff(Tuning.EMP_SECONDS) else it },
+        robots = robots.map { if (it === target) it.turnedOff(offSeconds) else it },
         shot = Shot(agent.x, target?.x ?: (agent.x + reach * agent.facing), y),
     )
 }

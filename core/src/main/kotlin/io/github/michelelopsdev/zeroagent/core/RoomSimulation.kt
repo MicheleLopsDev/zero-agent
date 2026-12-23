@@ -2,14 +2,20 @@ package io.github.michelelopsdev.zeroagent.core
 
 import kotlin.math.floor
 
-/** Un passo della stanza: prima i robot e il rivale, poi i montacarichi, infine l'agente. [canDash]: X ha batteria per lo scatto. */
-fun Room.step(input: GameInput, canDash: Boolean = false): Room =
-    moveOthers().stayInvisible(input).startLift(input).moveLifts().moveAgent(input, canDash).rememberFooting()
+/** Un passo della stanza: prima i robot e il rivale, poi i montacarichi, infine l'agente. [hasEnergy]: la batteria basta per doppia capriola, scatto o invisibilità. */
+fun Room.step(input: GameInput, hasEnergy: Boolean = true): Room =
+    moveOthers().stayInvisible(input, hasEnergy).startLift(input).moveLifts().moveAgent(input, hasEnergy).rememberFooting()
 
-/** L'invisibilità finisce appena si fa qualcosa. */
-private fun Room.stayInvisible(input: GameInput): Room {
+/** L'invisibilità dura finché X resta ferma e c'è batteria: finita una tacca se ne usa un'altra. */
+private fun Room.stayInvisible(input: GameInput, hasEnergy: Boolean): Room {
     if (!agent.isInvisible) return this
-    val seconds = if (input.isIdle) (agent.invisibleSeconds - Game.STEP_SECONDS).coerceAtLeast(0f) else 0f
+    val left = agent.invisibleSeconds - Game.STEP_SECONDS
+    val seconds = when {
+        !input.isIdle -> 0f
+        left > 0f -> left
+        hasEnergy -> Tuning.INVISIBLE_SECONDS
+        else -> 0f
+    }
     return copy(agent = agent.copy(invisibleSeconds = seconds))
 }
 

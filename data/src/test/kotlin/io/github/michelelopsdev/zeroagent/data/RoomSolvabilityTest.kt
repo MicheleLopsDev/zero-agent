@@ -26,6 +26,9 @@ class RoomSolvabilityTest {
     fun `con Zero si raggiunge tutto e si può sempre tornare in ascensore`() = checkRooms(AgentKind.ZERO, MOVES + DOUBLE_JUMPS + RIDES)
 
     @Test
+    fun `con Zero senza batteria si raggiunge tutto e si può sempre tornare in ascensore`() = checkRooms(AgentKind.ZERO, MOVES)
+
+    @Test
     fun `con l'Agente X senza batteria si raggiunge tutto e si può sempre tornare in ascensore`() = checkRooms(AgentKind.X, MOVES)
 
     @Test
@@ -81,7 +84,7 @@ class RoomSolvabilityTest {
             val isHanging = room.agent.isHanging && room.agent.climbSeconds == 0f
             val isStill = room.agent.onGround && room.lifts.none { it.isMoving }
             if (!isHeld && (isStill || isHanging)) return Position(room)
-            room = room.step(if (isHeld) move.inputAt(step) else GameInput(), canDash = move.isJumpHeld)
+            room = room.step(if (isHeld) move.inputAt(step) else GameInput(), hasEnergy = move.isJumpHeld || move.secondJump != null)
             if (room.isAgentCaught) return null
             if (Position(room).isOutside) return Position(room)
         }

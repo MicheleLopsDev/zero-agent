@@ -54,11 +54,13 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
 
     private fun play(current: GameState, input: GameInput): GameState {
         if (current.stepsLeft <= 0) return current.copy(phase = Phase.TIME_OVER, stepsLeft = 0)
-        val room = current.room.step(input, canDash = current.energy > 0)
-        val hasDashed = room.agent.isDashing && !current.room.agent.isDashing
-        val energy = if (hasDashed) current.energy - 1 else current.energy
+        val room = current.room.step(input, hasEnergy = current.energy > 0)
+        val before = current.room.agent
+        val hasUsedAirMove = room.agent.hasUsedAirMove && !before.hasUsedAirMove
+        val hasUsedInvisibility = room.agent.invisibleSeconds > before.invisibleSeconds
+        val energy = if (hasUsedAirMove || hasUsedInvisibility) current.energy - 1 else current.energy
         val moved = current.copy(room = room, energy = energy, searching = null, isSearchFinished = current.isSearchFinished && input.search)
-            .lockedByRival(current.room.rival).usePower(input).expectRival()
+            .lockedByRival(current.room.rival).usePower(input).recharged().expectRival()
         return when {
             moved.room.isAgentCaught -> moved.savedByBonus() ?: capture(moved)
             moved.room.agent.isOutside -> moved.copy(phase = Phase.IN_ELEVATOR, notice = null)

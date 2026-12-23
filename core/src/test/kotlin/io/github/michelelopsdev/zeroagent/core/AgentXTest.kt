@@ -3,7 +3,6 @@ package io.github.michelelopsdev.zeroagent.core
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class AgentXTest {
@@ -24,7 +23,7 @@ class AgentXTest {
 
     @Test
     fun `senza batteria, senza direzione o al posto di Zero non c'è nessuno scatto`() {
-        assertTrue(jump(empty, hold = 60, canDash = false).none { it.agent.isDashing })
+        assertTrue(jump(empty, hold = 60, hasEnergy = false).none { it.agent.isDashing })
         assertTrue(jump(empty, hold = 60, input = GameInput(jump = true)).none { it.agent.isDashing })
         assertTrue(jump(room().copy(agent = Agent(5f, 17f)), hold = 60).none { it.agent.isDashing })
     }
@@ -69,13 +68,32 @@ class AgentXTest {
     }
 
     @Test
-    fun `l'invisibilità dura 5 secondi e finisce appena si muove, salta o cerca`() {
-        val hidden = state(empty).usePower(power).room
-        assertTrue(hidden.after(295).agent.isInvisible)
-        assertFalse(hidden.after(305).agent.isInvisible)
+    fun `l'invisibilità finisce appena si muove, salta o cerca, o premendo di nuovo POWER`() {
+        val hidden = state(empty).usePower(power)
+        assertTrue(hidden.room.after(60).agent.isInvisible)
         for (input in listOf(GameInput(horizontal = 1), GameInput(vertical = 1), GameInput(jump = true), GameInput(search = true))) {
-            assertFalse(hidden.step(input).agent.isInvisible)
+            assertFalse(hidden.room.step(input).agent.isInvisible)
         }
+        val visible = hidden.copy(powerSeconds = 0f).usePower(power)
+        assertFalse(visible.room.agent.isInvisible)
+        assertEquals(hidden.energy, visible.energy)
+    }
+
+    @Test
+    fun `da invisibile usa una tacca ogni 5 secondi, senza ricaricarsi, finché la batteria finisce`() {
+        val game = Game(List(2) { room(16 to "..M..T").map }, seed = 1, AgentKind.X)
+        game.chooseRoom(0)
+        while (game.state.phase != Phase.PLAYING) game.step(GameInput())
+        game.step(power)
+        for (energy in 3 downTo 0) {
+            assertEquals(energy, game.state.energy)
+            repeat(290) { game.step(GameInput()) }
+            assertEquals(energy, game.state.energy)
+            assertTrue(game.state.room.agent.isInvisible)
+            repeat(11) { game.step(GameInput()) }
+        }
+        assertFalse(game.state.room.agent.isInvisible)
+        assertEquals(0, game.state.energy)
     }
 
     @Test
@@ -84,7 +102,6 @@ class AgentXTest {
         assertFalse(used.room.agent.isInvisible)
         assertEquals(Tuning.START_ENERGY, used.energy)
         assertEquals(Notice.KEEP_STILL, used.notice)
-        assertNull(state(empty).usePower(power).usePower(power).notice)
     }
 
     @Test
@@ -98,9 +115,9 @@ class AgentXTest {
         Game(listOf(room.map), seed = 1, AgentKind.X).state.copy(room = room, phase = Phase.PLAYING, visitedRooms = setOf(0))
 
     /** Un salto verso destra, con JUMP premuto per [hold] passi, fino all'atterraggio. */
-    private fun jump(from: Room, hold: Int, canDash: Boolean = true, input: GameInput = jumpRight): List<Room> {
-        val steps = mutableListOf(from.step(input, canDash))
-        while (!steps.last().agent.onGround) steps += steps.last().step(input.copy(jump = steps.size < hold), canDash)
+    private fun jump(from: Room, hold: Int, hasEnergy: Boolean = true, input: GameInput = jumpRight): List<Room> {
+        val steps = mutableListOf(from.step(input, hasEnergy))
+        while (!steps.last().agent.onGround) steps += steps.last().step(input.copy(jump = steps.size < hold), hasEnergy)
         return steps
     }
 }

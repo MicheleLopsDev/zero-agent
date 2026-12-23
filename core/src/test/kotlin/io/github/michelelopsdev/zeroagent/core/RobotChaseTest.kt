@@ -54,7 +54,7 @@ class RobotChaseTest {
     @Test
     fun `la pistola spegne il primo robot per 5 secondi, poi riparte in ronda`() {
         val aiming = room(16 to "..........R...R").withAgentAt(5f)
-        val hit = aiming.shoot()
+        val hit = aiming.shoot(offSeconds = 5f)
         assertEquals(listOf(true, false), hit.robots.map { it.isOff })
         assertFalse(hit.withAgentAt(hit.robots.first().x).isAgentCaught)
         assertTrue(hit.after(295).robots.first().isOff)
@@ -64,11 +64,11 @@ class RobotChaseTest {
     @Test
     fun `il colpo non passa i muri, non va oltre 8 caselle e segue lo sguardo`() {
         val behindWall = room(15 to "........#", 16 to "........#..R").withAgentAt(5f)
-        assertFalse(behindWall.shoot().robots.single().isOff)
-        assertFalse(room.withAgentAt(robotX - 9f).shoot().robot.isOff)
-        assertTrue(room.withAgentAt(robotX - 7f).shoot().robot.isOff)
+        assertFalse(behindWall.shoot(offSeconds = 5f).robots.single().isOff)
+        assertFalse(room.withAgentAt(robotX - 9f).shoot(offSeconds = 5f).robot.isOff)
+        assertTrue(room.withAgentAt(robotX - 7f).shoot(offSeconds = 5f).robot.isOff)
         val turned = room.withAgentAt(robotX - 5f).let { it.copy(agent = it.agent.copy(facing = -1)) }
-        assertFalse(turned.shoot().robot.isOff)
+        assertFalse(turned.shoot(offSeconds = 5f).robot.isOff)
     }
 
     private val Room.robot get() = robots.single()

@@ -1,10 +1,10 @@
 package io.github.michelelopsdev.zeroagent.core
 
 /** L'Agente X scatta se in cima al salto si tiene ancora premuto JUMP, insieme a una direzione. */
-internal fun Agent.dashIfPossible(input: GameInput, canDash: Boolean, before: Agent): Agent {
+internal fun Agent.dashIfPossible(input: GameInput, hasEnergy: Boolean, before: Agent): Agent {
     val isAtTop = !onGround && before.velocityY < 0f && velocityY >= 0f
     val wantsToDash = input.jump && input.horizontal != 0
-    if (kind != AgentKind.X || !canDash || hasUsedAirMove || !isAtTop || !wantsToDash) return this
+    if (kind != AgentKind.X || !hasEnergy || hasUsedAirMove || !isAtTop || !wantsToDash) return this
     return copy(facing = input.horizontal, dashSeconds = Tuning.DASH_SECONDS, hasUsedAirMove = true, velocityY = 0f)
 }
 

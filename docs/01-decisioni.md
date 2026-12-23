@@ -37,6 +37,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 | 2026-12-23 | **Tutto su `main`, senza pull request**, per documenti e codice; un ramo `experimental` per le prove | Scelta del maintainer: lavora da solo |
 | 2026-12-23 | **Via al codice della sessione 1**: lo scrive tutto l'assistente, il maintainer lo rivede e fa le sue correzioni ([19](19-sessione-1-scheletro.md)) | Scelta del maintainer |
 | 2026-12-23 | **Il cifrario si ricompone ruotando dischi**: 4 dischi con 3 anelli ciascuno ([17](17-cifrario.md)) | Scelta del maintainer: rompicapo originale, adatto al touch e con una sola soluzione. Scartate l'unione automatica e le tessere |
+| 2026-12-23 | **La batteria si ricarica da sola**, più in fretta con quelle trovate, la doppia capriola ne usa una tacca e un colpo EMP la svuota tutta ([14](14-abilita-e-strumenti.md#2-energia)) | Scelta del maintainer. Tempi di ricarica proposti |
 | 2026-12-23 | **Batteria unica per tutti gli strumenti** ([14](14-abilita-e-strumenti.md#2-energia)) | Scelta del maintainer: un solo numero da guardare, e scegliere quale strumento usare fa parte del rompicapo |
 | 2026-12-23 | **Agente X in blu** ([06](06-ambientazione-e-missione.md#7-i-due-agenti)) | Scelta del maintainer: rosso contro blu. Tono chiaro e contorno rosso, per staccare dal bunker, sono proposte |
 | 2026-12-23 | **Zero rosso con contorno blu e più tonalità di colore** ([09](09-grafica-interfaccia-e-audio.md#colori-dei-due-agenti)) | Scelta del maintainer. Aggiorna la scelta "Agente tutto rosso" |

@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-23 | La batteria si ricarica da sola; la doppia capriola la usa | [Abilità e poteri](14-abilita-e-strumenti.md#2-energia) |
 | 2026-12-23 | Sui montacarichi in movimento si cammina e si salta | [Prototipo](20-prototipo.md#2-comandi) |
 | 2026-12-23 | Cifrario da ruotare in ascensore, che apre la sala trasmissioni; partita salvata da sola e ripresa dal punto esatto | [Prototipo](20-prototipo.md) |
 | 2026-12-23 | Secondo agente giocabile, in prova nelle 6 stanze del livello 1 | [Prototipo](20-prototipo.md#il-secondo-agente-in-prova) |

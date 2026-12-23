@@ -9,14 +9,12 @@ import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.action_transmit
 import io.github.michelelopsdev.zeroagent.resources.action_unlock
 import io.github.michelelopsdev.zeroagent.resources.button_search
-import io.github.michelelopsdev.zeroagent.resources.ic_battery
 import io.github.michelelopsdev.zeroagent.resources.ic_grapple
 import io.github.michelelopsdev.zeroagent.resources.ic_jammer
 import io.github.michelelopsdev.zeroagent.resources.ic_shield
 import io.github.michelelopsdev.zeroagent.resources.notice_alarm
 import io.github.michelelopsdev.zeroagent.resources.notice_battery_empty
 import io.github.michelelopsdev.zeroagent.resources.notice_battery_found
-import io.github.michelelopsdev.zeroagent.resources.notice_battery_full
 import io.github.michelelopsdev.zeroagent.resources.notice_caught
 import io.github.michelelopsdev.zeroagent.resources.notice_door_locked
 import io.github.michelelopsdev.zeroagent.resources.notice_extra_time
@@ -63,7 +61,6 @@ fun roomName(id: String): StringResource = when (id) {
 fun noticeText(notice: Notice): StringResource = when (notice) {
     Notice.EXTRA_TIME -> Res.string.notice_extra_time
     Notice.BATTERY_FOUND -> Res.string.notice_battery_found
-    Notice.BATTERY_FULL -> Res.string.notice_battery_full
     Notice.BATTERY_EMPTY -> Res.string.notice_battery_empty
     Notice.KEEP_STILL -> Res.string.notice_keep_still
     Notice.MAP_FOUND -> Res.string.notice_map_found
@@ -104,5 +101,4 @@ fun bonusIcon(bonus: Bonus): DrawableResource = when (bonus) {
 }
 
 /** Solo ciò che può restare in vista in un mobile aperto. */
-fun contentIcon(content: Content): DrawableResource? =
-    if (content == Content.BATTERY) Res.drawable.ic_battery else content.bonus?.let(::bonusIcon)
+fun contentIcon(content: Content): DrawableResource? = content.bonus?.let(::bonusIcon)

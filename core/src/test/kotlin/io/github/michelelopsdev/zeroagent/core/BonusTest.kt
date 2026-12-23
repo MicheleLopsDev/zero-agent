@@ -89,12 +89,12 @@ class BonusTest {
         assertNull(switched.readyBonus)
         assertEquals(start.energy, switched.energy)
         val shot = switched.usePower(held).usePower(released)
-        assertEquals(start.energy - 1, shot.energy)
+        assertEquals(0, shot.energy)
         assertEquals(Bonus.JAMMER, shot.bonus)
     }
 
     @Test
     fun `con un bonus automatico in mano POWER spara subito`() {
-        assertEquals(start.energy - 1, start.copy(bonus = Bonus.SHIELD).usePower(held).energy)
+        assertEquals(0, start.copy(bonus = Bonus.SHIELD).usePower(held).energy)
     }
 }

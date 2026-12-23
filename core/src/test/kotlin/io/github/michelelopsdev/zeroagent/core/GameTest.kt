@@ -217,33 +217,78 @@ class GameTest {
     }
 
     @Test
-    fun `ogni colpo usa una tacca, anche tenendo premuto POWER, e senza batteria non si spara`() {
+    fun `un colpo svuota la batteria, e senza batteria non si spara`() {
         val game = Game(rooms, seed = 1)
         game.enter(0)
-        game.repeat(120, GameInput(power = true))
-        assertEquals(Tuning.START_ENERGY - 1, game.state.energy)
-        repeat(Tuning.START_ENERGY - 1) { game.pressPower() }
+        game.step(power)
         assertEquals(0, game.state.energy)
-        assertEquals(null, game.state.notice)
+        assertNull(game.state.notice)
+        assertTrue(game.state.room.shot != null)
         game.pressPower()
-        assertEquals(0, game.state.energy)
         assertEquals(Notice.BATTERY_EMPTY, game.state.notice)
     }
 
     @Test
-    fun `una batteria ricarica due tacche, e a batteria piena resta nel mobile`() {
+    fun `più carica c'è, più a lungo il robot resta spento`() {
+        val withRobot = room(16 to "......R.............").let { it.copy(agent = Agent(x = 3f, y = 17f)) }
+        val start = Game(rooms, seed = 1).state.copy(phase = Phase.PLAYING, room = withRobot)
+        for ((energy, seconds) in listOf(1 to 2.5f, 4 to 10f, 6 to 15f)) {
+            val shot = start.copy(energy = energy).usePower(power)
+            assertEquals(seconds, shot.room.robots.single().offSeconds)
+            assertEquals(0, shot.energy)
+        }
+    }
+
+    @Test
+    fun `la batteria si ricarica da sola, più in fretta con quelle trovate, e mai in ascensore`() {
+        val empty = Game(rooms, seed = 1).state.copy(energy = 0)
+        val inElevator = Game(rooms, empty)
+        inElevator.repeat(60 * 60, wait)
+        assertEquals(0, inElevator.state.energy)
+        for ((batteries, seconds) in listOf(0 to 20, 2 to 10, 6 to 5)) {
+            val game = Game(rooms, empty.copy(batteriesFound = batteries))
+            game.enter(0)
+            game.repeat((seconds - 1) * 60, wait)
+            assertEquals(0, game.state.energy)
+            game.repeat(2 * 60, wait)
+            assertEquals(1, game.state.energy)
+            game.repeat(6 * seconds * 60, wait)
+            assertEquals(Tuning.MAX_ENERGY, game.state.energy)
+        }
+    }
+
+    @Test
+    fun `una batteria trovata dà due tacche, anche se è quasi piena, e il mobile resta vuoto`() {
+        val state = Game(rooms, 1).openFirstSpotWith(Content.BATTERY)
+        assertEquals(Tuning.START_ENERGY + 2, state.energy)
+        assertEquals(1, state.batteriesFound)
+        assertEquals(Notice.BATTERY_FOUND, state.notice)
+        assertNull(state.reachableSpot)
+        assertEquals(Tuning.MAX_ENERGY, Game(rooms, 1).openFirstSpotWith(Content.BATTERY, energy = 5).energy)
+    }
+
+    @Test
+    fun `la doppia capriola usa una tacca, il salto normale no, e senza batteria non si fa`() {
         val game = Game(rooms, seed = 1)
-        var found = 0
-        game.searchFurnitureUntil { it.notice == Notice.BATTERY_FOUND && ++found == 1 }
-        assertEquals(Tuning.MAX_ENERGY, game.state.energy)
-        game.searchFurnitureUntil { it.notice == Notice.BATTERY_FULL }
-        val spot = game.state.reachableSpot
-        assertNotEquals(null, spot)
-        game.pressPower()
-        game.repeat(170, search)
-        game.stepUntil(search) { it.notice == Notice.BATTERY_FOUND }
-        assertEquals(Tuning.MAX_ENERGY, game.state.energy)
-        assertEquals(null, game.state.reachableSpot)
+        game.enter(0)
+        game.jumpTwice()
+        assertEquals(Tuning.START_ENERGY - 1, game.state.energy)
+        game.step(GameInput(jump = true))
+        game.repeat(90, wait)
+        assertEquals(Tuning.START_ENERGY - 1, game.state.energy)
+        val empty = Game(rooms, game.state.copy(energy = 0))
+        assertFalse(empty.jumpTwice())
+        assertEquals(0, empty.state.energy)
+    }
+
+    /** Vero se il secondo salto c'è stato. */
+    private fun Game.jumpTwice(): Boolean {
+        step(GameInput(jump = true))
+        repeat(10, wait)
+        step(GameInput(jump = true))
+        val hasJumpedAgain = state.room.agent.hasUsedAirMove
+        repeat(90, wait)
+        return hasJumpedAgain
     }
 
     private fun Game.pressPower() {
@@ -251,27 +296,12 @@ class GameTest {
         step(power)
     }
 
-    /** Apre i mobili uno dopo l'altro, dalla stanza in cui si è, finché succede qualcosa. */
-    private fun Game.searchFurnitureUntil(isDone: (GameState) -> Boolean) {
-        for (roomIndex in 0 until rooms.lastIndex) {
-            if (state.phase == Phase.PLAYING) leave()
-            enter(roomIndex)
-            for (spot in state.room.map.spots.filter { it.kind == Cell.FURNITURE && SpotId(roomIndex, it) !in state.emptySpots }) {
-                walkTo(spot)
-                stepUntil(wait) { it.notice == null }
-                stepUntil(search) { it.notice != null }
-                if (isDone(state)) return
-            }
-        }
-        error("Non succede mai")
-    }
-
     /** Lo stato appena aperto il primo mobile, in cui si è messo [content]. */
-    private fun Game.openFirstSpotWith(content: Content?): GameState {
+    private fun Game.openFirstSpotWith(content: Content?, energy: Int = state.energy): GameState {
         enter(0)
         val id = SpotId(0, state.room.map.spots.first())
         val changed = if (content == null) state.contents - id else state.contents + (id to content)
-        return openFurniture(state.copy(contents = changed), id)
+        return openFurniture(state.copy(contents = changed, energy = energy), id)
     }
 
     private fun Game.terminal(index: Int) = state.room.map.spots.filter { it.kind == Cell.TERMINAL }[index]

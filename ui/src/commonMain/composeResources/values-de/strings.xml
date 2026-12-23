@@ -44,9 +44,8 @@
     <string name="map_open">Offen</string>
     <string name="move_with_touch">Bewegung: Tippen</string>
     <string name="move_with_stick">Bewegung: Joystick</string>
-    <string name="notice_battery_found">Batterie: zwei Ladungen mehr</string>
-    <string name="notice_battery_full">Batterie schon voll: Diese bleibt hier</string>
-    <string name="notice_battery_empty">Batterie leer: Such eine in den Möbeln</string>
+    <string name="notice_battery_found">Batterie: zwei Ladungen, und sie lädt jetzt schneller</string>
+    <string name="notice_battery_empty">Batterie leer: Warte, sie lädt sich selbst auf</string>
     <string name="notice_map_found">Karte: Du siehst jetzt, wo noch etwas liegt</string>
     <string name="notice_shield_found">Schild: verhindert die nächste Festnahme</string>
     <string name="notice_grapple_found">Enterhaken: rettet dich vor einem Sturz ins Leere</string>
@@ -61,7 +60,7 @@
     <string name="map_terminals">Terminals %1$d/%2$d</string>
     <string name="map_bonuses">Bonus %1$d</string>
     <string name="map_done">Geschafft</string>
-    <string name="help_more">An einer Kante: nach oben zum Hochklettern, nach unten zum Loslassen.\nNach einer Weile kommt dein Rivale, um die Terminals zu sperren: Bleib davor stehen, dann gibt er auf.\nMit dem Störsender in der Hand hältst du %1$s gedrückt, um zur EMP-Pistole zu wechseln.</string>
+    <string name="help_more">Der Doppelsalto verbraucht eine Batterieladung. Ein EMP-Schuss verbraucht alle: Je mehr es waren, desto länger bleibt der Roboter aus. Die Batterie lädt sich selbst auf, mit jeder gefundenen Batterie schneller.\nAn einer Kante: nach oben zum Hochklettern, nach unten zum Loslassen.\nNach einer Weile kommt dein Rivale, um die Terminals zu sperren: Bleib davor stehen, dann gibt er auf.\nMit dem Störsender in der Hand hältst du %1$s gedrückt, um zur EMP-Pistole zu wechseln.</string>
     <string name="action_unlock">ENTSPERREN</string>
     <string name="action_transmit">SENDEN</string>
     <string name="rival_x">Agentin X</string>
@@ -74,7 +73,7 @@
     <string name="won_text_x">Mission erfüllt. Punkte: %1$d</string>
     <string name="help_touch_x">Wische links auf dem Bildschirm, um zu laufen, auf dem Aufzug nach oben und unten. Halte SUCHEN vor Möbeln und Terminals gedrückt. Halte SPRUNG beim Laufen gedrückt, um durch die Luft zu schnellen. TARNEN macht dich unsichtbar, solange du still stehst.</string>
     <string name="help_keys_x">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen: Halte sie beim Laufen gedrückt, um durch die Luft zu schnellen. E gedrückt halten durchsucht Möbel und entsperrt Terminals. Q macht dich unsichtbar, solange du still stehst. Esc pausiert, F11 ist Vollbild.</string>
-    <string name="help_more_x">Luftsprint und Tarnung verbrauchen je eine Batterieladung. Du wirst wieder sichtbar, wenn du dich bewegst, springst oder suchst.\nNach einer Weile kommt dein Rivale, um die Terminals zu sperren: Bleib davor stehen, dann gibt er auf.\nMit dem Störsender in der Hand hältst du %1$s gedrückt, um zur Tarnung zu wechseln.</string>
+    <string name="help_more_x">Der Luftsprint verbraucht eine Batterieladung. Die Batterie lädt sich selbst auf, mit jeder gefundenen Batterie schneller. Roboter sehen dich nicht, solange du still stehst, aber die Batterie leert sich.\nNach einer Weile kommt dein Rivale, um die Terminals zu sperren: Bleib davor stehen, dann gibt er auf.\nMit dem Störsender in der Hand hältst du %1$s gedrückt, um zur Tarnung zu wechseln.</string>
     <string name="cipher">Chiffre</string>
     <string name="cipher_back">Zurück</string>
     <string name="cipher_hint">Hinweis: -%1$d s</string>

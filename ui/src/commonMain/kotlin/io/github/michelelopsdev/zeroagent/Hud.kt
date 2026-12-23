@@ -104,13 +104,13 @@ fun StatusBar(hud: HudState, place: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** Una tacca per ogni potere usato. */
+/** Una tacca per ogni potere usato. Quella in ricarica è appena accesa. */
 @Composable
 private fun Battery(energy: Int) {
     val color = if (energy == 0) BunkerColors.Alarm else BunkerColors.Light
     Row(Modifier.border(1.dp, color).padding(2.dp), Arrangement.spacedBy(2.dp)) {
         repeat(Tuning.MAX_ENERGY) { index ->
-            Box(Modifier.size(width = 5.dp, height = 10.dp).background(if (index < energy) color else Color.Transparent))
+            Box(Modifier.size(width = 5.dp, height = 10.dp).background(color.copy(alpha = if (index < energy) 1f else if (index == energy) 0.3f else 0f)))
         }
     }
 }

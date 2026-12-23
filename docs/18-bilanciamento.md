@@ -105,7 +105,7 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 | Contenuto | Quanti | Effetto |
 | --- | --- | --- |
 | **Tempo** | 12, **sempre 2 per stanza** | 75 secondi in più |
-| Batteria | 6, al massimo 2 per stanza | 2 tacche |
+| Batteria | 6, al massimo 2 per stanza | 2 tacche, e ricarica più veloce |
 | Mappa | 2, ma ne basta una: trovata la prima, l'altra sparisce | Mostra in ascensore e nelle stanze i mobili che contengono ancora un bonus |
 | [Bonus](14-abilita-e-strumenti.md#4-i-poteri) da usare con `POWER` | 5: 2 Scudi, 2 Disturbi radio, 1 Rampino | Uno alla volta, una volta sola. Il Rampino solo in una stanza con un vuoto |
 | Allarme | 3 | 30 secondi in meno |
@@ -141,9 +141,9 @@ Che cosa se ne ricava:
 | --- | --- |
 | All'inizio | 4 |
 | Dai mobili | 12 |
-| **Totale massimo** | **16**, meno di 3 per stanza |
+| Ricarica da sola, in circa 15 minuti nelle stanze | da 45, senza batterie trovate, a circa 100 |
 
-Un colpo di pistola costa una tacca e nelle stanze attuali i robot sono 2 o 3: trovando tutto bastano appena, quindi si sceglie quando usarla. La capienza di 6 tacche impedisce di accumularle per la fine.
+Un colpo di pistola svuota la batteria, e più era carica più il robot resta spento: con la ricarica la batteria non finisce più per sempre, ma si può restare a secco nel momento sbagliato. La capienza di 6 tacche impedisce di accumularle. **Da provare:** quanto si aspetta tra un colpo e l'altro.
 
 ## 5. Punteggio
 
@@ -169,9 +169,9 @@ Un solo valore alla volta, in quest'ordine:
 | Si perde troppo spesso | Cattura da 60 a 45 secondi | 5 minuti in più |
 | Si vince senza tensione | 5 minuti in meno | Robot più veloci, [mai oltre 3 caselle al secondo](15-livelli-e-progressione.md#4-difficile-mai-impossibile) |
 | Cercare annoia | Ricerca da 3 a 2,5 secondi | Meno mobili vuoti |
-| La pistola resta inutilizzata | Due batterie in più nei mobili | Batteria piena a inizio livello |
+| La pistola resta inutilizzata | Ricarica da 20 a 15 secondi | Batteria piena a inizio livello |
 | Si viene catturati sempre dopo essere stati visti | Inseguimento da 4,5 a 4 caselle al secondo | Mezzo secondo di avviso in più |
-| La pistola risolve tutto | Due batterie in meno | EMP da 5 a 4 secondi |
+| La pistola risolve tutto | Ricarica da 20 a 30 secondi | EMP da 2,5 a 2 secondi per tacca |
 
 **Un solo posto per i numeri.** I valori già in uso nel [prototipo](20-prototipo.md) stanno tutti in `Tuning.kt`, in `:core`: per correggere il bilanciamento si cambia un numero lì. Un file di dati separato servirà solo se arriveranno più livelli di difficoltà.
 

@@ -19,13 +19,22 @@ internal fun GameState.usePower(input: GameInput): GameState {
     }
 }
 
-/** La pistola EMP di Zero o l'invisibilità di X, che funziona solo da ferma. */
+/** La batteria si ricarica da sola, solo mentre il tempo scorre e non da invisibile. Più batterie si trovano, più è veloce. */
+internal fun GameState.recharged(): GameState {
+    if (room.agent.isInvisible) return this
+    if (energy == Tuning.MAX_ENERGY) return copy(recharge = 0f)
+    val speed = 1 + batteriesFound * Tuning.BATTERY_RECHARGE_BOOST
+    val next = recharge + speed * Game.STEP_SECONDS / Tuning.RECHARGE_SECONDS
+    return if (next < 1f) copy(recharge = next) else copy(energy = energy + 1, recharge = 0f)
+}
+
+/** La pistola EMP di Zero, che svuota la batteria: più era carica, più il robot resta spento. O l'invisibilità di X, che funziona solo da ferma e si spegne premendo di nuovo. */
 private fun GameState.usePersonalPower(input: GameInput): GameState {
     val agent = room.agent
     return when {
-        agent.isInvisible -> this
+        agent.isInvisible -> copy(room = room.copy(agent = agent.copy(invisibleSeconds = 0f)))
         energy == 0 -> withNotice(Notice.BATTERY_EMPTY)
-        agent.kind == AgentKind.ZERO -> copy(energy = energy - 1, room = room.shoot())
+        agent.kind == AgentKind.ZERO -> copy(energy = 0, room = room.shoot(offSeconds = energy * Tuning.EMP_SECONDS_PER_ENERGY))
         !agent.onGround || !input.isIdle || room.currentLift?.isMoving == true -> withNotice(Notice.KEEP_STILL)
         else -> copy(energy = energy - 1, room = room.copy(agent = agent.copy(invisibleSeconds = Tuning.INVISIBLE_SECONDS)))
     }

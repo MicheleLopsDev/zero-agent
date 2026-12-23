@@ -31,7 +31,7 @@ data class Agent(
     val hasUsedAirMove: Boolean = false,
     /** Quanto manca alla fine dello scatto. */
     val dashSeconds: Float = 0f,
-    /** Per quanto resta invisibile, se non si muove. */
+    /** Per quanto resta invisibile con la tacca in uso, se non si muove. */
     val invisibleSeconds: Float = 0f,
     /** Il bordo a cui è aggrappato. */
     val ledge: Ledge? = null,
@@ -49,6 +49,7 @@ data class Agent(
     val isDashing: Boolean
         get() = dashSeconds > 0f
 
+    /** Vale solo per i robot: cadute e altri pericoli la colpiscono lo stesso. */
     val isInvisible: Boolean
         get() = invisibleSeconds > 0f
 

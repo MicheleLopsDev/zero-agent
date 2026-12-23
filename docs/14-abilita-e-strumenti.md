@@ -32,7 +32,7 @@ Sempre disponibili, senza energia né tempi di attesa.
 | Corsa | Spostarsi e scappare dai robot | `<` o `>` tenuto premuto | 6 caselle al secondo; un robot in pattuglia ne fa 2,5 | Nessuna corsa lenta: una sola velocità |
 | Salto con capriola | Superare vuoti e robot | `JUMP` | 2 caselle in alto, 3 di vuoto, circa 0,7 secondi | La direzione si può correggere poco in volo |
 | Bordo quasi preso | Salvare un salto quasi giusto | Automatico | Entro mezza casella dai piedi | Già nel prototipo. Vale per tutti e due gli agenti |
-| **Doppia capriola, solo Zero** | Salire più in alto | Un secondo tocco su `JUMP`, in volo | 1 casella in più: 3,2 invece di 2,2 | Una sola per salto; niente batteria |
+| **Doppia capriola, solo Zero** | Salire più in alto | Un secondo tocco su `JUMP`, in volo | 1 casella in più: 3,2 invece di 2,2 | Una sola per salto; usa 1 tacca di batteria |
 | **Aggrapparsi, solo Zero** | Salire di un piano senza montacarichi, sfuggire a un robot | Automatico: saltando verso un bordo. **Su** per salire, **giù** per lasciarsi cadere, `JUMP` per saltare via | Dopo la doppia capriola arriva a un bordo alto 4 caselle, cioè un piano; 0,8 secondi per salire | Non si può cercare né sparare |
 | Caduta | Scendere in fretta | Si cammina oltre il bordo | Nessun danno, da qualsiasi altezza | Nel vuoto si perde 1 minuto |
 | Ricerca | Aprire un mobile | `SEARCH` tenuto premuto | 3 secondi | Fermi ed esposti; se ci si interrompe, il progresso resta |
@@ -66,12 +66,12 @@ La posizione accovacciata e la discesa nei condotti restano dopo l'MVP ([scelta 
 | --- | --- |
 | Capienza | 6 tacche |
 | All'inizio della partita | 4 tacche |
-| Batteria trovata in un mobile | 2 tacche |
-| Ricarica con il passare del tempo | Nessuna: aspettare fermi non deve convenire |
+| Batteria trovata in un mobile | 2 tacche subito, e ricarica più veloce per tutta la partita |
+| Ricarica con il passare del tempo | 1 tacca ogni 20 secondi; con 2 batterie trovate ogni 10, con 6 ogni 5. In ascensore è ferma, come il tempo |
 | Dopo una cattura | Resta quella che c'era |
-| Batteria piena | La batteria trovata resta nel mobile, segnata sulla mappa |
+| Batteria piena | Quella trovata si prende lo stesso: accelera la ricarica |
 
-La batteria alimenta **solo i poteri personali**; i bonus non ne consumano. È un numero solo da guardare.
+La batteria alimenta **solo i poteri personali**, doppia capriola compresa; i bonus non ne consumano. È un numero solo da guardare. **Ricarica nel tempo e costo della doppia capriola sono decisi** dal maintainer il 23 dicembre 2026; i secondi sono una proposta. Aspettare costa comunque tempo.
 
 ## 3. Come si trovano i bonus
 
@@ -89,7 +89,7 @@ Trovandone uno, una frase dice a cosa serve. Fermare il tempo con un'immagine la
 
 | Potere | Dal livello | In una frase | Costo | Durata |
 | --- | --- | --- | --- | --- |
-| **Pistola EMP**, personale | 1 | Spegne un robot da lontano | 1 tacca | 5 s |
+| **Pistola EMP**, personale | 1 | Spegne un robot da lontano | Tutta la batteria, almeno 1 tacca | 2,5 s per ogni tacca: da 2,5 a 15 |
 | **Scudo** | 1 | Annulla una cattura | Il bonus | Scatta da solo |
 | **Rampino** | 1 | Annulla una caduta nel vuoto | Il bonus | Scatta da solo |
 | **Disturbo radio** | 1 | Tiene lontano il rivale | Il bonus | 60 s |
@@ -100,8 +100,8 @@ Trovandone uno, una frase dice a cosa serve. Fermare il tempo con un'immagine la
 ### 4.1 Pistola EMP
 
 - **Serve a:** fermare un robot che [insegue](08-stanze-mappa-e-robot.md#6-robot) e cercare in un punto sorvegliato.
-- **Effetto:** l'impulso parte in orizzontale nella direzione in cui guarda Zero, fino a 8 caselle, e si ferma al primo robot o muro. Il robot si spegne per 5 secondi e si può attraversare. Un raggio colpito si spegne allo stesso modo.
-- **Limiti:** ogni colpo costa una tacca, anche se va a vuoto. Non si spara da sospesi. Il robot lampeggia nell'ultimo secondo.
+- **Effetto:** l'impulso parte in orizzontale nella direzione in cui guarda Zero, fino a 8 caselle, e si ferma al primo robot o muro. Il robot si spegne e si può attraversare, per 2,5 secondi a tacca: 10 con le 4 iniziali, 15 a batteria piena. Un raggio colpito si spegne allo stesso modo.
+- **Limiti:** ogni colpo svuota la batteria, anche se va a vuoto, e finché non si ricarica non si fa nemmeno la doppia capriola. Così è un colpo da tenere per il momento giusto. **Deciso** dal maintainer il 23 dicembre 2026, da confermare giocando; i secondi sono una proposta. Non si spara da sospesi. Il robot lampeggia nell'ultimo secondo.
 - **Nessuna violenza:** agisce solo sulle macchine e non ha effetto sulle persone.
 - **Cosa cambia:** prima l'EMP era un impulso che spegneva tutta la stanza. Fermare tutti i robot insieme resta compito del **terminale**.
 
@@ -212,7 +212,7 @@ Se nelle prove un bonus non cambia il modo di affrontare le stanze, si toglie ([
 
 - La corsa a 6 caselle al secondo è controllabile con il touch?
 - Tre secondi di ricerca creano tensione o noia?
-- La pistola a una tacca viene usata sempre, o si tiene da parte?
+- La pistola che svuota la batteria viene usata, o la si tiene da parte per sempre?
 - Un bordo a 4 caselle rende inutili i montacarichi?
 - Il potere che parte alzando il dito è abbastanza pronto?
 - Un solo bonus in mano è una scelta interessante o una seccatura?

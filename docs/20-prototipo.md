@@ -18,8 +18,8 @@
 8. In ascensore si risolve il [**cifrario**](17-cifrario.md): ogni frammento è un anello da ruotare finché le linee continuano. Con i 12 anelli a posto si apre la sala trasmissioni: lì si usa la console e si vince. Si perde solo a tempo scaduto.
 
 9. **I robot inseguono chi vedono**, restando sul loro piano: luce rossa, mezzo secondo di avviso, poi partono ([regole](08-stanze-mappa-e-robot.md#quando-un-robot-ti-vede)).
-10. **La pistola EMP** spegne per 5 secondi il primo robot davanti, fino a 8 caselle. Si parte con 4 tacche di batteria su 6; 6 mobili ne danno 2 l'uno.
-11. **Doppia capriola e bordi:** con due tocchi su SALTA si arriva a un bordo alto un piano, ci si resta appesi e si sale ([movimenti](14-abilita-e-strumenti.md#1-movimenti)).
+10. **La pistola EMP** spegne il primo robot davanti, fino a 8 caselle. Un colpo **svuota la batteria**: il robot resta spento 2,5 secondi per ogni tacca che c'era, quindi 10 con le 4 iniziali. Si parte con 4 tacche di batteria su 6. **La batteria si ricarica da sola**, una tacca ogni 20 secondi, e più in fretta per ognuna delle 6 batterie trovate nei mobili ([regole](14-abilita-e-strumenti.md#2-energia)).
+11. **Doppia capriola e bordi:** con due tocchi su SALTA si arriva a un bordo alto un piano, ci si resta appesi e si sale. Usa una tacca ([movimenti](14-abilita-e-strumenti.md#1-movimenti)).
 
 ![La mappa dell'ascensore: le stanze ai due lati del pozzo, con i terminali sbloccati e i bonus rimasti in ognuna](immagini/ascensore.png)
 
@@ -50,8 +50,8 @@ Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **A
 | Lo stesso, in su o in giù, sul montacarichi | Salire e scendere. Mentre il montacarichi si muove si può camminare, saltare e scendere al volo: lui arriva comunque alla fermata |
 | In su o in giù, appesi a un bordo | Arrampicarsi o lasciarsi cadere |
 | **SALTA** | Saltare. L'altezza è sempre la stessa, anche tenendo premuto |
-| **SALTA** di nuovo, in aria | Doppia capriola, una casella più in alto. Appesi a un bordo, stacca dalla parete |
-| **EMP** | Sparare davanti a sé. Usa una tacca anche se va a vuoto |
+| **SALTA** di nuovo, in aria | Doppia capriola, una casella più in alto, con una tacca di batteria. Appesi a un bordo, stacca dalla parete |
+| **EMP** | Sparare davanti a sé. Svuota la batteria anche se va a vuoto |
 | **RADIO**, al posto di EMP con il Disturbo radio in mano | Un tocco lo usa; tenuto premuto mezzo secondo si torna alla pistola |
 | **SPARISCI**, al posto di EMP con l'Agente X | Il suo potere, spiegato nella schermata iniziale |
 | **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console. Per un'altra ricerca bisogna lasciarlo e premerlo di nuovo |
@@ -114,8 +114,8 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **117 test verdi**, lint senza segnalazioni.
-- Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con Zero, con X senza usare la batteria, con X e i suoi movimenti in aria. **I robot non sono considerati.**
+- **122 test verdi**, lint senza segnalazioni.
+- Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con ognuno senza usare la batteria, con Zero e la doppia capriola, con X e i suoi movimenti in aria. **I robot non sono considerati.**
 - Una partita salvata e riletta è identica e continua allo stesso modo: provato con entrambi gli agenti in 300 momenti casuali.
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
 - Schermate simulate: ascensore, tocco, joystick, opzioni, le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.
@@ -139,7 +139,7 @@ Difetto noto: sugli schermi 16:9 non ci sono fasce laterali, quindi i tasti, tra
 - **Ascensore**: la mappa si capisce al primo sguardo?
 - **Fluidità**: ci sono scatti? Si misura con la configurazione **installa release**.
 - **Agente X**: 90 secondi sono pochi o troppi? Dà tensione o dà fastidio?
-- **Inseguimento**: si fa in tempo a scappare o a sparare? 4 tacche bastano?
+- **Inseguimento**: si fa in tempo a scappare o a sparare? La ricarica è giusta, lenta o troppo generosa?
 - **Bordi**: ci si aggrappa quando si vuole, o anche quando non si vorrebbe?
 - **Robot**: troppo facili, troppo difficili, troppo veloci?
 - **Tempo**: 9 minuti più quelli nei mobili bastano? La spia aiuta a decidere dove cercare?

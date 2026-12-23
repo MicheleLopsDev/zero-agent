@@ -9,13 +9,13 @@ private const val JUMP_SPEED = GRAVITY * Tuning.JUMP_SECONDS / 2
 private const val LAST_SECOND_JUMP_SPEED = JUMP_SPEED - GRAVITY * Tuning.EARLY_JUMP_SECONDS
 
 /** Corsa, salti, caduta e bordi, per un passo di gioco. */
-internal fun Room.moveAgent(input: GameInput, canDash: Boolean): Room = copy(agent = movedAgent(input, canDash))
+internal fun Room.moveAgent(input: GameInput, hasEnergy: Boolean): Room = copy(agent = movedAgent(input, hasEnergy))
 
-private fun Room.movedAgent(input: GameInput, canDash: Boolean): Agent {
+private fun Room.movedAgent(input: GameInput, hasEnergy: Boolean): Agent {
     val ready = agent.withTimers(input)
     if (ready.isDashing) return ready.dash(this)
-    val ledge = ready.ledge ?: return ready.run(input).jump().moveSideways(this).moveVertically(this)
-        .hangIfPossible(input, this).dashIfPossible(input, canDash, before = agent)
+    val ledge = ready.ledge ?: return ready.run(input).jump(hasEnergy).moveSideways(this).moveVertically(this)
+        .hangIfPossible(input, this).dashIfPossible(input, hasEnergy, before = agent)
     return ready.hang(input, ledge)
 }
 
@@ -32,15 +32,18 @@ private fun Agent.run(input: GameInput): Agent {
     return copy(velocityX = velocity, facing = if (input.horizontal != 0) input.horizontal else facing)
 }
 
-private fun Agent.jump(): Agent {
+private fun Agent.jump(hasEnergy: Boolean): Agent {
     val wantsToJump = secondsSinceJumpPress <= Tuning.EARLY_JUMP_SECONDS
     val canJump = onGround || secondsSinceGround <= Tuning.LATE_JUMP_SECONDS
     return when {
         wantsToJump && canJump -> takeOff()
-        kind == AgentKind.ZERO && secondsSinceJumpPress == 0f && !hasUsedAirMove && velocityY < LAST_SECOND_JUMP_SPEED -> jumpAgain()
+        canJumpAgain && hasEnergy && secondsSinceJumpPress == 0f -> jumpAgain()
         else -> this
     }
 }
+
+private val Agent.canJumpAgain: Boolean
+    get() = kind == AgentKind.ZERO && !hasUsedAirMove && velocityY < LAST_SECOND_JUMP_SPEED
 
 internal fun Agent.takeOff() = copy(
     velocityY = -JUMP_SPEED,

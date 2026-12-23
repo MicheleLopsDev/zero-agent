@@ -44,9 +44,8 @@
     <string name="map_open">Abierta</string>
     <string name="move_with_touch">Movimiento: táctil</string>
     <string name="move_with_stick">Movimiento: joystick</string>
-    <string name="notice_battery_found">Batería: dos cargas más</string>
-    <string name="notice_battery_full">Batería ya llena: esta se queda aquí</string>
-    <string name="notice_battery_empty">Batería agotada: busca una en los muebles</string>
+    <string name="notice_battery_found">Batería: dos cargas, y ahora se recarga más rápido</string>
+    <string name="notice_battery_empty">Batería agotada: espera, se recarga sola</string>
     <string name="notice_map_found">Mapa: ahora ves dónde queda algo</string>
     <string name="notice_shield_found">Escudo: anula la próxima captura</string>
     <string name="notice_grapple_found">Gancho: te salva de una caída al vacío</string>
@@ -61,7 +60,7 @@
     <string name="map_terminals">Terminales %1$d/%2$d</string>
     <string name="map_bonuses">Bonus %1$d</string>
     <string name="map_done">Completada</string>
-    <string name="help_more">Colgado de un borde: arriba para subir, abajo para soltarte.\nAl cabo de un rato tu rival viene a cerrar los terminales: si te quedas delante, se rinde.\nCon la interferencia de radio en la mano, mantén %1$s para volver a la pistola EMP.</string>
+    <string name="help_more">La doble voltereta gasta una carga de batería. Un disparo EMP las gasta todas: cuantas más había, más tiempo queda apagado el robot. La batería se recarga sola, más rápido por cada batería que encuentres.\nColgado de un borde: arriba para subir, abajo para soltarte.\nAl cabo de un rato tu rival viene a cerrar los terminales: si te quedas delante, se rinde.\nCon la interferencia de radio en la mano, mantén %1$s para volver a la pistola EMP.</string>
     <string name="action_unlock">DESBLOQUEAR</string>
     <string name="action_transmit">TRANSMITIR</string>
     <string name="rival_x">La Agente X</string>
@@ -74,7 +73,7 @@
     <string name="won_text_x">Misión cumplida. Puntos: %1$d</string>
     <string name="help_touch_x">Desliza el pulgar a la izquierda de la pantalla para correr, arriba y abajo en el montacargas. Mantén BUSCAR ante muebles y terminales. Mantén SALTAR mientras corres para lanzarte por el aire. OCULTA te hace invisible mientras estés quieta.</string>
     <string name="help_keys_x">Flechas o WASD para correr y usar los montacargas, Espacio para saltar: mantenlo mientras corres para lanzarte por el aire. Mantén E para buscar en los muebles y desbloquear terminales. Q te hace invisible mientras estés quieta. Esc es la pausa, F11 la pantalla completa.</string>
-    <string name="help_more_x">El impulso y la invisibilidad gastan una carga de batería. Vuelves a ser visible si te mueves, saltas o buscas.\nAl cabo de un rato tu rival viene a cerrar los terminales: si te quedas delante, se rinde.\nCon la interferencia de radio en la mano, mantén %1$s para volver a la invisibilidad.</string>
+    <string name="help_more_x">El impulso gasta una carga de batería. La batería se recarga sola, más rápido por cada batería que encuentres. Los robots no te ven mientras estés quieta, pero la batería se gasta.\nAl cabo de un rato tu rival viene a cerrar los terminales: si te quedas delante, se rinde.\nCon la interferencia de radio en la mano, mantén %1$s para volver a la invisibilidad.</string>
     <string name="cipher">Cifrador</string>
     <string name="cipher_back">Atrás</string>
     <string name="cipher_hint">Pista: -%1$d s</string>

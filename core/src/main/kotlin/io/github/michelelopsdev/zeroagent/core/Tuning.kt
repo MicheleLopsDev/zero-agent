@@ -49,14 +49,18 @@ object Tuning {
     // Lo scatto in aria dell'Agente X, in cima al salto, e l'invisibilità
     const val DASH_DISTANCE = 3f
     const val DASH_SECONDS = 0.35f
-    const val INVISIBLE_SECONDS = 5f
+    const val INVISIBLE_SECONDS = 5f // per ogni tacca
 
     // Batteria, in tacche, e pistola EMP
     const val MAX_ENERGY = 6
     const val START_ENERGY = 4
     const val BATTERY_ENERGY = 2
+
+    // La batteria si ricarica da sola; ogni batteria trovata aggiunge metà della velocità iniziale
+    const val RECHARGE_SECONDS = 20f
+    const val BATTERY_RECHARGE_BOOST = 0.5f
     const val EMP_REACH = 8f
-    const val EMP_SECONDS = 5f
+    const val EMP_SECONDS_PER_ENERGY = 2.5f // il colpo svuota la batteria
     const val SHOT_SECONDS = 0.15f
 
     // Tolleranze: con il touch il salto preciso è troppo difficile
