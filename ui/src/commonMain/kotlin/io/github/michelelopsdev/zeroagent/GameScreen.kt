@@ -54,6 +54,7 @@ import io.github.michelelopsdev.zeroagent.resources.agent_zero
 import io.github.michelelopsdev.zeroagent.resources.app_name
 import io.github.michelelopsdev.zeroagent.resources.buttons_lock
 import io.github.michelelopsdev.zeroagent.resources.buttons_unlock
+import io.github.michelelopsdev.zeroagent.resources.cipher
 import io.github.michelelopsdev.zeroagent.resources.elevator
 import io.github.michelelopsdev.zeroagent.resources.elevator_help
 import io.github.michelelopsdev.zeroagent.resources.elevator_help_keys
@@ -67,6 +68,7 @@ import io.github.michelelopsdev.zeroagent.resources.ic_lock
 import io.github.michelelopsdev.zeroagent.resources.ic_lock_open
 import io.github.michelelopsdev.zeroagent.resources.ic_pause
 import io.github.michelelopsdev.zeroagent.resources.intro
+import io.github.michelelopsdev.zeroagent.resources.keep_game
 import io.github.michelelopsdev.zeroagent.resources.lost_text
 import io.github.michelelopsdev.zeroagent.resources.lost_title
 import io.github.michelelopsdev.zeroagent.resources.new_game
@@ -99,6 +101,12 @@ fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
         model.isPaused = true
         model.keys.release()
+        model.saveGame()
+    }
+    // Si salva entrando e uscendo da una stanza, dopo una cattura e a fine partita.
+    LaunchedEffect(loop, hud.phase) {
+        if (hud.phase != Phase.IN_ELEVATOR) model.closeCipher()
+        model.saveGame()
     }
     LaunchedEffect(loop, model.isPaused) {
         controls.release()
@@ -114,13 +122,24 @@ fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val viewport = RoomViewport.fit(constraints.maxWidth, constraints.maxHeight)
         val isInElevator = hud.phase == Phase.IN_ELEVATOR
-        if (isInElevator) {
+        if (isInElevator && model.isCipherOpen) {
+            CipherScreen(
+                hud, hasTouch, onTurn = loop::turnRing, onHint = loop::alignRing, onClose = model::closeCipher,
+                Modifier.fillMaxSize().background(BunkerColors.Background).windowInsetsPadding(WindowInsets.displayCutout)
+                    .padding(top = viewport.topDp),
+            )
+        } else if (isInElevator) {
             ElevatorLayer(model, hud, viewport, hasTouch) { elevatorFloor }
         } else {
             RoomCanvas(loop, model.sprites, loop.current.room.map, hud.openSides, viewport) { frame }
         }
-        val place = if (isInElevator) Res.string.elevator else roomName(loop.current.room.map.plan.id)
-        Hud(stringResource(place), hud, viewport)
+        val place = when {
+            isInElevator && model.isCipherOpen -> Res.string.cipher
+            isInElevator -> Res.string.elevator
+            else -> roomName(loop.current.room.map.plan.id)
+        }
+        // Nel cifrario un avviso coprirebbe le righe scoperte: il costo del suggerimento è già sul pulsante.
+        Hud(stringResource(place), if (model.isCipherOpen) hud.copy(notice = null) else hud, viewport)
         when {
             model.areControlsUnlocked -> MoveControlsLayer(model)
             isInElevator -> Unit
@@ -178,6 +197,10 @@ private fun ElevatorLayer(model: GameViewModel, hud: HudState, viewport: RoomVie
         onChoose = model.loop::chooseRoom,
         Modifier.fillMaxSize().background(BunkerColors.Background).windowInsetsPadding(WindowInsets.displayCutout)
             .padding(top = viewport.topDp),
+        cipherButton = {
+            val key = if (hasTouch) "" else " · C"
+            Option(stringResource(Res.string.cipher) + key, model::openCipher, isSelected = hud.canTurnRing)
+        },
     )
 }
 
@@ -275,7 +298,10 @@ private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
             stringResource(Res.string.app_name),
             stringResource(Res.string.intro) + "\n\n" + stringResource(helpText(model.agentKind, hasTouch)),
             stringResource(if (hasTouch) Res.string.tap_to_start else Res.string.press_to_start),
-            options = agentChoice,
+            options = {
+                agentChoice()
+                if (model.canKeepGame) Option(stringResource(Res.string.keep_game), model::keepGame)
+            },
             onTap = model::confirm,
         )
         hud.phase == Phase.WON -> {

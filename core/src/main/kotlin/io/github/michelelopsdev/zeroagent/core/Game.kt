@@ -4,11 +4,14 @@ import kotlin.random.Random
 
 /**
  * Una partita. Avanza a passi fissi: stesse stanze, stesso seed e stessi comandi danno sempre la stessa partita.
- * Si passa da una stanza all'altra con l'ascensore. L'ultima stanza della lista si apre con tutti i frammenti.
+ * Si passa da una stanza all'altra con l'ascensore. L'ultima stanza della lista si apre con il cifrario risolto.
  */
-class Game(private val rooms: List<RoomMap>, seed: Long, private val agentKind: AgentKind = AgentKind.ZERO) {
-    var state: GameState = start(Random(seed))
+class Game(private val rooms: List<RoomMap>, state: GameState) {
+    var state: GameState = state
         private set
+
+    constructor(rooms: List<RoomMap>, seed: Long, agentKind: AgentKind = AgentKind.ZERO) :
+        this(rooms, newGame(rooms, Random(seed), agentKind))
 
     fun step(input: GameInput) {
         state = when (state.phase) {
@@ -22,7 +25,7 @@ class Game(private val rooms: List<RoomMap>, seed: Long, private val agentKind: 
     /** La stanza toccata sulla mappa: la cabina ci va e, arrivata, la porta si apre. */
     fun chooseRoom(roomIndex: Int) {
         if (state.phase != Phase.IN_ELEVATOR) return
-        val isLocked = roomIndex == rooms.lastIndex && state.fragmentsFound < Tuning.FRAGMENTS
+        val isLocked = roomIndex == rooms.lastIndex && !state.cipher.isSolved
         state = if (isLocked) {
             state.withNotice(Notice.DOOR_LOCKED)
         } else {
@@ -30,18 +33,14 @@ class Game(private val rooms: List<RoomMap>, seed: Long, private val agentKind: 
         }
     }
 
-    private fun start(random: Random): GameState {
-        val furniture = fillFurniture(rooms, random)
-        val places = placeRooms(rooms.size, random)
-        val floor = places.maxOf { it.floor }
-        return GameState(
-            places,
-            Elevator(floor.toFloat()),
-            roomIndex = 0,
-            room = roomAt(0, places[0].entrance),
-            contents = furniture.contents,
-            lamps = furniture.lamps,
-        )
+    /** Uno scatto dell'anello su cui si lavora, in senso orario (1) o antiorario (-1). */
+    fun turnRing(direction: Int) {
+        if (state.canTurnRing) state = state.copy(cipher = state.cipher.turn(direction))
+    }
+
+    /** Il suggerimento: l'anello va a posto da solo, ma costa tempo. */
+    fun alignRing() {
+        if (state.canAlignRing) state = state.copy(cipher = state.cipher.align()).withTimeChange(Notice.HINT_USED, -Tuning.HINT_SECONDS)
     }
 
     private fun rideElevator(current: GameState): GameState {
@@ -78,17 +77,11 @@ class Game(private val rooms: List<RoomMap>, seed: Long, private val agentKind: 
     private fun enter(roomIndex: Int, current: GameState): GameState = current.copy(
         phase = Phase.PLAYING,
         roomIndex = roomIndex,
-        room = roomAt(roomIndex, current.places[roomIndex].entrance),
+        room = rooms[roomIndex].enteredFrom(current.places[roomIndex].entrance, current.agentKind),
         elevator = current.elevator.copy(destination = null),
         visitedRooms = current.visitedRooms + roomIndex,
         notice = null,
     )
-
-    /** Si apre solo la porta verso l'ascensore. */
-    private fun roomAt(roomIndex: Int, entrance: Side): Room {
-        val map = rooms[roomIndex]
-        return Room(map, openSides = setOf(entrance), agent = map.agentAt(entrance, agentKind), calmSeconds = Tuning.ROBOT_CALM_SECONDS)
-    }
 
     private val Agent.isOutside: Boolean
         get() = x < DOOR_DEPTH || x > RoomPlan.COLUMNS - DOOR_DEPTH
@@ -121,7 +114,7 @@ class Game(private val rooms: List<RoomMap>, seed: Long, private val agentKind: 
     /** Montacarichi a posto e robot fermi. Con tutti i terminali sbloccati insieme la stanza è finita. */
     private fun unlockTerminal(current: GameState, id: SpotId): GameState {
         val room = current.room.copy(
-            lifts = current.room.map.shafts.map { Lift(it) },
+            lifts = current.room.map.liftsAtStart(),
             robots = current.room.robots.map { it.calmed() },
             robotStopSeconds = Tuning.ROBOT_STOP_SECONDS,
         )

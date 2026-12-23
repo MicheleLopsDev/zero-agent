@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-23 | Cifrario da ruotare in ascensore, che apre la sala trasmissioni; partita salvata da sola e ripresa dal punto esatto | [Prototipo](20-prototipo.md) |
 | 2026-12-23 | Secondo agente giocabile, in prova nelle 6 stanze del livello 1 | [Prototipo](20-prototipo.md#il-secondo-agente-in-prova) |
 | 2026-12-23 | Due terminali per stanza che danno i frammenti, Agente X a tempo, bonus nei mobili con spia e mappa, Scudo, Rampino, Disturbo radio | [Prototipo](20-prototipo.md) |
 | 2026-12-23 | Pistola EMP con batteria, robot che inseguono, doppia capriola e arrampicata sui bordi | [Prototipo](20-prototipo.md) |
@@ -44,7 +45,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 ## Prossimi passi
 
-1. Cifrario e salvataggio: il livello 1 diventa completo.
+1. Prove del livello 1 completo e ritocchi ai [valori](18-bilanciamento.md).
 2. Livelli 2, 3 e 4 ([progressione](15-livelli-e-progressione.md)).
 
 Le [scelte ancora aperte](01-decisioni.md#scelte-aperte) non bloccano questi passi.

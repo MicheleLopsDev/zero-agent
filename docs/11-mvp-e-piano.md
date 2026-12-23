@@ -38,7 +38,7 @@ Ogni fase parte da un documento e finisce con una prova del maintainer.
 | 2 | Agente: corsa, salto, bordi, comandi touch | **Si prova se il salto diverte e si misura la fluidità** |
 | 3 | Robot, cattura, tempo, ricerca nei mobili | Una stanza giocabile |
 | 4 | Ascensori, 6 stanze, percorso casuale, mappa, controllo di risolvibilità | Si gira un bunker diverso a ogni partita |
-| 5 | **Versione PC (fatta)**; pistola EMP, inseguimento e arrampicata; cifrario; salvataggio | **Un livello intero** |
+| 5 | **Versione PC (fatta)**; pistola EMP, inseguimento e arrampicata **(fatti)**; cifrario; salvataggio **(fatti)** | **Un livello intero** |
 | 6 | Schermate iniziali, finali, caricamento, audio, grafica definitiva | L'MVP completo; intanto registrazione al Play Store e ricerca dei volontari |
 | 7 | Livelli 2, 3 e 4: 16 stanze, secondo agente, robot e strumenti | Il gioco completo |
 | 8 | **Prima itch.io**, con le versioni PC e Android; poi prova chiusa e Google Play | Il gioco pubblicato ([requisiti](12-pubblicazione-play-store.md)) |
@@ -78,7 +78,6 @@ Il resto serve più avanti e non blocca l'inizio:
 
 | Cosa | Entro la fase |
 | --- | --- |
-| Conferma di DataStore per i salvataggi, scelta aperta 10 | 5 |
 | Durata dell'MVP, confermata o corretta giocando | 5 |
 | Disegni definitivi, suoni e musiche con licenza aperta | 6 |
 | Scelta e verifica delle foto d'epoca | 6 |

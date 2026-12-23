@@ -1,13 +1,16 @@
 package io.github.michelelopsdev.zeroagent.core
 
 import kotlin.math.abs
+import kotlinx.serialization.Serializable
 
 /** Il tratto di piattaforma che un robot percorre. [y] è l'altezza dei cingoli. */
-class Patrol(val y: Float, val from: Float, val to: Float, val start: Float)
+@Serializable
+data class Patrol(val y: Float, val from: Float, val to: Float, val start: Float)
 
 enum class RobotMode { PATROL, WARNING, CHASE }
 
 /** Un robot in ronda. Se vede l'agente avvisa, poi lo insegue senza mai lasciare la sua piattaforma. */
+@Serializable
 data class Robot(
     val patrol: Patrol,
     val x: Float = patrol.start,

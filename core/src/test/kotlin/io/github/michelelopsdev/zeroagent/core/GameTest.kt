@@ -115,7 +115,7 @@ class GameTest {
     }
 
     @Test
-    fun `senza tutti i frammenti la sala finale resta chiusa`() {
+    fun `senza cifrario risolto la sala finale resta chiusa`() {
         val game = Game(rooms, seed = 1)
         game.chooseRoom(rooms.lastIndex)
         game.repeat(600, wait)
@@ -141,7 +141,7 @@ class GameTest {
     }
 
     @Test
-    fun `finite sei stanze si entra nella sala finale e si trasmette`() {
+    fun `finite sei stanze e risolto il cifrario si entra nella sala finale e si trasmette`() {
         val game = Game(rooms, seed = 1)
         for (roomIndex in 0 until rooms.lastIndex) {
             game.enter(roomIndex)
@@ -150,6 +150,9 @@ class GameTest {
             game.leave()
         }
         assertEquals(12, game.state.fragmentsFound)
+        game.chooseRoom(rooms.lastIndex)
+        assertEquals(Notice.DOOR_LOCKED, game.state.notice)
+        while (game.state.canTurnRing) game.turnRing(1)
         game.enter(rooms.lastIndex)
         game.walkTo(game.state.room.map.spots.single())
         game.stepUntil(search) { it.phase == Phase.WON }

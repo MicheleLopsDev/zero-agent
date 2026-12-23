@@ -1,8 +1,10 @@
 package io.github.michelelopsdev.zeroagent.core
 
 import kotlin.random.Random
+import kotlinx.serialization.Serializable
 
 /** Un punto da cercare in una certa stanza. */
+@Serializable
 data class SpotId(val roomIndex: Int, val spot: Spot)
 
 /** Un potere da usare una volta sola. Se ne tiene uno alla volta; quelli con [isAutomatic] scattano da soli. */

@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Bonus
 import io.github.michelelopsdev.zeroagent.core.Cell
+import io.github.michelelopsdev.zeroagent.core.Cipher
 import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Notice
 import io.github.michelelopsdev.zeroagent.core.Phase
@@ -58,6 +59,9 @@ data class HudState(
     val energy: Int,
     val bonus: Bonus?,
     val readyBonus: Bonus?,
+    val cipher: Cipher,
+    val canTurnRing: Boolean,
+    val canAlignRing: Boolean,
 )
 
 fun GameState.toHud() = HudState(
@@ -74,6 +78,9 @@ fun GameState.toHud() = HudState(
     energy = energy,
     bonus = bonus,
     readyBonus = readyBonus,
+    cipher = cipher,
+    canTurnRing = canTurnRing,
+    canAlignRing = canAlignRing,
 )
 
 @Composable

@@ -1,6 +1,9 @@
 package io.github.michelelopsdev.zeroagent.core
 
+import kotlinx.serialization.Serializable
+
 /** L'angolo di una piattaforma a cui ci si aggrappa: la casella e, in [side], da che parte sta rispetto all'agente. */
+@Serializable
 data class Ledge(val column: Int, val row: Int, val side: Int)
 
 /** Zero affronta i robot e si arrampica, X li evita e scatta in aria. Chi non si sceglie diventa il rivale. */
@@ -12,6 +15,7 @@ enum class AgentKind {
 }
 
 /** L'agente. [x] è il centro, [y] l'altezza dei piedi: sopra una piattaforma alla riga 9, y vale 9. */
+@Serializable
 data class Agent(
     val x: Float,
     val y: Float,

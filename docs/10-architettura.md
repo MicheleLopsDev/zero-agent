@@ -111,7 +111,7 @@ La guida di Android consiglia di [seguire il tempo dello schermo](https://develo
 | Progressi: livelli finiti, agente scelto | DataStore | JSON con numero di versione; nell'MVP si usa solo il numero di livelli finiti ([dettagli](15-livelli-e-progressione.md#7-cosa-si-salva)) |
 | Record, impostazioni, seed | DataStore | JSON |
 
-**Proposta:** salvataggio automatico a ogni uscita da una stanza e quando l'app va in secondo piano.
+**Fatto:** `GameStore` in `:ui` salva la partita da sola entrando e uscendo da una stanza e quando l'app va in secondo piano. Le classi dello stato in `:core` sono `@Serializable`, quindi un campo nuovo si salva senza altro codice; `GameJson` in `:data` le trasforma in testo, circa 3-10 KB. La versione è nel nome della chiave, `game_1`: si aumenta se cambia la pianta di una stanza, e i salvataggi vecchi si ignorano.
 
 **Scelta aperta:** i progetti Rebirth usano `java.util.Properties` per le impostazioni. Qui si consiglia DataStore, perché funziona su Android e PC e lo stesso meccanismo salva anche la partita.
 

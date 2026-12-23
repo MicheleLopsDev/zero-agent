@@ -1,6 +1,7 @@
 package io.github.michelelopsdev.zeroagent.core
 
 import kotlin.math.abs
+import kotlinx.serialization.Serializable
 
 enum class Phase {
     IN_ELEVATOR, PLAYING, CAUGHT, WON, TIME_OVER;
@@ -11,9 +12,10 @@ enum class Phase {
 enum class Notice {
     EXTRA_TIME, ALARM, NOTHING_FOUND, MAP_FOUND, BATTERY_FOUND, BATTERY_FULL, BATTERY_EMPTY, KEEP_STILL,
     SHIELD_FOUND, GRAPPLE_FOUND, JAMMER_FOUND, HANDS_FULL, SHIELD_USED, GRAPPLE_USED, JAMMER_USED, JAMMER_USELESS,
-    TERMINAL_UNLOCKED, ROOM_DONE, TERMINAL_LOCKED, RIVAL_NEAR, RIVAL_COMING, DOOR_LOCKED, CAUGHT,
+    TERMINAL_UNLOCKED, ROOM_DONE, TERMINAL_LOCKED, RIVAL_NEAR, RIVAL_COMING, DOOR_LOCKED, HINT_USED, CAUGHT,
 }
 
+@Serializable
 data class GameState(
     /** La posizione di ogni stanza nel bunker, nell'ordine delle stanze. */
     val places: List<RoomPlace>,
@@ -21,6 +23,7 @@ data class GameState(
     /** La stanza in cui si è; in ascensore, l'ultima visitata. */
     val roomIndex: Int,
     val room: Room,
+    val cipher: Cipher,
     val phase: Phase = Phase.IN_ELEVATOR,
     val stepsLeft: Int = Tuning.GAME_SECONDS * Game.STEPS_PER_SECOND,
     val captures: Int = 0,
@@ -68,6 +71,13 @@ data class GameState(
 
     val fragmentsFound: Int
         get() = finishedRooms.size * Tuning.FRAGMENTS_PER_ROOM
+
+    /** Il cifrario si usa in ascensore, un anello per ogni frammento trovato. */
+    val canTurnRing: Boolean
+        get() = phase == Phase.IN_ELEVATOR && cipher.solvedRings < fragmentsFound
+
+    val canAlignRing: Boolean
+        get() = canTurnRing && secondsLeft > Tuning.HINT_SECONDS
 
     /** Il bonus che POWER userebbe adesso, al posto del potere personale. */
     val readyBonus: Bonus?

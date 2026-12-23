@@ -1,6 +1,9 @@
 package io.github.michelelopsdev.zeroagent.core
 
 import kotlin.math.abs
+import kotlinx.serialization.Serializable
+
+private const val STOP_DISTANCE = 1.2f
 
 enum class RivalAction { ARRIVING, RUNNING, LOCKING, LEAVING }
 
@@ -8,6 +11,7 @@ enum class RivalAction { ARRIVING, RUNNING, LOCKING, LEAVING }
  * Il rivale: l'agente con cui non si gioca. Esce da una porta di servizio sullo stesso piano del [terminal] sbloccato, lo richiude e se ne va.
  * Se l'agente resta davanti al terminale non può farlo: aspetta un po' e rinuncia.
  */
+@Serializable
 data class Rival(
     val terminal: Spot,
     val doorX: Float,
@@ -51,9 +55,5 @@ data class Rival(
     private fun run(targetX: Float, next: Rival.() -> Rival?): Rival? {
         val distance = Tuning.RUN_SPEED * Game.STEP_SECONDS
         return if (abs(targetX - x) <= distance) copy(x = targetX).next() else copy(x = x + facing * distance)
-    }
-
-    private companion object {
-        const val STOP_DISTANCE = 1.2f
     }
 }

@@ -32,6 +32,8 @@ class GameLoop(private val game: Game) {
     }
 
     fun chooseRoom(roomIndex: Int) = game.chooseRoom(roomIndex)
+    fun turnRing(direction: Int) = game.turnRing(direction)
+    fun alignRing() = game.alignRing()
 
     /** Da chiamare quando il gioco riparte dopo una pausa. */
     fun forgetTime() {

@@ -1,14 +1,20 @@
 package io.github.michelelopsdev.zeroagent.core
 
 import kotlin.math.floor
+import kotlinx.serialization.Contextual
+import kotlinx.serialization.Serializable
+
+// Due superfici che si toccano appena non sono una sovrapposizione.
+private const val EDGE = 0.001f
 
 /** Ciò che si muove nella stanza in un certo istante. */
+@Serializable
 data class Room(
-    val map: RoomMap,
+    @Contextual val map: RoomMap,
     val openSides: Set<Side>,
     val agent: Agent,
-    val lifts: List<Lift> = map.shafts.map { Lift(it) },
-    val robots: List<Robot> = map.patrols.map { Robot(it) },
+    val lifts: List<Lift> = map.liftsAtStart(),
+    val robots: List<Robot> = map.robotsAtStart(),
     /** Per quanto restano fermi i robot. Da fermi non catturano. */
     val robotStopSeconds: Float = 0f,
     /** Per quanto i robot non inseguono: si è appena entrati. */
@@ -53,9 +59,4 @@ data class Room(
     }
 
     private fun cell(value: Float): Int = floor(value).toInt()
-
-    private companion object {
-        // Due superfici che si toccano appena non sono una sovrapposizione.
-        const val EDGE = 0.001f
-    }
 }

@@ -95,7 +95,7 @@ class AgentXTest {
     private fun Room.withX(x: Float) = Agent(x, 17f, AgentKind.X).let { copy(agent = it, lastFooting = it) }
 
     private fun state(room: Room) =
-        GameState(listOf(RoomPlace(0, Side.LEFT)), Elevator(0f), roomIndex = 0, room, phase = Phase.PLAYING, visitedRooms = setOf(0))
+        Game(listOf(room.map), seed = 1, AgentKind.X).state.copy(room = room, phase = Phase.PLAYING, visitedRooms = setOf(0))
 
     /** Un salto verso destra, con JUMP premuto per [hold] passi, fino all'atterraggio. */
     private fun jump(from: Room, hold: Int, canDash: Boolean = true, input: GameInput = jumpRight): List<Room> {

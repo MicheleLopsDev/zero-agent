@@ -1,0 +1,98 @@
+package io.github.michelelopsdev.zeroagent
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import io.github.michelelopsdev.zeroagent.core.Cipher
+import io.github.michelelopsdev.zeroagent.core.Tuning
+import io.github.michelelopsdev.zeroagent.resources.Res
+import io.github.michelelopsdev.zeroagent.resources.cipher_back
+import io.github.michelelopsdev.zeroagent.resources.cipher_help
+import io.github.michelelopsdev.zeroagent.resources.cipher_help_keys
+import io.github.michelelopsdev.zeroagent.resources.cipher_hint
+import io.github.michelelopsdev.zeroagent.resources.cipher_missing
+import io.github.michelelopsdev.zeroagent.resources.cipher_solved
+import io.github.michelelopsdev.zeroagent.resources.disk_date
+import io.github.michelelopsdev.zeroagent.resources.disk_date_text
+import io.github.michelelopsdev.zeroagent.resources.disk_forces
+import io.github.michelelopsdev.zeroagent.resources.disk_forces_text
+import io.github.michelelopsdev.zeroagent.resources.disk_place
+import io.github.michelelopsdev.zeroagent.resources.disk_place_text
+import io.github.michelelopsdev.zeroagent.resources.disk_unit
+import io.github.michelelopsdev.zeroagent.resources.disk_unit_text
+import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.stringResource
+
+/** Titolo e riga dei piani di ogni disco. */
+private val DISK_TEXTS = listOf(
+    Res.string.disk_place to Res.string.disk_place_text,
+    Res.string.disk_date to Res.string.disk_date_text,
+    Res.string.disk_forces to Res.string.disk_forces_text,
+    Res.string.disk_unit to Res.string.disk_unit_text,
+)
+
+private const val SOLVED_DISK_MILLIS = 1200L
+
+/** Il disco da ruotare e, accanto, le righe dei piani già scoperte. */
+@Composable
+fun CipherScreen(hud: HudState, hasTouch: Boolean, onTurn: (Int) -> Unit, onHint: () -> Unit, onClose: () -> Unit, modifier: Modifier) {
+    val cipher = hud.cipher
+    // Un disco finito resta in vista un momento, acceso, prima di passare al prossimo.
+    var shownDisk by remember { mutableIntStateOf(cipher.disk) }
+    LaunchedEffect(cipher.disk) {
+        if (shownDisk != cipher.disk) delay(SOLVED_DISK_MILLIS)
+        shownDisk = cipher.disk
+    }
+    Row(modifier.padding(start = 24.dp, top = 36.dp, end = 72.dp, bottom = 12.dp), Arrangement.spacedBy(24.dp), Alignment.CenterVertically) {
+        key(shownDisk) {
+            val canTurn = hud.canTurnRing && shownDisk == cipher.disk
+            CipherDisk(cipher, shownDisk, hud.fragmentsFound, canTurn, onTurn, Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true))
+        }
+        Column(Modifier.weight(1f), Arrangement.spacedBy(10.dp)) {
+            for (disk in 0 until Cipher.DISKS) DiskText(disk, isSolved = cipher.solvedRings >= (disk + 1) * Cipher.RINGS_PER_DISK)
+            val help = when {
+                cipher.isSolved -> Res.string.cipher_solved
+                !hud.canTurnRing -> Res.string.cipher_missing
+                hasTouch -> Res.string.cipher_help
+                else -> Res.string.cipher_help_keys
+            }
+            GameText(stringResource(help), color = BunkerColors.Light, align = TextAlign.Start, maxLines = 5)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Option(stringResource(Res.string.cipher_back), onClose)
+                if (hud.canTurnRing) {
+                    val label = stringResource(Res.string.cipher_hint, Tuning.HINT_SECONDS) + if (hasTouch) "" else " · H"
+                    // Con troppo poco tempo il suggerimento non si può usare.
+                    Option(label, onHint, modifier = Modifier.alpha(if (hud.canAlignRing) 1f else 0.4f))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DiskText(disk: Int, isSolved: Boolean) {
+    val (title, text) = DISK_TEXTS[disk]
+    Column {
+        GameText(stringResource(title), color = BunkerColors.Label, size = 12.sp, align = TextAlign.Start)
+        GameText(
+            if (isSolved) stringResource(text) else "• • • • • •",
+            color = if (isSolved) BunkerColors.Paper else BunkerColors.PlatformTop, size = 16.sp, align = TextAlign.Start, maxLines = 2,
+        )
+    }
+}

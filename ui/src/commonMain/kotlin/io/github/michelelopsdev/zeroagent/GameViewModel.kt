@@ -5,11 +5,14 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.Game
+import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Side
@@ -20,8 +23,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Tiene la partita quando Android ricrea la schermata, per esempio al cambio di lingua. */
-class GameViewModel(private val controlStore: ControlStore) : ViewModel() {
+class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
     private val rooms = RoomLibrary.load().map(::RoomMap)
+    private val controlStore = ControlStore(data)
+    private val gameStore = GameStore(data, rooms)
     private val roomIds = rooms.map { it.plan.id }
     private val terminalCounts = rooms.map { room -> room.spots.count { it.kind == Cell.TERMINAL } }
 
@@ -34,6 +39,8 @@ class GameViewModel(private val controlStore: ControlStore) : ViewModel() {
         private set
     var areControlsUnlocked by mutableStateOf(false)
         private set
+    var isCipherOpen by mutableStateOf(false)
+        private set
     var controlSettings by mutableStateOf(ControlSettings())
 
     /** Vuoti solo nei primi istanti, mentre si legge l'introduzione. */
@@ -43,6 +50,24 @@ class GameViewModel(private val controlStore: ControlStore) : ViewModel() {
     init {
         viewModelScope.launch { sprites = withContext(Dispatchers.Default) { Sprites.load() } }
         viewModelScope.launch { controlSettings = controlStore.load() }
+        viewModelScope.launch { gameStore.load()?.let(::resume) }
+    }
+
+    /** Una partita salvata riprende dalla pausa. */
+    private fun resume(saved: GameState) {
+        if (!isIntroVisible) return
+        loop = GameLoop(Game(rooms, saved))
+        agentKind = saved.agentKind
+        isIntroVisible = false
+    }
+
+    /** Salva la partita, se è iniziata. */
+    fun saveGame() {
+        viewModelScope.launch { saveGameNow() }
+    }
+
+    suspend fun saveGameNow() {
+        if (!isIntroVisible) gameStore.save(loop.current)
     }
 
     /** La stanza evidenziata in ascensore, quando si gioca con la tastiera. */
@@ -58,13 +83,38 @@ class GameViewModel(private val controlStore: ControlStore) : ViewModel() {
     private fun startNewGame() {
         loop = newLoop()
         selectedRoom = 0
+        isCipherOpen = false
         isIntroVisible = false
         isPaused = false
     }
 
     /** Dalla pausa: si torna alla schermata iniziale, dove si può cambiare agente. */
     fun askNewGame() {
+        saveGame()
         isIntroVisible = true
+    }
+
+    /** Vero nella schermata iniziale, se c'è ancora una partita da riprendere. */
+    val canKeepGame: Boolean
+        get() = isIntroVisible && loop.current.visitedRooms.isNotEmpty() && !loop.current.phase.isOver
+
+    fun keepGame() {
+        agentKind = loop.current.agentKind
+        isIntroVisible = false
+    }
+
+    /** Il cifrario si apre in ascensore, a cabina ferma. */
+    fun openCipher() {
+        isCipherOpen = loop.current.phase == Phase.IN_ELEVATOR && loop.current.elevator.destination == null
+    }
+
+    fun closeCipher() {
+        isCipherOpen = false
+    }
+
+    /** Il tasto Indietro o Esc durante la partita. */
+    fun goBack() {
+        if (isCipherOpen) closeCipher() else pause()
     }
 
     fun pause() {
@@ -82,8 +132,19 @@ class GameViewModel(private val controlStore: ControlStore) : ViewModel() {
         when {
             canChooseAgent && key in KeyControls.LEFT + KeyControls.RIGHT -> agentKind = agentKind.rival
             isPaused || loop.current.phase.isOver -> if (key in CONFIRM_KEYS || (key == Key.Escape && !isIntroVisible)) confirm()
-            key == Key.Escape -> pause()
+            key == Key.Escape -> goBack()
+            isCipherOpen -> onCipherKey(key)
+            key == Key.C -> openCipher()
             loop.current.phase == Phase.IN_ELEVATOR -> onElevatorKey(key)
+        }
+    }
+
+    private fun onCipherKey(key: Key) {
+        when (key) {
+            in KeyControls.LEFT -> loop.turnRing(-1)
+            in KeyControls.RIGHT -> loop.turnRing(1)
+            Key.H -> loop.alignRing()
+            Key.C -> closeCipher()
         }
     }
 

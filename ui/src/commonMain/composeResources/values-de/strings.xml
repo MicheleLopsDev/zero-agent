@@ -14,9 +14,9 @@
     <string name="notice_terminal_unlocked">Terminal entsperrt: Roboter stehen 20 s still</string>
     <string name="notice_terminal_locked">Terminal gesperrt: Die Roboter fahren wieder</string>
     <string name="notice_rival_coming">%2$s will das Terminal sperren!</string>
-    <string name="notice_door_locked">Tür versiegelt: Es fehlen Fragmente</string>
+    <string name="notice_door_locked">Versiegelte Tür: Löse zuerst die Chiffre</string>
     <string name="notice_caught">Erwischt! %1$d s</string>
-    <string name="intro">April 1961. Entsperre alle Terminals eines Raums, um 2 Fragmente des Codes zu bekommen: Du brauchst 12 für den Senderaum. Die Zeit reicht nicht: Such in den Möbeln nach mehr, zuerst dort, wo ein Lämpchen leuchtet.</string>
+    <string name="intro">April 1961. Entsperre alle Terminals eines Raums, um 2 Fragmente der Chiffre zu bekommen, und löse sie im Aufzug, um den Senderaum zu öffnen. Die Zeit reicht nicht: Such in den Möbeln nach mehr, zuerst dort, wo ein Lämpchen leuchtet.</string>
     <string name="help_touch">Wische links auf dem Bildschirm, um zu laufen, auf dem Aufzug nach oben und unten. Halte SUCHEN vor Möbeln und Terminals gedrückt. Tippe zweimal auf SPRUNG, um dich an Kanten zu hängen. EMP schaltet einen Roboter ab.</string>
     <string name="help_keys">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen, zweimal, um dich an Kanten zu hängen. E gedrückt halten durchsucht Möbel und entsperrt Terminals. Q schaltet einen Roboter ab. Esc pausiert, F11 ist Vollbild.</string>
     <string name="tap_to_start">Tippen zum Starten</string>
@@ -75,4 +75,21 @@
     <string name="help_touch_x">Wische links auf dem Bildschirm, um zu laufen, auf dem Aufzug nach oben und unten. Halte SUCHEN vor Möbeln und Terminals gedrückt. Halte SPRUNG beim Laufen gedrückt, um durch die Luft zu schnellen. TARNEN macht dich unsichtbar, solange du still stehst.</string>
     <string name="help_keys_x">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen: Halte sie beim Laufen gedrückt, um durch die Luft zu schnellen. E gedrückt halten durchsucht Möbel und entsperrt Terminals. Q macht dich unsichtbar, solange du still stehst. Esc pausiert, F11 ist Vollbild.</string>
     <string name="help_more_x">Luftsprint und Tarnung verbrauchen je eine Batterieladung. Du wirst wieder sichtbar, wenn du dich bewegst, springst oder suchst.\nNach einer Weile kommt dein Rivale, um die Terminals zu sperren: Bleib davor stehen, dann gibt er auf.\nMit dem Störsender in der Hand hältst du %1$s gedrückt, um zur Tarnung zu wechseln.</string>
+    <string name="cipher">Chiffre</string>
+    <string name="cipher_back">Zurück</string>
+    <string name="cipher_hint">Hinweis: -%1$d s</string>
+    <string name="cipher_help">Drehe den leuchtenden Ring, bis die Linien weiterlaufen. Ziehe ihn im Kreis oder tippe für eine Stufe.</string>
+    <string name="cipher_help_keys">Drehe den leuchtenden Ring, bis die Linien weiterlaufen. Pfeiltasten links und rechts, oder mit der Maus ziehen.</string>
+    <string name="cipher_missing">Für den nächsten Ring brauchst du ein weiteres Fragment: Schließe einen Raum ab.</string>
+    <string name="cipher_solved">Chiffre gelöst: Der Senderaum ist offen.</string>
+    <string name="disk_place">ORT</string>
+    <string name="disk_place_text">Schweinebucht, Südküste Kubas</string>
+    <string name="disk_date">DATUM</string>
+    <string name="disk_date_text">17. April 1961</string>
+    <string name="disk_forces">STÄRKE</string>
+    <string name="disk_forces_text">Etwa 1.400 Mann</string>
+    <string name="disk_unit">EINHEIT</string>
+    <string name="disk_unit_text">Brigade 2506</string>
+    <string name="notice_hint_used">Hinweis: %1$d s</string>
+    <string name="keep_game">Zurück zum laufenden Spiel</string>
 </resources>

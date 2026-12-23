@@ -29,6 +29,11 @@ object Tuning {
     const val ELEVATOR_SPEED = 2.5f
     const val ELEVATOR_STOPS_CLOCK = true
 
+    // Cifrario: 4 dischi con 3 anelli, un anello per frammento
+    const val RING_POSITIONS = 8
+    const val LINES_PER_RING = 3
+    const val HINT_SECONDS = 60
+
     // Agente
     const val RUN_SPEED = 6f
     const val AIR_ACCELERATION = 25f

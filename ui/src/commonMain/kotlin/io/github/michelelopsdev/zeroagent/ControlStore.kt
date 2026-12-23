@@ -26,11 +26,16 @@ class ControlStore(private val data: DataStore<Preferences>) {
 
     suspend fun save(settings: ControlSettings) {
         data.edit { saved ->
-            saved.clear()
             saved[hasStickKey] = settings.hasStick
-            for ((button, position) in settings.positions) {
-                saved[xKey(button)] = position.x
-                saved[yKey(button)] = position.y
+            for (button in GameButton.entries) {
+                val position = settings.positions[button]
+                if (position == null) {
+                    saved -= xKey(button)
+                    saved -= yKey(button)
+                } else {
+                    saved[xKey(button)] = position.x
+                    saved[yKey(button)] = position.y
+                }
             }
         }
     }

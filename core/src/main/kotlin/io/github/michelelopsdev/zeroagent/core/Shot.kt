@@ -1,6 +1,9 @@
 package io.github.michelelopsdev.zeroagent.core
 
+import kotlinx.serialization.Serializable
+
 /** Il lampo di un colpo della pistola EMP, che resta visibile per un attimo. */
+@Serializable
 data class Shot(val fromX: Float, val toX: Float, val y: Float, val seconds: Float = Tuning.SHOT_SECONDS) {
     internal fun step(): Shot? = copy(seconds = seconds - Game.STEP_SECONDS).takeIf { it.seconds > 0f }
 }

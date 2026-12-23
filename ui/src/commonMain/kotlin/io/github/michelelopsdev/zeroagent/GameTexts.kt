@@ -23,6 +23,7 @@ import io.github.michelelopsdev.zeroagent.resources.notice_extra_time
 import io.github.michelelopsdev.zeroagent.resources.notice_grapple_found
 import io.github.michelelopsdev.zeroagent.resources.notice_grapple_used
 import io.github.michelelopsdev.zeroagent.resources.notice_hands_full
+import io.github.michelelopsdev.zeroagent.resources.notice_hint_used
 import io.github.michelelopsdev.zeroagent.resources.notice_jammer_found
 import io.github.michelelopsdev.zeroagent.resources.notice_jammer_used
 import io.github.michelelopsdev.zeroagent.resources.notice_jammer_useless
@@ -82,6 +83,7 @@ fun noticeText(notice: Notice): StringResource = when (notice) {
     Notice.TERMINAL_LOCKED -> Res.string.notice_terminal_locked
     Notice.RIVAL_COMING -> Res.string.notice_rival_coming
     Notice.DOOR_LOCKED -> Res.string.notice_door_locked
+    Notice.HINT_USED -> Res.string.notice_hint_used
     Notice.CAUGHT -> Res.string.notice_caught
 }
 

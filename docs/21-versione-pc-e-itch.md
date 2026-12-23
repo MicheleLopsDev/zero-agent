@@ -63,6 +63,8 @@ Senza schermata di configurazione. La tastiera c'è già, il gamepad è una prop
 | Potere dell'agente o bonus | Q o Maiusc; tenuto premuto cambia | Y |
 | Cercare | E o Invio, tenuto premuto | X |
 | Pausa | Esc | Start |
+| Cifrario: aprire e chiudere | C, o mouse | |
+| Cifrario: girare, suggerimento | Frecce sinistra e destra o mouse; H | |
 | Schermo intero | F11 | |
 | Scegliere l'agente nella schermata iniziale | Mouse, oppure frecce sinistra e destra | Croce |
 | Scegliere la stanza in ascensore | Mouse, oppure frecce e Invio | Croce e A |

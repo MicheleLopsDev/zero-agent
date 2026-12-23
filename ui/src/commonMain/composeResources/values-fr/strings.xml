@@ -14,9 +14,9 @@
     <string name="notice_terminal_unlocked">Terminal déverrouillé : robots arrêtés 20 s</string>
     <string name="notice_terminal_locked">Terminal verrouillé : les robots repartent</string>
     <string name="notice_rival_coming">%2$s vient fermer le terminal !</string>
-    <string name="notice_door_locked">Porte scellée : il manque des fragments</string>
+    <string name="notice_door_locked">Porte scellée : résous d'abord le chiffreur</string>
     <string name="notice_caught">Attrapé ! %1$d s</string>
-    <string name="intro">Avril 1961. Déverrouille tous les terminaux d'une salle pour obtenir 2 fragments du code : il en faut 12 pour la salle de transmission. Le temps ne suffit pas : cherches-en dans les meubles, d'abord là où un voyant est allumé.</string>
+    <string name="intro">Avril 1961. Déverrouille tous les terminaux d'une salle pour obtenir 2 fragments du chiffreur, puis résous-le dans l'ascenseur pour ouvrir la salle de transmission. Le temps ne suffit pas : cherches-en dans les meubles, d'abord là où un voyant est allumé.</string>
     <string name="help_touch">Fais glisser ton pouce à gauche de l'écran pour courir, vers le haut et le bas sur le monte-charge. Maintiens FOUILLE devant les meubles et les terminaux. Touche SAUT deux fois pour t'accrocher aux rebords. EMP éteint un robot.</string>
     <string name="help_keys">Flèches ou WASD pour courir et utiliser les monte-charges, Espace pour sauter, deux fois pour t'accrocher aux rebords. Maintiens E pour fouiller et déverrouiller les terminaux. Q éteint un robot. Échap met en pause, F11 passe en plein écran.</string>
     <string name="tap_to_start">Touche pour commencer</string>
@@ -75,4 +75,21 @@
     <string name="help_touch_x">Fais glisser ton pouce à gauche de l'écran pour courir, vers le haut et le bas sur le monte-charge. Maintiens FOUILLE devant les meubles et les terminaux. Maintiens SAUT en courant pour t'élancer dans les airs. CACHE te rend invisible tant que tu restes immobile.</string>
     <string name="help_keys_x">Flèches ou WASD pour courir et utiliser les monte-charges, Espace pour sauter : maintiens-la en courant pour t'élancer dans les airs. Maintiens E pour fouiller et déverrouiller les terminaux. Q te rend invisible tant que tu restes immobile. Échap met en pause, F11 passe en plein écran.</string>
     <string name="help_more_x">L'élan et l'invisibilité utilisent une charge de batterie. Tu redeviens visible si tu bouges, sautes ou fouilles.\nAprès un moment, ton rival vient refermer les terminaux : reste devant, il renonce.\nAvec le brouilleur radio en main, maintiens %1$s pour revenir à l'invisibilité.</string>
+    <string name="cipher">Chiffreur</string>
+    <string name="cipher_back">Retour</string>
+    <string name="cipher_hint">Indice : -%1$d s</string>
+    <string name="cipher_help">Tourne l'anneau allumé jusqu'à ce que les lignes continuent. Fais-le glisser en rond, ou touche-le pour un cran.</string>
+    <string name="cipher_help_keys">Tourne l'anneau allumé jusqu'à ce que les lignes continuent. Flèches gauche et droite, ou fais-le glisser à la souris.</string>
+    <string name="cipher_missing">Il faut un autre fragment pour le prochain anneau : termine une salle.</string>
+    <string name="cipher_solved">Chiffreur résolu : la salle de transmission est ouverte.</string>
+    <string name="disk_place">LIEU</string>
+    <string name="disk_place_text">Baie des Cochons, côte sud de Cuba</string>
+    <string name="disk_date">DATE</string>
+    <string name="disk_date_text">17 avril 1961</string>
+    <string name="disk_forces">FORCES</string>
+    <string name="disk_forces_text">Environ 1 400 hommes</string>
+    <string name="disk_unit">UNITÉ</string>
+    <string name="disk_unit_text">Brigade 2506</string>
+    <string name="notice_hint_used">Indice : %1$d s</string>
+    <string name="keep_game">Revenir à la partie en cours</string>
 </resources>

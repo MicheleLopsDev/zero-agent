@@ -1,8 +1,11 @@
 package io.github.michelelopsdev.zeroagent.core
 
+import kotlinx.serialization.Serializable
+
 enum class Side { LEFT, RIGHT }
 
 /** Un mobile, un terminale o la console: qualcosa che si usa tenendo premuto SEARCH. */
+@Serializable
 data class Spot(val kind: Cell, val column: Int, val row: Int) {
     val x: Float
         get() = column + 0.5f
@@ -31,6 +34,9 @@ class RoomMap(val plan: RoomPlan) {
         row < 0 || column !in 0 until RoomPlan.COLUMNS -> true
         else -> plan.cellAt(column, row).let { it == Cell.WALL || it == Cell.PLATFORM }
     }
+
+    fun liftsAtStart(): List<Lift> = shafts.map { Lift(it) }
+    fun robotsAtStart(): List<Robot> = patrols.map { Robot(it) }
 
     /** L'agente appena entrato dalla porta di quel lato. */
     fun agentAt(side: Side, kind: AgentKind = AgentKind.ZERO): Agent {

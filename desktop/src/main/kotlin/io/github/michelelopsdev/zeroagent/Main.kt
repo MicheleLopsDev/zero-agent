@@ -25,12 +25,16 @@ import androidx.compose.ui.window.rememberWindowState
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import java.awt.Dimension
 import java.io.File
+import kotlinx.coroutines.runBlocking
 
 fun main() = application {
-    val model = remember { GameViewModel(ControlStore(PreferenceDataStoreFactory.create { settingsFile() })) }
+    val model = remember { GameViewModel(PreferenceDataStoreFactory.create { settingsFile() }) }
     val state = rememberWindowState(size = DpSize(1280.dp, 760.dp))
     Window(
-        onCloseRequest = ::exitApplication,
+        onCloseRequest = {
+            runBlocking { model.saveGameNow() }
+            exitApplication()
+        },
         state = state,
         title = "Zero Agent",
         icon = remember { icon() },

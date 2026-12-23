@@ -1,8 +1,12 @@
 package io.github.michelelopsdev.zeroagent.core
 
-/** Un montacarichi: [column] è la prima delle sue due colonne, [stops] le righe a cui si ferma, dall'alto. */
-class LiftShaft(val column: Int, val stops: List<Int>, val start: Int)
+import kotlinx.serialization.Serializable
 
+/** Un montacarichi: [column] è la prima delle sue due colonne, [stops] le righe a cui si ferma, dall'alto. */
+@Serializable
+data class LiftShaft(val column: Int, val stops: List<Int>, val start: Int)
+
+@Serializable
 data class Lift(val shaft: LiftShaft, val y: Float = shaft.start.toFloat(), val target: Int = shaft.start) {
     val isMoving: Boolean
         get() = y != target.toFloat()

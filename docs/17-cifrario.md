@@ -1,6 +1,6 @@
 # Il cifrario
 
-*Scritto il 23 dicembre 2026.* Come si trovano i 12 frammenti e come si uniscono per aprire la sala trasmissioni.
+*Scritto il 23 dicembre 2026, aggiornato lo stesso giorno: è nel [prototipo](20-prototipo.md).* Come si trovano i 12 frammenti e come si uniscono per aprire la sala trasmissioni.
 
 ## In breve
 
@@ -30,22 +30,22 @@ Sono i [fatti storici](06-ambientazione-e-missione.md#2-quando-si-svolge-la-miss
 ## 2. Come si trovano i frammenti
 
 1. I 12 frammenti si ottengono finendo le stanze, cioè [sbloccandone tutti i terminali](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze). Nel livello 1 sono 2 per stanza (proposta).
-2. Un frammento trovato va **da solo al suo posto**: disco e anello giusti. Non si può sbagliare abbinamento.
+2. Un frammento trovato va **da solo al suo posto**. I dischi si riempiono uno dopo l'altro, dall'anello esterno a quello interno.
 3. La barra in alto mostra quanti ne sono stati trovati, per esempio `7/12`.
 4. Un frammento trovato non si perde mai, nemmeno dopo una cattura.
 5. I [terminali mappa](08-stanze-mappa-e-robot.md#5-terminali-mappa) indicano in quali stanze ne mancano, lo Scanner quali mobili sono pieni.
 
 ## 3. Come si uniscono
 
-- **Dove:** dalla console, quindi solo in corridoi e ascensori. Qui non ci sono robot.
-- **Tempo:** continua a scorrere. Decidere quando fermarsi a risolvere fa parte della strategia.
-- **Comando:** si trascina un anello con il dito, o si tocca per farlo avanzare di uno scatto. Gli anelli hanno **8 posizioni**.
+- **Dove:** in ascensore, a cabina ferma, con il pulsante *Cifrario*. Si accende quando c'è un anello da girare. Sul PC anche con il tasto C.
+- **Tempo:** è fermo, come sempre in ascensore ([decisione](01-decisioni.md)). Costa solo il suggerimento.
+- **Comando:** si trascina in tondo, o si tocca il disco per uno scatto. Gira sempre e solo l'anello acceso, quindi non serve centrarlo con il dito. Sul PC: frecce sinistra e destra, o mouse. Gli anelli hanno **8 posizioni**.
 - **Ordine:** dall'esterno verso l'interno. Il primo anello si allinea alla cornice, il secondo al primo, il terzo al secondo.
-- **Conferma:** quando un anello è giusto si blocca con uno scatto, un suono e una breve vibrazione.
-- **Dischi incompleti:** si possono già allineare gli anelli trovati, se quello più esterno è a posto. Un anello troppo interno aspetta il suo turno.
-- **Errori:** nessuna penalità. Si perde solo il tempo usato.
+- **Conferma:** quando un anello è giusto si blocca, le sue linee diventano gialle e si accende il prossimo. Suono e vibrazione arrivano con la fase 6.
+- **Dischi incompleti:** si allineano subito gli anelli trovati, senza aspettare gli altri.
+- **Errori:** nessuna penalità.
 
-Con tutti e 4 i dischi accesi si apre la sala trasmissioni, e la console ne mostra la posizione. Non ci sono codici da ricordare o da scrivere.
+Con tutti e 4 i dischi accesi si apre la sala trasmissioni, che sulla mappa è sempre visibile. Non ci sono codici da ricordare o da scrivere.
 
 ## 4. Una sola soluzione, sempre
 
@@ -57,19 +57,19 @@ Ogni bordo tra due anelli ha 8 punti e **3 linee** lo attraversano. Con 3 linee 
 | 2.000 dischi casuali completi, provando tutte le 512 combinazioni di rotazione | Sempre una sola soluzione |
 | Tutti i disegni possibili con 5 linee su 12 punti, per la versione difficile | 792, nessuno ambiguo |
 
-Disegni e rotazioni iniziali nascono dal *seed* della partita. Alla partenza nessun anello è già nella posizione giusta. Quando ci sarà il codice, questi controlli diventano test automatici in `:core`.
+Disegni e rotazioni iniziali nascono dal *seed* della partita. Alla partenza nessun anello è già nella posizione giusta. Sono test automatici in `:core`.
 
 ## 5. Imparare e chiedere aiuto
 
-**Prima volta.** Quando si apre la console con il primo frammento utile compare una sola frase: *Ruota l'anello finché le linee continuano.* L'anello mostra una freccia, che sparisce al primo tocco.
+**Istruzioni.** Accanto al disco c'è una sola frase: *Ruota l'anello acceso finché le linee continuano*, con i comandi.
 
-**Suggerimento.** Un pulsante allinea da solo un anello già trovato e costa **1 minuto**, come una cattura. Così nessuno resta bloccato alla fine della partita, il problema che nel 1984 fece arrendere molti giocatori.
+**Suggerimento.** Un pulsante, o il tasto H, allinea da solo l'anello acceso e costa **1 minuto**, come una cattura. Con meno di un minuto non si può usare. Così nessuno resta bloccato alla fine della partita, il problema che nel 1984 fece arrendere molti giocatori.
 
 **Leggibilità:**
 
 - le linee sono spesse e si distinguono per forma, non solo per colore: vanno bene anche per chi non distingue i colori;
-- ogni disco occupa quasi tutta l'altezza dello schermo e si passa dall'uno all'altro con due frecce;
-- la zona da toccare di ogni anello è larga almeno 48 dp.
+- il disco occupa quasi tutta l'altezza dello schermo e, finito uno, si passa da solo al prossimo;
+- si può toccare in qualsiasi punto del disco.
 
 ## 6. Quanto dura
 
@@ -87,7 +87,7 @@ Cambiano solo due numeri: regole e schermata restano le stesse.
 
 ## 8. Cosa si salva
 
-Bastano pochi dati nella [partita in corso](15-livelli-e-progressione.md#7-cosa-si-salva): il *seed*, i frammenti trovati e la posizione attuale di ogni anello. I disegni si ricreano dal *seed*.
+Disegni, posizione di ogni anello e quanti sono a posto fanno parte della [partita in corso](15-livelli-e-progressione.md#7-cosa-si-salva).
 
 ## 9. Alternative considerate
 
@@ -102,6 +102,6 @@ Bastano pochi dati nella [partita in corso](15-livelli-e-progressione.md#7-cosa-
 ## 10. Da provare
 
 - Si capisce cosa fare senza leggere istruzioni?
-- Il tempo che scorre rende il rompicapo teso o fastidioso?
+- Con il tempo fermo è una pausa piacevole, o toglie tensione?
 - Quante volte si usa il suggerimento in una partita?
-- Otto posizioni sono troppo facili?
+- Otto posizioni sono troppo facili? Un anello giusto si blocca da solo, quindi si può anche girare senza guardare.

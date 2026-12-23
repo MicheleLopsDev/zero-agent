@@ -2,8 +2,10 @@ package io.github.michelelopsdev.zeroagent.core
 
 import kotlin.math.abs
 import kotlin.random.Random
+import kotlinx.serialization.Serializable
 
 /** Dove si trova una stanza: a che piano, e da che lato del pozzo dell'ascensore. Il piano 0 è il più alto. */
+@Serializable
 data class RoomPlace(val floor: Int, val side: Side) {
     /** Si entra dalla porta rivolta verso il pozzo. */
     val entrance: Side
@@ -17,6 +19,7 @@ internal fun placeRooms(count: Int, random: Random): List<RoomPlace> {
 }
 
 /** La cabina: [floor] ha i decimali mentre viaggia, [destination] è la stanza scelta sulla mappa. */
+@Serializable
 data class Elevator(val floor: Float, val destination: Int? = null) {
     fun moveTowards(targetFloor: Int, distance: Float): Elevator {
         val target = targetFloor.toFloat()

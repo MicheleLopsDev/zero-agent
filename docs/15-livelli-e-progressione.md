@@ -95,14 +95,14 @@ Tre blocchi piccoli e separati, nello stesso DataStore ([Architettura](10-archit
 
 | Blocco | Contenuto | Nell'MVP |
 | --- | --- | --- |
-| **Livello in corso** | Versione, livello, agente, seed, tempo, posizione, frammenti, energia, bonus in mano, mobili e terminali usati | Sì, sempre livello 1 con Zero |
-| **Progressi** | Versione, livelli finiti, agente scelto | Sì, ma si usa solo il numero di livelli finiti |
-| **Record e impostazioni** | Miglior punteggio per livello e agente, volume, comandi | Sì |
+| **Livello in corso** | Tutto lo stato della partita, compresi stanza, robot e cifrario: si riprende dal punto esatto | **Fatto** |
+| **Progressi** | Versione, livelli finiti, agente scelto | Con il livello 2 |
+| **Record e impostazioni** | Miglior punteggio per livello e agente, volume, comandi | Comandi fatti, il resto da fare |
 
-- Si salva da solo tra un livello e l'altro, all'uscita da ogni stanza e quando l'app va in secondo piano.
+- Si salva da solo entrando e uscendo da ogni stanza, dopo una cattura, quando l'app va in secondo piano e chiudendo la finestra del PC. Riaprendo il gioco si riparte dalla pausa. Una partita finita si cancella.
 - I dati mancanti hanno un valore predefinito: un salvataggio dell'MVP si legge anche dopo.
 - A fine livello, progressi e chiusura del livello si scrivono **insieme**: se l'app si chiude in quel momento, la vittoria non si perde e non si conta due volte.
-- C'è **una sola avventura in corso**. Iniziarne un'altra chiede conferma.
+- C'è **una sola avventura in corso**. Con *Nuova partita* si torna alla schermata iniziale, e quella in corso si perde solo quando si inizia l'altra.
 
 ## 8. La storia
 

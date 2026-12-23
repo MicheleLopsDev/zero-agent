@@ -79,7 +79,7 @@ Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue
 | 7 | Quando si svolge la missione | Data non precisata; notte tra il 13 e il 14 aprile 1961 | **13-14 aprile** ([06](06-ambientazione-e-missione.md#2-quando-si-svolge-la-missione)) |
 | 8 | Come si spiega l'archivio di Langley | Sede già attiva; archivio segreto sotto un edificio finito ma ancora vuoto | **Edificio ancora vuoto** ([06](06-ambientazione-e-missione.md#3-langley-nellaprile-1961)) |
 | 9 | Come si fanno accovacciata, capriola e discesa | Pulsanti in più; gesti sui pulsanti esistenti; rimandarle | **Capriola nel salto, le altre dopo l'MVP** ([09](09-grafica-interfaccia-e-audio.md#5-comandi-touch)) |
-| 10 | Dove si salvano partita, record e impostazioni | DataStore con JSON; `Properties`, come nei progetti Rebirth | **DataStore** ([10](10-architettura.md#6-dati-e-salvataggi)), già usato per le posizioni dei tasti |
+| 10 | Dove si salvano partita, record e impostazioni | DataStore con JSON; `Properties`, come nei progetti Rebirth | **DataStore** ([10](10-architettura.md#6-dati-e-salvataggi)), usato per i tasti e per la partita in corso |
 | 11 | Versione minima di Android | 24, il minimo ammesso da Compose; 26, come Pagan Rebirth | **26** ([10](10-architettura.md#3-versioni)) |
 | 12 | Con cosa si disegna il gioco | Compose `Canvas`; `SurfaceView` con un thread dedicato; libGDX | **Compose `Canvas`**, con una misura sul telefono nella fase 2 ([10](10-architettura.md#4-con-cosa-si-disegna)) |
 | 13 | Colore di luce dei robot, schermi e ascensori | Giallo ambra; rosso, come nel documento base | **Giallo ambra**, così il rosso resta ai due agenti ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |

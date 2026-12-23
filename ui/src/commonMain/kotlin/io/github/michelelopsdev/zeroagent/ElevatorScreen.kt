@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Side
-import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.map_bonuses
 import io.github.michelelopsdev.zeroagent.resources.map_done
@@ -48,7 +47,7 @@ sealed interface RoomStatus {
 fun GameState.toMap(roomIds: List<String>, terminalCounts: List<Int>): List<MapRoom> = places.mapIndexed { index, place ->
     val total = terminalCounts[index]
     val status = if (total == 0) {
-        RoomStatus.Final(isOpen = fragmentsFound == Tuning.FRAGMENTS)
+        RoomStatus.Final(isOpen = cipher.isSolved)
     } else {
         RoomStatus.Terminals(
             unlocked = unlockedTerminals.count { it.roomIndex == index },
@@ -76,9 +75,13 @@ fun ElevatorScreen(
     readFloor: () -> Float,
     onChoose: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    cipherButton: @Composable () -> Unit,
 ) {
     Column(modifier.padding(top = 36.dp, bottom = 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
-        GameText(help, color = BunkerColors.Light, maxLines = 2)
+        Row(Modifier.widthOfMap(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            GameText(help, Modifier.weight(1f), color = BunkerColors.Light, maxLines = 2)
+            cipherButton()
+        }
         val floors = rooms.maxOf { it.floor } + 1
         Row(Modifier.weight(1f).widthOfMap(), Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(1f), Arrangement.spacedBy(FLOOR_GAP.dp)) { Floors(rooms, selected, floors, Side.LEFT, onChoose) }

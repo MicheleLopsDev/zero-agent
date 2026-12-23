@@ -101,10 +101,10 @@ fun ControlOptions(hasStick: Boolean, onChangeStick: () -> Unit, onReset: () -> 
 
 /** Una scelta da toccare; se [isSelected] è piena. */
 @Composable
-fun Option(text: String, onClick: () -> Unit, isSelected: Boolean = false) {
+fun Option(text: String, onClick: () -> Unit, isSelected: Boolean = false, modifier: Modifier = Modifier) {
     GameText(
         text,
-        Modifier.background(if (isSelected) BunkerColors.Light else Color.Transparent).border(1.dp, BunkerColors.Light).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier.background(if (isSelected) BunkerColors.Light else Color.Transparent).border(1.dp, BunkerColors.Light).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
         color = if (isSelected) BunkerColors.Outline else BunkerColors.Light, size = 16.sp, maxLines = 2,
     )
 }

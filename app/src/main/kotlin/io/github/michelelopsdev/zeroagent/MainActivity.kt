@@ -15,11 +15,12 @@ import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 
-private val Context.controlData by preferencesDataStore("buttons")
+// Comandi e partita in corso; il nome è rimasto quello dei primi tasti.
+private val Context.savedData by preferencesDataStore("buttons")
 
 class MainActivity : ComponentActivity() {
     private val model: GameViewModel by viewModels {
-        viewModelFactory { initializer { GameViewModel(ControlStore(applicationContext.controlData)) } }
+        viewModelFactory { initializer { GameViewModel(applicationContext.savedData) } }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,7 +29,7 @@ class MainActivity : ComponentActivity() {
         hideSystemBars()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent {
-            BackHandler(enabled = !model.isPaused || model.areControlsUnlocked, onBack = model::pause)
+            BackHandler(enabled = !model.isPaused || model.areControlsUnlocked, onBack = model::goBack)
             GameScreen(model, hasTouch = true)
         }
     }
