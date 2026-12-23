@@ -55,7 +55,7 @@ Durata totale: circa 80 minuti senza errori, da 2 a 3 ore con i tentativi fallit
 
 | | Livello 1 | Livello 2 | Livello 3 | Livello 4 |
 | --- | --- | --- | --- | --- |
-| Tempo iniziale | 20 min | 20 min | 20 min | 20 min |
+| Tempo iniziale, il resto si trova [nei mobili](18-bilanciamento.md#3-cosa-cè-nei-mobili) | 9 min | 9 min | 8 min | 8 min |
 | Durata massima | 25 min | 25 min | 24 min | 23 min |
 | Ronda dei robot, caselle al secondo | 2,5 | 2,5 | 2,7 | 2,8 |
 | Inseguimento, caselle al secondo | 4,5 | 4,5 | 4,8 | 5 |

@@ -29,7 +29,7 @@ Sono i [fatti storici](06-ambientazione-e-missione.md#2-quando-si-svolge-la-miss
 
 ## 2. Come si trovano i frammenti
 
-1. I 12 frammenti stanno nei mobili, solo nelle stanze del livello. Nel primo sono da 1 a 3 per stanza.
+1. I 12 frammenti si ottengono finendo le stanze, cioè [sbloccandone tutti i terminali](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze). Nel livello 1 sono 2 per stanza (proposta).
 2. Un frammento trovato va **da solo al suo posto**: disco e anello giusti. Non si può sbagliare abbinamento.
 3. La barra in alto mostra quanti ne sono stati trovati, per esempio `7/12`.
 4. Un frammento trovato non si perde mai, nemmeno dopo una cattura.

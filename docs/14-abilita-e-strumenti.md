@@ -72,14 +72,7 @@ Scartate le cariche separate per ogni strumento, che danno 5 numeri da seguire, 
 
 **Deciso:** la pistola EMP c'è dall'inizio. Gli altri tre strumenti si trovano uno per livello, in un terminale: **Scanner** nel 2, **Decoy** nel 3, **Override** nel 4. Poi restano ([progressione](15-livelli-e-progressione.md#6-quando-si-perde)).
 
-**Proposta** per i contenuti. Ogni terminale rimette sempre a posto i montacarichi e ferma i robot, e [sbloccandoli tutti](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze) si ottiene un pezzo del cifrario. La prima volta che si usa dà anche una di queste cose:
-
-| Contenuto | Livello 1, 12 terminali | Livelli 2-4, 3 per stanza |
-| --- | --- | --- |
-| Strumento | Nessuno | 1 |
-| Mappa | 2 | 2 |
-| Batteria, 2 tacche | 4 | 2 |
-| Solo montacarichi e robot | 6 | Gli altri |
+**Proposta.** Ogni terminale rimette a posto i montacarichi e ferma i robot; [sbloccandoli tutti](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze) si ottengono i pezzi del cifrario. Lo strumento nuovo è il premio della prima stanza finita del livello. Mappa e batterie si trovano [nei mobili](18-bilanciamento.md#3-cosa-cè-nei-mobili).
 
 Ogni strumento trovato si presenta con una sola frase e un'immagine, mentre il tempo è fermo.
 

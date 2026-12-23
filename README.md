@@ -16,7 +16,7 @@ Gioco action-puzzle originale per **Android e PC**, gratuito e open source: un a
 
 ## Il gioco
 
-Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo a Langley, trovare i 12 frammenti di un cifrario e trasmettere a L'Avana i piani d'invasione. Hai circa 20 minuti a livello, ma gli errori ne tolgono e ciò che trovi può allungarli.
+Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo a Langley, trovare i 12 frammenti di un cifrario e trasmettere a L'Avana i piani d'invasione. Il tempo è poco: gli errori ne tolgono, ciò che trovi nei mobili ne dà.
 
 - **Osserva e scegli il momento:** ogni stanza è una schermata fissa, con robot di pattuglia da studiare ed evitare.
 - **Nessuna violenza:** la pistola a impulsi spegne le macchine e non ha effetto sulle persone.

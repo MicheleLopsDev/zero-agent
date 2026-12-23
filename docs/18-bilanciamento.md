@@ -4,14 +4,15 @@
 
 ## In breve
 
-- Ogni [livello](15-livelli-e-progressione.md) dura circa **20 minuti**, che possono diventare al massimo 25. La stima per 6 stanze lo conferma.
+- Ogni [livello](15-livelli-e-progressione.md) dura circa **20 minuti**, al massimo 25.
 - Ciò che pesa di più sul tempo non è cercare né correre, ma **farsi catturare**.
-- Nel livello 1, su 30 mobili: 12 frammenti, 6 lasciapassare che allungano il tempo, 4 allarmi che lo accorciano e 8 vuoti.
+- I mobili contengono **bonus**, soprattutto tempo. Si propone di partire da **9 minuti** e di trovarne altri 15: senza cercare di solito non si finisce.
 - **Stesso tempo per i due agenti**: con il secondo è più difficile, ed è voluto.
 
 | Cosa | Stato |
 | --- | --- |
 | Circa 20 minuti a livello, 12 frammenti, sconfitta solo a tempo scaduto | Deciso, numeri da provare |
+| I mobili danno bonus; il tempo extra è necessario per finire | Deciso |
 | Il tempo si allunga e si accorcia giocando, con una durata massima; fermo in ascensore | Deciso |
 | Zero più facile, secondo agente più difficile | Deciso |
 | I robot che ti vedono inseguono, più veloci che in ronda | Deciso |
@@ -67,25 +68,15 @@ Cosa se ne ricava:
 2. **Nell'MVP 40 minuti tolgono la tensione.** Con 25 chi ha imparato vince quasi sempre, ma non può distrarsi.
 3. **La prima partita di solito si perde.** Va bene per un gioco da rigiocare, purché la sconfitta non scoraggi: vedi il [punto 6](#6-aiuti-per-chi-è-in-difficoltà).
 
-**Con le regole nuove i 20 minuti restano plausibili.** Se ogni stanza ha un pezzo nei mobili e uno dai terminali, i due effetti si compensano:
-
-| Cosa cambia | Effetto stimato, giocatore medio, per stanza |
-| --- | --- |
-| Un terminale in più in quattro stanze | Circa 15 secondi in più |
-| Un pezzo solo nei mobili: in media bastano 3 ricerche su 5 | Circa 30 secondi in meno |
-| Rivale che richiude un terminale | 15-20 secondi in più, quando succede |
-
-Un giocatore medio resta in una stanza circa 85 secondi, più le catture: con l'arrivo a 90 secondi incontrerebbe il rivale più o meno in una stanza su due. Un esperto quasi mai: per lui servirà forse un tempo più breve nei livelli successivi.
-
 Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro fermo. Danno ancora l'ordine di grandezza: chi trova più lasciapassare che allarmi si avvicina ai 25 minuti.
 
 ## 2. Tempi e penalità
 
 | Regola | Valore |
 | --- | --- |
-| Tempo all'inizio, livello 1 | 20 minuti |
+| Tempo all'inizio, livello 1 | 20 minuti nel prototipo; proposti 9 con i [nuovi bonus](#3-cosa-cè-nei-mobili) |
 | **Durata massima, livello 1** | 25 minuti, contando il tempo già giocato e quello rimasto |
-| Lasciapassare falso, trovato in un mobile | 1 minuto in più, senza superare la durata massima |
+| Tempo trovato in un mobile | 1 minuto nel prototipo; proposti 75 secondi. Mai oltre la durata massima |
 | Allarme, scattato aprendo un mobile | 30 secondi in meno |
 | Durata dei livelli 2-4 | 20 minuti, massimo [da 25 a 23](15-livelli-e-progressione.md#3-come-cresce-la-difficoltà) |
 | Cattura o caduta nel vuoto | 1 minuto |
@@ -107,40 +98,54 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 
 ## 3. Cosa c'è nei mobili
 
-| Contenuto | Livello 1, 30 mobili | Livelli 2-4, circa 25 mobili |
+**Deciso dal maintainer il 23 dicembre 2026:** i mobili danno **bonus**, non pezzi del cifrario. Il tempo extra deve servire davvero per finire. Danno anche mappa e carica per i poteri. L'elenco è aperto.
+
+**Proposta** per il livello 1, 30 mobili:
+
+| Contenuto | Quanti | Effetto |
 | --- | --- | --- |
-| Frammento | 12 | 12 |
-| Lasciapassare falso, più tempo | 6 | 4 o 5 |
-| Allarme, meno tempo | 4 | 4 |
-| Batteria, 2 tacche | 6, con la pistola EMP: oggi sono vuoti | 4 |
-| Vuoto | 2; 8 finché mancano le batterie | Pochi |
-| **Frammenti per stanza** | Da 1 a 3; proposti 2 fissi, uno nei mobili e uno [dai terminali](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze) | 2 o 3 |
-| **Batterie per stanza** | Al massimo 2 | Al massimo 2 |
+| **Tempo** | 12, **sempre 2 per stanza** | 75 secondi in più |
+| Batteria | 6, al massimo 2 per stanza | 2 tacche |
+| Mappa | 2 | Mostra in ascensore e nelle stanze i mobili che contengono ancora un bonus |
+| Disturbo radio | 2 | Nella stanza in cui si trova, il rivale arriva 60 secondi più tardi |
+| Codice | 2 | Sblocca subito il prossimo terminale, senza attesa |
+| Allarme | 3 | 30 secondi in meno |
+| Vuoto | 3 | |
 
-- Tutte le stanze hanno **5 mobili**, comprese le 16 nuove.
-- Con pochi mobili vuoti lo Scanner serve soprattutto a distinguere gli allarmi: va deciso se mostrarli.
-- Un mobile vuoto si riconosce subito: si apre, mostra un fascicolo vuoto e resta segnato.
+Nel prototipo di oggi valgono ancora i valori vecchi: 12 frammenti, 6 lasciapassare, 4 allarmi e 8 vuoti.
 
-**Come si distribuiscono**, dal *seed* della partita:
+### Quanto tempo dare all'inizio
 
-1. si sorteggia quanti frammenti vanno in ogni stanza, entro i limiti, finché il totale è 12;
-2. in ogni stanza si scelgono a caso i mobili che li contengono;
-3. lasciapassare, allarmi e poi batterie vanno in mobili rimasti liberi, scelti a caso; le batterie al massimo 2 per stanza;
-4. tutti gli altri sono vuoti.
+Ho simulato 20.000 partite per ogni caso, con i tre giocatori immaginari del punto 1, due terminali per stanza, il rivale e il cifrario. **Sono ipotesi, non misure.**
 
-Il contenuto dei terminali è già in [Abilità e strumenti](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti).
+| Partite vinte dal giocatore medio | Solo terminali | Tutti i mobili, alla cieca | Solo i mobili con il tempo |
+| --- | --- | --- | --- |
+| Avvio 12 minuti, bonus da 60 s | 81% | 25% | 99% |
+| Avvio 10 minuti, bonus da 60 s | 47% | 9% | 98% |
+| **Avvio 9 minuti, bonus da 75 s** | **26%** | **25%** | **99%** |
+| Avvio 8 minuti, bonus da 75 s | 10% | 16% | 99% |
+
+**Proposta: 9 minuti all'inizio e 2 bonus da 75 secondi garantiti in ogni stanza.** Trovandoli tutti si hanno 24 minuti; una partita vinta ne dura circa 16. Senza cercare, chi è medio perde tre volte su quattro.
+
+Che cosa se ne ricava:
+
+1. **Cercare alla cieca non conviene mai molto.** Aprire un mobile costa al giocatore medio circa 25 secondi, tra strada, ricerca e catture. Se non si sa dov'è il tempo, cercare ne consuma quanto ne dà.
+2. **Serve quindi un indizio.** Proposta: in ogni stanza **uno dei due mobili con il tempo ha una spia accesa**, sempre visibile. L'altro si trova con la mappa, con lo Scanner o per intuito.
+3. **La garanzia è nella distribuzione**: 2 bonus di tempo in ogni stanza, per qualunque *seed*. Un test controlla che il totale non scenda mai sotto i 15 minuti.
+4. **Un esperto vince comunque**, anche con i soli terminali: per lui la sfida sono il punteggio e i livelli successivi.
+5. **La prima partita si perde quasi sempre**, più di prima. Vale l'aiuto dopo tre sconfitte del [punto 6](#6-aiuti-per-chi-è-in-difficoltà); se nelle prove scoraggia, si parte da 12 minuti.
+
+**Come si distribuiscono**, dal *seed*: prima i 2 bonus di tempo di ogni stanza, poi le batterie, poi tutto il resto a caso nei mobili rimasti.
 
 ## 4. La batteria basta?
 
-| Tacche disponibili | Livello 1 | Livelli 2-4 |
-| --- | --- | --- |
-| All'inizio | 4 | 4 o 3 |
-| Dai terminali | 8 | circa 4 |
-| Dai mobili | 12 | 8 |
-| **Totale massimo** | **24** | **circa 16** |
-| **Per stanza** | 4 | circa 3 |
+| Tacche disponibili | Livello 1 |
+| --- | --- |
+| All'inizio | 4 |
+| Dai mobili | 12 |
+| **Totale massimo** | **16**, meno di 3 per stanza |
 
-Un colpo di pistola costa una tacca: sono 3 o 4 robot spenti per stanza, trovando tutto. Nelle stanze attuali i robot sono 2 o 3, quindi nel livello 1 si può sbagliare qualche colpo. La capienza di 6 tacche impedisce di accumularle per la fine.
+Un colpo di pistola costa una tacca e nelle stanze attuali i robot sono 2 o 3: trovando tutto bastano appena, quindi si sceglie quando usarla. La capienza di 6 tacche impedisce di accumularle per la fine.
 
 ## 5. Punteggio
 

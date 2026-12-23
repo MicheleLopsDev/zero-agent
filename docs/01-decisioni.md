@@ -6,6 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **I mobili danno bonus**: tempo, che serve per forza a finire, mappa, carica per i poteri. I pezzi del cifrario arrivano dai terminali ([18](18-bilanciamento.md#3-cosa-cè-nei-mobili)) | Scelta del maintainer. Quantità, 9 minuti iniziali e altri bonus sono proposte |
 | 2026-12-23 | **Per finire una stanza si sbloccano tutti i terminali**, e si ottiene un pezzo del cifrario ([08](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)) | Scelta del maintainer. Numero di terminali e di pezzi per stanza sono proposte |
 | 2026-12-23 | **Il rivale è sempre l'altro agente e arriva dopo un certo tempo nella stanza** ([08](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)) | Scelta del maintainer. Supera la comparsa a caso dalla terza stanza |
 | 2026-12-23 | **4 livelli al posto delle due modalità**: 22 stanze divise in 6, 5, 5 e 6, circa 20 minuti l'uno, uno strumento nuovo per livello, se si perde si ripete solo quel livello ([15](15-livelli-e-progressione.md)) | Scelta del maintainer: più semplice da capire e da realizzare. I numeri sono da provare |

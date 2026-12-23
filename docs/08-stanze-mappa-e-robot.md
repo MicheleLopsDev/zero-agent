@@ -143,9 +143,9 @@ Si realizza **insieme alla pistola EMP**: da solo renderebbe troppo difficili le
 Percorso e contenuti nascono da un numero, il *seed*: dallo stesso seed nasce sempre la stessa partita. Prima di iniziare si verifica che:
 
 1. ogni stanza, compresa quella finale, sia raggiungibile dalla partenza con ascensori e corridoi;
-2. ogni mobile con un frammento sia raggiungibile dall'ingresso della stanza;
-3. nessun frammento richieda uno strumento: ogni mobile si raggiunge anche senza;
-4. i frammenti siano esattamente i 12 del cifrario e stiano **tutti nelle stanze del livello**;
+2. ogni terminale e ogni mobile sia raggiungibile dall'ingresso della stanza;
+3. nessun terminale richieda uno strumento da trovare;
+4. le stanze del livello diano in tutto i 12 frammenti del cifrario, e i mobili **almeno i bonus di tempo garantiti**;
 5. la stanza finale si apra solo a cifrario completo.
 
 Con le piante fisse, i punti 2 e 3 si controllano una volta sola, in un test, partendo da ciascuno dei due ingressi e senza usare strumenti. **Dal livello 2 il controllo si ripete per ognuno dei due agenti**: ciascuno sa fare cose che l'altro non sa fare. Il punto 1 è una semplice visita della griglia, eseguita a ogni nuova partita. Un test automatico prova anche molti seed diversi; se un controllo fallisce durante il gioco, si passa al seed successivo.
@@ -197,4 +197,6 @@ Il conto considera i piani lunghi almeno 7 caselle, che danno al rivale una cors
 
 ### Quanti pezzi per stanza
 
-**Proposta, da confermare:** nel livello 1 ogni stanza dà **2 pezzi**, uno in un mobile e uno dai terminali. Sei stanze fanno i 12 del cifrario.
+**Deciso:** i pezzi del cifrario arrivano dai terminali, non dai mobili. **Proposta:** una stanza finita ne dà 2 insieme, quindi le sei del livello 1 danno i 12 previsti e il cifrario non cambia. I mobili contengono [bonus](18-bilanciamento.md#3-cosa-cè-nei-mobili).
+
+Nel prototipo di oggi i frammenti sono ancora nei mobili.
