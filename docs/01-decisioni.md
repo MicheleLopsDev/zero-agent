@@ -6,6 +6,8 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Solo materiale aperto** per immagini, musiche e suoni, con un [registro dei crediti](../CREDITI.md) ([03](03-licenze-e-marchi.md#6-solo-materiale-aperto)) | Regola del maintainer; il progetto è open source |
+| 2026-12-23 | **I piani speciali si legano a eventi storici e operazioni CIA plausibili**, raccontati con testo e immagini statiche dell'epoca ([16](16-trama-e-dossier.md)) | Scelta del maintainer |
 | 2026-12-23 | **Due modalità**: la seconda si sblocca dopo la prima partita, è più difficile, conserva gli strumenti trovati e a ogni completamento rivela una parte dei piani speciali USA, fino al vero finale ([15](15-modalita-e-progressione.md)) | Scelta del maintainer. "Finire" è interpretato come vincere |
 | 2026-12-23 | **Gli strumenti si trovano a ogni partita**, nella prima modalità: si parte con l'EMP, gli altri sono nei terminali in ordine casuale e non restano da una partita all'altra ([14](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti)) | Scelta del maintainer; ogni partita chiede una strategia diversa. Il gioco è un action-puzzle con elementi roguelite |
 | 2026-12-23 | **Circa 22 stanze nel gioco completo**, più quella finale ([08](08-stanze-mappa-e-robot.md#quante-stanze)) | Scelta del maintainer. L'MVP resta a 6; ripartizione ed estrazione di 12 stanze per partita sono proposte da provare |

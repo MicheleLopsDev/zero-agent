@@ -19,6 +19,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 13. [Stanze dell'MVP](13-stanze-dell-mvp.md): le piante delle sei stanze e della stanza finale, con i controlli fatti.
 14. [Abilità e strumenti](14-abilita-e-strumenti.md): movimenti, i cinque strumenti, energia, comandi e combinazioni.
 15. [Modalità e progressione](15-modalita-e-progressione.md): le due modalità, difficoltà, salvataggi, piani speciali e vero finale.
+16. [Trama e dossier](16-trama-e-dossier.md): testi, fatti storici con fonti, immagini d'epoca e uso della sigla CIA.
 
 ## Da dove vengono i contenuti
 

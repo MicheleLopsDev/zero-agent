@@ -32,6 +32,8 @@ La tavola di prova 02 mostra sette pose dell'agente (fermo, corsa 1, corsa 2, sa
 
 *Bozza grafica, non una schermata del gioco.*
 
+**Deciso il 23 dicembre 2026:** il dossier usa anche immagini statiche dell'epoca, solo aperte. Il trattamento a due colori per unirle ai disegni è proposto in [Trama e dossier](16-trama-e-dossier.md#5-come-unire-foto-e-grafica-del-gioco).
+
 **Scelta aperta:** il cappello. L'icona ha un cappello a tesa larga, il mock un berretto. Consigliata la tesa larga, più riconoscibile e coerente con l'icona.
 
 ## 3. Icona
@@ -66,7 +68,7 @@ Il funzionamento di ogni pulsante, con la scelta dello strumento e le frecce per
 
 ## 7. Audio
 
-Audio sintetico originale o CC0. **Proposta per l'MVP:** solo effetti (passi, salto, ricerca, robot, cattura, frammento trovato) e un fondo ambientale. Niente voci e nessun riferimento alle frasi del vecchio gioco.
+Audio sintetico originale o con [licenza aperta](03-licenze-e-marchi.md#musiche-e-suoni). **Proposta per l'MVP:** solo effetti (passi, salto, ricerca, robot, cattura, frammento trovato) e un fondo ambientale. Niente voci e nessun riferimento alle frasi del vecchio gioco.
 
 ## 8. Lingue
 

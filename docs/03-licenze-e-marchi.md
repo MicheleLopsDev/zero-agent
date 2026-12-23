@@ -42,7 +42,7 @@ Le meccaniche di gioco non sono protette come lo sono codice, grafica e testi:
 | Regola | Perché |
 | --- | --- |
 | Codice interamente scritto da zero in Kotlin | Nessuna dipendenza da codice altrui |
-| Sprite, audio (sintetico o CC0) e piante delle stanze 100% originali | Nessuna contestazione su asset simili |
+| Sprite e piante delle stanze 100% originali; audio e immagini storiche originali o [aperti](#6-solo-materiale-aperto) | Nessuna contestazione su asset simili |
 | Nessuna sigla governativa reale (come "CIA") in titolo, icona e scheda dello store; meglio nomi d'archivio come *Sector 07*, *Vault 09*, *Sub-Level Echo* | Evita blocchi automatici |
 | Nessun riferimento diffamatorio e nessuna persona reale vivente; nomi in codice come *Operatore Zero* e dossier fittizi ispirati alla Guerra Fredda | Rispetto delle persone e delle regole dello store |
 | Bandiere storiche di URSS e USA ammesse dentro il gioco (intro, mappe, dossier, finali), disegnate da zero in stile *Cold War Dossier* | Sono considerate di pubblico dominio |
@@ -54,18 +54,62 @@ Requisiti verificati il 23 dicembre 2026; l'elenco completo è in [Pubblicazione
 - **Prova chiusa:** gli account personali creati dopo il 13 novembre 2023 devono fare una prova con [almeno 12 tester per 14 giorni consecutivi](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) prima della pubblicazione.
 - **Schermo orizzontale:** con target API 37, Android ignora il blocco dell'orientamento sugli schermi grandi, ma [i giochi sono esclusi](https://developer.android.com/about/versions/17/changes/ff-restrictions-ignored) se l'app si dichiara come gioco con `android:appCategory`.
 
-## 6. Licenze degli asset
+## 6. Solo materiale aperto
 
-| Licenza dell'asset | Si può usare? | Condizioni |
+**Deciso dal maintainer il 23 dicembre 2026:** immagini, musiche e suoni sono originali oppure con licenza aperta. Nessuna eccezione per materiale "gratuito" ma non libero.
+
+### Licenze ammesse
+
+| Licenza | Condizioni |
+| --- | --- |
+| Materiale originale del progetto | GPL-3.0-or-later |
+| Pubblico dominio, CC0 | Scelta preferita. I crediti si mettono comunque |
+| CC BY 4.0 | Crediti obbligatori. È [compatibile con la GPL](https://www.gnu.org/licenses/license-list.html) |
+| CC BY-SA 4.0 | Con attenzione: crediti obbligatori, e le versioni modificate restano CC BY-SA. È compatibile con la GPLv3, ma non direttamente con la formula "o versioni successive": il file si tiene separato, con la sua licenza |
+| OFL (caratteri) | Il carattere resta OFL |
+| MIT, BSD, Apache 2.0 (codice) | Nota di copyright e testo della licenza nell'app |
+
+Le versioni precedenti di CC BY e CC BY-SA si valutano caso per caso.
+
+### Licenze escluse
+
+| Licenza | Motivo |
+| --- | --- |
+| CC BY-NC e varianti (NC) | Vietano gli usi commerciali: non sono licenze libere |
+| CC BY-ND e varianti (ND) | Vietano le modifiche, quindi anche ritagli e cambi di colore |
+| Sampling+ | Vecchia licenza di Freesound, con limiti d'uso |
+| "Royalty free", Pixabay, Unsplash e simili | Condizioni proprie del sito, non licenze aperte |
+| Solo uso personale o educativo | Troppo limitate |
+| Licenza non indicata o "copyright sconosciuto" | Senza un permesso scritto non si può usare |
+
+### Musiche e suoni
+
+**Una musica ha due diritti distinti**: quello sulla composizione e quello sulla [registrazione](https://musopen.org/faq/). Un brano di un autore morto da due secoli può avere una registrazione protetta. Servono libere tutte e due.
+
+| Diritto | Regola generale |
+| --- | --- |
+| Composizione, Unione Europea | [70 anni dalla morte dell'autore](https://eur-lex.europa.eu/EN/legal-content/summary/copyright-and-related-rights-term-of-protection.html); con un testo, dalla morte dell'ultimo autore |
+| Registrazione, Unione Europea | In genere 70 anni dalla pubblicazione |
+| Registrazione, Stati Uniti | Quelle pubblicate dal 1957 al 14 febbraio 1972 sono protette [fino al 15 febbraio 2067](https://www.copyright.gov/music-modernization/pre1972-soundrecordings/index.html) |
+
+Quindi **le registrazioni originali degli anni '60 di regola non si usano**, salvo licenza aperta esplicita. Per l'atmosfera d'epoca si creano suoni nuovi. Attenzione anche ad arrangiamenti, spartiti moderni e inni, che possono avere diritti propri.
+
+| Fonte | Cosa offre | Come usarla |
 | --- | --- | --- |
-| Pubblico dominio, CC0 | Sì, scelta preferita | Nessuna; i crediti si mettono comunque |
-| CC BY | Sì | Crediti obbligatori |
-| CC BY-SA | Sì, con attenzione | Crediti, e le modifiche restano CC BY-SA |
-| OFL (caratteri) | Sì | Il carattere resta OFL |
-| MIT, BSD, Apache 2.0 (codice) | Sì | Nota di copyright e testo della licenza nell'app |
-| CC BY-NC, CC BY-ND | No | Limiti incompatibili con lo scopo del progetto |
-| Licenza non indicata | No | Senza licenza scritta non si può usare |
+| **Suoni sintetici originali** | Bip, robot, montacarichi, disturbi radio | Prima scelta: nessun dubbio sui diritti e stile coerente |
+| [Kenney](https://kenney.nl/support) | Effetti e brevi motivi | Tutto CC0. Il logo Kenney non si usa |
+| [Freesound](https://freesound.org/help/faq) | Rumori reali | Filtrare CC0 o CC BY 4.0; escludere NC e Sampling+ |
+| [OpenGameArt](https://opengameart.org/) | Musiche ed effetti per giochi | La licenza cambia da file a file: solo quelle ammesse qui sopra |
+| [Musopen](https://musopen.org/faq/) | Musica classica | Controllare la licenza della singola registrazione |
 
-Ogni asset non creato per il progetto va elencato con autore, fonte e licenza. Gli asset generati con l'IA si dichiarano.
+### Regole per ogni file
+
+1. La licenza si controlla **sulla pagina di origine**, non su una copia o su un motore di ricerca.
+2. Ogni file si aggiunge insieme alla sua riga nel [registro dei crediti](../CREDITI.md).
+3. Si salva una copia della pagina con la licenza, perché può cambiare.
+4. Il materiale creato con l'IA si dichiara.
+5. Se resta un dubbio, il file non si usa.
+
+I crediti compaiono anche dentro l'app. Le immagini storiche candidate sono in [Trama e dossier](16-trama-e-dossier.md#4-immagini-candidate).
 
 **Materiale solo di riferimento:** la cartella `doc/temp/` contiene schermate e pagine di terzi. Resta sul computer del maintainer ed è esclusa da git.

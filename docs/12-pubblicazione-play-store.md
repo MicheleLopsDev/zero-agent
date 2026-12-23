@@ -104,7 +104,7 @@ Per tenerlo basso:
 3. una riga all'avvio: opera di fantasia ispirata a fatti reali;
 4. finale ucronico presentato chiaramente come immaginario.
 
-**Nomi e simboli.** Google vieta di [far credere a un legame con enti pubblici](https://support.google.com/googleplay/android-developer/answer/9888374), per esempio con stemmi nazionali. Nella scheda niente CIA, KGB, Langley, stemmi o bandiere in primo piano. Dentro il gioco si può nominare il contesto storico, senza riprodurre sigilli ufficiali.
+**Nomi e simboli.** Google vieta di [far credere a un legame con enti pubblici](https://support.google.com/googleplay/android-developer/answer/9888374), per esempio con stemmi nazionali. Nella scheda niente CIA, KGB, Langley, stemmi o bandiere in primo piano. Dentro il gioco si può nominare il contesto storico, senza riprodurre sigilli ufficiali ([analisi delle regole](16-trama-e-dossier.md#6-la-sigla-cia-e-i-temi-storici)).
 
 ## 8. Materiali per la scheda
 

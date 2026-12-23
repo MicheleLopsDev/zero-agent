@@ -50,7 +50,7 @@ I colori di queste schermate vengono dal documento base e non sono stati ridiscu
 
 Il documento base prevedeva la sconfitta anche con l'agente neutralizzato: dal 23 dicembre 2026 si perde [solo a tempo scaduto](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta).
 
-Questi sono i finali della prima modalità. La seconda porta al **vero finale**, con una storia ambientata tra la fine del 1961 e l'ottobre 1962: vedi [Modalità e progressione](15-modalita-e-progressione.md#8-la-trama).
+Questi sono i finali della prima modalità. La seconda porta al **vero finale**, con una storia ambientata tra la fine del 1961 e l'ottobre 1962: vedi [Modalità e progressione](15-modalita-e-progressione.md#8-la-trama). I testi dei finali e le immagini d'epoca sono in [Trama e dossier](16-trama-e-dossier.md#3-i-finali).
 
 ## 6. Da ricordare
 

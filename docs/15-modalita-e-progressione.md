@@ -122,8 +122,8 @@ Regole:
 | --- | --- | --- |
 | 30 novembre 1961 | Il presidente Kennedy autorizza un progetto segreto per rovesciare il governo cubano: è l'operazione *Mongoose* | [Dipartimento di Stato, documento 278](https://history.state.gov/historicaldocuments/frus1961-63v10/d278) |
 | 13 marzo 1962 | I capi militari presentano al ministro della Difesa una serie di pretesti per giustificare un intervento: è *Northwoods* | [National Security Archive](https://nsarchive2.gwu.edu/news/20010430) |
-| 1962 | Mongoose prevede anche propaganda e aiuti ai gruppi di opposizione, e dovrebbe portare a un intervento militare nell'ottobre 1962 | [Dipartimento di Stato](https://history.state.gov/milestones/1961-1968/bay-of-pigs) |
-| Ottobre 1962 | L'intervento non avviene e Mongoose viene sospesa con la crisi dei missili | Stessa fonte |
+| 1962 | Mongoose prevede anche propaganda, radio e aiuti ai gruppi di opposizione, e punta all'ottobre 1962 | [Dipartimento di Stato](https://history.state.gov/milestones/1961-1968/bay-of-pigs); [programma del 20 febbraio 1962](https://history.state.gov/historicaldocuments/frus1961-63v10-12mSupp/d279) |
+| Ottobre 1962 | L'intervento non avviene e Mongoose viene sospesa con la crisi dei missili | [Dipartimento di Stato](https://history.state.gov/milestones/1961-1968/bay-of-pigs) |
 
 ### Nel gioco
 
@@ -132,11 +132,11 @@ Regole:
 | Missione | Quando | Parte del piano | Cosa scopre |
 | --- | --- | --- | --- |
 | 1 | Dicembre 1961 | **L'ordine** | Lo sbarco non era la fine: esiste un secondo piano |
-| 2 | Marzo 1962 | **La voce** | Una rete di radio e propaganda per preparare il terreno |
-| 3 | Agosto 1962 | **Il pretesto** | L'incidente da inventare per giustificare l'intervento |
+| 2 | Marzo 1962 | **Il pretesto** | L'incidente da inventare per giustificare l'intervento |
+| 3 | Agosto 1962 | **La voce** | Una radio che finge di trasmettere dall'isola, per preparare il terreno |
 | 4 | Inizio ottobre 1962 | **La data** | Il giorno previsto, custodito dall'Agente X |
 
-Ogni parte è una pagina di dossier con righe cancellate in nero. A ogni vittoria le cancellature di quella pagina spariscono. Il dossier si rilegge dal menu.
+Ogni parte è una pagina di dossier con righe cancellate in nero. A ogni vittoria le cancellature di quella pagina spariscono. Il dossier si rilegge dal menu. Testi, fatti storici e immagini sono in [Trama e dossier](16-trama-e-dossier.md).
 
 Dal settembre 1961 l'edificio di Langley non è più vuoto: l'archivio sotterraneo resta sconosciuto a chi lavora sopra, quindi si continuano a incontrare solo robot.
 
@@ -144,14 +144,14 @@ Dal settembre 1961 l'edificio di Langley non è più vuoto: l'archivio sotterran
 
 - Nessuna persona reale compare nel piano, e nomi e dettagli sono inventati.
 - Il pretesto resta generico: niente attentati né vittime, per rispettare il tono non violento.
-- Una riga nel dossier e nella scheda dello store dice che il Piano Meridiana è immaginario.
+- Una riga all'avvio, nel dossier e nella scheda dello store dice che il Piano Meridiana è immaginario.
 
 ## 9. Il vero finale
 
 **Proposta:** nella missione 4, completato il cifrario, la stanza finale non è vuota. L'**Agente X** cerca di cancellare l'ultima pagina, e parte il [duello](07-gameplay-e-gadget.md#7-scontro-finale-con-lagente-x) d'astuzia, senza violenza. È l'unico duello del gioco: nella prima modalità la partita finisce sempre con la trasmissione.
 
 - **Se si vince**, il Piano Meridiana arriva a Mosca completo e l'intervento non avviene mai. È di nuovo l'esito storico: nella realtà l'intervento previsto per l'ottobre 1962 non ci fu.
-- **L'ultima schermata** mostra l'Agente Zero di spalle che esce dal bunker, con una data: *OTTOBRE 1962*. Chi conosce la storia sa che sta per cominciare la crisi dei missili.
+- **L'ultima schermata** mostra l'Agente Zero di spalle che esce dal bunker, con una data: *OTTOBRE 1962*. Segue un [epilogo](16-trama-e-dossier.md#3-i-finali) con una foto vera, all'inizio della crisi dei missili.
 - **Se il tempo scade durante il duello**, vale la regola del [punto 6](#6-quando-si-perde): si ripete la missione.
 
 Il duello avrà un documento dedicato prima della fase 7.

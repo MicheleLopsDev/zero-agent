@@ -84,6 +84,8 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | [Stanze dell'MVP](docs/13-stanze-dell-mvp.md) | Le piante delle prime sei stanze |
 | [Abilità e strumenti](docs/14-abilita-e-strumenti.md) | Movimenti, i cinque strumenti, combinazioni |
 | [Modalità e progressione](docs/15-modalita-e-progressione.md) | Seconda modalità, difficoltà, vero finale |
+| [Trama e dossier](docs/16-trama-e-dossier.md) | Testi, fatti storici, immagini d'epoca |
+| [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 | [Grafica, interfaccia e audio](docs/09-grafica-interfaccia-e-audio.md) | Stile, icona, comandi |
 | [Architettura](docs/10-architettura.md) | Moduli, versioni, dati, verifica |
 | [MVP e piano](docs/11-mvp-e-piano.md) | Prima versione giocabile e fasi |
@@ -91,7 +93,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 
 ## Contribuire
 
-Le proposte sono benvenute tramite *issue*. Prima di proporre codice, leggi [Decisioni](docs/01-decisioni.md) e [Stile del codice](docs/02-stile-del-codice.md). Disegni, suoni e stanze devono essere originali o con una licenza libera compatibile.
+Le proposte sono benvenute tramite *issue*. Prima di proporre codice, leggi [Decisioni](docs/01-decisioni.md) e [Stile del codice](docs/02-stile-del-codice.md). Disegni, suoni e stanze devono essere originali o con una [licenza aperta ammessa](docs/03-licenze-e-marchi.md#6-solo-materiale-aperto).
 
 ## Licenza
 
