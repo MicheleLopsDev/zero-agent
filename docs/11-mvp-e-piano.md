@@ -1,0 +1,56 @@
+# MVP e piano
+
+*Scritto il 23 dicembre 2026.*
+
+## 1. MVP del documento base
+
+- 1 seed validato;
+- ascensore tra i piani;
+- 1 tipo di robot pattugliatore;
+- ricerca a tempo;
+- puzzle base;
+- schermata di caricamento a barre C64;
+- console mappa inferiore sincronizzata;
+- 2 gadget iniziali: EMP e Scanner.
+
+## 2. Precisazioni proposte
+
+| Tema | Nell'MVP | Dopo |
+| --- | --- | --- |
+| Stanze | 6 con piante fisse, più la stanza finale | 16-20 |
+| Partita | Un seed fisso, validato | Seed casuali |
+| Cifrario | 12 frammenti in 4 parti | Eventuali livelli di difficoltà |
+| Robot | Pattuglia | Sentinella, inseguitore, raggio |
+| Strumenti | EMP e Scanner | Decoy, Override, schermo ottico |
+| Storia | 4 schermate iniziali e 2 finali | Duello con l'Agente X |
+| Lingue | Italiano | Inglese, prima della versione pubblica |
+
+## 3. Il piano, passo passo
+
+Ogni fase parte da un documento e finisce con una prova del maintainer.
+
+| Fase | Cosa | Si vede |
+| --- | --- | --- |
+| 0 | Analisi, decisioni, documenti di stanze e cifrario | Questi documenti completi |
+| 1 | Scheletro del progetto, moduli, una stanza con piattaforme | La stanza vuota sul telefono |
+| 2 | Agente: corsa, salto, bordi, comandi touch | **Si prova se il salto diverte e si misura la fluidità** |
+| 3 | Robot, cattura, tempo, ricerca nei mobili | Una stanza giocabile |
+| 4 | Ascensori, 6 stanze, mappa, controllo di risolvibilità | Si gira il bunker |
+| 5 | Cifrario, EMP, Scanner, salvataggio | **Una partita intera** |
+| 6 | Schermate iniziali, finali, caricamento, audio, grafica definitiva | L'MVP completo |
+| 7 | Altre stanze, robot e strumenti, duello con l'Agente X | Il gioco completo |
+| 8 | Versioni di prova su GitHub, prova chiusa, Google Play | Il gioco pubblicato |
+
+La fase 2 usa grafica provvisoria: se il salto non convince o gli [obiettivi di fluidità](10-architettura.md#5-fluidità) non sono raggiunti, si corregge prima di andare avanti.
+
+## 4. Prossimi passi di analisi
+
+Il documento base indica due strade: le regole del **generatore e della validazione delle stanze**, oppure la **matrice di bilanciamento e slot dei gadget**.
+
+**Consigliata la prima**, perché da essa dipendono robot, cifrario e strumenti. In ordine:
+
+1. scegliere tra piante fisse e stanze generate;
+2. `12-stanze-dell-mvp.md`: le piante, i robot e i mobili;
+3. `13-cifrario.md`: come si trovano e si uniscono i frammenti;
+4. `14-bilanciamento-e-gadget.md`: tempi, penalità, cariche e slot;
+5. il documento della sessione 1.

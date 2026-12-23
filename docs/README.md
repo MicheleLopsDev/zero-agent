@@ -1,0 +1,51 @@
+# Documentazione di Zero Agent
+
+Per sapere a che punto siamo: **[Stato del progetto](00-stato.md)**.
+
+Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
+
+1. [Decisioni](01-decisioni.md): scelte prese e scelte aperte.
+2. [Stile del codice](02-stile-del-codice.md): codice semplice, poche astrazioni, pochi commenti.
+3. [Licenze e marchi](03-licenze-e-marchi.md): cosa è libero, cosa no, regole per Google Play.
+4. [Il vecchio gioco e il nuovo](04-vecchio-e-nuovo-gioco.md): come funzionava Impossible Mission, cosa si riprende e cosa cambia.
+5. [Studio di fattibilità](05-studio-di-fattibilita.md): si può fare, con quali rischi e a quali condizioni.
+6. [Trama e finali](06-trama-e-finali.md): contesto storico verificato, schermate iniziali, finali.
+7. [Gameplay, abilità e gadget](07-gameplay-e-gadget.md): regole, movimenti, strumenti, duello finale.
+8. [Stanze, mappa e robot](08-stanze-mappa-e-robot.md): bunker, contenuti casuali, terminali, controllo di risolvibilità.
+9. [Grafica, interfaccia e audio](09-grafica-interfaccia-e-audio.md): stile, icona, comandi, caricamento.
+10. [Architettura](10-architettura.md): moduli, versioni, ciclo di gioco, dati, verifica.
+11. [MVP e piano](11-mvp-e-piano.md): cosa entra nella prima versione giocabile e in che ordine.
+
+## Da dove vengono i contenuti
+
+La base è il [Documento di Analisi e Fattibilità](../doc/Zero%20Agent%20-%20Documento%20di%20Analisi%20e%20Fattibilità.md) del maintainer, che resta com'è. Tutto il suo contenuto è riportato qui:
+
+| Sezione del documento base | Dove si trova ora |
+| --- | --- |
+| 1. Contesto e obiettivo | [05](05-studio-di-fattibilita.md) |
+| 2. Analisi legale e Google Play | [03](03-licenze-e-marchi.md) |
+| 3. Trama, schermate fisse e finali | [06](06-trama-e-finali.md) |
+| 4. Gameplay, abilità, upgrade, scontro finale | [07](07-gameplay-e-gadget.md) |
+| 5. Terminali mappa e console inferiore | [08](08-stanze-mappa-e-robot.md) |
+| 6. Ambientazione, stile, icona, interfaccia | [09](09-grafica-interfaccia-e-audio.md) |
+| 7. Schermata di caricamento C64 | [09](09-grafica-interfaccia-e-audio.md) |
+| 8. Nuovi gadget | [07](07-gameplay-e-gadget.md) |
+| 9. Fattibilità tecnica | [05](05-studio-di-fattibilita.md) |
+| 10. Architettura a moduli | [10](10-architettura.md) |
+| 11. MVP e prossimi passi | [11](11-mvp-e-piano.md) |
+
+Nei documenti, **"Documento base"** indica ciò che ha scritto il maintainer. **"Proposta"** indica un'idea dell'assistente non ancora approvata.
+
+## Flusso di lavoro
+
+Lo stesso dei progetti Rebirth:
+
+- Prima i documenti di analisi, poi il codice. Il codice parte solo quando il maintainer lo chiede.
+- Un documento separato per ogni aspetto del progetto, numerato (`NN-nome.md`).
+- [Stato del progetto](00-stato.md) aggiornato a ogni passo.
+- [Decisioni](01-decisioni.md): ogni scelta con data e motivo, le più recenti in cima. Una scelta superata resta, segnata come superata.
+- Quando ci sono più modi di fare una cosa importante, l'assistente propone poche opzioni con quella consigliata; sceglie il maintainer.
+- Prima di ogni sessione di sviluppo si scrive un documento di sessione con classi, risorse, casi limite e test.
+- Le sessioni si dividono in blocchi brevi, ognuno con un obiettivo e un punto di controllo.
+- Pubblicazioni e release solo con l'ok scritto del maintainer.
+- Un passo è "fatto" solo dopo la prova sul telefono del maintainer.

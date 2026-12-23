@@ -1,0 +1,67 @@
+# Grafica, interfaccia e audio
+
+*Scritto il 23 dicembre 2026.*
+
+## 1. Direzione artistica
+
+**Deciso dal maintainer il 23 dicembre 2026: il bunker è blu e l'Agente Zero è tutto rosso**, cappello e impermeabile compresi. L'agente è sempre la figura più evidente sullo schermo.
+
+| Elemento | Colore | Stato |
+| --- | --- | --- |
+| Pareti, piattaforme, mobili, robot | Toni di blu, con dettagli chiari | Deciso il blu del bunker; i toni sono quelli della tavola 02 |
+| Agente Zero | Rosso | Deciso |
+| Luce dei robot, schermi, ascensori | Giallo ambra | Proposta |
+| Dossier, schermate iniziali, finale di vittoria | Rosso, come nel documento base | Da confermare |
+
+**Cosa prevedeva il documento base.** Lo stile *Minimale Rossa / Cold War Dossier*: campiture piatte, rosso cremisi, scarlatto e amaranto scuro, bordi netti, contrasti bianco/crema e giallo-ambra. I rossi dell'ambiente sono superati dalla scelta del blu. Restano validi campiture piatte, bordi netti, contrasti e tema dossier.
+
+**Resta anche l'ambientazione:** tecnologia retro-futuristica anni '60-'80, con bobine *reel-to-reel*, terminali CRT, cifratori a valvole, schedari, casseforti e robot cingolati. Il cono visivo dei robot era rosso.
+
+## 2. Grafica mista
+
+**Deciso dal maintainer il 23 dicembre 2026.**
+
+| Cosa | Come si disegna |
+| --- | --- |
+| Piattaforme, luci, coni visivi, scritte, mappa | Codice, con `Canvas` |
+| Mobili, robot, Agente Zero | Disegni vettoriali originali, importati come risorse vettoriali Android |
+
+La tavola di prova 02 mostra sette pose dell'agente (fermo, corsa 1, corsa 2, salto, capriola, ricerca, accovacciato), il robot e sei mobili. I colori vengono da lì. Non è ancora nel repository.
+
+**Scelta aperta:** il cappello. L'icona ha un cappello a tesa larga, il mock un berretto. Consigliata la tesa larga, più riconoscibile e coerente con l'icona.
+
+## 3. Icona
+
+Cartina di Cuba con il logo dell'Agente Zero in rosso, su sfondo scuro a griglia. Nessuna bandiera o sigla governativa come soggetto principale. La bozza del maintainer segue già questa idea.
+
+**Proposta:** nella versione finale togliere la scritta "ZERO" sotto il logo, perché alle dimensioni di un telefono si legge poco.
+
+## 4. Mock e bozza dell'icona
+
+Il documento base lascia uno spazio per il mockup di Sector 07 e per la bozza dell'icona. Esistono entrambi, ma i colori del mock sono superati e per ora le due immagini restano fuori dal repository: il mock ricalca la pianta di una stanza del gioco originale ([Licenze e marchi](03-licenze-e-marchi.md#4-cosa-si-può-riprendere)). Si aggiungeranno le versioni definitive.
+
+## 5. Comandi touch
+
+Schermo in orizzontale. Dal documento base:
+
+- **barra superiore compatta**: settore, timer, cifrari, stato dei gadget;
+- **controlli semitrasparenti in basso**: `<` e `>` a sinistra, `SEARCH` e `JUMP` a destra, più uno slot gadget contestuale;
+- pulsanti agli angoli inferiori con deadzone, feedback aptico leggero e gamepad opzionale.
+
+**Da risolvere:** con questi pulsanti non c'è modo di accovacciarsi, fare la capriola separata dal salto o scendere nei condotti. Consigliato: capriola dentro il salto e le altre due azioni dopo l'MVP.
+
+**Proposta per gli schermi:** l'area di gioco è 16:9. Sui telefoni più larghi, come i 20:9, i controlli stanno nelle fasce laterali e non coprono la stanza. Sui 16:9 si sovrappongono agli angoli, dove le piante evitano terminali e mobili.
+
+## 6. Schermata di caricamento C64
+
+- **Effetto:** bande orizzontali animate in stile *raster bars* del Commodore 64 durante l'avvio del settore, con una telemetria minimale (*LOADER BUS*, verifica moduli, generazione seed).
+- **Vincolo:** l'animazione segue operazioni reali (lettura dei JSON, generazione della mappa, preparazione di audio e cache) e resta rapida, senza attese finte.
+- **Accessibilità (proposta):** niente lampeggi rapidi, e un'opzione per ridurre l'animazione.
+
+## 7. Audio
+
+Audio sintetico originale o CC0. **Proposta per l'MVP:** solo effetti (passi, salto, ricerca, robot, cattura, frammento trovato) e un fondo ambientale. Niente voci e nessun riferimento alle frasi del vecchio gioco.
+
+## 8. Lingue
+
+**Proposta:** italiano e inglese dalla prima versione pubblica. Nel mock le scritte dell'interfaccia sono in inglese.
