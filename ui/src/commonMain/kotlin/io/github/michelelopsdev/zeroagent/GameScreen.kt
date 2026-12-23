@@ -7,11 +7,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -269,18 +270,19 @@ private fun SearchHint(reachable: Cell?, modifier: Modifier) {
     )
 }
 
-/** Pausa e, con il tocco, lucchetto: in alto a destra. */
+/** In alto: pausa a destra e, con il tocco, lucchetto a sinistra. Sotto la pausa c'è posto per i tasti. */
 @Composable
 private fun CornerIcons(model: GameViewModel, viewport: RoomViewport, hasTouch: Boolean) {
-    Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout), contentAlignment = Alignment.TopEnd) {
-        Column(Modifier.padding(top = viewport.topDp + 24.dp, end = 12.dp)) {
-            CornerIcon(Res.drawable.ic_pause, Res.string.pause, onClick = model::pause)
-            when {
-                !hasTouch -> Unit
-                model.areControlsUnlocked -> CornerIcon(Res.drawable.ic_lock_open, Res.string.buttons_lock, onClick = model::lockControls)
-                else -> CornerIcon(Res.drawable.ic_lock, Res.string.buttons_unlock, onClick = model::unlockControls)
-            }
+    Row(
+        Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.displayCutout).padding(top = viewport.topDp + 24.dp, start = 12.dp, end = 12.dp),
+    ) {
+        when {
+            !hasTouch -> Unit
+            model.areControlsUnlocked -> CornerIcon(Res.drawable.ic_lock_open, Res.string.buttons_lock, onClick = model::lockControls)
+            else -> CornerIcon(Res.drawable.ic_lock, Res.string.buttons_unlock, onClick = model::unlockControls)
         }
+        Spacer(Modifier.weight(1f))
+        CornerIcon(Res.drawable.ic_pause, Res.string.pause, onClick = model::pause)
     }
 }
 

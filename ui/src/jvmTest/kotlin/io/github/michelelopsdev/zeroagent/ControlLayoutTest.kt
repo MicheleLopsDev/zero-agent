@@ -1,6 +1,7 @@
 package io.github.michelelopsdev.zeroagent
 
 import androidx.compose.ui.geometry.Offset
+import io.github.michelelopsdev.zeroagent.core.RoomPlan
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -17,6 +18,14 @@ class ControlLayoutTest {
             all.forEach { assertInside(it, layout) }
             for (a in all) for (b in all) if (a !== b) assertTrue((a.center - b.center).getDistance() >= a.radius + b.radius)
         }
+    }
+
+    @Test
+    fun `sugli schermi lunghi i tasti coprono al massimo due caselle di stanza, anche accanto alla fotocamera`() {
+        val cell = 408f / RoomPlan.ROWS
+        val roomRight = 997f / 2 + cell * RoomPlan.COLUMNS / 2
+        val besideCamera = ControlLayout(width = 997f - 40f, height = 408f, unit = 1f, ControlSettings())
+        for (area in besideCamera.areas.values) assertTrue(area.center.x - area.radius > roomRight - 2 * cell)
     }
 
     @Test
