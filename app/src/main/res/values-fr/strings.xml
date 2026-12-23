@@ -20,6 +20,10 @@
     <string name="pause">Pause</string>
     <string name="pause_text">Le temps est arrêté.</string>
     <string name="tap_to_resume">Touche pour reprendre</string>
+    <string name="buttons_unlock">Déplacer les boutons</string>
+    <string name="buttons_lock">Verrouiller les boutons</string>
+    <string name="buttons_help">Fais glisser les boutons où tu veux, puis touche le cadenas.</string>
+    <string name="buttons_reset">Positions initiales</string>
     <string name="won_title">TRANSMISSION ENVOYÉE</string>
     <string name="won_text">Les plans sont arrivés à La Havane. Score : %1$d</string>
     <string name="lost_title">TEMPS ÉCOULÉ</string>

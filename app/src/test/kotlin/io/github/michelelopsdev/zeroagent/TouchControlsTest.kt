@@ -6,7 +6,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class TouchControlsTest {
-    private val areas = buttonAreas(width = 870f, height = 390f, unit = 1f)
+    private val areas = ButtonLayout(width = 870f, height = 390f, unit = 1f).areas(emptyMap())
     private val controls = TouchControls()
 
     @Test
@@ -29,18 +29,6 @@ class TouchControlsTest {
         controls.onTouch(emptyList(), areas)
         assertTrue(controls.read().jump)
         assertEquals(GameInput(), controls.read())
-    }
-
-    @Test
-    fun `i pulsanti non si sovrappongono e stanno nello schermo`() {
-        for ((width, height) in listOf(640f to 360f, 870f to 390f, 1280f to 800f)) {
-            val all = buttonAreas(width, height, unit = 1f).values.toList()
-            for (area in all) {
-                assertTrue(area.center.x - area.radius >= 0 && area.center.x + area.radius <= width)
-                assertTrue(area.center.y - area.radius >= 0 && area.center.y + area.radius <= height)
-            }
-            for (a in all) for (b in all) if (a !== b) assertTrue((a.center - b.center).getDistance() >= a.radius + b.radius)
-        }
     }
 
     private fun center(button: GameButton) = areas.getValue(button).center

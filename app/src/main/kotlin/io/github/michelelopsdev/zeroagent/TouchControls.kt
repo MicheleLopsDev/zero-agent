@@ -8,24 +8,6 @@ import io.github.michelelopsdev.zeroagent.core.GameInput
 
 enum class GameButton { LEFT, RIGHT, UP, DOWN, JUMP, SEARCH }
 
-/** Un pulsante tondo, in pixel. */
-data class ButtonArea(val center: Offset, val radius: Float)
-
-/** Dove stanno i pulsanti: direzioni a sinistra, azioni a destra. [unit] sono i pixel di un dp. */
-fun buttonAreas(width: Float, height: Float, unit: Float): Map<GameButton, ButtonArea> {
-    val direction = 30 * unit
-    val small = 30 * unit
-    val bottom = height - 44 * unit
-    return mapOf(
-        GameButton.LEFT to ButtonArea(Offset(38 * unit, bottom), direction),
-        GameButton.RIGHT to ButtonArea(Offset(108 * unit, bottom), direction),
-        GameButton.UP to ButtonArea(Offset(38 * unit, bottom - 150 * unit), small),
-        GameButton.DOWN to ButtonArea(Offset(38 * unit, bottom - 80 * unit), small),
-        GameButton.JUMP to ButtonArea(Offset(width - 46 * unit, height - 48 * unit), 38 * unit),
-        GameButton.SEARCH to ButtonArea(Offset(width - 46 * unit, height - 136 * unit), 34 * unit),
-    )
-}
-
 /** Trasforma le dita sullo schermo nei comandi del gioco. */
 class TouchControls {
     var held: Set<GameButton> by mutableStateOf(emptySet())

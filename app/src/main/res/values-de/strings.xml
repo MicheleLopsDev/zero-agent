@@ -20,6 +20,10 @@
     <string name="pause">Pause</string>
     <string name="pause_text">Die Zeit steht still.</string>
     <string name="tap_to_resume">Tippen zum Fortsetzen</string>
+    <string name="buttons_unlock">Tasten verschieben</string>
+    <string name="buttons_lock">Tasten sperren</string>
+    <string name="buttons_help">Zieh die Tasten an die gewünschte Stelle und tippe dann auf das Schloss.</string>
+    <string name="buttons_reset">Anfangspositionen</string>
     <string name="won_title">ÜBERTRAGUNG GESENDET</string>
     <string name="won_text">Die Pläne haben Havanna erreicht. Punkte: %1$d</string>
     <string name="lost_title">ZEIT ABGELAUFEN</string>

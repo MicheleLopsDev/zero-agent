@@ -1,14 +1,21 @@
 package io.github.michelelopsdev.zeroagent
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
@@ -23,12 +30,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.CacheDrawScope
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -45,7 +54,10 @@ fun GameScreen(model: GameViewModel) {
     // Si legge solo mentre si disegna: a ogni fotogramma si ridisegna, senza ricomporre la schermata.
     var frame by remember { mutableLongStateOf(0L) }
 
-    BackHandler(enabled = !model.isPaused) { model.isPaused = true }
+    BackHandler(enabled = !model.isPaused || model.areButtonsUnlocked) {
+        model.isPaused = true
+        model.lockButtons()
+    }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { model.isPaused = true }
     LaunchedEffect(loop, model.isPaused) {
         controls.release()
@@ -60,8 +72,9 @@ fun GameScreen(model: GameViewModel) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val viewport = RoomViewport.fit(constraints.maxWidth, constraints.maxHeight)
         RoomCanvas(loop, hud, viewport) { frame }
-        TouchLayer(controls, hud)
-        Hud(loop.current.room, hud, viewport, onPause = { model.isPaused = true })
+        Hud(loop.current.room, hud, viewport)
+        if (model.areButtonsUnlocked) MoveButtonsLayer(model) else TouchLayer(model, controls, hud)
+        CornerIcons(model)
         Messages(model, hud)
     }
 }
@@ -88,12 +101,9 @@ private fun CacheDrawScope.drawToImage(room: Room, hud: HudState, viewport: Room
 }
 
 @Composable
-private fun TouchLayer(controls: TouchControls, hud: HudState) {
-    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout)) {
-        val density = LocalDensity.current.density
-        val areas = remember(constraints, density) {
-            buttonAreas(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), density)
-        }
+private fun TouchLayer(model: GameViewModel, controls: TouchControls, hud: HudState) {
+    ButtonLayer { layout ->
+        val areas = remember(layout, model.buttonPositions) { layout.areas(model.buttonPositions) }
         Box(
             Modifier.fillMaxSize().pointerInput(areas) {
                 awaitPointerEventScope {
@@ -109,15 +119,52 @@ private fun TouchLayer(controls: TouchControls, hud: HudState) {
 }
 
 @Composable
-private fun Hud(room: Room, hud: HudState, viewport: RoomViewport, onPause: () -> Unit) {
+private fun MoveButtonsLayer(model: GameViewModel) {
+    Box(Modifier.fillMaxSize().background(BunkerColors.Background.copy(alpha = 0.7f)))
+    ButtonLayer { layout ->
+        val onMove = remember(layout) {
+            { button: GameButton, drag: Offset -> model.buttonPositions = layout.move(model.buttonPositions, button, drag) }
+        }
+        MoveButtonsHelp(onReset = model::resetButtons, Modifier.align(Alignment.Center))
+        MovableButtons(layout.areas(model.buttonPositions), onMove, onMoved = model::saveButtons)
+    }
+}
+
+/** La parte di schermo per i pulsanti: tutta, tranne il foro della fotocamera. */
+@Composable
+private fun ButtonLayer(content: @Composable BoxScope.(ButtonLayout) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout)) {
+        content(ButtonLayout(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), LocalDensity.current.density))
+    }
+}
+
+@Composable
+private fun Hud(room: Room, hud: HudState, viewport: RoomViewport) {
     Box(Modifier.offset { IntOffset(viewport.left, viewport.top) }) {
         val width = with(LocalDensity.current) { viewport.width.toDp() }
         StatusBar(hud, room.map.plan.id, Modifier.width(width).padding(top = 4.dp))
         hud.notice?.let { NoticeText(it, Modifier.align(Alignment.TopCenter).padding(top = 40.dp)) }
     }
+}
+
+/** Pausa e lucchetto, in alto a destra. */
+@Composable
+private fun CornerIcons(model: GameViewModel) {
     Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout), contentAlignment = Alignment.TopEnd) {
-        GameText("II", Modifier.clickable(onClickLabel = stringResource(R.string.pause), onClick = onPause).padding(24.dp, 28.dp))
+        Column(Modifier.padding(top = 24.dp, end = 12.dp)) {
+            CornerIcon(R.drawable.ic_pause, R.string.pause, onClick = { model.isPaused = true; model.lockButtons() })
+            if (model.areButtonsUnlocked) {
+                CornerIcon(R.drawable.ic_lock_open, R.string.buttons_lock, onClick = model::lockButtons)
+            } else {
+                CornerIcon(R.drawable.ic_lock, R.string.buttons_unlock, onClick = model::unlockButtons)
+            }
+        }
     }
+}
+
+@Composable
+private fun CornerIcon(@DrawableRes icon: Int, @StringRes description: Int, onClick: () -> Unit) {
+    Image(painterResource(icon), stringResource(description), Modifier.size(48.dp).clickable(onClick = onClick).padding(13.dp))
 }
 
 @Composable
@@ -132,7 +179,7 @@ private fun Messages(model: GameViewModel, hud: HudState) {
         hud.phase == Phase.TIME_OVER -> MessageScreen(
             stringResource(R.string.lost_title), stringResource(R.string.lost_text, hud.fragmentsFound), stringResource(R.string.tap_to_restart), model::startNewGame,
         )
-        model.isPaused -> MessageScreen(
+        model.isPaused && !model.areButtonsUnlocked -> MessageScreen(
             stringResource(R.string.pause), stringResource(R.string.pause_text), stringResource(R.string.tap_to_resume), onTap = { model.isPaused = false },
         )
     }

@@ -23,6 +23,10 @@
     <string name="pause">Pause</string>
     <string name="pause_text">The clock is stopped.</string>
     <string name="tap_to_resume">Tap to resume</string>
+    <string name="buttons_unlock">Move the buttons</string>
+    <string name="buttons_lock">Lock the buttons</string>
+    <string name="buttons_help">Drag the buttons where you like, then tap the lock.</string>
+    <string name="buttons_reset">Initial positions</string>
     <string name="won_title">TRANSMISSION SENT</string>
     <string name="won_text">The plans have reached Havana. Score: %1$d</string>
     <string name="lost_title">TIME IS UP</string>

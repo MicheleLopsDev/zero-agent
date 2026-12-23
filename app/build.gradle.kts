@@ -40,5 +40,6 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.foundation)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.datastore.preferences)
     testImplementation(libs.kotlin.test.junit)
 }

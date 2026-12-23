@@ -20,6 +20,10 @@
     <string name="pause">Pausa</string>
     <string name="pause_text">Il tempo è fermo.</string>
     <string name="tap_to_resume">Tocca per riprendere</string>
+    <string name="buttons_unlock">Sposta i tasti</string>
+    <string name="buttons_lock">Blocca i tasti</string>
+    <string name="buttons_help">Trascina i tasti dove vuoi, poi tocca il lucchetto.</string>
+    <string name="buttons_reset">Posizioni iniziali</string>
     <string name="won_title">TRASMISSIONE INVIATA</string>
     <string name="won_text">I piani sono arrivati a L\'Avana. Punti: %1$d</string>
     <string name="lost_title">TEMPO SCADUTO</string>
