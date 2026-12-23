@@ -16,7 +16,7 @@ data class Robot(
     /** Da quanto avvisa oppure, durante l'inseguimento, da quanto non vede più l'agente. */
     val seconds: Float = 0f,
     val lastSeenX: Float = x,
-    /** Per quanto resta spento dopo un colpo della pistola EMP. */
+    /** Per quanto resta spento, colpito dalla pistola EMP o respinto dallo scudo. */
     val offSeconds: Float = 0f,
 ) {
     val box: Box
@@ -36,7 +36,7 @@ data class Robot(
         else -> chase(agent)
     }
 
-    fun turnedOff() = calmed().copy(offSeconds = Tuning.EMP_SECONDS)
+    fun turnedOff(seconds: Float) = calmed().copy(offSeconds = seconds)
 
     fun calmed() = copy(mode = RobotMode.PATROL, seconds = 0f)
 

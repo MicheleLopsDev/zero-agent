@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.michelelopsdev.zeroagent.core.Bonus
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.button_jump
 import io.github.michelelopsdev.zeroagent.resources.button_search
@@ -40,15 +41,15 @@ import org.jetbrains.compose.resources.stringResource
 
 /** I comandi durante il gioco. Sono trasparenti: possono coprire un pezzo di stanza, dove passa l'agente. */
 @Composable
-fun GameControls(layout: ControlLayout, controls: TouchControls, canSearch: Boolean, hasEnergy: Boolean) {
+fun GameControls(layout: ControlLayout, controls: TouchControls, canSearch: Boolean, readyBonus: Bonus?, hasEnergy: Boolean) {
     for ((button, area) in layout.areas - GameButton.STICK) {
         val isUsable = when (button) {
             GameButton.SEARCH -> canSearch
-            GameButton.POWER -> hasEnergy
+            GameButton.POWER -> readyBonus != null || hasEnergy
             else -> true
         }
         RoundButton(
-            button, area,
+            buttonLabel(button, readyBonus), area,
             Modifier.alpha(if (isUsable) 0.7f else 0.3f),
             fill = if (button in controls.held) BunkerColors.PlatformTop.copy(alpha = 0.5f) else Color.Transparent,
         )
@@ -82,7 +83,7 @@ fun MovableControls(areas: Map<GameButton, ButtonArea>, onMove: (GameButton, Off
                 onMove(button, amount)
             }
         }
-        RoundButton(button, area, drag, fill = BunkerColors.Steel)
+        RoundButton(buttonLabel(button), area, drag, fill = BunkerColors.Steel)
     }
 }
 
@@ -106,7 +107,7 @@ private fun Option(text: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun RoundButton(button: GameButton, area: ButtonArea, modifier: Modifier, fill: Color) {
+private fun RoundButton(label: String, area: ButtonArea, modifier: Modifier, fill: Color) {
     val diameter = with(LocalDensity.current) { (area.radius * 2).toDp() }
     Box(
         Modifier
@@ -119,7 +120,7 @@ private fun RoundButton(button: GameButton, area: ButtonArea, modifier: Modifier
     ) {
         // Il testo si rimpicciolisce da solo: in alcune lingue è più lungo.
         BasicText(
-            text = buttonLabel(button),
+            text = label,
             modifier = Modifier.padding(6.dp),
             style = gameTextStyle(BunkerColors.Paper, 20.sp),
             maxLines = 1,
@@ -129,10 +130,10 @@ private fun RoundButton(button: GameButton, area: ButtonArea, modifier: Modifier
 }
 
 @Composable
-private fun buttonLabel(button: GameButton): String = when (button) {
+private fun buttonLabel(button: GameButton, readyBonus: Bonus? = null): String = when (button) {
     GameButton.STICK -> "◀ ▶"
     GameButton.JUMP -> stringResource(Res.string.button_jump)
     GameButton.SEARCH -> stringResource(Res.string.button_search)
-    // La sigla è uguale in tutte le lingue.
-    GameButton.POWER -> "EMP"
+    // Queste parole sono uguali in tutte le lingue.
+    GameButton.POWER -> if (readyBonus == Bonus.JAMMER) "RADIO" else "EMP"
 }

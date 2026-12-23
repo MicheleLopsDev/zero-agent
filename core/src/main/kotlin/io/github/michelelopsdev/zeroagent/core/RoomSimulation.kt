@@ -1,19 +1,27 @@
 package io.github.michelelopsdev.zeroagent.core
 
+import kotlin.math.floor
+
 /** Un passo della stanza: prima i robot e l'Agente X, poi il montacarichi o l'agente. */
-fun Room.step(input: GameInput): Room {
-    val room = moveOthers()
-    val lift = room.currentLift ?: return room.copy(agent = room.moveAgent(input))
-    if (lift.isMoving) return room.rideLift(lift)
+fun Room.step(input: GameInput): Room = moveOthers().moveAgentOrLift(input).rememberFooting()
+
+/** I montacarichi non contano: intanto potrebbero spostarsi. */
+private fun Room.rememberFooting(): Room =
+    if (agent.onGround && map.isSolid(floor(agent.x).toInt(), agent.y.toInt())) copy(lastFooting = agent) else this
+
+private fun Room.moveAgentOrLift(input: GameInput): Room {
+    val lift = currentLift ?: return copy(agent = moveAgent(input))
+    if (lift.isMoving) return rideLift(lift)
 
     val stop = if (input.vertical != 0 && input.horizontal == 0) lift.nextStop(input.vertical) else null
-    return if (stop == null) room.copy(agent = room.moveAgent(input)) else room.rideLift(lift.copy(target = stop))
+    return if (stop == null) copy(agent = moveAgent(input)) else rideLift(lift.copy(target = stop))
 }
 
 private fun Room.moveOthers(): Room = copy(
     robots = if (robotStopSeconds > 0f) robots else robots.map { it.step(agent, isCalm = calmSeconds > 0f) },
     robotStopSeconds = (robotStopSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
     calmSeconds = (calmSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
+    safeSeconds = (safeSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
     shot = shot?.step(),
     rival = rival?.step(isTerminalGuarded = rival.terminal.isReachableBy(agent)),
 )
@@ -30,5 +38,16 @@ private fun Room.rideLift(lift: Lift): Room {
 }
 
 val Room.isAgentCaught: Boolean
-    get() = agent.y > RoomPlan.ROWS + Agent.HEIGHT ||
-        (robotStopSeconds == 0f && robots.any { !it.isOff && it.box.overlaps(agent.box) })
+    get() = hasAgentFallen || catchingRobots.isNotEmpty()
+
+/** Lo scudo spegne per un attimo i robot che toccano l'agente, invece della cattura. */
+internal fun Room.pushRobotsBack(): Room {
+    val touching = catchingRobots
+    return copy(robots = robots.map { if (it in touching) it.turnedOff(Tuning.SHIELD_ROBOT_OFF_SECONDS) else it })
+}
+
+/** Il rampino riporta l'agente dove era in piedi prima di cadere. */
+internal fun Room.pullAgentUp(): Room = copy(
+    agent = Agent(lastFooting.x, lastFooting.y, facing = lastFooting.facing, jumpHeld = agent.jumpHeld),
+    safeSeconds = Tuning.GRAPPLE_SAFE_SECONDS,
+)

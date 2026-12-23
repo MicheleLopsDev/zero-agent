@@ -22,7 +22,7 @@ import kotlinx.coroutines.withContext
 class GameViewModel(private val controlStore: ControlStore) : ViewModel() {
     private val rooms = RoomLibrary.load().map(::RoomMap)
     private val roomIds = rooms.map { it.plan.id }
-    private val furnitureCounts = rooms.map { room -> room.spots.count { it.kind == Cell.FURNITURE } }
+    private val terminalCounts = rooms.map { room -> room.spots.count { it.kind == Cell.TERMINAL } }
 
     var loop by mutableStateOf(newLoop())
         private set
@@ -64,7 +64,7 @@ class GameViewModel(private val controlStore: ControlStore) : ViewModel() {
         lockControls()
     }
 
-    fun rooms(): List<MapRoom> = loop.current.toMap(roomIds, furnitureCounts)
+    fun rooms(): List<MapRoom> = loop.current.toMap(roomIds, terminalCounts)
 
     /** Un tasto premuto o lasciato sul PC. */
     fun onKey(key: Key, isDown: Boolean) {

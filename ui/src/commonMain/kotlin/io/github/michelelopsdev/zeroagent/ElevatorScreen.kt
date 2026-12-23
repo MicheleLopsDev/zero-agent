@@ -24,12 +24,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Side
-import io.github.michelelopsdev.zeroagent.core.SpotId
 import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.resources.Res
+import io.github.michelelopsdev.zeroagent.resources.map_bonuses
+import io.github.michelelopsdev.zeroagent.resources.map_done
 import io.github.michelelopsdev.zeroagent.resources.map_open
 import io.github.michelelopsdev.zeroagent.resources.map_sealed
-import io.github.michelelopsdev.zeroagent.resources.map_searched
+import io.github.michelelopsdev.zeroagent.resources.map_terminals
 import kotlin.math.abs
 import kotlin.math.sign
 import org.jetbrains.compose.resources.stringResource
@@ -38,17 +39,23 @@ import org.jetbrains.compose.resources.stringResource
 data class MapRoom(val index: Int, val id: String, val floor: Int, val side: Side, val isVisited: Boolean, val status: RoomStatus)
 
 sealed interface RoomStatus {
-    data class Searched(val done: Int, val total: Int) : RoomStatus
+    /** [bonuses] sono i mobili con ancora qualcosa di utile; si sa solo con la mappa. */
+    data class Terminals(val unlocked: Int, val total: Int, val isFinished: Boolean, val bonuses: Int?) : RoomStatus
     data class Final(val isOpen: Boolean) : RoomStatus
 }
 
-/** [furnitureCounts] dice quanti mobili ci sono in ogni stanza; quella senza mobili è la sala finale. */
-fun GameState.toMap(roomIds: List<String>, furnitureCounts: List<Int>): List<MapRoom> = places.mapIndexed { index, place ->
-    val total = furnitureCounts[index]
+/** [terminalCounts] dice quanti terminali ci sono in ogni stanza; quella senza terminali è la sala finale. */
+fun GameState.toMap(roomIds: List<String>, terminalCounts: List<Int>): List<MapRoom> = places.mapIndexed { index, place ->
+    val total = terminalCounts[index]
     val status = if (total == 0) {
         RoomStatus.Final(isOpen = fragmentsFound == Tuning.FRAGMENTS)
     } else {
-        RoomStatus.Searched(done = emptySpots.count { id: SpotId -> id.roomIndex == index }, total)
+        RoomStatus.Terminals(
+            unlocked = unlockedTerminals.count { it.roomIndex == index },
+            total,
+            isFinished = index in finishedRooms,
+            bonuses = contents.keys.count { it.roomIndex == index && isMarkedOnMap(it) }.takeIf { hasMap },
+        )
     }
     MapRoom(index, roomIds[index], place.floor, place.side, index in visitedRooms, status)
 }
@@ -110,16 +117,18 @@ private fun RoomBox(room: MapRoom, isSelected: Boolean, modifier: Modifier, onCl
         Arrangement.Center, Alignment.CenterHorizontally,
     ) {
         GameText(if (isKnown) stringResource(roomName(room.id)) else "?", size = 16.sp)
-        if (isKnown) RoomStatusText(room.status)
+        // La mappa dice dove cercare anche nelle stanze mai viste.
+        if (isKnown || (room.status as? RoomStatus.Terminals)?.bonuses != null) RoomStatusText(room.status)
     }
 }
 
 @Composable
 private fun RoomStatusText(status: RoomStatus) = when (status) {
-    is RoomStatus.Searched -> GameText(
-        stringResource(Res.string.map_searched, status.done, status.total),
-        color = if (status.done == status.total) BunkerColors.Label else BunkerColors.Light, size = 12.sp,
-    )
+    is RoomStatus.Terminals -> {
+        val terminals = if (status.isFinished) stringResource(Res.string.map_done) else stringResource(Res.string.map_terminals, status.unlocked, status.total)
+        val bonuses = status.bonuses?.let { " · " + stringResource(Res.string.map_bonuses, it) }.orEmpty()
+        GameText(terminals + bonuses, color = if (status.isFinished) BunkerColors.Label else BunkerColors.Light, size = 12.sp)
+    }
     is RoomStatus.Final -> GameText(
         stringResource(if (status.isOpen) Res.string.map_open else Res.string.map_sealed),
         color = if (status.isOpen) BunkerColors.Light else BunkerColors.Alarm, size = 12.sp,

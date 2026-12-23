@@ -9,8 +9,9 @@ enum class Phase {
 }
 
 enum class Notice {
-    FRAGMENT_FOUND, EXTRA_TIME, BATTERY_FOUND, BATTERY_FULL, BATTERY_EMPTY, ALARM, NOTHING_FOUND,
-    TERMINAL_UNLOCKED, TERMINAL_LOCKED, RIVAL_COMING, DOOR_LOCKED, CAUGHT,
+    EXTRA_TIME, ALARM, NOTHING_FOUND, MAP_FOUND, BATTERY_FOUND, BATTERY_FULL, BATTERY_EMPTY,
+    SHIELD_FOUND, GRAPPLE_FOUND, JAMMER_FOUND, HANDS_FULL, SHIELD_USED, GRAPPLE_USED, JAMMER_USED, JAMMER_USELESS,
+    TERMINAL_UNLOCKED, ROOM_DONE, TERMINAL_LOCKED, RIVAL_NEAR, RIVAL_COMING, DOOR_LOCKED, CAUGHT,
 }
 
 data class GameState(
@@ -22,22 +23,37 @@ data class GameState(
     val room: Room,
     val phase: Phase = Phase.IN_ELEVATOR,
     val stepsLeft: Int = Tuning.GAME_SECONDS * Game.STEPS_PER_SECOND,
-    val stepsPlayed: Int = 0,
-    val fragmentsFound: Int = 0,
     val captures: Int = 0,
     /** Le tacche della batteria: ogni colpo della pistola EMP ne usa una. */
     val energy: Int = Tuning.START_ENERGY,
-    /** Tenendo premuto POWER si spara una volta sola. */
-    val isPowerHeld: Boolean = false,
+    /** Da quanto si tiene premuto POWER; 0 se è lasciato. */
+    val powerSeconds: Float = 0f,
+    /** Il bonus in mano. */
+    val bonus: Bonus? = null,
+    /** Falso se, con un bonus da attivare in mano, si è scelto il potere personale. */
+    val isBonusReady: Boolean = true,
+    /** In ordine di visita. */
     val visitedRooms: Set<Int> = emptySet(),
+    /** Le stanze in cui si sono sbloccati tutti i terminali insieme: i loro frammenti non si perdono più. */
+    val finishedRooms: Set<Int> = emptySet(),
     /** Secondi già passati a cercare in ogni punto: se ci si interrompe, il progresso resta. */
     val searchSeconds: Map<SpotId, Float> = emptyMap(),
+    /** Cosa resta nei mobili. */
+    val contents: Map<SpotId, Content> = emptyMap(),
+    val lamps: Set<SpotId> = emptySet(),
     val emptySpots: Set<SpotId> = emptySet(),
+    /** I mobili aperti in cui è rimasto qualcosa: si vede che cosa. */
+    val openedSpots: Set<SpotId> = emptySet(),
+    val hasMap: Boolean = false,
+    /** I terminali sbloccati, dal primo all'ultimo. */
+    val unlockedTerminals: Set<SpotId> = emptySet(),
     /** I terminali richiusi dall'Agente X: sbloccarli di nuovo richiede più tempo. */
     val lockedTerminals: Set<SpotId> = emptySet(),
-    /** L'ultima stanza in cui è comparsa: non torna due volte di fila nella stessa. */
-    val lastRivalRoom: Int? = null,
+    /** Quanto manca, stanza per stanza, all'arrivo dell'Agente X. Scorre solo mentre si è lì. */
+    val rivalSeconds: Map<Int, Float> = emptyMap(),
     val searching: Spot? = null,
+    /** Finita una ricerca bisogna lasciare SEARCH prima di cominciarne un'altra. */
+    val isSearchFinished: Boolean = false,
     val notice: Notice? = null,
     val noticeSeconds: Float = 0f,
     /** I secondi guadagnati o persi con l'ultimo avviso. */
@@ -46,6 +62,13 @@ data class GameState(
 ) {
     val secondsLeft: Int
         get() = (stepsLeft + Game.STEPS_PER_SECOND - 1) / Game.STEPS_PER_SECOND
+
+    val fragmentsFound: Int
+        get() = finishedRooms.size * Tuning.FRAGMENTS_PER_ROOM
+
+    /** Il bonus che POWER userebbe adesso, al posto del potere personale. */
+    val readyBonus: Bonus?
+        get() = bonus?.takeIf { isBonusReady && !it.isAutomatic }
 
     val score: Int
         get() = fragmentsFound * Tuning.POINTS_PER_FRAGMENT + if (phase == Phase.WON) secondsLeft else 0
@@ -58,7 +81,11 @@ data class GameState(
     val reachableSpot: Spot?
         get() = room.map.spots.find { it.isReachableBy(room.agent) && SpotId(roomIndex, it) !in emptySpots }
 
+    /** Con la mappa si sa quali mobili contengono ancora qualcosa di utile. */
+    fun isMarkedOnMap(id: SpotId): Boolean = hasMap && id in contents && contents[id] != Content.ALARM
+
     internal fun secondsNeeded(id: SpotId): Float = when {
+        id in openedSpots -> Tuning.SWAP_SECONDS
         id.spot.kind == Cell.FURNITURE -> Tuning.SEARCH_SECONDS
         id in lockedTerminals -> Tuning.LOCKED_TERMINAL_SECONDS
         else -> Tuning.TERMINAL_SECONDS
@@ -67,12 +94,9 @@ data class GameState(
     internal fun withNotice(notice: Notice) =
         copy(notice = notice, noticeSeconds = Tuning.NOTICE_SECONDS, timeChange = 0)
 
-    /** Un minuto guadagnato non può allungare la partita oltre la durata massima. */
     internal fun withTimeChange(notice: Notice, seconds: Int): GameState {
-        val longest = Tuning.MAX_GAME_SECONDS * Game.STEPS_PER_SECOND - stepsPlayed
-        val steps = (stepsLeft + seconds * Game.STEPS_PER_SECOND).coerceAtMost(longest).coerceAtLeast(0)
-        val change = (steps - stepsLeft) / Game.STEPS_PER_SECOND
-        return withNotice(notice).copy(stepsLeft = steps, timeChange = change)
+        val steps = (stepsLeft + seconds * Game.STEPS_PER_SECOND).coerceAtLeast(0)
+        return withNotice(notice).copy(stepsLeft = steps, timeChange = (steps - stepsLeft) / Game.STEPS_PER_SECOND)
     }
 }
 

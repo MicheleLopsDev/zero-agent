@@ -1,7 +1,13 @@
 package io.github.michelelopsdev.zeroagent
 
+import io.github.michelelopsdev.zeroagent.core.Bonus
+import io.github.michelelopsdev.zeroagent.core.Content
 import io.github.michelelopsdev.zeroagent.core.Notice
 import io.github.michelelopsdev.zeroagent.resources.Res
+import io.github.michelelopsdev.zeroagent.resources.ic_battery
+import io.github.michelelopsdev.zeroagent.resources.ic_grapple
+import io.github.michelelopsdev.zeroagent.resources.ic_jammer
+import io.github.michelelopsdev.zeroagent.resources.ic_shield
 import io.github.michelelopsdev.zeroagent.resources.notice_alarm
 import io.github.michelelopsdev.zeroagent.resources.notice_battery_empty
 import io.github.michelelopsdev.zeroagent.resources.notice_battery_found
@@ -9,9 +15,19 @@ import io.github.michelelopsdev.zeroagent.resources.notice_battery_full
 import io.github.michelelopsdev.zeroagent.resources.notice_caught
 import io.github.michelelopsdev.zeroagent.resources.notice_door_locked
 import io.github.michelelopsdev.zeroagent.resources.notice_extra_time
-import io.github.michelelopsdev.zeroagent.resources.notice_fragment_found
+import io.github.michelelopsdev.zeroagent.resources.notice_grapple_found
+import io.github.michelelopsdev.zeroagent.resources.notice_grapple_used
+import io.github.michelelopsdev.zeroagent.resources.notice_hands_full
+import io.github.michelelopsdev.zeroagent.resources.notice_jammer_found
+import io.github.michelelopsdev.zeroagent.resources.notice_jammer_used
+import io.github.michelelopsdev.zeroagent.resources.notice_jammer_useless
+import io.github.michelelopsdev.zeroagent.resources.notice_map_found
 import io.github.michelelopsdev.zeroagent.resources.notice_nothing_found
 import io.github.michelelopsdev.zeroagent.resources.notice_rival_coming
+import io.github.michelelopsdev.zeroagent.resources.notice_rival_near
+import io.github.michelelopsdev.zeroagent.resources.notice_room_done
+import io.github.michelelopsdev.zeroagent.resources.notice_shield_found
+import io.github.michelelopsdev.zeroagent.resources.notice_shield_used
 import io.github.michelelopsdev.zeroagent.resources.notice_terminal_locked
 import io.github.michelelopsdev.zeroagent.resources.notice_terminal_unlocked
 import io.github.michelelopsdev.zeroagent.resources.room_archivio_verticale
@@ -21,6 +37,7 @@ import io.github.michelelopsdev.zeroagent.resources.room_protocollo
 import io.github.michelelopsdev.zeroagent.resources.room_sala_cartografica
 import io.github.michelelopsdev.zeroagent.resources.room_sala_trasmissioni
 import io.github.michelelopsdev.zeroagent.resources.room_telescriventi
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 
 fun roomName(id: String): StringResource = when (id) {
@@ -35,11 +52,21 @@ fun roomName(id: String): StringResource = when (id) {
 }
 
 fun noticeText(notice: Notice): StringResource = when (notice) {
-    Notice.FRAGMENT_FOUND -> Res.string.notice_fragment_found
     Notice.EXTRA_TIME -> Res.string.notice_extra_time
     Notice.BATTERY_FOUND -> Res.string.notice_battery_found
     Notice.BATTERY_FULL -> Res.string.notice_battery_full
     Notice.BATTERY_EMPTY -> Res.string.notice_battery_empty
+    Notice.MAP_FOUND -> Res.string.notice_map_found
+    Notice.SHIELD_FOUND -> Res.string.notice_shield_found
+    Notice.GRAPPLE_FOUND -> Res.string.notice_grapple_found
+    Notice.JAMMER_FOUND -> Res.string.notice_jammer_found
+    Notice.HANDS_FULL -> Res.string.notice_hands_full
+    Notice.SHIELD_USED -> Res.string.notice_shield_used
+    Notice.GRAPPLE_USED -> Res.string.notice_grapple_used
+    Notice.JAMMER_USED -> Res.string.notice_jammer_used
+    Notice.JAMMER_USELESS -> Res.string.notice_jammer_useless
+    Notice.ROOM_DONE -> Res.string.notice_room_done
+    Notice.RIVAL_NEAR -> Res.string.notice_rival_near
     Notice.ALARM -> Res.string.notice_alarm
     Notice.NOTHING_FOUND -> Res.string.notice_nothing_found
     Notice.TERMINAL_UNLOCKED -> Res.string.notice_terminal_unlocked
@@ -48,3 +75,13 @@ fun noticeText(notice: Notice): StringResource = when (notice) {
     Notice.DOOR_LOCKED -> Res.string.notice_door_locked
     Notice.CAUGHT -> Res.string.notice_caught
 }
+
+fun bonusIcon(bonus: Bonus): DrawableResource = when (bonus) {
+    Bonus.SHIELD -> Res.drawable.ic_shield
+    Bonus.GRAPPLE -> Res.drawable.ic_grapple
+    Bonus.JAMMER -> Res.drawable.ic_jammer
+}
+
+/** Solo ciò che può restare in vista in un mobile aperto. */
+fun contentIcon(content: Content): DrawableResource? =
+    if (content == Content.BATTERY) Res.drawable.ic_battery else content.bonus?.let(::bonusIcon)

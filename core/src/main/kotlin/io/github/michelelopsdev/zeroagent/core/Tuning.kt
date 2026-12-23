@@ -6,19 +6,23 @@ package io.github.michelelopsdev.zeroagent.core
  */
 object Tuning {
     // Partita
-    const val GAME_SECONDS = 20 * 60
+    const val GAME_SECONDS = 9 * 60
     const val CAPTURE_PENALTY_SECONDS = 60
     const val CAPTURE_PAUSE_SECONDS = 1f
     const val NOTICE_SECONDS = 2f
     const val FRAGMENTS = 12
-    val FRAGMENTS_PER_ROOM = 1..3
+    const val FRAGMENTS_PER_ROOM = 2
     const val POINTS_PER_FRAGMENT = 100
 
-    // Tempo trovato e perso nei mobili. Contando tutto, una partita non supera mai MAX_GAME_SECONDS.
-    const val MAX_GAME_SECONDS = 25 * 60
-    const val EXTRA_TIMES = 6
-    const val EXTRA_TIME_SECONDS = 60
-    const val ALARMS = 4
+    // Cosa c'è nei mobili. Il tempo è garantito in ogni stanza: senza trovarne un po' è difficile finire
+    const val EXTRA_TIMES_PER_ROOM = 2
+    const val EXTRA_TIME_SECONDS = 75
+    const val BATTERIES = 6
+    const val BATTERIES_PER_ROOM = 2
+    const val MAPS = 2
+    const val SHIELDS = 2
+    const val JAMMERS = 2
+    const val ALARMS = 3
     const val ALARM_SECONDS = 30
 
     // Ascensore, in piani al secondo. Il cronometro fermo vale per la modalità base.
@@ -40,7 +44,6 @@ object Tuning {
     // Batteria, in tacche, e pistola EMP
     const val MAX_ENERGY = 6
     const val START_ENERGY = 4
-    const val BATTERIES = 6
     const val BATTERY_ENERGY = 2
     const val EMP_REACH = 8f
     const val EMP_SECONDS = 5f
@@ -60,12 +63,20 @@ object Tuning {
     const val ROBOT_STOP_SECONDS = 20f
     const val LOCKED_TERMINAL_SECONDS = 4f
 
-    // Agente X. Può comparire dalla terza stanza visitata, quando si sblocca un terminale
-    const val RIVAL_FIRST_ROOM = 3
-    const val RIVAL_CHANCE = 0.5f
+    // Agente X. Arriva dopo un po' che si è in una stanza, se c'è un terminale sbloccato; mai nella prima
+    const val RIVAL_FIRST_SECONDS = 90f
+    const val RIVAL_NEXT_SECONDS = 30f
+    const val RIVAL_WARNING_SECONDS = 10f
     const val RIVAL_ARRIVAL_SECONDS = 2f
     const val RIVAL_LOCK_SECONDS = 2f
     const val RIVAL_PATIENCE_SECONDS = 5f
+
+    // Bonus. Tenendo premuto POWER si passa dal bonus al potere personale e viceversa
+    const val SWITCH_POWER_SECONDS = 0.5f
+    const val SWAP_SECONDS = 1f
+    const val SHIELD_ROBOT_OFF_SECONDS = 2f
+    const val GRAPPLE_SAFE_SECONDS = 1f
+    const val JAMMER_SECONDS = 60f
 
     // Stanza
     const val LIFT_SPEED = 4f

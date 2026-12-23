@@ -1,5 +1,6 @@
 package io.github.michelelopsdev.zeroagent
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -27,6 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.michelelopsdev.zeroagent.core.Bonus
 import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Notice
 import io.github.michelelopsdev.zeroagent.core.Phase
@@ -34,6 +37,7 @@ import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.fragments
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /** La parte della partita scritta sullo schermo. Cambia di rado, così Compose lavora poco durante il gioco. */
@@ -48,6 +52,8 @@ data class HudState(
     val score: Int,
     val canSearch: Boolean,
     val energy: Int,
+    val bonus: Bonus?,
+    val readyBonus: Bonus?,
 )
 
 fun GameState.toHud() = HudState(
@@ -61,6 +67,8 @@ fun GameState.toHud() = HudState(
     score = score,
     canSearch = reachableSpot != null,
     energy = energy,
+    bonus = bonus,
+    readyBonus = readyBonus,
 )
 
 @Composable
@@ -73,6 +81,11 @@ fun StatusBar(hud: HudState, place: String, modifier: Modifier = Modifier) {
             size = 20.sp,
         )
         Row(Modifier.weight(1f), Arrangement.spacedBy(14.dp, Alignment.End), Alignment.CenterVertically) {
+            hud.bonus?.let { bonus ->
+                // Pieno se POWER usa il bonus, o se scatta da solo; spento se si è scelto il potere personale.
+                val isReady = bonus.isAutomatic || hud.readyBonus != null
+                Image(painterResource(bonusIcon(bonus)), contentDescription = null, Modifier.size(18.dp).alpha(if (isReady) 1f else 0.4f))
+            }
             Battery(hud.energy)
             GameText(stringResource(Res.string.fragments, hud.fragmentsFound, Tuning.FRAGMENTS))
         }
@@ -105,12 +118,12 @@ fun NoticeText(notice: Notice, timeChange: Int, modifier: Modifier = Modifier) {
 fun MessageScreen(title: String, text: String, action: String, onTap: () -> Unit) {
     Column(
         Modifier.fillMaxSize().background(BunkerColors.Background.copy(alpha = 0.9f)).clickable(onClick = onTap)
-            .verticalScroll(rememberScrollState()).padding(24.dp),
+            .verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         GameText(title, color = BunkerColors.Alarm, size = 28.sp, maxLines = 2)
-        GameText(text, Modifier.widthIn(max = 560.dp), size = 16.sp, maxLines = Int.MAX_VALUE)
+        GameText(text, Modifier.widthIn(max = 760.dp), size = 16.sp, maxLines = Int.MAX_VALUE)
         GameText(action, color = BunkerColors.Light, size = 16.sp, maxLines = 2)
     }
 }

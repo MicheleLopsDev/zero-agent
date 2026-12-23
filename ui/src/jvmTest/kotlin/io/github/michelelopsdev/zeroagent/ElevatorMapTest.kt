@@ -27,5 +27,5 @@ class ElevatorMapTest {
         assertEquals(map[1], map.across(map[0], Side.RIGHT))
     }
 
-    private fun room(index: Int, floor: Int, side: Side) = MapRoom(index, "", floor, side, isVisited = false, RoomStatus.Searched(0, 1))
+    private fun room(index: Int, floor: Int, side: Side) = MapRoom(index, "", floor, side, isVisited = false, RoomStatus.Terminals(0, 2, isFinished = false, bonuses = null))
 }

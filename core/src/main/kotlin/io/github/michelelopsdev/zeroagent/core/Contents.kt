@@ -5,25 +5,40 @@ import kotlin.random.Random
 /** Un punto da cercare in una certa stanza. */
 data class SpotId(val roomIndex: Int, val spot: Spot)
 
-/** Cosa si può trovare in un mobile. */
-enum class Content { FRAGMENT, EXTRA_TIME, BATTERY, ALARM }
-
-/** Riempie i mobili della partita. Quelli che non compaiono nel risultato sono vuoti. */
-internal fun placeContents(rooms: List<RoomMap>, random: Random): Map<SpotId, Content> {
-    val furniture = rooms.mapIndexed { index, room ->
-        room.spots.filter { it.kind == Cell.FURNITURE }.map { SpotId(index, it) }
-    }.filter { it.isNotEmpty() }
-    val fragments = placeFragments(furniture, random)
-    val others = List(Tuning.EXTRA_TIMES) { Content.EXTRA_TIME } +
-        List(Tuning.BATTERIES) { Content.BATTERY } +
-        List(Tuning.ALARMS) { Content.ALARM }
-    val free = furniture.flatten() - fragments
-    return fragments.associateWith { Content.FRAGMENT } + free.shuffled(random).zip(others)
+/** Un potere da usare una volta sola. Se ne tiene uno alla volta; quelli con [isAutomatic] scattano da soli. */
+enum class Bonus(val isAutomatic: Boolean) {
+    SHIELD(isAutomatic = true),
+    GRAPPLE(isAutomatic = true),
+    JAMMER(isAutomatic = false),
 }
 
-/** I frammenti sono sparsi: da 1 a 3 per stanza, 12 in tutto. */
-private fun placeFragments(furniture: List<List<SpotId>>, random: Random): Set<SpotId> {
-    val counts = generateSequence { furniture.map { Tuning.FRAGMENTS_PER_ROOM.random(random) } }
-        .first { it.sum() == Tuning.FRAGMENTS }
-    return furniture.zip(counts).flatMap { (spots, count) -> spots.shuffled(random).take(count) }.toSet()
+/** Cosa si può trovare in un mobile. */
+enum class Content(val bonus: Bonus? = null) {
+    EXTRA_TIME, BATTERY, MAP, ALARM, SHIELD(Bonus.SHIELD), GRAPPLE(Bonus.GRAPPLE), JAMMER(Bonus.JAMMER);
+
+    companion object {
+        fun of(bonus: Bonus): Content = entries.first { it.bonus == bonus }
+    }
+}
+
+/** I mobili della partita. Quelli che mancano in [contents] sono vuoti; [lamps] sono quelli con la spia accesa. */
+internal class Furniture(val contents: Map<SpotId, Content>, val lamps: Set<SpotId>)
+
+/** Prima il tempo, garantito in ogni stanza; poi le batterie, il rampino dove si può cadere e tutto il resto a caso. */
+internal fun fillFurniture(rooms: List<RoomMap>, random: Random): Furniture {
+    val shuffled = rooms.mapIndexed { index, room ->
+        room.spots.filter { it.kind == Cell.FURNITURE }.map { SpotId(index, it) }.shuffled(random)
+    }.filter { it.isNotEmpty() }
+    val times = shuffled.flatMap { it.take(Tuning.EXTRA_TIMES_PER_ROOM) }
+    val free = shuffled.map { it.drop(Tuning.EXTRA_TIMES_PER_ROOM) }
+    val batteries = free.flatMap { it.take(Tuning.BATTERIES_PER_ROOM) }.shuffled(random).take(Tuning.BATTERIES)
+    val rest = (free.flatten() - batteries.toSet()).shuffled(random)
+    val grapple = rest.find { rooms[it.roomIndex].hasVoid }
+    val others = List(Tuning.MAPS) { Content.MAP } + List(Tuning.SHIELDS) { Content.SHIELD } +
+        List(Tuning.JAMMERS) { Content.JAMMER } + List(Tuning.ALARMS) { Content.ALARM }
+    val contents = times.associateWith { Content.EXTRA_TIME } +
+        batteries.associateWith { Content.BATTERY } +
+        listOfNotNull(grapple).associateWith { Content.GRAPPLE } +
+        (rest - setOfNotNull(grapple)).zip(others)
+    return Furniture(contents, lamps = shuffled.map { it.first() }.toSet())
 }

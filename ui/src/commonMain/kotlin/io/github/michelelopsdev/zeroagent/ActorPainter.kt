@@ -9,12 +9,16 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.util.lerp
 import io.github.michelelopsdev.zeroagent.core.Agent
+import io.github.michelelopsdev.zeroagent.core.Bonus
 import io.github.michelelopsdev.zeroagent.core.Cell
+import io.github.michelelopsdev.zeroagent.core.Content
 import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Ledge
 import io.github.michelelopsdev.zeroagent.core.Phase
@@ -40,13 +44,13 @@ private const val STOP_WARNING_SECONDS = 3f
 private const val EMP_WARNING_SECONDS = 1f
 
 /** Tutto ciò che cambia a ogni fotogramma: mobili, montacarichi, robot e agente. */
-fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
+fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, icons: Map<Content, Painter>, viewport: RoomViewport, frameNanos: Long) {
     val state = loop.current
     val previous = loop.previous
     // Entrando in una stanza non c'è una posizione precedente da cui partire.
     val before = if (previous.room.map === state.room.map && previous.phase == state.phase) previous.room else state.room
 
-    state.room.map.spots.forEachIndexed { index, spot -> drawSpot(spot, index, state, sprites, viewport) }
+    state.room.map.spots.forEachIndexed { index, spot -> drawSpot(spot, index, state, sprites, icons, viewport) }
     state.room.lifts.forEachIndexed { index, lift ->
         drawLift(lift.shaft.column, lerp(before.lifts[index].y, lift.y, loop.blend), viewport)
     }
@@ -63,10 +67,21 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, viewport: RoomViewpor
     val agent = state.room.agent
     val x = lerp(before.agent.x, agent.x, loop.blend)
     val y = lerp(before.agent.y, agent.y, loop.blend)
-    // Dopo una cattura lampeggia, finché non si riparte.
-    val isVisible = state.phase != Phase.CAUGHT || isBlinkOn(frameNanos)
+    // Lampeggia dopo una cattura, finché non si riparte, e quando il rampino lo ha appena salvato.
+    val isBlinking = state.phase == Phase.CAUGHT || state.room.safeSeconds > 0f
+    val isVisible = !isBlinking || isBlinkOn(frameNanos)
+    if (state.bonus == Bonus.SHIELD) drawShield(x, y, viewport)
     if (isVisible) drawAgent(agent.copy(x = x, y = y), state, sprites, viewport, frameNanos)
     state.room.shot?.let { drawShot(it, viewport) }
+}
+
+/** Il contorno chiaro di chi ha uno scudo in mano. */
+private fun DrawScope.drawShield(x: Float, y: Float, viewport: RoomViewport) {
+    val cell = viewport.cell
+    val size = Size(cell * 1.5f, cell * 2.3f)
+    val topLeft = Offset(viewport.x(x) - size.width / 2, viewport.y(y - Agent.HEIGHT / 2) - size.height / 2)
+    drawOval(BunkerColors.Light, topLeft, size, alpha = 0.15f)
+    drawOval(BunkerColors.Light, topLeft, size, alpha = 0.7f, style = Stroke(cell * 0.06f))
 }
 
 /** I robot fermi o spenti non hanno luce; prima di ripartire lampeggia, per avvisare. */
@@ -104,18 +119,44 @@ private fun DrawScope.drawRival(rival: Rival, x: Float, sprites: Sprites, viewpo
     drawSprite(image, x, rival.terminal.floor, AGENT_SCALE, viewport, isFlipped = rival.facing < 0)
 }
 
-private fun DrawScope.drawSpot(spot: Spot, index: Int, state: GameState, sprites: Sprites, viewport: RoomViewport) {
+private fun DrawScope.drawSpot(spot: Spot, index: Int, state: GameState, sprites: Sprites, icons: Map<Content, Painter>, viewport: RoomViewport) {
     val image = if (spot.kind == Cell.FURNITURE) sprites.furniture[index % sprites.furniture.size] else sprites.terminal
-    val isEmpty = SpotId(state.roomIndex, spot) in state.emptySpots
+    val id = SpotId(state.roomIndex, spot)
+    val isEmpty = id in state.emptySpots
     drawSprite(image, spot.x, spot.floor, AGENT_SCALE, viewport, alpha = if (isEmpty) EMPTY_ALPHA else 1f)
+    val cell = viewport.cell.toFloat()
+    when {
+        spot.kind == Cell.TERMINAL -> drawLamp(spot, if (id in state.unlockedTerminals) BunkerColors.Paper else BunkerColors.Alarm, viewport)
+        isEmpty -> Unit
+        id in state.openedSpots -> icons[state.contents[id]]?.let { icon ->
+            translate(viewport.x(spot.x) - cell * 0.42f, viewport.y(spot.floor - 2.25f)) { with(icon) { draw(Size(cell * 0.84f, cell * 0.84f)) } }
+        }
+        else -> {
+            if (state.isMarkedOnMap(id)) drawMark(spot, viewport)
+            if (id in state.lamps) drawLamp(spot, BunkerColors.Light, viewport)
+        }
+    }
     if (spot != state.reachableSpot) return
 
-    val cell = viewport.cell.toFloat()
     val topLeft = Offset(viewport.x(spot.x) - cell * 0.6f, viewport.y(spot.floor - 2.35f))
     val size = Size(cell * 1.2f, cell * 0.22f)
     drawRect(BunkerColors.Outline, topLeft, size)
     drawRect(BunkerColors.Light, topLeft, size.copy(width = size.width * state.searchProgress.coerceIn(0f, 1f)))
     drawRect(BunkerColors.Light, topLeft, size, style = Stroke(cell * 0.04f))
+}
+
+/** Una spia accesa sopra un mobile o un terminale. */
+private fun DrawScope.drawLamp(spot: Spot, color: Color, viewport: RoomViewport) {
+    val center = Offset(viewport.x(spot.x), viewport.y(spot.floor - 1.75f))
+    drawCircle(color, viewport.cell * 0.4f, center, alpha = 0.25f)
+    drawCircle(color, viewport.cell * 0.14f, center)
+}
+
+/** Il segno della mappa: qui c'è ancora qualcosa di utile. */
+private fun DrawScope.drawMark(spot: Spot, viewport: RoomViewport) {
+    val cell = viewport.cell.toFloat()
+    val size = Size(cell * 1.3f, cell * 1.7f)
+    drawRect(BunkerColors.Light, Offset(viewport.x(spot.x) - size.width / 2, viewport.y(spot.floor) - size.height), size, style = Stroke(cell * 0.06f))
 }
 
 private fun DrawScope.drawSight(robot: Robot, x: Float, isAlarmed: Boolean, viewport: RoomViewport) {

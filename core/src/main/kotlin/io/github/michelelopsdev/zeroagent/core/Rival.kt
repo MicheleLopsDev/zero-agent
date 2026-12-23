@@ -33,6 +33,9 @@ data class Rival(
         RivalAction.LEAVING -> run(doorX) { null }
     }
 
+    /** Rinuncia. Se la porta di servizio non si è ancora aperta, non compare nemmeno. */
+    internal fun leave(): Rival? = if (action == RivalAction.ARRIVING) null else copy(action = RivalAction.LEAVING)
+
     private fun lock() = wait(Tuning.RIVAL_LOCK_SECONDS) { copy(action = RivalAction.LEAVING, hasLocked = true) }
 
     private fun waitForAgent(): Rival {

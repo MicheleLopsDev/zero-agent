@@ -21,6 +21,9 @@ class RoomMap(val plan: RoomPlan) {
         .toSortedMap().entries.chunked(Lift.WIDTH.toInt()) { it.first() }
         .map { (column, rows) -> LiftShaft(column, rows, rows.first { plan.cellAt(column, it) == Cell.LIFT_START }) }
 
+    /** Vero se da qualche parte si può cadere fuori dalla stanza. */
+    val hasVoid: Boolean = (0 until RoomPlan.COLUMNS).any { plan.cellAt(it, RoomPlan.ROWS - 1) == Cell.EMPTY }
+
     val patrols: List<Patrol> = cells { it == Cell.ROBOT }.map { (column, row) -> patrolFrom(column, row) }
 
     fun isSolid(column: Int, row: Int): Boolean = when {

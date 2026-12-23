@@ -3,28 +3,36 @@ package io.github.michelelopsdev.zeroagent.core
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class GameTest {
-    /** Sei stanze con cinque mobili, più quella finale con la console. */
-    private val rooms = List(6) { room(16 to "..MMMMM").map } + room(16 to "..X").map
+    /** Sei stanze con cinque mobili e due terminali, più quella finale con la console. */
+    private val rooms = List(6) { room(16 to "..MMMMM......T......T").map } + room(16 to "..X").map
     private val wait = GameInput()
     private val search = GameInput(search = true)
+    private val power = GameInput(power = true)
 
     @Test
-    fun `i frammenti sono 12, da 1 a 3 per stanza, uguali con lo stesso seed`() {
+    fun `in ogni stanza ci sono 2 mobili con il tempo, uno con la spia, per qualunque seed`() {
+        val withVoid = room(16 to "..MMMMM......T......T", 17 to "=========...=====").map
+        val mixed = List(3) { rooms[0] } + List(3) { withVoid } + rooms.last()
         for (seed in 1..200) {
-            val contents = placeContents(rooms, Random(seed))
-            val fragments = contents.filterValues { it == Content.FRAGMENT }.keys
-            assertEquals(12, fragments.size)
-            assertTrue(fragments.groupBy { it.roomIndex }.values.all { it.size in 1..3 })
-            assertEquals(Tuning.EXTRA_TIMES, contents.values.count { it == Content.EXTRA_TIME })
-            assertEquals(Tuning.BATTERIES, contents.values.count { it == Content.BATTERY })
-            assertEquals(Tuning.ALARMS, contents.values.count { it == Content.ALARM })
+            val furniture = fillFurniture(mixed, Random(seed))
+            val times = furniture.contents.filterValues { it == Content.EXTRA_TIME }.keys
+            assertEquals(List(6) { 2 }, times.groupBy { it.roomIndex }.values.map { it.size })
+            assertEquals((0..5).toSet(), furniture.lamps.map { it.roomIndex }.toSet())
+            assertTrue(times.containsAll(furniture.lamps))
+            val counts = furniture.contents.values.groupingBy { it }.eachCount()
+            assertEquals(listOf(6, 2, 2, 2, 3), listOf(Content.BATTERY, Content.MAP, Content.SHIELD, Content.JAMMER, Content.ALARM).map { counts[it] })
+            val grapples = furniture.contents.filterValues { it == Content.GRAPPLE }.keys
+            // In rari casi le stanze con un vuoto sono già piene di tempo e batterie.
+            assertTrue(grapples.size <= 1 && grapples.all { mixed[it.roomIndex].hasVoid })
         }
-        assertEquals(placeContents(rooms, Random(7)), placeContents(rooms, Random(7)))
-        assertNotEquals(placeContents(rooms, Random(7)), placeContents(rooms, Random(8)))
+        assertEquals(fillFurniture(rooms, Random(7)).contents, fillFurniture(rooms, Random(7)).contents)
+        assertNotEquals(fillFurniture(rooms, Random(7)).contents, fillFurniture(rooms, Random(8)).contents)
     }
 
     @Test
@@ -68,28 +76,22 @@ class GameTest {
 
     @Test
     fun `gli oggetti trovati cambiano il tempo`() {
-        val game = Game(rooms, seed = 1)
-        val changes = mutableMapOf<Notice, Int>()
-        game.searchEverything { before ->
-            val notice = game.state.notice!!
-            changes[notice] = game.state.stepsLeft - before.stepsLeft
-            assertEquals(changes[notice]!! / 60, game.state.timeChange)
-        }
-        assertEquals(60 * 60, changes[Notice.EXTRA_TIME])
-        assertEquals(-30 * 60, changes[Notice.ALARM])
-        assertEquals(0, changes[Notice.FRAGMENT_FOUND])
+        assertEquals(75, Game(rooms, 1).openFirstSpotWith(Content.EXTRA_TIME).timeChange)
+        assertEquals(-30, Game(rooms, 1).openFirstSpotWith(Content.ALARM).timeChange)
+        assertEquals(0, Game(rooms, 1).openFirstSpotWith(null).timeChange)
     }
 
     @Test
-    fun `il tempo trovato non allunga la partita oltre il massimo`() {
-        val state = Game(rooms, seed = 1).state.copy(stepsPlayed = 60 * 60)
-        val full = (1..20).fold(state) { now, _ -> now.withTimeChange(Notice.EXTRA_TIME, 60) }
-        assertEquals(Tuning.MAX_GAME_SECONDS - 60, full.secondsLeft)
-        assertEquals(0, full.timeChange)
+    fun `la mappa segna i mobili con qualcosa di utile`() {
+        val state = Game(rooms, 1).openFirstSpotWith(Content.MAP)
+        assertTrue(state.hasMap)
+        assertTrue(Content.MAP !in state.contents.values)
+        for ((id, content) in state.contents) assertEquals(content != Content.ALARM, state.isMarkedOnMap(id))
+        assertFalse(state.isMarkedOnMap(SpotId(0, state.room.map.spots.first())))
     }
 
     @Test
-    fun `una cattura toglie un minuto e riporta all'ingresso, senza perdere i frammenti`() {
+    fun `una cattura toglie un minuto e riporta all'ingresso`() {
         val withHole = room(16 to "..MMM.........MMM", 17 to "========.......===").map
         val game = Game(List(6) { withHole } + rooms.last(), seed = 1)
         game.enter(0)
@@ -99,7 +101,6 @@ class GameTest {
         assertEquals(-60, game.state.timeChange)
         game.stepUntil(wait) { it.phase == Phase.PLAYING }
         assertEquals(1, game.state.captures)
-        assertEquals(before.fragmentsFound, game.state.fragmentsFound)
         assertEquals(start.x, game.state.room.agent.x)
         assertTrue(before.secondsLeft - game.state.secondsLeft in 60..66)
     }
@@ -124,9 +125,30 @@ class GameTest {
     }
 
     @Test
-    fun `con 12 frammenti si entra nella sala finale e si trasmette`() {
+    fun `una stanza è finita quando tutti i terminali sono sbloccati, e i suoi 2 frammenti non si perdono`() {
         val game = Game(rooms, seed = 1)
-        game.searchEverything {}
+        game.enter(0)
+        game.unlock(0)
+        assertEquals(0, game.state.fragmentsFound)
+        assertEquals(Notice.TERMINAL_UNLOCKED, game.state.notice)
+        game.leave()
+        game.enter(0)
+        game.unlock(1)
+        assertEquals(2, game.state.fragmentsFound)
+        assertEquals(Notice.ROOM_DONE, game.state.notice)
+        game.unlock(1)
+        assertEquals(2, game.state.fragmentsFound)
+    }
+
+    @Test
+    fun `finite sei stanze si entra nella sala finale e si trasmette`() {
+        val game = Game(rooms, seed = 1)
+        for (roomIndex in 0 until rooms.lastIndex) {
+            game.enter(roomIndex)
+            game.unlock(0)
+            game.unlock(1)
+            game.leave()
+        }
         assertEquals(12, game.state.fragmentsFound)
         game.enter(rooms.lastIndex)
         game.walkTo(game.state.room.map.spots.single())
@@ -135,56 +157,60 @@ class GameTest {
     }
 
     @Test
-    fun `un terminale ferma i robot e può far arrivare l'Agente X, che non torna subito nella stessa stanza`() {
-        val withTerminal = List(6) { room(16 to "..MMMMM...T..").map } + rooms.last()
-        val arrivals = (1L..60L).count { seed ->
-            val game = Game(withTerminal, seed)
-            for (roomIndex in 0..1) { game.enter(roomIndex); game.leave() }
-            game.enter(2)
-            game.unlockTerminal()
-            assertTrue(game.state.room.robotStopSeconds > 0f)
-            val hasCome = game.state.room.rival != null
-            if (hasCome) {
-                game.stepUntil(wait) { it.room.rival == null }
-                game.repeat(300, search)
-                assertEquals(null, game.state.room.rival)
-            }
-            hasCome
-        }
-        assertTrue(arrivals in 15..45)
+    fun `tenendo premuto SEARCH si fa una ricerca sola`() {
+        val game = Game(rooms, seed = 1)
+        game.enter(0)
+        game.unlock(0)
+        val stopped = game.state.room.robotStopSeconds
+        game.repeat(300, search)
+        assertEquals(stopped - 5, game.state.room.robotStopSeconds, 0.05f)
     }
 
     @Test
-    fun `nelle prime due stanze l'Agente X non compare`() {
-        val withTerminal = List(6) { room(16 to "..MMMMM...T..").map } + rooms.last()
-        for (seed in 1L..30L) {
-            val game = Game(withTerminal, seed)
-            game.enter(0)
-            game.unlockTerminal()
-            assertEquals(null, game.state.room.rival)
-        }
-    }
-
-    @Test
-    fun `se l'Agente X richiude il terminale i robot ripartono e riaprirlo richiede più tempo`() {
-        val withTerminal = List(6) { room(16 to "..MMMMM...T..").map } + rooms.last()
-        val game = (1L..60L).firstNotNullOf { seed ->
-            Game(withTerminal, seed).takeIf { game ->
-                for (roomIndex in 0..1) { game.enter(roomIndex); game.leave() }
-                game.enter(2)
-                game.unlockTerminal()
-                game.state.room.rival != null
-            }
-        }
+    fun `l'Agente X arriva dopo 90 secondi, solo se c'è un terminale sbloccato, e poi concede 30 secondi`() {
+        val game = Game(rooms, seed = 1)
+        game.enter(0)
+        game.leave()
+        game.enter(1)
+        game.stepUntil(wait) { it.notice == Notice.RIVAL_NEAR }
+        assertEquals(10f, game.state.secondsToRival, 0.1f)
+        game.repeat(20 * 60, wait)
+        assertNull(game.state.room.rival)
+        game.unlock(0)
+        game.step(wait)
+        assertEquals(Notice.RIVAL_COMING, game.state.notice)
         game.walkTo(game.state.room.map.spots.first())
         game.stepUntil(wait) { it.notice == Notice.TERMINAL_LOCKED }
         assertEquals(0f, game.state.room.robotStopSeconds)
-        game.stepUntil(wait) { it.notice == null }
-        game.walkTo(game.state.room.map.spots.single { it.kind == Cell.TERMINAL })
-        game.repeat(200, search)
         assertEquals(1, game.state.lockedTerminals.size)
-        game.repeat(45, search)
-        assertEquals(0, game.state.lockedTerminals.size)
+        assertTrue(game.state.unlockedTerminals.isEmpty())
+        game.stepUntil(wait) { it.room.rival == null }
+        assertEquals(Tuning.RIVAL_NEXT_SECONDS, game.state.secondsToRival, 0.1f)
+    }
+
+    @Test
+    fun `un terminale richiuso si riapre in 4 secondi`() {
+        val game = Game(rooms, seed = 1)
+        game.enter(0)
+        game.walkTo(game.terminal(0))
+        val id = SpotId(0, game.terminal(0))
+        assertEquals(2f, game.state.secondsNeeded(id))
+        assertEquals(4f, game.state.copy(lockedTerminals = setOf(id)).secondsNeeded(id))
+    }
+
+    @Test
+    fun `nella prima stanza e in quelle finite l'Agente X non compare`() {
+        val game = Game(rooms, seed = 1)
+        game.enter(0)
+        game.unlock(0)
+        game.repeat(100 * 60, wait)
+        assertNull(game.state.room.rival)
+        game.leave()
+        game.enter(1)
+        game.unlock(0)
+        game.unlock(1)
+        game.repeat(100 * 60, wait)
+        assertNull(game.state.room.rival)
     }
 
     @Test
@@ -219,7 +245,7 @@ class GameTest {
 
     private fun Game.pressPower() {
         repeat(10, wait)
-        step(GameInput(power = true))
+        step(power)
     }
 
     /** Apre i mobili uno dopo l'altro, dalla stanza in cui si è, finché succede qualcosa. */
@@ -227,7 +253,7 @@ class GameTest {
         for (roomIndex in 0 until rooms.lastIndex) {
             if (state.phase == Phase.PLAYING) leave()
             enter(roomIndex)
-            for (spot in state.room.map.spots.filter { SpotId(roomIndex, it) !in state.emptySpots }) {
+            for (spot in state.room.map.spots.filter { it.kind == Cell.FURNITURE && SpotId(roomIndex, it) !in state.emptySpots }) {
                 walkTo(spot)
                 stepUntil(wait) { it.notice == null }
                 stepUntil(search) { it.notice != null }
@@ -237,27 +263,20 @@ class GameTest {
         error("Non succede mai")
     }
 
-    private fun Game.unlockTerminal() {
-        walkTo(state.room.map.spots.single { it.kind == Cell.TERMINAL })
-        stepUntil(search) { it.notice != null }
+    /** Lo stato appena aperto il primo mobile, in cui si è messo [content]. */
+    private fun Game.openFirstSpotWith(content: Content?): GameState {
+        enter(0)
+        val id = SpotId(0, state.room.map.spots.first())
+        val changed = if (content == null) state.contents - id else state.contents + (id to content)
+        return openFurniture(state.copy(contents = changed), id)
     }
 
-    private fun Game.searchEverything(onFound: (GameState) -> Unit) {
-        for (roomIndex in 0 until rooms.lastIndex) {
-            enter(roomIndex)
-            for (spot in state.room.map.spots) {
-                walkTo(spot)
-                if (state.energy == Tuning.MAX_ENERGY) pressPower()
-                repeat(170, search)
-                while (SpotId(roomIndex, spot) !in state.emptySpots) {
-                    val before = state
-                    step(search)
-                    // Un passo di gioco toglie comunque un istante.
-                    if (SpotId(roomIndex, spot) in state.emptySpots) onFound(before.copy(stepsLeft = before.stepsLeft - 1))
-                }
-            }
-            leave()
-        }
+    private fun Game.terminal(index: Int) = state.room.map.spots.filter { it.kind == Cell.TERMINAL }[index]
+
+    private fun Game.unlock(index: Int) {
+        walkTo(terminal(index))
+        stepUntil(wait) { it.notice == null }
+        stepUntil(search) { it.notice == Notice.TERMINAL_UNLOCKED || it.notice == Notice.ROOM_DONE }
     }
 
     private fun Game.enter(roomIndex: Int) {

@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import io.github.michelelopsdev.zeroagent.core.Content
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Side
@@ -52,6 +53,7 @@ import io.github.michelelopsdev.zeroagent.resources.elevator
 import io.github.michelelopsdev.zeroagent.resources.elevator_help
 import io.github.michelelopsdev.zeroagent.resources.elevator_help_keys
 import io.github.michelelopsdev.zeroagent.resources.help_keys
+import io.github.michelelopsdev.zeroagent.resources.help_more
 import io.github.michelelopsdev.zeroagent.resources.help_touch
 import io.github.michelelopsdev.zeroagent.resources.ic_lock
 import io.github.michelelopsdev.zeroagent.resources.ic_lock_open
@@ -131,12 +133,13 @@ private fun RoomCanvas(
     viewport: RoomViewport,
     readFrame: () -> Long,
 ) {
+    val icons = Content.entries.mapNotNull { content -> contentIcon(content)?.let { content to painterResource(it) } }.toMap()
     Box(
         Modifier.fillMaxSize().drawWithCache {
             val background = drawToImage(map, openSides, viewport)
             onDrawBehind {
                 drawImage(background)
-                if (sprites != null) drawActors(loop, sprites, viewport, frameNanos = readFrame())
+                if (sprites != null) drawActors(loop, sprites, icons, viewport, frameNanos = readFrame())
             }
         },
     )
@@ -182,7 +185,7 @@ private fun TouchLayer(model: GameViewModel, controls: TouchControls, hud: HudSt
                 }
             },
         )
-        GameControls(layout, controls, hud.canSearch, hasEnergy = hud.energy > 0)
+        GameControls(layout, controls, hud.canSearch, hud.readyBonus, hasEnergy = hud.energy > 0)
     }
 }
 
@@ -268,7 +271,11 @@ private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
             MessageScreen(stringResource(Res.string.lost_title), stringResource(Res.string.lost_text, hud.fragmentsFound), stringResource(restart), model::confirm)
         model.isPaused && !model.areControlsUnlocked -> MessageScreen(
             stringResource(Res.string.pause),
-            stringResource(Res.string.pause_text) + if (hasTouch) "" else "\n\n" + stringResource(Res.string.help_keys),
+            listOfNotNull(
+                stringResource(Res.string.pause_text),
+                if (hasTouch) null else stringResource(Res.string.help_keys),
+                stringResource(Res.string.help_more, if (hasTouch) "RADIO" else "Q"),
+            ).joinToString("\n\n"),
             stringResource(if (hasTouch) Res.string.tap_to_resume else Res.string.press_to_resume),
             onTap = model::confirm,
         )

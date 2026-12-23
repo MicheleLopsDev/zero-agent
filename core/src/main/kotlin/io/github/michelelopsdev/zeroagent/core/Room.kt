@@ -14,10 +14,21 @@ data class Room(
     /** Per quanto i robot non inseguono: si è appena entrati. */
     val calmSeconds: Float = 0f,
     val rival: Rival? = null,
+    /** L'ultimo punto in cui l'agente era in piedi su una piattaforma: qui lo riporta il rampino. */
+    val lastFooting: Agent = agent,
+    /** Per quanto i robot non possono prenderlo. */
+    val safeSeconds: Float = 0f,
     val shot: Shot? = null,
 ) {
     val currentLift: Lift?
         get() = lifts.find { it.carries(agent) }
+
+    val hasAgentFallen: Boolean
+        get() = agent.y > RoomPlan.ROWS + Agent.HEIGHT
+
+    /** I robot che lo stanno toccando. Fermi o spenti non catturano. */
+    val catchingRobots: List<Robot>
+        get() = if (robotStopSeconds > 0f || safeSeconds > 0f) emptyList() else robots.filter { !it.isOff && it.box.overlaps(agent.box) }
 
     fun isBlocked(box: Box): Boolean = topOfObstacle(box) != null
 

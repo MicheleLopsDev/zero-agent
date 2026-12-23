@@ -18,7 +18,7 @@ internal fun Room.shoot(): Room {
     )
     val target = robots.filter { !it.isOff && it.box.overlaps(beam) }.minByOrNull { (it.x - agent.x) * agent.facing }
     return copy(
-        robots = robots.map { if (it === target) it.turnedOff() else it },
+        robots = robots.map { if (it === target) it.turnedOff(Tuning.EMP_SECONDS) else it },
         shot = Shot(agent.x, target?.x ?: (agent.x + reach * agent.facing), y),
     )
 }
