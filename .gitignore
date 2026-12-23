@@ -1,1 +1,22 @@
+# Schermate e materiale di terzi, solo sul PC del maintainer
 /doc/temp/
+
+# Gradle e build
+.gradle/
+.kotlin/
+build/
+
+# Android Studio
+/.idea/
+*.iml
+local.properties
+captures/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Chiavi di firma: non vanno mai nel repository
+*.jks
+*.keystore
+keystore.properties

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lo sfondo del bunker si vede già all'avvio, prima del primo disegno di Compose. -->
+    <style name="Theme.ZeroAgent" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bunker_background</item>
+    </style>
+</resources>
