@@ -27,7 +27,7 @@ Riportare su telefono la tensione dei vecchi giochi a stanze, dove si vince **os
 Sei l'*Operatore Zero*, agente del KGB convocato in segreto da Nikita Chruščëv. Devi infiltrarti in un archivio sotterraneo a Langley, cercare nei mobili e nei terminali i frammenti di un cifrario, evitare i robot di pattuglia e trasmettere a L'Avana i piani d'invasione prima che scada il tempo.
 
 - Stanze a schermata fissa collegate da ascensori.
-- Contenuti che cambiano a ogni partita.
+- Percorso nel bunker e contenuti delle stanze che cambiano a ogni partita.
 - Gadget non violenti, come un impulso che blocca i robot per qualche secondo.
 - Grafica minimale in stile dossier della Guerra Fredda: bunker blu, agente rosso.
 
@@ -79,7 +79,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | [Studio di fattibilità](docs/05-studio-di-fattibilita.md) | Si può fare, con quali rischi |
 | [Trama e finali](docs/06-trama-e-finali.md) | Contesto storico, schermate, finali |
 | [Gameplay, abilità e gadget](docs/07-gameplay-e-gadget.md) | Regole e strumenti |
-| [Stanze, mappa e robot](docs/08-stanze-mappa-e-robot.md) | Bunker, terminali, contenuti casuali |
+| [Stanze, mappa e robot](docs/08-stanze-mappa-e-robot.md) | Bunker, terminali, contenuti e percorso casuali |
 | [Grafica, interfaccia e audio](docs/09-grafica-interfaccia-e-audio.md) | Stile, icona, comandi |
 | [Architettura](docs/10-architettura.md) | Moduli, versioni, dati, verifica |
 | [MVP e piano](docs/11-mvp-e-piano.md) | Prima versione giocabile e fasi |

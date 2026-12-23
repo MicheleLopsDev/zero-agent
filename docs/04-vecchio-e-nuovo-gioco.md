@@ -58,7 +58,7 @@ L'*Operatore Zero*, agente del KGB, entra in un archivio americano nei giorni pr
 | --- | --- | --- | --- |
 | Storia | Scienziato pazzo | Guerra Fredda, aprile 1961, finale storico o ucronico | Come il documento base |
 | Protagonista | Agente disarmato | Operatore Zero, non violento | Come il documento base |
-| Stanze | 32, piante preparate | Generazione procedurale di mappa, mobili e frammenti | Piante preparate, contenuti casuali; 6 nell'MVP, poi 16-20 |
+| Stanze | 32, piante preparate | Generazione procedurale di mappa, mobili e frammenti | Piante preparate, contenuti e percorso casuali (deciso); 6 nell'MVP, poi 16-20 |
 | Tempo | 6 ore | Limite globale, durata non indicata | Circa 40 minuti, con salvataggio automatico |
 | Cattura | Meno 10 minuti | "Agente neutralizzato" porta alla sconfitta | Si riparte dall'ingresso e si perde circa 1 minuto |
 | Puzzle | 36 pezzi da ruotare e colorare | Cifrario a frammenti, regole non definite | 12 frammenti, 3 per ognuna di 4 parti, senza combinazioni ingannevoli |
@@ -92,8 +92,8 @@ L'*Operatore Zero*, agente del KGB, entra in un archivio americano nei giorni pr
 | Durata della partita e penalità | 40 minuti, 1 minuto per cattura | [07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta) |
 | Cadute nel vuoto | Stessa penalità della cattura | [07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta) |
 | Regole del cifrario | 12 frammenti in 4 parti | [07](07-gameplay-e-gadget.md#3-il-cifrario) |
-| Piattaforme mobili e loro ripristino | Inserirle: sono metà del puzzle di ogni stanza | [08](08-stanze-mappa-e-robot.md#2-come-è-fatta-una-stanza) |
-| Comportamenti dei robot | Pattuglia, sentinella ferma, inseguitore, robot con raggio | [08](08-stanze-mappa-e-robot.md#5-robot) |
+| Piattaforme mobili e loro ripristino | Inserirle: sono metà del puzzle di ogni stanza | [08](08-stanze-mappa-e-robot.md#3-come-è-fatta-una-stanza) |
+| Comportamenti dei robot | Pattuglia, sentinella ferma, inseguitore, robot con raggio | [08](08-stanze-mappa-e-robot.md#6-robot) |
 | Salvataggio della partita in corso | Automatico a ogni uscita da una stanza | [10](10-architettura.md#6-dati-e-salvataggi) |
 | Punteggio | Tempo rimasto più frammenti trovati | [07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta) |
 

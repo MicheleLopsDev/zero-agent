@@ -11,7 +11,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 5. [Studio di fattibilità](05-studio-di-fattibilita.md): si può fare, con quali rischi e a quali condizioni.
 6. [Trama e finali](06-trama-e-finali.md): contesto storico verificato, schermate iniziali, finali.
 7. [Gameplay, abilità e gadget](07-gameplay-e-gadget.md): regole, movimenti, strumenti, duello finale.
-8. [Stanze, mappa e robot](08-stanze-mappa-e-robot.md): bunker, contenuti casuali, terminali, controllo di risolvibilità.
+8. [Stanze, mappa e robot](08-stanze-mappa-e-robot.md): bunker, contenuti e percorso casuali, terminali, controllo di risolvibilità.
 9. [Grafica, interfaccia e audio](09-grafica-interfaccia-e-audio.md): stile, icona, comandi, caricamento.
 10. [Architettura](10-architettura.md): moduli, versioni, ciclo di gioco, dati, verifica.
 11. [MVP e piano](11-mvp-e-piano.md): cosa entra nella prima versione giocabile e in che ordine.

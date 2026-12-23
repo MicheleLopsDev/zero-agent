@@ -18,7 +18,7 @@
 | Tema | Nell'MVP | Dopo |
 | --- | --- | --- |
 | Stanze | 6 con piante fisse, più la stanza finale | 16-20 |
-| Partita | Un seed fisso, validato | Seed casuali |
+| Partita | Percorso e contenuti casuali; un seed fisso e validato per sviluppo e test | Più stanze, quindi più varietà |
 | Cifrario | 12 frammenti in 4 parti | Eventuali livelli di difficoltà |
 | Robot | Pattuglia | Sentinella, inseguitore, raggio |
 | Strumenti | EMP e Scanner | Decoy, Override, schermo ottico |
@@ -35,7 +35,7 @@ Ogni fase parte da un documento e finisce con una prova del maintainer.
 | 1 | Scheletro del progetto, moduli, una stanza con piattaforme | La stanza vuota sul telefono |
 | 2 | Agente: corsa, salto, bordi, comandi touch | **Si prova se il salto diverte e si misura la fluidità** |
 | 3 | Robot, cattura, tempo, ricerca nei mobili | Una stanza giocabile |
-| 4 | Ascensori, 6 stanze, mappa, controllo di risolvibilità | Si gira il bunker |
+| 4 | Ascensori, 6 stanze, percorso casuale, mappa, controllo di risolvibilità | Si gira un bunker diverso a ogni partita |
 | 5 | Cifrario, EMP, Scanner, salvataggio | **Una partita intera** |
 | 6 | Schermate iniziali, finali, caricamento, audio, grafica definitiva | L'MVP completo; intanto registrazione al Play Store e ricerca dei volontari |
 | 7 | Altre stanze, robot e strumenti, duello con l'Agente X | Il gioco completo |
@@ -49,8 +49,8 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 
 **Consigliata la prima**, perché da essa dipendono robot, cifrario e strumenti. In ordine:
 
-1. scegliere tra piante fisse e stanze generate;
-2. `13-stanze-dell-mvp.md`: le piante, i robot e i mobili;
+1. ~~scegliere tra piante fisse e stanze generate~~: deciso, [piante fisse e percorso casuale](08-stanze-mappa-e-robot.md#1-stanze-fisse-contenuti-casuali);
+2. `13-stanze-dell-mvp.md`: le piante, i robot, i mobili e la griglia del bunker;
 3. `14-cifrario.md`: come si trovano e si uniscono i frammenti;
 4. `15-bilanciamento-e-gadget.md`: tempi, penalità, cariche e slot;
 5. il documento della sessione 1.
