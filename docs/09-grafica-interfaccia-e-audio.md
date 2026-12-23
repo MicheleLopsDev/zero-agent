@@ -29,7 +29,7 @@
 - Il contorno di Zero è un **azzurro molto più chiaro del bunker**: un blu scuro sparirebbe contro le pareti.
 - I contorni sono incrociati, rosso con blu e blu con rosso: i due agenti sembrano uno il riflesso dell'altro.
 
-La bozza qui sotto mostra ancora Zero tutto rosso e senza contorno: si aggiorna quando riparte la grafica.
+La [bozza qui sotto](#2-grafica-mista) usa questi colori per entrambi gli agenti. Toni e aspetto dell'Agente X restano una proposta.
 
 **Cosa prevedeva il documento base.** Lo stile *Minimale Rossa / Cold War Dossier*: campiture piatte, rosso cremisi, scarlatto e amaranto scuro, bordi netti, contrasti bianco/crema e giallo-ambra. I rossi dell'ambiente sono superati dalla scelta del blu. Restano validi campiture piatte, bordi netti, contrasti e tema dossier.
 
@@ -44,9 +44,9 @@ La bozza qui sotto mostra ancora Zero tutto rosso e senza contorno: si aggiorna 
 | Piattaforme, luci, coni visivi, scritte, mappa | Codice, con `Canvas` |
 | Mobili, robot, Agente Zero | Disegni vettoriali originali, importati come risorse vettoriali Android |
 
-La tavola di prova 02 mostra sette pose dell'agente (fermo, corsa 1, corsa 2, salto, capriola, ricerca, accovacciato), il robot e sei mobili. I colori vengono da lì. Questa è la parte con la variante scelta:
+La tavola di prova 02 mostra sette pose dell'agente (fermo, corsa 1, corsa 2, salto, capriola, ricerca, accovacciato), il robot e sei mobili. I colori del bunker vengono da lì. La bozza aggiornata mostra Zero con il contorno, l'Agente X in due pose e gli stessi oggetti:
 
-![Bozza grafica: agente, robot e mobili](immagini/bozza-grafica.png)
+![Bozza grafica: i due agenti, il robot e i mobili](immagini/bozza-grafica.png)
 
 *Bozza grafica, non una schermata del gioco.*
 

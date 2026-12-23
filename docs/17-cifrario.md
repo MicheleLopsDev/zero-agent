@@ -7,7 +7,7 @@
 | Cosa | Stato |
 | --- | --- |
 | 12 frammenti, in una partita di circa 40 minuti | Deciso |
-| 4 dischi con 3 anelli ciascuno, da ruotare finché le linee combaciano | Proposta |
+| 4 dischi con 3 anelli ciascuno, da ruotare finché le linee combaciano | Deciso |
 | Valori, aiuti e regole descritti qui | Proposta, da provare giocando |
 
 Il rompicapo è originale: non riprende le schede perforate di Impossible Mission. Evita anche il suo difetto principale, cioè un puzzle finale complesso, poco spiegato e con pezzi che combaciano in modo ingannevole.
@@ -93,11 +93,11 @@ Bastano pochi dati nella [partita in corso](15-modalita-e-progressione.md#7-cosa
 
 | Soluzione | Pro | Contro |
 | --- | --- | --- |
-| **Dischi da ruotare** (consigliata) | Originale, adatta al touch, una sola soluzione, coerente con lo spionaggio | Una schermata in più da costruire |
+| **Dischi da ruotare** (scelta) | Originale, adatta al touch, una sola soluzione, coerente con lo spionaggio | Una schermata in più da costruire |
 | Unione automatica | Nessun lavoro in più, ritmo sempre veloce | Il cifrario diventa una semplice raccolta di oggetti |
 | Tessere da spostare | Familiare | Più lente da risolvere e più scomode su uno schermo piccolo |
 
-È la [scelta aperta 20](01-decisioni.md#scelte-aperte).
+**Deciso dal maintainer il 23 dicembre 2026:** dischi da ruotare.
 
 ## 10. Da provare
 
