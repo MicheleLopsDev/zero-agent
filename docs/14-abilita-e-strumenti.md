@@ -12,7 +12,8 @@
 | Cosa | Stato |
 | --- | --- |
 | 5 strumenti: EMP, Scanner, Decoy, Override, Schermo ottico | Deciso |
-| Si parte con l'EMP; gli altri si trovano nei terminali, in ordine casuale, e non restano da una partita all'altra | Deciso |
+| Si parte con l'EMP; gli altri si trovano nei terminali, in ordine casuale | Deciso |
+| Nella prima modalità gli strumenti si perdono a fine partita; nella [seconda](15-modalita-e-progressione.md) restano | Deciso |
 | Energia, valori, comandi, effetti e combinazioni descritti qui | Proposta, da provare giocando |
 
 ## 1. Movimenti
@@ -50,9 +51,9 @@ Le alternative sono cariche separate per ogni strumento, più facili da capire m
 
 ## 3. Come si trovano gli strumenti
 
-**Deciso:** l'EMP c'è dall'inizio. Gli altri strumenti sono nei terminali del bunker, in ordine casuale, e a fine partita si perdono. Tra una partita e l'altra restano solo record e impostazioni.
+**Deciso:** l'EMP c'è dall'inizio. Gli altri strumenti sono nei terminali del bunker, in ordine casuale. Nella prima modalità si perdono a fine partita; nella [seconda](15-modalita-e-progressione.md#2-la-progressione) restano, e ogni missione ne contiene uno solo nuovo.
 
-**Proposta** per i contenuti. Ogni terminale rimette sempre a posto i montacarichi. La prima volta che si usa dà anche una di queste cose:
+**Proposta** per i contenuti nella prima modalità. Ogni terminale rimette sempre a posto i montacarichi. La prima volta che si usa dà anche una di queste cose:
 
 | Contenuto | MVP, 6 terminali | Gioco completo, 12 terminali |
 | --- | --- | --- |

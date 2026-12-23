@@ -28,6 +28,7 @@ Sei l'*Operatore Zero*, agente del KGB convocato in segreto da Nikita Chruščë
 
 - Stanze a schermata fissa collegate da ascensori.
 - Percorso nel bunker e contenuti delle stanze che cambiano a ogni partita.
+- Due modalità: la seconda si sblocca vincendo, è più difficile e porta al vero finale.
 - Strumenti da trovare a ogni partita, tutti non violenti, come un impulso che blocca i robot per qualche secondo.
 - Grafica minimale in stile dossier della Guerra Fredda: bunker blu, agente rosso.
 
@@ -62,7 +63,7 @@ Sono le ultime versioni stabili compatibili tra loro al 23 dicembre 2026. Dettag
 | 0 | **Analisi e documenti** (in corso) |
 | 1-3 | Una stanza giocabile: movimento, robot, ricerca |
 | 4-6 | MVP: sei stanze, mappa, cifrario, due gadget, storia |
-| 7 | Gioco completo: altre stanze, robot, strumenti e duello finale |
+| 7 | Gioco completo: altre stanze, robot, strumenti, seconda modalità e duello finale |
 | 8 | Versioni di prova su GitHub e pubblicazione su Google Play |
 
 Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
@@ -82,6 +83,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | [Stanze, mappa e robot](docs/08-stanze-mappa-e-robot.md) | Bunker, terminali, contenuti e percorso casuali |
 | [Stanze dell'MVP](docs/13-stanze-dell-mvp.md) | Le piante delle prime sei stanze |
 | [Abilità e strumenti](docs/14-abilita-e-strumenti.md) | Movimenti, i cinque strumenti, combinazioni |
+| [Modalità e progressione](docs/15-modalita-e-progressione.md) | Seconda modalità, difficoltà, vero finale |
 | [Grafica, interfaccia e audio](docs/09-grafica-interfaccia-e-audio.md) | Stile, icona, comandi |
 | [Architettura](docs/10-architettura.md) | Moduli, versioni, dati, verifica |
 | [MVP e piano](docs/11-mvp-e-piano.md) | Prima versione giocabile e fasi |

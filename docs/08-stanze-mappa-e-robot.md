@@ -38,7 +38,7 @@ Il confronto da cui nasce la scelta:
 
 **Proposte da provare giocando:**
 
-- **12 stanze estratte a caso in ogni partita** nel gioco completo. In 40 minuti fanno circa 3 minuti a stanza; con tutte e 22 sarebbero meno di 2. Nell'MVP si usano sempre tutte e 6.
+- **12 stanze estratte a caso in ogni partita** nel gioco completo. In 40 minuti fanno circa 3 minuti a stanza; con tutte e 22 sarebbero meno di 2. Nell'MVP si usano sempre tutte e 6. La seconda modalità estrae [più stanze difficili](15-modalita-e-progressione.md#3-come-cresce-la-difficoltà).
 - **Nessuna stanza è impossibile senza un certo strumento.** Lo strumento apre la via più rapida o più sicura, quindi l'estrazione non blocca mai la partita.
 
 Le 16 stanze che mancano si disegnano nella fase 7, quando salti e robot funzionano bene sul telefono.
@@ -92,7 +92,7 @@ Violare un terminale mappa illumina i riquadri della griglia e rivela:
 
 - le posizioni dei terminali USA (invisibilità parziale e pistola EMP nel documento base; ora tutti gli [strumenti da trovare](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti));
 - i frammenti mancanti del cifrario;
-- l'accesso al livello finale con l'Agente X.
+- l'accesso al livello finale con l'Agente X (ora solo nel [vero finale](15-modalita-e-progressione.md#9-il-vero-finale); nelle altre partite, l'accesso alla sala trasmissioni).
 
 La griglia è uno stato immutabile in `:core`, `roomGrid`, letto direttamente dal disegno in `:app`. Stati previsti: *unvisited*, *visited*, *hasMapIntel*, *hasUpgradeTerminal*, *hasFinalAccess*. Una stanza può averne più di uno, per esempio visitata e con un terminale.
 

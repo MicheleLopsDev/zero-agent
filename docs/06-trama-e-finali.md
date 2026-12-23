@@ -44,11 +44,13 @@ Stile dossier e C64, testo a macchina da scrivere, un tocco per saltare.
 | Finale | Quando | Schermata | Cosa succede |
 | --- | --- | --- | --- |
 | **Vittoria** | Cifrario completato in tempo | Fissa rossa, timbro *TRASMISSIONE RIUSCITA* | I piani arrivano a L'Avana in tempo e le forze cubane respingono lo sbarco: è l'esito storico reale |
-| **Sconfitta** | Tempo scaduto o agente neutralizzato | Fissa scura, timbro *SEGNALE PERSO — OPERAZIONE FALLITA* | Lo sbarco ha successo e Cuba viene invasa: è l'esito ucronico |
+| **Sconfitta** | Tempo scaduto | Fissa scura, timbro *SEGNALE PERSO — OPERAZIONE FALLITA* | Lo sbarco ha successo e Cuba viene invasa: è l'esito ucronico |
 
 I colori di queste schermate vengono dal documento base e non sono stati ridiscussi dopo la scelta del bunker blu: è la [scelta aperta 14](01-decisioni.md#scelte-aperte).
 
-"Agente neutralizzato" dipende dalla [scelta aperta 3](01-decisioni.md#scelte-aperte): se si perde solo a tempo scaduto, questo caso sparisce.
+Il documento base prevedeva la sconfitta anche con l'agente neutralizzato: dal 23 dicembre 2026 si perde [solo a tempo scaduto](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta).
+
+Questi sono i finali della prima modalità. La seconda porta al **vero finale**, con una storia ambientata tra la fine del 1961 e l'ottobre 1962: vedi [Modalità e progressione](15-modalita-e-progressione.md#8-la-trama).
 
 ## 6. Da ricordare
 

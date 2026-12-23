@@ -18,6 +18,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 12. [Pubblicazione sul Play Store](12-pubblicazione-play-store.md): requisiti di Google, prove obbligatorie, privacy, firma, scheda e cosa deve fare il maintainer.
 13. [Stanze dell'MVP](13-stanze-dell-mvp.md): le piante delle sei stanze e della stanza finale, con i controlli fatti.
 14. [Abilità e strumenti](14-abilita-e-strumenti.md): movimenti, i cinque strumenti, energia, comandi e combinazioni.
+15. [Modalità e progressione](15-modalita-e-progressione.md): le due modalità, difficoltà, salvataggi, piani speciali e vero finale.
 
 ## Da dove vengono i contenuti
 

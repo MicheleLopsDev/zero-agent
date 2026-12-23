@@ -22,7 +22,8 @@
 | Cifrario | 12 frammenti in 4 parti | Eventuali livelli di difficoltà |
 | Robot | Pattuglia | Sentinella, inseguitore, raggio |
 | Strumenti | EMP e Scanner | Decoy, Override, schermo ottico |
-| Storia | 4 schermate iniziali e 2 finali | Duello con l'Agente X |
+| Modalità | Solo la prima; si salva già il numero di vittorie | [Seconda modalità](15-modalita-e-progressione.md) in 4 missioni |
+| Storia | 4 schermate iniziali e 2 finali | Piani speciali, duello con l'Agente X e vero finale |
 | Lingue | Italiano | Inglese, prima della versione pubblica |
 
 ## 3. Il piano, passo passo
@@ -38,7 +39,7 @@ Ogni fase parte da un documento e finisce con una prova del maintainer.
 | 4 | Ascensori, 6 stanze, percorso casuale, mappa, controllo di risolvibilità | Si gira un bunker diverso a ogni partita |
 | 5 | Cifrario, EMP, Scanner, salvataggio | **Una partita intera** |
 | 6 | Schermate iniziali, finali, caricamento, audio, grafica definitiva | L'MVP completo; intanto registrazione al Play Store e ricerca dei volontari |
-| 7 | Altre 16 stanze, robot e strumenti, duello con l'Agente X | Il gioco completo |
+| 7 | Altre 16 stanze, robot e strumenti, seconda modalità, duello con l'Agente X | Il gioco completo |
 | 8 | Versioni di prova su GitHub, prova chiusa, Google Play | Il gioco pubblicato ([requisiti](12-pubblicazione-play-store.md)) |
 
 La fase 2 usa grafica provvisoria: se il salto non convince o gli [obiettivi di fluidità](10-architettura.md#5-fluidità) non sono raggiunti, si corregge prima di andare avanti.
@@ -52,6 +53,7 @@ Il documento base indica due strade: le regole del **generatore e della validazi
 1. ~~scegliere tra piante fisse e stanze generate~~: deciso, [piante fisse e percorso casuale](08-stanze-mappa-e-robot.md#1-stanze-fisse-contenuti-casuali);
 2. [Stanze dell'MVP](13-stanze-dell-mvp.md), scritto: le piante, i robot, i mobili e la griglia del bunker;
 3. [Abilità e strumenti](14-abilita-e-strumenti.md), scritto: movimenti, strumenti, energia e combinazioni;
-4. `15-cifrario.md`: come si trovano e si uniscono i frammenti;
-5. `16-bilanciamento.md`: tempi, penalità e contenuto dei mobili;
-6. il documento della sessione 1.
+4. [Modalità e progressione](15-modalita-e-progressione.md), scritto: seconda modalità, difficoltà, salvataggi e vero finale;
+5. `16-cifrario.md`: come si trovano e si uniscono i frammenti;
+6. `17-bilanciamento.md`: tempi, penalità e contenuto dei mobili;
+7. il documento della sessione 1.

@@ -6,7 +6,8 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
-| 2026-12-23 | **Gli strumenti si trovano a ogni partita**: si parte con l'EMP, gli altri sono nei terminali in ordine casuale e non restano da una partita all'altra ([14](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti)) | Scelta del maintainer; ogni partita chiede una strategia diversa. Il gioco è un action-puzzle con elementi roguelite |
+| 2026-12-23 | **Due modalità**: la seconda si sblocca dopo la prima partita, è più difficile, conserva gli strumenti trovati e a ogni completamento rivela una parte dei piani speciali USA, fino al vero finale ([15](15-modalita-e-progressione.md)) | Scelta del maintainer. "Finire" è interpretato come vincere |
+| 2026-12-23 | **Gli strumenti si trovano a ogni partita**, nella prima modalità: si parte con l'EMP, gli altri sono nei terminali in ordine casuale e non restano da una partita all'altra ([14](14-abilita-e-strumenti.md#3-come-si-trovano-gli-strumenti)) | Scelta del maintainer; ogni partita chiede una strategia diversa. Il gioco è un action-puzzle con elementi roguelite |
 | 2026-12-23 | **Circa 22 stanze nel gioco completo**, più quella finale ([08](08-stanze-mappa-e-robot.md#quante-stanze)) | Scelta del maintainer. L'MVP resta a 6; ripartizione ed estrazione di 12 stanze per partita sono proposte da provare |
 | 2026-12-23 | **Console mappa solo in corridoi, ascensori e terminali mappa** ([08](08-stanze-mappa-e-robot.md#4-console-mappa)) | Scelta del maintainer; dentro le stanze lo schermo resta libero per i comandi. Scartata la console fissa in basso |
 | 2026-12-23 | **Si perde solo a tempo scaduto**; ogni cattura riporta all'ingresso e toglie tempo ([07](07-gameplay-e-gadget.md#2-tempo-catture-e-sconfitta)) | Scelta del maintainer; la tensione viene dal tempo. Superata la sconfitta per agente neutralizzato |
@@ -48,3 +49,6 @@ Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue
 | 14 | Colori di dossier, schermate iniziali e finale di vittoria | Rossi, come nel documento base; blu come il bunker | **Rossi**: distinguono la storia dal gioco ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
 | 15 | Quale chiave firma l'app sul Play Store | Generata da Google; propria, uguale a quella degli APK su GitHub | **Generata da Google** ([12](12-pubblicazione-play-store.md#5-firma-dellapp)) |
 | 16 | Come si paga l'uso degli strumenti | Batteria unica; cariche separate; ricarica a tempo | **Batteria unica** ([14](14-abilita-e-strumenti.md#2-energia)) |
+| 17 | Quante parti hanno i piani speciali | 3; 4; 5, sempre con una vittoria per parte | **4**, circa 3 ore di gioco ([15](15-modalita-e-progressione.md#2-la-progressione)) |
+| 18 | Cosa succede se si perde nella seconda modalità | Strumenti e parti restano; si perdono gli strumenti; si ricomincia da capo | **Restano**, si ripete solo la missione ([15](15-modalita-e-progressione.md#6-quando-si-perde)) |
+| 19 | Dove sta il duello con l'Agente X | Solo nel vero finale; alla fine di ogni partita | **Solo nel vero finale** ([15](15-modalita-e-progressione.md#9-il-vero-finale)) |
