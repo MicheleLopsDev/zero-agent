@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_protocollo">Protocolo</string>
+    <string name="room_archivio_verticale">Archivo vertical</string>
+    <string name="room_telescriventi">Teletipos</string>
+    <string name="room_centrale_elettrica">Central eléctrica</string>
+    <string name="room_sala_cartografica">Sala de mapas</string>
+    <string name="room_deposito_microfilm">Depósito de microfilmes</string>
+    <string name="room_sala_trasmissioni">Sala de transmisiones</string>
+    <string name="fragments">Fragmentos %1$d/%2$d</string>
+    <string name="button_jump">SALTAR</string>
+    <string name="button_search">BUSCAR</string>
+    <string name="notice_fragment_found">¡Fragmento de la clave encontrado!</string>
+    <string name="notice_nothing_found">Aquí no hay nada</string>
+    <string name="notice_lifts_reset">Montacargas de nuevo en su sitio</string>
+    <string name="notice_door_locked">Puerta sellada: faltan fragmentos</string>
+    <string name="notice_caught">¡Te han atrapado! Un minuto menos</string>
+    <string name="intro">Abril de 1961. Busca en los muebles los 12 fragmentos de la clave y evita a los robots. Cuando los tengas todos, llega a la última sala a la derecha y transmite. Si un robot te atrapa, pierdes un minuto.\n\nMantén pulsado BUSCAR junto a un mueble. En el montacargas usa las flechas arriba y abajo.</string>
+    <string name="tap_to_start">Toca para empezar</string>
+    <string name="pause">Pausa</string>
+    <string name="pause_text">El tiempo está parado.</string>
+    <string name="tap_to_resume">Toca para continuar</string>
+    <string name="won_title">TRANSMISIÓN ENVIADA</string>
+    <string name="won_text">Los planes han llegado a La Habana. Puntos: %1$d</string>
+    <string name="lost_title">SE ACABÓ EL TIEMPO</string>
+    <string name="lost_text">Fragmentos encontrados: %1$d de 12</string>
+    <string name="tap_to_restart">Toca para jugar otra vez</string>
+</resources>

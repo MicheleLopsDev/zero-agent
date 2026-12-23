@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_protocollo">Protocole</string>
+    <string name="room_archivio_verticale">Archives verticales</string>
+    <string name="room_telescriventi">Téléscripteurs</string>
+    <string name="room_centrale_elettrica">Centrale électrique</string>
+    <string name="room_sala_cartografica">Salle des cartes</string>
+    <string name="room_deposito_microfilm">Dépôt de microfilms</string>
+    <string name="room_sala_trasmissioni">Salle de transmission</string>
+    <string name="fragments">Fragments %1$d/%2$d</string>
+    <string name="button_jump">SAUT</string>
+    <string name="button_search">FOUILLE</string>
+    <string name="notice_fragment_found">Fragment du code trouvé !</string>
+    <string name="notice_nothing_found">Rien ici</string>
+    <string name="notice_lifts_reset">Monte-charges remis en place</string>
+    <string name="notice_door_locked">Porte scellée : il manque des fragments</string>
+    <string name="notice_caught">Repéré ! Une minute de moins</string>
+    <string name="intro">Avril 1961. Fouille les meubles pour trouver les 12 fragments du code et évite les robots. Quand tu les as tous, rejoins la dernière salle à droite et transmets. Si un robot t\'attrape, tu perds une minute.\n\nMaintiens FOUILLE près d\'un meuble. Sur le monte-charge, utilise les flèches haut et bas.</string>
+    <string name="tap_to_start">Touche pour commencer</string>
+    <string name="pause">Pause</string>
+    <string name="pause_text">Le temps est arrêté.</string>
+    <string name="tap_to_resume">Touche pour reprendre</string>
+    <string name="won_title">TRANSMISSION ENVOYÉE</string>
+    <string name="won_text">Les plans sont arrivés à La Havane. Score : %1$d</string>
+    <string name="lost_title">TEMPS ÉCOULÉ</string>
+    <string name="lost_text">Fragments trouvés : %1$d sur 12</string>
+    <string name="tap_to_restart">Touche pour rejouer</string>
+</resources>

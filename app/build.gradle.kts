@@ -17,6 +17,11 @@ android {
         versionName = libs.versions.app.version.get()
     }
 
+    androidResources {
+        // Fa comparire le cinque lingue nelle impostazioni dell'app, da Android 13.
+        generateLocaleConfig = true
+    }
+
     buildTypes {
         release {
             // Provvisoria: serve solo a installare la release sul telefono. Google Play non accetta la chiave di debug.
@@ -35,4 +40,5 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.foundation)
     implementation(libs.androidx.activity.compose)
+    testImplementation(libs.kotlin.test.junit)
 }
