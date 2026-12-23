@@ -23,7 +23,10 @@
 | **SALTA** | Saltare: un tocco breve fa un salto basso, uno lungo un salto alto |
 | **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console |
 | Frecce su e giù, solo sul montacarichi | Salire e scendere |
-| **II**, o il tasto Indietro | Pausa |
+| Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
+| Lucchetto, sotto la pausa | Spostare i tasti |
+
+**Spostare i tasti.** Toccando il lucchetto si apre, il gioco si ferma e compaiono tutti i tasti, anche quelli del montacarichi. Si trascinano dove si vuole, senza poter uscire dallo schermo. *Posizioni iniziali* li rimette a posto. Un altro tocco sul lucchetto li blocca e lascia il gioco in pausa, per riprendere con calma. Le posizioni restano salvate anche chiudendo l'app.
 
 I terminali riportano i montacarichi alla posizione iniziale. Il cono di luce del robot diventa rosso quando vede l'agente: per ora è solo un avviso.
 
@@ -36,6 +39,7 @@ I terminali riportano i montacarichi alla posizione iniziale. Il cono di luce de
 | EMP, Scanner e batterie | Fase 5 |
 | Salvataggio: se Android chiude l'app, la partita si perde | Fase 5 |
 | Suoni, storia, grafica definitiva | Fase 6 |
+| **Movimento con il tocco**, con le frecce facoltative: idea del maintainer, rimandata | Da decidere dopo le prove del prototipo |
 
 ## 4. Schermo e lingue
 
@@ -54,7 +58,8 @@ I terminali riportano i montacarichi alla posizione iniziale. Il cono di luce de
 | `:core` | `Tuning` | **Tutti i numeri del bilanciamento** |
 | `:data` | `RoomLibrary`, `rooms.json` | Le 7 stanze |
 | `:app` | `GameLoop`, `GameViewModel` | Passi fissi, 60 al secondo, e partita conservata quando la schermata si ricrea |
-| `:app` | `TouchControls`, `Hud`, `GameTexts` | Pulsanti, barra in alto, messaggi |
+| `:app` | `TouchControls`, `GameButtons`, `ButtonLayout`, `ButtonStore` | Comandi touch, tasti, loro posizioni e salvataggio con DataStore |
+| `:app` | `Hud`, `GameTexts` | Barra in alto, messaggi |
 | `:app` | `RoomViewport`, `BunkerPainter`, `ActorPainter`, `Sprites`, `BunkerColors` | Disegno |
 | `:app` | `GameScreen`, `MainActivity` | Mettono insieme il tutto |
 
@@ -62,14 +67,16 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **38 test verdi**, lint senza segnalazioni.
+- **41 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, da entrambi gli ingressi di ogni stanza, si raggiungano tutti i mobili, i terminali e le due porte, senza punti in cui restare bloccati. **I robot non sono considerati.**
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
 - Schermate simulate: le 7 stanze, inizio, pausa, vittoria e sconfitta, su schermi 20:9, 16:9, tablet e finestra verticale, in cinque lingue.
 
-**Da provare sul telefono**, perché l'assistente non ne ha uno: fluidità, prontezza dei comandi, comodità dei pulsanti, difficoltà dei robot.
+- **Sul telefono del maintainer** (motorola razr 60 ultra, Android 17), prima dello spostamento dei tasti: si avvia in circa 0,2 secondi, nessun errore, partita conservata uscendo e rientrando. In due prove da un minuto a 60 Hz, il 2,2% e il 3,1% dei fotogrammi era in ritardo, con punte di 70-77 millesimi: da capire.
 
-Difetto noto: sugli schermi 16:9 non ci sono fasce laterali, quindi i pulsanti, trasparenti, coprono gli angoli bassi della stanza.
+**Da giudicare giocando:** prontezza dei comandi, comodità dei tasti, difficoltà dei robot.
+
+Difetto noto: sugli schermi 16:9 non ci sono fasce laterali, quindi i tasti, trasparenti, coprono un pezzo della stanza. Si possono spostare.
 
 ## 7. Cosa guardare giocando
 

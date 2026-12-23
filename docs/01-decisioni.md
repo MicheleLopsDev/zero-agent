@@ -6,6 +6,8 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Movimento con il tocco, frecce facoltative: si farà dopo** ([20](20-prototipo.md#3-cosa-manca)) | Idea del maintainer, rimandata da lui |
+| 2026-12-23 | **Tasti più in alto e spostabili**, con un lucchetto per sbloccarli ([20](20-prototipo.md#2-comandi)) | Richiesta del maintainer dopo la prima prova sul telefono |
 | 2026-12-23 | **L'icona dell'app è quella preparata dal maintainer** ([09](09-grafica-interfaccia-e-audio.md#3-icona)) | Scelta del maintainer |
 | 2026-12-23 | **Schermo sempre in orizzontale** ([20](20-prototipo.md#4-schermo-e-lingue)) | Scelta del maintainer |
 | 2026-12-23 | **Cinque lingue: inglese, spagnolo, francese, tedesco e italiano** ([20](20-prototipo.md#4-schermo-e-lingue)) | Scelta del maintainer. Proposta dell'assistente: si segue la lingua del telefono, con l'inglese per tutte le altre |
@@ -55,7 +57,7 @@ Nessuna blocca i prossimi documenti: finché il maintainer non sceglie, si segue
 | 7 | Quando si svolge la missione | Data non precisata; notte tra il 13 e il 14 aprile 1961 | **13-14 aprile** ([06](06-trama-e-finali.md#2-quando-si-svolge-la-missione)) |
 | 8 | Come si spiega l'archivio di Langley | Sede già attiva; archivio segreto sotto un edificio finito ma ancora vuoto | **Edificio ancora vuoto** ([06](06-trama-e-finali.md#3-langley-nellaprile-1961)) |
 | 9 | Come si fanno accovacciata, capriola e discesa | Pulsanti in più; gesti sui pulsanti esistenti; rimandarle | **Capriola nel salto, le altre dopo l'MVP** ([09](09-grafica-interfaccia-e-audio.md#5-comandi-touch)) |
-| 10 | Dove si salvano partita, record e impostazioni | DataStore con JSON; `Properties`, come nei progetti Rebirth | **DataStore** ([10](10-architettura.md#6-dati-e-salvataggi)) |
+| 10 | Dove si salvano partita, record e impostazioni | DataStore con JSON; `Properties`, come nei progetti Rebirth | **DataStore** ([10](10-architettura.md#6-dati-e-salvataggi)), già usato per le posizioni dei tasti |
 | 11 | Versione minima di Android | 24, il minimo ammesso da Compose; 26, come Pagan Rebirth | **26** ([10](10-architettura.md#3-versioni)) |
 | 12 | Con cosa si disegna il gioco | Compose `Canvas`; `SurfaceView` con un thread dedicato; libGDX | **Compose `Canvas`**, con una misura sul telefono nella fase 2 ([10](10-architettura.md#4-con-cosa-si-disegna)) |
 | 13 | Colore di luce dei robot, schermi e ascensori | Giallo ambra; rosso, come nel documento base | **Giallo ambra**, così il rosso resta ai due agenti ([09](09-grafica-interfaccia-e-audio.md#1-direzione-artistica)) |
