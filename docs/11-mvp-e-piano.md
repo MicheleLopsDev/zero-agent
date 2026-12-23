@@ -22,7 +22,7 @@
 | Partita | Percorso e contenuti casuali; un seed fisso e validato per sviluppo e test | Più stanze, quindi più varietà |
 | Cifrario | 12 frammenti in 4 parti | Eventuali livelli di difficoltà |
 | Robot | Ronda e inseguimento | Sentinella, raggio |
-| Poteri | Pistola EMP, Scudo, Disturbo radio. Zero si arrampica sui bordi | Scanner, Esca, Passe-partout |
+| Poteri | Pistola EMP, Scudo, Rampino, Disturbo radio. Zero si arrampica sui bordi | Scanner, Esca, Passe-partout |
 | Livelli | Il primo, con Zero; si salva già il numero di livelli finiti | Altri tre, con [scelta dell'agente](15-livelli-e-progressione.md) |
 | Storia | 4 schermate iniziali, vittoria e sconfitta | Una pagina di dossier per livello |
 | Lingue | Inglese, spagnolo, francese, tedesco e italiano | Rilettura delle traduzioni, prima della versione pubblica |

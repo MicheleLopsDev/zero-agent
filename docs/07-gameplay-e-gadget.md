@@ -90,6 +90,6 @@ I movimenti sono ancora una proposta:
 | Capriola | È il salto dell'agente, senza un pulsante in più |
 | Aggrapparsi al bordo | **Deciso:** solo Zero, saltando; può restare sospeso e arrampicarsi |
 | Accovacciata, discesa nei condotti | Dopo l'MVP |
-| Rampino / stabilizzatore di caduta | Da scartare o rivalutare: cambierebbe il disegno di tutte le stanze |
+| Rampino / stabilizzatore di caduta | È un [bonus](14-abilita-e-strumenti.md#4-i-poteri) che salva da una caduta nel vuoto. Non serve a spostarsi, quindi le stanze non cambiano |
 
-**Deciso il 23 dicembre 2026:** Zero ha da subito la **pistola EMP**, che spegne i robot e non ha effetto sulle persone. Scanner, Esca e Passe-partout sono diventati **bonus comuni**, insieme a Scudo e Disturbo radio: si trovano, si usano una volta con il terzo tasto. Effetti, energia, comandi e combinazioni sono in [Abilità e poteri](14-abilita-e-strumenti.md).
+**Deciso il 23 dicembre 2026:** Zero ha da subito la **pistola EMP**, che spegne i robot e non ha effetto sulle persone. Scanner, Esca e Passe-partout sono diventati **bonus comuni**, insieme a Scudo, Rampino e Disturbo radio: si trovano e si usano una volta, con il terzo tasto o da soli. Effetti, energia, comandi e combinazioni sono in [Abilità e poteri](14-abilita-e-strumenti.md).

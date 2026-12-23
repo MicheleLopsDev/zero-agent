@@ -6,6 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Un bonus per le cadute**, comune ai due agenti ([14](14-abilita-e-strumenti.md#43-rampino)) | Scelta del maintainer. Rampino automatico, usabile una volta, è la proposta |
 | 2026-12-23 | **Tre tasti: salto, cerca/aziona, potere.** Il terzo usa il potere personale o un bonus comune ai due agenti ([14](14-abilita-e-strumenti.md#5-comandi)) | Scelta del maintainer. Quali bonus, e uno solo in mano alla volta, sono proposte. Supera gli strumenti fissi |
 | 2026-12-23 | **I mobili danno bonus**: tempo, che serve per forza a finire, mappa, carica per i poteri. I pezzi del cifrario arrivano dai terminali ([18](18-bilanciamento.md#3-cosa-cè-nei-mobili)) | Scelta del maintainer. Quantità, 9 minuti iniziali e altri bonus sono proposte |
 | 2026-12-23 | **Per finire una stanza si sbloccano tutti i terminali**, e si ottiene un pezzo del cifrario ([08](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)) | Scelta del maintainer. Numero di terminali e di pezzi per stanza sono proposte |

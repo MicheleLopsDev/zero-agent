@@ -26,7 +26,7 @@ L'**MVP è il livello 1**. Gli altri arrivano nella fase 7.
 | --- | --- | --- | --- | --- |
 | Agente | Zero | A scelta | Quello scelto | Quello scelto |
 | Stanze nuove | 6, già disegnate | 5 | 5 | 6 |
-| Bonus nuovo | Scudo e Disturbo radio | Scanner | Esca | Passe-partout |
+| Bonus nuovo | Scudo, Rampino, Disturbo radio | Scanner | Esca | Passe-partout |
 | Si chiude con | Cifrario e sala trasmissioni | Cifrario e sala finale | Cifrario e sala finale | Conclusione della storia |
 
 - **Il ciclo è sempre lo stesso:** ascensore, stanze, 12 frammenti, cifrario, stanza finale. Cambiano stanze, robot e numeri.

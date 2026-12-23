@@ -85,7 +85,8 @@ La prima volta che se ne trova uno, una frase e un'immagine lo spiegano con il t
 | Potere | Dal livello | In una frase | Costo | Durata |
 | --- | --- | --- | --- | --- |
 | **Pistola EMP**, personale | 1 | Spegne un robot da lontano | 1 tacca | 5 s |
-| **Scudo** | 1 | Annulla una cattura | Il bonus | 10 s, o fino al primo contatto |
+| **Scudo** | 1 | Annulla una cattura | Il bonus | Scatta da solo |
+| **Rampino** | 1 | Annulla una caduta nel vuoto | Il bonus | Scatta da solo |
 | **Disturbo radio** | 1 | Tiene lontano il rivale | Il bonus | 60 s |
 | **Scanner** | 2 | Mostra che cosa c'è nei mobili della stanza | Il bonus | Finché si resta nella stanza |
 | **Esca** | 3 | Attira i robot dove vuoi tu | Il bonus | 6 s |
@@ -101,25 +102,34 @@ La prima volta che se ne trova uno, una frase e un'immagine lo spiegano con il t
 
 ### 4.2 Scudo
 
-- **Effetto:** si accende un contorno chiaro. Il primo robot o raggio che tocca l'agente si spegne per 2 secondi invece di catturarlo, e lo scudo finisce.
-- **Limiti:** non salva dalle cadute nel vuoto.
+- **Effetto:** è automatico. Finché lo si ha in mano, l'agente ha un contorno chiaro. Il primo robot o raggio che lo tocca si spegne per 2 secondi invece di catturarlo, e lo Scudo è consumato.
+- **Limiti:** non salva dalle cadute nel vuoto: per quelle c'è il Rampino.
 
-### 4.3 Disturbo radio
+### 4.3 Rampino
+
+**Deciso dal maintainer:** un bonus per le cadute, comune ai due agenti. Il resto è una proposta.
+
+- **Effetto:** è automatico. Se si cade nel vuoto, riporta sull'ultima piattaforma toccata e il minuto non si perde. Poi è consumato.
+- **Sicurezza:** al ritorno l'agente lampeggia per un secondo e non può essere catturato, nel caso lì passi un robot.
+- **Limiti:** serve solo nel vuoto. Cadere su una piattaforma non fa mai danni.
+- **Dove si trova:** solo nelle stanze che hanno un vuoto. Nel livello 1 sono quattro: *Archivio verticale*, *Telescriventi*, *Centrale elettrica* e *Sala cartografica*.
+
+### 4.4 Disturbo radio
 
 - **Effetto:** ritarda di 60 secondi l'arrivo del [rivale](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze) in quella stanza. Se è già dentro, se ne va.
 - **Esempio:** si usa quando resta un solo terminale da sbloccare, dall'altra parte della stanza.
 
-### 4.4 Scanner
+### 4.5 Scanner
 
 - **Effetto:** sopra ogni mobile compare l'icona di ciò che contiene, allarmi compresi.
 - **Differenza dalla mappa:** la mappa dice **dove** ci sono bonus, in tutto il livello; lo Scanner dice **quali**, in una stanza.
 
-### 4.5 Esca
+### 4.6 Esca
 
 - **Effetto:** si lancia in avanti fino a 5 caselle e cade sulla prima piattaforma. Per 6 secondi i robot di quella piattaforma la raggiungono e ci restano accanto, anche se stavano inseguendo.
 - **Limiti:** i robot delle altre piattaforme non la sentono. Se finisce nel vuoto è persa.
 
-### 4.6 Passe-partout
+### 4.7 Passe-partout
 
 - **Effetto:** davanti a un terminale, lo sblocca senza attesa, anche se il rivale lo aveva richiuso.
 - **Limiti:** solo entro la distanza in cui si potrebbe usare `SEARCH`. Altrove il tasto non fa nulla e il bonus non si consuma.
@@ -138,7 +148,8 @@ La prima volta che se ne trova uno, una frase e un'immagine lo spiegano con il t
 
 **Come funziona `POWER`:**
 
-- con un bonus in mano, un tocco usa **il bonus**; senza, usa il potere personale;
+- con un bonus da attivare in mano, un tocco usa **il bonus**; altrimenti usa il potere personale;
+- **Scudo e Rampino scattano da soli**: premere un tasto mentre si cade o si viene presi sarebbe troppo difficile, soprattutto con il tocco. Con uno di questi in mano `POWER` usa sempre il potere personale, e la loro icona resta accanto al tasto;
 - tenuto premuto mezzo secondo passa dall'uno all'altro, senza usare nulla;
 - mostra l'icona del potere pronto e, per quello personale, le tacche di batteria. Se non si può usare è spento.
 
@@ -153,6 +164,7 @@ Un potere alla volta, ma gli effetti si sommano. Con un solo bonus in mano le co
 | Coppia, per Zero | Cosa permette |
 | --- | --- |
 | EMP + Scudo | Si spegne il primo robot e si passa accanto al secondo |
+| EMP + Rampino | Si tenta un salto difficile senza rischiare il minuto, a robot spento |
 | EMP + Disturbo radio | Il tempo per finire i terminali senza fretta, spegnendo chi sorveglia |
 | EMP + Scanner | Si vede quale mobile vale la pena e si spegne il robot che lo sorveglia |
 | EMP + Esca | Si radunano i robot in un angolo; quello che resta si spegne |
@@ -187,7 +199,7 @@ Il calcolo conta un robot alla volta. La difficoltà reale si scopre solo giocan
 | Versione | Movimenti | Poteri |
 | --- | --- | --- |
 | Prototipo | Corsa, salto, bordo quasi preso | Nessuno |
-| Fase 5, livello 1 | Tutti quelli del punto 1 | Tasto `POWER`, pistola EMP, Scudo, Disturbo radio |
+| Fase 5, livello 1 | Tutti quelli del punto 1 | Tasto `POWER`, pistola EMP, Scudo, Rampino, Disturbo radio |
 | Fase 7 | Secondo agente | Scanner, Esca, Passe-partout |
 
 Se nelle prove un bonus non cambia il modo di affrontare le stanze, si toglie ([regola 5](04-vecchio-e-nuovo-gioco.md#15-seguiti-e-riedizioni-gli-errori-da-non-ripetere)).

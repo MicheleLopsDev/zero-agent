@@ -107,9 +107,9 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 | **Tempo** | 12, **sempre 2 per stanza** | 75 secondi in più |
 | Batteria | 6, al massimo 2 per stanza | 2 tacche |
 | Mappa | 2 | Mostra in ascensore e nelle stanze i mobili che contengono ancora un bonus |
-| [Bonus](14-abilita-e-strumenti.md#4-i-poteri) da usare con `POWER` | 4: 2 Scudi e 2 Disturbi radio | Uno alla volta, una volta sola |
+| [Bonus](14-abilita-e-strumenti.md#4-i-poteri) da usare con `POWER` | 5: 2 Scudi, 2 Disturbi radio, 1 Rampino | Uno alla volta, una volta sola. Il Rampino solo in una stanza con un vuoto |
 | Allarme | 3 | 30 secondi in meno |
-| Vuoto | 3 | |
+| Vuoto | 2 | |
 
 Nel prototipo di oggi valgono ancora i valori vecchi: 12 frammenti, 6 lasciapassare, 4 allarmi e 8 vuoti.
 
@@ -131,7 +131,7 @@ Che cosa se ne ricava:
 1. **Cercare alla cieca non conviene mai molto.** Aprire un mobile costa al giocatore medio circa 25 secondi, tra strada, ricerca e catture. Se non si sa dov'è il tempo, cercare ne consuma quanto ne dà.
 2. **Serve quindi un indizio.** Proposta: in ogni stanza **uno dei due mobili con il tempo ha una spia accesa**, sempre visibile. L'altro si trova con la mappa, con lo Scanner o per intuito.
 3. **La garanzia è nella distribuzione**: 2 bonus di tempo in ogni stanza, per qualunque *seed*. Un test controlla che il totale non scenda mai sotto i 15 minuti.
-4. **I bonus non sono nel conto.** Due Scudi usati bene evitano due catture, circa 3 minuti: aiutano, ma non sostituiscono la ricerca del tempo.
+4. **I bonus non sono nel conto.** Due Scudi usati bene evitano due catture, circa 3 minuti: il Rampino evita un minuto. Aiutano, ma non sostituiscono la ricerca del tempo.
 5. **Un esperto vince comunque**, anche con i soli terminali: per lui la sfida sono il punteggio e i livelli successivi.
 6. **La prima partita si perde quasi sempre**, più di prima. Vale l'aiuto dopo tre sconfitte del [punto 6](#6-aiuti-per-chi-è-in-difficoltà); se nelle prove scoraggia, si parte da 12 minuti.
 
