@@ -11,8 +11,9 @@
 | Solo immagini, musiche e suoni con licenza aperta ([regole](03-licenze-e-marchi.md#6-solo-materiale-aperto)) | Deciso |
 | Testi, abbinamenti e trattamento grafico | Proposta |
 
-- Le foto libere e verificate sono quasi tutte dell'**ottobre e novembre 1962**: vanno bene per il finale.
-- Per le prime tre parti **non ho trovato foto d'epoca del tutto sicure**. Consiglio documenti ricostruiti e disegni originali.
+- Le foto libere e verificate sono quasi tutte dell'**autunno 1962**: vanno bene per la parte 4 e per il finale.
+- Per la parte 1 c'è una serie del 1959 sul cantiere della sede CIA, da guardare e ritagliare.
+- Per le parti 2 e 3 **non ho trovato foto d'epoca sicure**. Consiglio documenti ricostruiti e disegni originali.
 - Nessuna immagine è stata aggiunta al progetto: qui ci sono solo i link.
 
 ## 1. Vero e inventato, sempre separati
@@ -45,7 +46,7 @@ I testi sono bozze, pensate per una sola schermata.
 
 **Fonti:** [promemoria del 30 novembre 1961](https://history.state.gov/historicaldocuments/frus1961-63v10/d278); [Dipartimento di Stato](https://history.state.gov/milestones/1961-1968/bay-of-pigs).
 
-**Immagine:** foglio dattiloscritto ricostruito, con l'edificio di Langley disegnato in silhouette.
+**Immagine:** foglio dattiloscritto ricostruito, con l'edificio di Langley disegnato in silhouette. Nel lato *I fatti*, un ritaglio della foto 9, se ce n'è uno senza volti.
 
 ### Parte 2. Il pretesto, marzo 1962
 
@@ -86,7 +87,7 @@ I testi sono bozze, pensate per una sola schermata.
 **Dossier (inventato)**
 
 > *PIANO MERIDIANA. Foglio 4 di 4.*
-> *Tutto è pronto. Manca una sola riga, e un solo uomo la conosce.*
+> *Tutto è pronto. Manca una sola riga, e una sola persona la conosce.*
 > *DATA DI ESECUZIONE: ██ OTTOBRE 1962.*
 
 **I fatti (veri)**
@@ -95,7 +96,7 @@ I testi sono bozze, pensate per una sola schermata.
 
 **Fonti:** [programma del 20 febbraio 1962](https://history.state.gov/historicaldocuments/frus1961-63v10-12mSupp/d279); [Dipartimento di Stato](https://history.state.gov/milestones/1961-1968/bay-of-pigs).
 
-**Immagine:** pagina di calendario ricostruita con il giorno cancellato. Dopo il duello la cancellatura sparisce.
+**Immagine:** pagina di calendario ricostruita con il giorno cancellato. Dopo il duello la cancellatura sparisce. Nel lato *I fatti*, la foto 8: una nave sovietica in viaggio verso Cuba, pochi giorni prima della missione.
 
 ## 3. I finali
 
@@ -111,25 +112,27 @@ L'epilogo è l'unica foto a tutto schermo del gioco, con la sua didascalia vera.
 
 ## 4. Immagini candidate
 
-Stato controllato sulle pagine di origine il 23 dicembre 2026. "Verificata" significa che **la pagina dell'ente dichiara il pubblico dominio**.
+Stato controllato sulle pagine di origine il 23 dicembre 2026. "Pubblico dominio" significa che lo dichiara la pagina dell'ente. "Uso senza restrizioni" è la formula degli Archivi nazionali USA, qui per foto scattate da enti del governo.
 
 ### Utilizzabili
 
 | N. | Cosa mostra | Autore o ente | Data | Licenza | Uso |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Convoglio di camion con missili vicino a San Cristóbal](https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000472371/) | Magg. Steve Heyser, US Air Force, da un U-2 | 14 ottobre 1962 | Verificata: pubblico dominio | **Epilogo**, prima scelta |
-| 2 | [Fotogramma U-2 con i missili individuati](https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000621964/) | US Air Force | 14 ottobre 1962 | Verificata: pubblico dominio | Epilogo, alternativa |
-| 3 | [Nave sovietica dopo lo scarico dei trasportatori di missili](https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000573171) | US Air Force | 7 novembre 1962 | Verificata: pubblico dominio | Lato *I fatti* dell'epilogo |
-| 4 | [Nave sovietica in porto con i trasportatori sul ponte](https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000573172) | US Air Force, fotografo sconosciuto | Non indicata | Verificata: pubblico dominio | Riserva |
-| 5 | [Immagine sul ruolo dell'aereo U-2](https://www.afhistory.af.mil/News/Photos/igphoto/2001410737) | US Air Force, base di Edwards | 14 ottobre 1962, riferita agli eventi | Verificata: pubblico dominio | Parte 4 o epilogo, dopo averla guardata |
-| 6 | [Analisti al centro di interpretazione delle foto](https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000472372/) | US Air Force | Durante la crisi; giorno non indicato | Verificata: pubblico dominio | Solo ritagliata, senza volti |
+| 1 | [Convoglio di camion con missili vicino a San Cristóbal](https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000472371/) | Magg. Steve Heyser, US Air Force, da un U-2 | 14 ottobre 1962 | Pubblico dominio | **Epilogo**, prima scelta |
+| 2 | [Fotogramma U-2 con i missili individuati](https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000621964/) | US Air Force | 14 ottobre 1962 | Pubblico dominio | Epilogo, alternativa |
+| 3 | [Nave sovietica dopo lo scarico dei trasportatori di missili](https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000573171) | US Air Force | 7 novembre 1962 | Pubblico dominio | Lato *I fatti* dell'epilogo |
+| 4 | [Nave sovietica in porto con i trasportatori sul ponte](https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000573172) | US Air Force, fotografo sconosciuto | Non indicata | Pubblico dominio | Riserva |
+| 5 | [Immagine sul ruolo dell'aereo U-2](https://www.afhistory.af.mil/News/Photos/igphoto/2001410737) | US Air Force, base di Edwards | 14 ottobre 1962, riferita agli eventi | Pubblico dominio | Parte 4 o epilogo, dopo averla guardata |
+| 6 | [Sito di lancio n. 1 di San Cristóbal](https://catalog.archives.gov/id/193926) | Dipartimento della Difesa USA | 14 ottobre 1962 | Uso senza restrizioni | Epilogo, alternativa |
+| 7 | [Analisti al centro di interpretazione delle foto](https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000472372/) | US Air Force | Durante la crisi; giorno non indicato | Pubblico dominio | Solo ritagliata, senza volti |
+| 8 | [Nave sovietica *Kasimov* con casse di aerei, verso Cuba](https://catalog.archives.gov/id/404793162) | US Air Force | 28 settembre 1962 | Uso senza restrizioni | **Parte 4**, lato *I fatti* |
+| 9 | [Posa della prima pietra della sede CIA](https://catalog.archives.gov/id/563882616), 13 foto | National Park Service | 3 novembre 1959 | Uso senza restrizioni | Parte 1, solo un ritaglio senza volti: mostrano il presidente Eisenhower |
 
 ### Da chiarire prima di usarle
 
 | Cosa mostra | Perché serve cautela |
 | --- | --- |
 | [Aereo P-3A sopra una nave sovietica](https://usnhistory.navylive.dodlive.mil/Recent/Image-Gallery/igphoto/2002775212), 10 novembre 1962 | È indicata come "U.S. Navy photo/Released", senza una dichiarazione esplicita di pubblico dominio |
-| [Sito di lancio di San Cristóbal](https://jfk.artifacts.archives.gov/objects/1066/photograph-of-aerial-photograph-of-mrbm-field-launch-site), 14 ottobre 1962 | L'archivio la dichiara senza restrizioni, ma l'attribuzione a una squadriglia della Marina non torna con la data del volo U-2 |
 | [Tecnico a Swan Island](https://noaa.gov/media/44482), gennaio-aprile 1960 | Perfetta per *La voce*, ma la pagina NOAA non indica autore né diritti e mostra una persona identificata per nome |
 | [Mappe dei siti missilistici](https://maps.lib.utexas.edu/maps/cuba.html), 11 e 26 ottobre 1962 | Prodotte dalla CIA e ripubblicate dall'Università del Texas; manca una nota sui diritti |
 | [Edificio di Langley](https://www.cia.gov/legacy/headquarters/original-headquarters-building-ohb) | Foto senza autore né data |
@@ -147,12 +150,12 @@ Stato controllato sulle pagine di origine il 23 dicembre 2026. "Verificata" sign
 
 ### Dubbi generali
 
-- **"Pubblico dominio" negli Stati Uniti.** La [legge americana](https://www.law.cornell.edu/uscode/text/17/105) esclude il copyright sulle opere del governo negli USA, ma non lo esclude in altri paesi. Per le foto 1-6 il rischio è basso, perché l'ente ne autorizza il riuso senza distinguere i paesi.
+- **"Pubblico dominio" negli Stati Uniti.** La [legge americana](https://www.law.cornell.edu/uscode/text/17/105) esclude il copyright sulle opere del governo negli USA, ma non lo esclude in altri paesi. Per le foto 1-9 il rischio è basso, perché l'ente ne indica il riuso libero senza distinguere i paesi.
 - **Un sito pubblico non basta.** Può ospitare foto di privati: si controllano sempre autore e crediti di ogni immagine.
 - **Persone.** Il pubblico dominio non toglie i diritti di chi è ritratto. Regola: nessun volto riconoscibile.
 - **Marchi e insegne.** Il [Dipartimento della Difesa](https://dodcio.defense.gov/Home/PublicUseNotice/) chiede di non far credere a un suo sostegno e di coprire numeri e insegne nell'uso commerciale. Si ritagliano o si oscurano, e nei crediti si aggiunge la formula richiesta.
 
-Wikimedia Commons e il catalogo degli Archivi nazionali USA non erano raggiungibili dall'ambiente di lavoro: lì potrebbero esserci altre foto adatte alle parti 1-3.
+La ricerca nel catalogo degli Archivi nazionali USA non ha dato foto adatte su Radio Swan, Northwoods o la propaganda. Wikimedia Commons ha rifiutato le ricerche automatiche per troppe richieste: resta da controllare.
 
 ## 5. Come unire foto e grafica del gioco
 
@@ -193,7 +196,7 @@ Avviso all'avvio e nei crediti:
 ## 7. Prossimi passi
 
 1. Il maintainer rilegge i testi e dice se il tono funziona.
-2. Si guardano insieme le foto 1-6 e si sceglie quella dell'epilogo.
+2. Si guardano insieme le foto 1-9 e si sceglie quella dell'epilogo.
 3. Quando riparte la grafica, si prova il trattamento su una sola foto e su un documento ricostruito.
 4. Ogni immagine scelta entra nel progetto con la sua riga nel [registro dei crediti](../CREDITI.md).
 

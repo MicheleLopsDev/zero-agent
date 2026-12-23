@@ -4,7 +4,7 @@
 
 ## 1. Filosofia
 
-Zero Agent è un **action-puzzle con elementi roguelite**: percorso, contenuti e strumenti cambiano a ogni partita, senza morte definitiva. Il gioco è **completamente non violento**. L'Agente Zero incontra solo robot di pattuglia, fino al duello finale con l'**Agente X** americano.
+Zero Agent è un **action-puzzle con elementi roguelite**: percorso, contenuti e strumenti cambiano a ogni partita, senza morte definitiva. Il gioco è **completamente non violento**. L'Agente Zero incontra solo robot di pattuglia, fino al duello finale con l'**Agente X**, una [rivale americana](06-trama-e-finali.md#7-i-due-agenti).
 
 Il ciclo di gioco: scegliere una stanza, studiarla, raggiungere mobili e terminali evitando i robot, cercare, uscire, ricomporre il cifrario.
 

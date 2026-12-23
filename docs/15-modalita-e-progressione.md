@@ -148,7 +148,7 @@ Dal settembre 1961 l'edificio di Langley non è più vuoto: l'archivio sotterran
 
 ## 9. Il vero finale
 
-**Proposta:** nella missione 4, completato il cifrario, la stanza finale non è vuota. L'**Agente X** cerca di cancellare l'ultima pagina, e parte il [duello](07-gameplay-e-gadget.md#7-scontro-finale-con-lagente-x) d'astuzia, senza violenza. È l'unico duello del gioco: nella prima modalità la partita finisce sempre con la trasmissione.
+**Proposta:** nella missione 4, completato il cifrario, la stanza finale non è vuota. L'**Agente X**, la [rivale americana di Zero](06-trama-e-finali.md#7-i-due-agenti), cerca di cancellare l'ultima pagina, e parte il [duello](07-gameplay-e-gadget.md#7-scontro-finale-con-lagente-x) d'astuzia, senza violenza. È l'unico duello del gioco: nella prima modalità la partita finisce sempre con la trasmissione.
 
 - **Se si vince**, il Piano Meridiana arriva a Mosca completo e l'intervento non avviene mai. È di nuovo l'esito storico: nella realtà l'intervento previsto per l'ottobre 1962 non ci fu.
 - **L'ultima schermata** mostra l'Agente Zero di spalle che esce dal bunker, con una data: *OTTOBRE 1962*. Segue un [epilogo](16-trama-e-dossier.md#3-i-finali) con una foto vera, all'inizio della crisi dei missili.

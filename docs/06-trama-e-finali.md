@@ -57,3 +57,23 @@ Questi sono i finali della prima modalità. La seconda porta al **vero finale**,
 - Chruščëv è un personaggio storico, non vivente: il suo uso rispetta la regola sulle persone reali. Va rappresentato in modo neutro.
 - **Proposta:** Langley, come le sigle governative, resta dentro il gioco e fuori dalla scheda dello store.
 - I testi del gioco stanno nelle risorse Android, così si possono tradurre.
+
+## 7. I due agenti
+
+**Deciso dal maintainer il 23 dicembre 2026:** i due agenti sono di sesso opposto. Il maintainer ha lasciato aperto chi dei due fosse la donna; per ora **Zero è un uomo e l'Agente X è una donna**, così i disegni già fatti di Zero restano validi. Si può ancora invertire.
+
+| | Operatore Zero | Agente X |
+| --- | --- | --- |
+| Chi è | Agente del KGB, giocabile | Agente americana, rivale nel vero finale |
+| Sesso | Uomo | Donna |
+| Aspetto | Cappello e impermeabile, tutto rosso (deciso) | **Proposta:** impermeabile chiaro color crema, sagoma diversa da Zero, senza rosso |
+| Carattere | Silenzioso, agisce da solo | **Proposta:** fredda e precisa, un passo avanti a Zero |
+
+**Proposte per l'Agente X:**
+
+- È brava quanto Zero: conosce l'archivio e usa gli stessi tipi di strumenti contro di lui.
+- Non è un personaggio romantico né da salvare, e i due non si affrontano con la violenza.
+- Si riconosce subito dalla sagoma, anche su uno schermo piccolo. Il crema stacca sia dal blu del bunker sia dal rosso di Zero.
+- Il suo nome resta segreto fino alla fine: nei documenti compare solo la *X*.
+
+Il disegno si fa quando riparte la grafica; serve solo per la fase 7.
