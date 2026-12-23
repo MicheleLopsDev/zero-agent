@@ -150,22 +150,51 @@ Percorso e contenuti nascono da un numero, il *seed*: dallo stesso seed nasce se
 
 Con le piante fisse, i punti 2 e 3 si controllano una volta sola, in un test, partendo da ciascuno dei due ingressi e senza usare strumenti. **Dal livello 2 il controllo si ripete per ognuno dei due agenti**: ciascuno sa fare cose che l'altro non sa fare. Il punto 1 è una semplice visita della griglia, eseguita a ogni nuova partita. Un test automatico prova anche molti seed diversi; se un controllo fallisce durante il gioco, si passa al seed successivo.
 
-## 8. L'Agente X nelle stanze
+## 8. L'agente rivale nelle stanze
 
-**Deciso dal maintainer il 23 dicembre 2026:** in alcune stanze può comparire l'Agente X, che corre a richiudere i terminali sbloccati da Zero.
+**Deciso dal maintainer il 23 dicembre 2026:**
 
-Le regole precise sono una **proposta** dell'assistente, già nel [prototipo](20-prototipo.md) per poterle provare. I numeri stanno in `Tuning.kt`.
+- il rivale è l'agente con cui non si sta giocando;
+- arriva **dopo un certo tempo passato in una stanza** e richiude i terminali;
+- per finire una stanza e ottenere un pezzo del cifrario bisogna **sbloccare tutti i terminali**.
+
+Queste regole non sono ancora nel [prototipo](20-prototipo.md): lì l'Agente X compare dalla terza stanza, una volta su due quando si sblocca un terminale. Si realizzano insieme a pistola EMP e inseguimento.
+
+Il resto è una **proposta**. I numeri stanno in `Tuning.kt`.
 
 | Domanda | Regola |
 | --- | --- |
 | A cosa serve sbloccare un terminale | Rimette a posto i montacarichi e ferma i robot della stanza per 20 secondi. Da fermi non catturano; negli ultimi 3 secondi la loro luce lampeggia |
-| Quando compare X | Dalla terza stanza visitata, una volta su due quando si sblocca un terminale. Mai due volte di fila nella stessa stanza |
-| Come si annuncia | Un avviso in alto e una porta di servizio che lampeggia in rosso per 2 secondi |
-| Che cosa fa | Entra sullo stesso piano del terminale, dal lato più lontano, corre a richiuderlo in 2 secondi ed esce da dove è venuta |
-| Se ci riesce | I robot ripartono subito. Il terminale si può sbloccare di nuovo, ma servono 4 secondi invece di 2 |
-| Come si ferma | Restando davanti al terminale: X aspetta 5 secondi e se ne va. Nessuna violenza |
-| Se tocca Zero | Niente: si passano accanto, senza cattura né tempo perso |
+| Quando si finisce la stanza | Quando tutti i terminali sono sbloccati **nello stesso momento**. Il pezzo è preso e non si perde più; il rivale se ne va e non torna |
+| Quando arriva il rivale | Dopo 90 secondi passati in quella stanza, contando tutte le visite. Mai nella prima stanza del livello 1 |
+| Se nessun terminale è ancora sbloccato | Aspetta, e compare appena se ne sblocca uno |
+| Come si annuncia | Un avviso 10 secondi prima; poi una porta di servizio che lampeggia in rosso per 2 secondi |
+| Che cosa fa | Entra sullo stesso piano dell'ultimo terminale sbloccato, dal lato più lontano, corre a richiuderlo in 2 secondi ed esce da dove è venuto |
+| Se ci riesce | I robot ripartono subito. Quel terminale si riapre in 4 secondi invece di 2. Il rivale può tornare dopo 30 secondi |
+| Come si ferma | Restando davanti al terminale: aspetta 5 secondi e se ne va. Nessuna violenza |
+| Se tocca il giocatore | Niente: si passano accanto, senza cattura né tempo perso |
 
-**La partita resta sempre completabile.** X non tocca mobili, frammenti, montacarichi o porte, e un terminale richiuso si può sempre riaprire.
+**La stanza resta sempre completabile.** Il rivale non tocca mobili, pezzi presi, montacarichi o porte, e tra una visita e l'altra lascia 30 secondi.
 
-**Perché una porta di servizio.** Farla arrivare dall'ascensore avrebbe richiesto un percorso fatto di salti e montacarichi, diverso in ogni stanza. Così corre sempre in piano e la regola vale per qualunque stanza nuova.
+**Perché aspetta il primo terminale.** Altrimenti basterebbe cercare con calma nei mobili e sbloccare i terminali uno dopo l'altro alla fine: il rivale non farebbe mai in tempo a disturbare. Così conviene davvero sbrigarsi prima dei 90 secondi.
+
+**Perché una porta di servizio.** Farlo arrivare dall'ascensore richiederebbe un percorso di salti e montacarichi, diverso in ogni stanza. Così corre sempre in piano.
+
+### Quanti terminali
+
+Con un solo terminale "sbloccarli tutti" non è una sfida. **Proposta: 2 per stanza nel livello 1, 3 nei successivi.**
+
+| Stanza | Oggi | Da aggiungere | Le piante lo permettono? |
+| --- | --- | --- | --- |
+| Protocollo | 1 | 1 | Sì, sei tratti liberi |
+| Archivio verticale | 1 | 1 | Sì, ma su un piano con un robot |
+| Telescriventi | 1 | 1 | Sì, ma su un piano con un robot |
+| Centrale elettrica | 2 | 0 | |
+| Sala cartografica | 1 | 1 | Sì, tre tratti senza robot |
+| Deposito microfilm | 2 | 0 | |
+
+Il conto considera i piani lunghi almeno 7 caselle, che danno al rivale una corsa visibile. Muri e piattaforme non cambiano. I posti precisi si scelgono con il controllo di completabilità.
+
+### Quanti pezzi per stanza
+
+**Proposta, da confermare:** nel livello 1 ogni stanza dà **2 pezzi**, uno in un mobile e uno dai terminali. Sei stanze fanno i 12 del cifrario.

@@ -16,7 +16,7 @@
 6. Si perde solo a tempo scaduto.
 
 7. **Il tempo cambia.** Nei mobili ci sono anche 6 lasciapassare falsi, un minuto in più l'uno, e 4 allarmi, 30 secondi in meno. Contando tutto, una partita non dura mai più di 25 minuti. In ascensore il cronometro è fermo.
-8. **Un terminale ferma i robot** per 20 secondi. Dalla terza stanza, però, può arrivare l'**Agente X** a richiuderlo ([regole](08-stanze-mappa-e-robot.md#8-lagente-x-nelle-stanze)).
+8. **Un terminale ferma i robot** per 20 secondi. Dalla terza stanza, però, può arrivare l'**Agente X** a richiuderlo ([regole](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)).
 
 ![La mappa dell'ascensore: le stanze ai due lati del pozzo, con i mobili cercati in ognuna](immagini/ascensore.png)
 

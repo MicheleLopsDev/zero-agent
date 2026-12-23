@@ -43,6 +43,8 @@ I **montacarichi** sono le piattaforme mobili dentro le stanze. Gli **ascensori*
 
 **Comandi.** Sul montacarichi servono su e giù, che non sono tra i pulsanti del documento base. Si fa scorrendo il pollice, o con il joystick ([comandi](20-prototipo.md#2-comandi)).
 
+**In arrivo un secondo terminale** in quattro stanze, perché ora per finirle bisogna [sbloccarli tutti](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze). Le piante qui sotto sono quelle attuali.
+
 **Angoli bassi.** Mobili e terminali non stanno mai nei due angoli inferiori, dove sui telefoni 16:9 ci sono i pulsanti. Fanno eccezione i due terminali aggiunti in basso a *Centrale elettrica* e *Deposito microfilm*: si entra e si esce da una porta sola, e senza di loro si poteva restare bloccati in basso, con il montacarichi lontano. Se i tasti li coprono, si possono spostare.
 
 ## 3. Le stanze

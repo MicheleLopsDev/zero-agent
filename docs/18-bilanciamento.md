@@ -67,6 +67,16 @@ Cosa se ne ricava:
 2. **Nell'MVP 40 minuti tolgono la tensione.** Con 25 chi ha imparato vince quasi sempre, ma non può distrarsi.
 3. **La prima partita di solito si perde.** Va bene per un gioco da rigiocare, purché la sconfitta non scoraggi: vedi il [punto 6](#6-aiuti-per-chi-è-in-difficoltà).
 
+**Con le regole nuove i 20 minuti restano plausibili.** Se ogni stanza ha un pezzo nei mobili e uno dai terminali, i due effetti si compensano:
+
+| Cosa cambia | Effetto stimato, giocatore medio, per stanza |
+| --- | --- |
+| Un terminale in più in quattro stanze | Circa 15 secondi in più |
+| Un pezzo solo nei mobili: in media bastano 3 ricerche su 5 | Circa 30 secondi in meno |
+| Rivale che richiude un terminale | 15-20 secondi in più, quando succede |
+
+Un giocatore medio resta in una stanza circa 85 secondi, più le catture: con l'arrivo a 90 secondi incontrerebbe il rivale più o meno in una stanza su due. Un esperto quasi mai: per lui servirà forse un tempo più breve nei livelli successivi.
+
 Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro fermo. Danno ancora l'ordine di grandezza: chi trova più lasciapassare che allarmi si avvicina ai 25 minuti.
 
 ## 2. Tempi e penalità
@@ -82,6 +92,7 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 | Suggerimento del cifrario | 1 minuto |
 | Ricerca in un mobile | 3 secondi |
 | Uso di un terminale | 2 secondi |
+| Arrivo del rivale | Dopo 90 secondi nella stessa stanza; ritorno dopo 30 |
 | Avvisi | A 5 minuti e a 1 minuto: suono e cronometro lampeggiante |
 
 **Il tempo scorre** nelle stanze e mentre si risolve il cifrario.
@@ -103,7 +114,7 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 | Allarme, meno tempo | 4 | 4 |
 | Batteria, 2 tacche | 6, con la pistola EMP: oggi sono vuoti | 4 |
 | Vuoto | 2; 8 finché mancano le batterie | Pochi |
-| **Frammenti per stanza** | Da 1 a 3 | Da 1 a 4 |
+| **Frammenti per stanza** | Da 1 a 3; proposti 2 fissi, uno nei mobili e uno [dai terminali](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze) | 2 o 3 |
 | **Batterie per stanza** | Al massimo 2 | Al massimo 2 |
 
 - Tutte le stanze hanno **5 mobili**, comprese le 16 nuove.

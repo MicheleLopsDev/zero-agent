@@ -6,6 +6,8 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **Per finire una stanza si sbloccano tutti i terminali**, e si ottiene un pezzo del cifrario ([08](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)) | Scelta del maintainer. Numero di terminali e di pezzi per stanza sono proposte |
+| 2026-12-23 | **Il rivale è sempre l'altro agente e arriva dopo un certo tempo nella stanza** ([08](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)) | Scelta del maintainer. Supera la comparsa a caso dalla terza stanza |
 | 2026-12-23 | **4 livelli al posto delle due modalità**: 22 stanze divise in 6, 5, 5 e 6, circa 20 minuti l'uno, uno strumento nuovo per livello, se si perde si ripete solo quel livello ([15](15-livelli-e-progressione.md)) | Scelta del maintainer: più semplice da capire e da realizzare. I numeri sono da provare |
 | 2026-12-23 | **Dopo il livello 1 si sceglie l'agente** con cui continuare. I due hanno doti diverse; Zero è il più facile ([15](15-livelli-e-progressione.md#2-i-due-agenti)) | Scelta del maintainer: la scelta deve cambiare il modo di giocare |
 | 2026-12-23 | **Zero ha una pistola EMP, salta più in alto con una doppia capriola, si aggrappa ai bordi, resta sospeso e si arrampica** ([14](14-abilita-e-strumenti.md#1-movimenti)) | Scelta del maintainer. Raggio, costo e altezza sono proposte |
@@ -19,7 +21,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 | 2026-12-23 | **Tra le stanze c'è l'ascensore, con la mappa del bunker**: ogni stanza si raggiunge da lì ([08](08-stanze-mappa-e-robot.md#2-percorso-casuale)) | Scelta del maintainer. Un solo pozzo, invece di più pozzi con corridoi, è una semplificazione dell'assistente |
 | 2026-12-23 | **Il tempo cambia giocando**: gli errori lo tolgono, ciò che si trova lo allunga o lo accorcia, e c'è una durata massima. In ascensore è fermo ([18](18-bilanciamento.md#2-tempi-e-penalità)) | Scelta del maintainer. I valori sono proposte |
 | 2026-12-23 | **Meccaniche vicine a quelle di Impossible Mission**, senza copiare nulla di protetto | Indicazione del maintainer |
-| 2026-12-23 | **L'Agente X può comparire in alcune stanze** e correre a richiudere i terminali sbloccati ([08](08-stanze-mappa-e-robot.md#8-lagente-x-nelle-stanze)) | Idea del maintainer; le regole precise sono proposte, già nel prototipo per provarle |
+| 2026-12-23 | **L'Agente X può comparire in alcune stanze** e correre a richiudere i terminali sbloccati ([08](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)) | Idea del maintainer; le regole precise sono proposte, già nel prototipo per provarle |
 | 2026-12-23 | **Niente anticipazioni nel repository**: la trama completa e i finali non si scrivono nei documenti | Scelta del maintainer: chi visita il progetto non deve perdere il gusto di giocare |
 | 2026-12-23 | **Movimento con il tocco, frecce facoltative: si farà dopo**. *Superata lo stesso giorno: il tocco c'è, le frecce sono tolte* | Idea del maintainer, rimandata da lui |
 | 2026-12-23 | **Tasti più in alto e spostabili**, con un lucchetto per sbloccarli ([20](20-prototipo.md#2-comandi)) | Richiesta del maintainer dopo la prima prova sul telefono |
