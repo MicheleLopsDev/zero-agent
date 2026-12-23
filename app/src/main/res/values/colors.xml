@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="bunker_background">#070F1E</color>
+    <color name="icon_background">#131C1E</color>
 </resources>

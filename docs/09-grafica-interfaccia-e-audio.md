@@ -60,9 +60,11 @@ Cartina di Cuba con il logo dell'Agente Zero in rosso, su sfondo scuro a griglia
 
 **Proposta:** nella versione finale togliere la scritta "ZERO" sotto il logo, perché alle dimensioni di un telefono si legge poco.
 
+**In uso dal 23 dicembre 2026:** l'icona del maintainer, inquadrata sul mirino, l'agente e le scritte, così nessun ritaglio dei telefoni li taglia. La cornice è tolta e l'isola esce in parte dai bordi. La versione a un colore, per le icone a tema, non ha l'isola.
+
 ## 4. Mock e bozza dell'icona
 
-Il documento base lascia uno spazio per il mockup di Sector 07 e per la bozza dell'icona. Esistono entrambi, ma i colori del mock sono superati e per ora le due immagini restano fuori dal repository: il mock ricalca la pianta di una stanza del gioco originale ([Licenze e marchi](03-licenze-e-marchi.md#4-cosa-si-può-riprendere)). Si aggiungeranno le versioni definitive.
+Il documento base lascia uno spazio per il mockup di Sector 07 e per la bozza dell'icona. Esistono entrambi, ma i colori del mock sono superati e per ora le due immagini originali restano fuori dal repository: il mock ricalca la pianta di una stanza del gioco originale ([Licenze e marchi](03-licenze-e-marchi.md#4-cosa-si-può-riprendere)). Si aggiungeranno le versioni definitive.
 
 ## 5. Comandi touch
 

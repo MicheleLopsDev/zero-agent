@@ -6,6 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-23 | **L'icona dell'app è quella preparata dal maintainer** ([09](09-grafica-interfaccia-e-audio.md#3-icona)) | Scelta del maintainer |
 | 2026-12-23 | **Schermo sempre in orizzontale** ([20](20-prototipo.md#4-schermo-e-lingue)) | Scelta del maintainer |
 | 2026-12-23 | **Cinque lingue: inglese, spagnolo, francese, tedesco e italiano** ([20](20-prototipo.md#4-schermo-e-lingue)) | Scelta del maintainer. Proposta dell'assistente: si segue la lingua del telefono, con l'inglese per tutte le altre |
 | 2026-12-23 | **Subito un prototipo giocabile**, senza fermarsi a ogni blocco ([20](20-prototipo.md)) | Richiesta del maintainer: vuole giocarlo. Le stanze in fila e i frammenti senza cifrario sono semplificazioni provvisorie dell'assistente |
