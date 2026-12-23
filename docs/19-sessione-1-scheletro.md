@@ -162,7 +162,7 @@ Tutti girano sul PC, senza telefono né emulatore. Il disegno si controlla a occ
 | Blocco | Cosa | Punto di controllo |
 | --- | --- | --- |
 | 1-1 | File di build, wrapper, `.gitignore`, tre moduli con il minimo indispensabile | Il progetto si apre in Android Studio, `.\gradlew.bat build` passa e l'app vuota parte sul telefono. **Scritto, da provare** (vedi sotto) |
-| 1-2 | `Cell`, `RoomPlan`, `RoomFormatException` e i loro test | Test di `:core` verdi |
+| 1-2 | `Cell`, `RoomPlan`, `RoomFormatException` e i loro test | Test di `:core` verdi. **Fatto** (vedi sotto) |
 | 1-3 | `RoomLibrary`, `rooms.json` e i loro test | Test di `:data` verdi |
 | 1-4 | `RoomViewport`, `RoomColors`, `RoomScreen`, `MainActivity`, icona provvisoria | **Il maintainer vede le 7 stanze sul suo telefono** |
 
@@ -188,3 +188,9 @@ Android 8.0 come minimo e disegno con Compose `Canvas`: sono le [scelte aperte](
 - **App**: `MainActivity` a schermo intero e in orizzontale, con il nome del gioco al centro sul blu del bunker. La scritta è provvisoria.
 - **Compilazione**: `gradlew build` passa con JDK 21. Non ci sono ancora test.
 - **Da provare**: apertura in Android Studio e avvio sul telefono. L'assistente non ha un telefono né un emulatore.
+
+## Blocco 1-2: fatto
+
+- **File**: `Cell.kt`, `RoomPlan.kt`, `RoomFormatException.kt` e, in più rispetto alla lista, `RoomPlanParser.kt`: tiene i controlli fuori da `RoomPlan`, che così resta di poche righe.
+- **Errori**: il messaggio dice stanza, riga e colonna contate da 1, come in un editor. Per esempio: *Stanza Prova, riga 5, colonna 10: simbolo sconosciuto '?'*.
+- **Test**: `RoomPlanTest`, 8 su 8.
