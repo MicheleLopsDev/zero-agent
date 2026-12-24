@@ -72,7 +72,7 @@ Le scelte sulla trama non sono qui, per non anticipare nulla.
 
 | Scelta | Perché | Alternativa |
 | --- | --- | --- |
-| Testi e immagini della storia in una [cartella locale](27-storia-nel-gioco.md#3-la-cartella), fuori dal repository | Nessuna anticipazione nel progetto pubblico | Pubblicarli, subito o insieme al gioco |
+| Testi e immagini della storia in una [cartella locale](27-storia-nel-gioco.md#3-la-cartella), fuori dal repository | **Deciso dal maintainer:** privati fino all'uscita, poi pubblicati insieme al gioco | |
 | Introduzione solo alla prima partita; poi si rilegge dal *Dossier* | Chi riprova non deve saltarla ogni volta | Mostrarla sempre |
 | Un tocco scopre le righe cancellate, il successivo va avanti | Si usa un solo gesto | Scoprirle da sole, con il tempo |
 | Pagina divisa in due: immagine a sinistra, testo a destra | Si legge bene anche sugli schermi piccoli | Immagine a tutto schermo con il testo sopra |
@@ -93,6 +93,7 @@ Le scelte sulla trama non sono qui, per non anticipare nulla.
 ## 7. Da ricordare prima di pubblicare
 
 - **Tutti i livelli sono aperti da subito**, solo per le prove: `ARE_ALL_LEVELS_OPEN` in `GameViewModel.kt` va messo a `false`.
+- I file della storia vanno pubblicati insieme al gioco, in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica).
 - Il secondo agente si può scegliere già dal livello 1, sempre solo per le prove.
 
 ## 8. Domande ancora senza risposta

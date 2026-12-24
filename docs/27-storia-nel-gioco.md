@@ -62,6 +62,6 @@ Se una lingua manca si usa l'inglese. Un test controlla che tutte le lingue abbi
 | `StoryReader` in `:ui` | A che pagina si è, righe scoperte, *I fatti* |
 | `StoryScreen` in `:ui` | Disegna la pagina |
 
-## 5. Da decidere
+## 5. Come si pubblica
 
-Come distribuire i testi insieme al gioco, che è GPL: lo sceglie il maintainer prima della pubblicazione.
+**Deciso dal maintainer il 24 dicembre 2026:** la storia resta privata fino all'uscita. I suoi file si pubblicano insieme al gioco, in un archivio a parte, così chi riceve il gioco può avere tutto il sorgente.
