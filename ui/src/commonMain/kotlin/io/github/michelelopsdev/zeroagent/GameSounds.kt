@@ -31,6 +31,7 @@ fun musicFor(phase: Phase, secondsLeft: Int, isIntroVisible: Boolean, isPaused: 
     story == PageMusic.SILENCE -> null
     story == PageMusic.CALM -> Music.TITLE
     story == PageMusic.TENSE -> Music.HURRY
+    story == PageMusic.CREDITS -> Music.CREDITS
     isIntroVisible -> Music.TITLE
     isPaused || phase.isOver -> null
     phase == Phase.IN_ELEVATOR -> Music.ELEVATOR

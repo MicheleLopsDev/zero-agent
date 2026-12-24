@@ -30,7 +30,8 @@ Per la musica servono **due licenze**: una per la composizione e una per la regi
 
 | File | Composizione: autore e licenza | Registrazione: esecutore e licenza | Origine | Verificata il | Modifiche |
 | --- | --- | --- | --- | --- | --- |
-| `ui/src/commonMain/composeResources/files/audio/music_*.wav` | Quattro brani originali, progetto Zero Agent; scritti con l'aiuto dell'IA; GPL-3.0-or-later | Sintesi al computer, nessun esecutore; GPL-3.0-or-later | Originale, creati da `strumenti/audio/genera.py` | 2026-12-24 | Nessuna |
+| `ui/src/commonMain/composeResources/files/audio/music_*.wav`, tranne i crediti | Quattro brani originali, progetto Zero Agent; scritti con l'aiuto dell'IA; GPL-3.0-or-later | Sintesi al computer, nessun esecutore; GPL-3.0-or-later | Originale, creati da `strumenti/audio/genera.py` | 2026-12-24 | Nessuna |
+| `ui/src/commonMain/composeResources/files/audio/music_credits.wav` | «Oci ciornie» (Очи чёрные): melodia della ["Valse Hommage" op. 21](https://imslp.org/wiki/Hommage-Valse,_Op.21_(Hermann,_Florian)) di Florian Hermann (1822-1892), pubblicata nel 1879: pubblico dominio. Arrangiamento originale del progetto, scritto con l'aiuto dell'IA; GPL-3.0-or-later | Sintesi al computer, nessun esecutore; GPL-3.0-or-later | [Storia della melodia](https://en.wikipedia.org/wiki/Dark_Eyes_(Russian_song)). Arrangiamento in `strumenti/audio/genera.py`; non si usano quelli successivi, come Ferraris (1910 e 1931) | 2026-12-24 | Trasportata in re minore |
 
 ## Suoni
 

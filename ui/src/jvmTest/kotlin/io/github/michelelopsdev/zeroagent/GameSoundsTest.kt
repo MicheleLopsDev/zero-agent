@@ -10,6 +10,7 @@ import io.github.michelelopsdev.zeroagent.core.RobotMode
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Trap
 import io.github.michelelopsdev.zeroagent.core.TrapKind
+import io.github.michelelopsdev.zeroagent.data.PageMusic
 import io.github.michelelopsdev.zeroagent.data.RoomLibrary
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -112,6 +113,7 @@ class GameSoundsTest {
         assertEquals(Music.TITLE, musicFor(Phase.PLAYING, 500, isIntroVisible = true, isPaused = true))
         assertNull(musicFor(Phase.PLAYING, 500, isIntroVisible = false, isPaused = true))
         assertNull(musicFor(Phase.WON, 500, isIntroVisible = false, isPaused = false))
+        assertEquals(Music.CREDITS, musicFor(Phase.PLAYING, 500, isIntroVisible = true, isPaused = true, story = PageMusic.CREDITS))
         assertEquals(Music.ROOMS, musicFor(Phase.PLAYING, 500, isIntroVisible = false, isPaused = false))
         assertEquals(Music.HURRY, musicFor(Phase.PLAYING, 119, isIntroVisible = false, isPaused = false))
         assertEquals(Music.ELEVATOR, musicFor(Phase.IN_ELEVATOR, 119, isIntroVisible = false, isPaused = false))

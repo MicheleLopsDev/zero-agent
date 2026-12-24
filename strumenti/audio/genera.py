@@ -92,6 +92,14 @@ def vibraphone(note, seconds):
     return sound * (1 + 0.2 * np.sin(2 * np.pi * 4.5 * np.arange(len(sound)) / RATE))
 
 
+def balalaika(note, seconds):
+    """Le note lunghe si tengono vive con il tremolo: la stessa corda pizzicata molte volte."""
+    if seconds < 0.4:
+        return pluck(pitch(note), seconds + 0.2, 0.25, range(1, 12), 0.8)
+    strokes = round(seconds * 13)
+    return sequence(*((n * seconds / strokes, (0.55 + 0.45 * n / strokes) * pluck(pitch(note), 0.2, 0.12, range(1, 12), 0.8)) for n in range(strokes)))
+
+
 def beep(note, seconds, decay=0.12):
     return fade(sweep(pitch(note), pitch(note), seconds, "square"), decay=decay)
 
@@ -174,10 +182,11 @@ def effects():
 class Track:
     """Un brano che si ripete: ciò che supera la fine, eco compresa, ricomincia dall'inizio e così non c'è stacco."""
 
-    def __init__(self, tempo, bars):
+    def __init__(self, tempo, bars, beats=4):
         self.beat = 60 / tempo
         self.bars = bars
-        self.sound = np.zeros(int(bars * 4 * self.beat * RATE))
+        self.beats = beats
+        self.sound = np.zeros(int(bars * beats * self.beat * RATE))
 
     def add(self, beat, sound, volume):
         first = int(beat * self.beat * RATE)
@@ -186,24 +195,24 @@ class Track:
     def melody(self, instrument, bars, volume, first_bar=0):
         """Le battute sono testi come "A4:1.5 -:0.5 C5:2": nota e durata in quarti, il trattino è una pausa."""
         for index, bar in enumerate(bars):
-            beat = (first_bar + index) * 4
+            beat = (first_bar + index) * self.beats
             for note, length in (item.split(":") for item in bar.split()):
                 if note != "-":
                     self.add(beat, instrument(note, float(length) * self.beat), volume)
                 beat += float(length)
-            assert beat == (first_bar + index + 1) * 4, f"Battuta sbagliata: {bar}"
+            assert beat == (first_bar + index + 1) * self.beats, f"Battuta sbagliata: {bar}"
 
     def chords(self, instrument, bars, rhythm, volume):
         """Un accordo a battuta, come "D3 F3 A3", ripetuto nei quarti indicati da [rhythm]."""
         for index, chord in enumerate(bars):
             for beat in rhythm:
                 for note in chord.split():
-                    self.add(index * 4 + beat, instrument(note, 0.5 * self.beat), volume)
+                    self.add(index * self.beats + beat, instrument(note, 0.5 * self.beat), volume)
 
     def rhythm(self, sound, beats, volume):
         for bar in range(self.bars):
             for beat in beats:
-                self.add(bar * 4 + beat, sound, volume)
+                self.add(bar * self.beats + beat, sound, volume)
 
     def echo(self, seconds, amount):
         """Il riverbero di una stanza grande, anche lui in cerchio."""
@@ -303,6 +312,34 @@ def hurry():
     return track
 
 
+def credits():
+    """"Oci ciornie": la melodia è di Florian Hermann (1822-1892), "Valse Hommage" op. 21, 1879. L'arrangiamento è nostro."""
+    track = Track(tempo=126, bars=32, beats=3)
+    verse = [
+        "Bb4:1.5 A4:0.5 A4:1", "-:1 G#4:1 A4:1", "Bb4:1.5 A4:0.5 A4:1", "-:1 A4:1 D5:1",
+        "D5:1.5 C#5:0.5 D5:1", "-:1 E5:1 F5:1", "E5:1.5 D5:0.5 D5:1", "-:1 F5:1 G5:1",
+        "F5:1.5 E5:0.5 E5:1", "-:1 E5:1 F5:1", "E5:1.5 D5:0.5 D5:1", "-:1 G#4:1 A4:1",
+        "Bb4:1.5 A4:0.5 A4:1", "-:1 E4:1 A4:1", "G4:1.5 F#4:0.5 F4:1",
+    ]
+    pickup = ["-:1 G#4:1 A4:1"]
+    # Prima la chitarra da sola, poi la balalaica con la chitarra che risponde sotto.
+    track.melody(guitar, pickup + verse, 0.42)
+    track.melody(balalaika, pickup + verse, 0.42, first_bar=16)
+    track.melody(guitar, [
+        "C#4:3", "E4:3", "D4:3", "A3:3", "G3:3", "C#4:3", "D4:3", "F4:3", "D4:3", "Bb3:3", "A3:3", "D4:3", "C#4:3", "E4:3", "D4:3",
+    ], 0.20, first_bar=17)
+    minor, dominant, fourth = "F3 A3 D4", "G3 C#4 E4", "G3 Bb3 D4"
+    harmony = [minor] + [dominant] * 2 + [minor] * 2 + [dominant] * 2 + [minor] * 2 + [fourth] * 2 + [minor] * 2 + [dominant] * 2 + [minor]
+    track.chords(nylon, harmony * 2, (1, 2), 0.17)
+    roots = {minor: ("D2:3", "A2:3"), dominant: ("A2:3", "E2:3"), fourth: ("G2:3", "D3:3")}
+    track.melody(bass, [roots[chord][index % 2] for index, chord in enumerate(harmony * 2)], 0.50)
+    for bar in range(16, 32):
+        track.add(bar * 3 + 1, brush(), 0.12)
+        track.add(bar * 3 + 2, brush(), 0.12)
+    track.echo(1.4, 0.28)
+    return track
+
+
 # ---------- File ----------
 
 def save(name, sound, peak):
@@ -317,7 +354,7 @@ def main():
     for name, (peak, sound) in effects().items():
         save(name, sound, peak)
     # La musica resta sotto agli effetti: contano di più.
-    for track, peak in ((title, 0.60), (elevator, 0.50), (rooms, 0.45), (hurry, 0.55)):
+    for track, peak in ((title, 0.60), (elevator, 0.50), (rooms, 0.45), (hurry, 0.55), (credits, 0.55)):
         save(f"music_{track.__name__}", track().sound, peak)
 
 

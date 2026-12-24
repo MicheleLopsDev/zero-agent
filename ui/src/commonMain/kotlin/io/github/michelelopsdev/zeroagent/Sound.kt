@@ -25,7 +25,7 @@ enum class Sound {
 
 /** Le musiche: ognuna si ripete finché serve. */
 enum class Music {
-    TITLE, ELEVATOR, ROOMS, HURRY;
+    TITLE, ELEVATOR, ROOMS, HURRY, CREDITS;
 
     val uri: String
         get() = audioUri("music_$name")
