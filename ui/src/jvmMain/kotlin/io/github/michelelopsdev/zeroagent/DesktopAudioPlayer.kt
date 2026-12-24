@@ -63,7 +63,10 @@ class DesktopAudioPlayer : AudioPlayer {
     }
 }
 
+/** Legge un file intero: gli effetti sono WAV, le musiche Ogg. */
 internal fun readSamples(uri: String): ShortArray {
-    val bytes = AudioSystem.getAudioInputStream(URI(uri).toURL()).use { it.readAllBytes() }
+    val url = URI(uri).toURL()
+    if (uri.endsWith(".ogg")) return decodeOgg(url.readBytes())
+    val bytes = AudioSystem.getAudioInputStream(url).use { it.readAllBytes() }
     return ShortArray(bytes.size / Short.SIZE_BYTES).also { ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(it) }
 }

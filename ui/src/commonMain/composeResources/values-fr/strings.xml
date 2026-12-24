@@ -176,7 +176,7 @@
     <string name="credits_truth">VRAI ET INVENTÉ</string>
     <string name="credits_truth_text">Ceci est une œuvre de fiction, sans lien avec aucun gouvernement ni agence. Les agents, les bunkers, les robots et les plans secrets sont inventés.\n\nL’arrière-plan historique est réel : le 17 avril 1961, environ 1 400 exilés cubains de la Brigade 2506, entraînés par la CIA, débarquèrent dans la baie des Cochons.\nSource : JFK Library.</string>
     <string name="credits_sounds">MUSIQUE ET SONS</string>
-    <string name="credits_sounds_text">Musique et effets originaux, créés pour ce jeu par un programme qui fait partie du projet.\n\nLes crédits se déroulent sur « Les Yeux noirs » : mélodie de Florian Hermann, « Valse Hommage » op. 21, 1879, domaine public. Arrangement réalisé pour ce jeu.</string>
+    <string name="credits_sounds_text">Musique et effets originaux, créés pour ce jeu par un programme qui fait partie du projet.\n\nDeux mélodies du domaine public, arrangées pour ce jeu : « Les Yeux noirs », tirée de la « Valse Hommage » de Florian Hermann, 1879, et « Wayfaring Stranger », chant populaire américain.</string>
     <string name="credits_libraries">POLICES ET LOGICIELS</string>
-    <string name="credits_libraries_text">Écritures manuscrites : Caveat, de The Caveat Project Authors, et Kalam, d’Indian Type Foundry. SIL Open Font License 1.1.\n\nKotlin, Compose Multiplatform, Jetpack et Jamepad : Apache License 2.0. SDL : licence zlib.\n\nListe complète et textes des licences : CREDITI.md, dans le projet.</string>
+    <string name="credits_libraries_text">Écritures manuscrites : Caveat, de The Caveat Project Authors, et Kalam, d’Indian Type Foundry. SIL Open Font License 1.1.\n\nKotlin, Compose Multiplatform, Jetpack et Jamepad : Apache License 2.0. SDL : licence zlib. JOrbis : LGPL 2.1.\n\nListe complète et textes des licences : CREDITI.md, dans le projet.</string>
 </resources>

@@ -10,7 +10,7 @@
 | --- | --- |
 | X grigia all'inizio: prima si gioca con Zero | Si sblocca finendo il gioco con lui |
 | L'ultima riga della pausa sembrava tagliata | Testi più compatti; se continuano sotto, lo dicono le frecce ▼▼▼ |
-| Una voce *Crediti*, con che cosa è vero, le fonti e una musica russa | Fonti e avvisi escono dai dossier e stanno solo lì |
+| Una voce *Crediti*, con che cosa è vero, le fonti e la loro musica | Fonti e avvisi escono dai dossier e stanno solo lì |
 
 ## 1. X si sblocca finendo il gioco con Zero
 

@@ -176,7 +176,7 @@
     <string name="credits_truth">VERDADERO E INVENTADO</string>
     <string name="credits_truth_text">Esta es una obra de ficción, sin vínculo con ningún gobierno ni agencia. Los agentes, los búnkeres, los robots y los planes secretos son inventados.\n\nEl trasfondo histórico es real: el 17 de abril de 1961 unos 1.400 exiliados cubanos de la Brigada 2506, entrenados por la CIA, desembarcaron en la bahía de Cochinos.\nFuente: JFK Library.</string>
     <string name="credits_sounds">MÚSICA Y SONIDOS</string>
-    <string name="credits_sounds_text">Música y efectos originales, creados para este juego por un programa que forma parte del proyecto.\n\nEn los créditos suena «Ochi chornye»: melodía de Florian Hermann, «Valse Hommage» op. 21, 1879, dominio público. Arreglo hecho para este juego.</string>
+    <string name="credits_sounds_text">Música y efectos originales, creados para este juego por un programa que forma parte del proyecto.\n\nDos melodías de dominio público, arregladas para este juego: «Ochi chornye», del «Valse Hommage» de Florian Hermann, 1879, y «Wayfaring Stranger», canción popular estadounidense.</string>
     <string name="credits_libraries">TIPOGRAFÍAS Y SOFTWARE</string>
-    <string name="credits_libraries_text">Letra manuscrita: Caveat, de The Caveat Project Authors, y Kalam, de Indian Type Foundry. SIL Open Font License 1.1.\n\nKotlin, Compose Multiplatform, Jetpack y Jamepad: Apache License 2.0. SDL: licencia zlib.\n\nLista completa y textos de las licencias: CREDITI.md, en el proyecto.</string>
+    <string name="credits_libraries_text">Letra manuscrita: Caveat, de The Caveat Project Authors, y Kalam, de Indian Type Foundry. SIL Open Font License 1.1.\n\nKotlin, Compose Multiplatform, Jetpack y Jamepad: Apache License 2.0. SDL: licencia zlib. JOrbis: LGPL 2.1.\n\nLista completa y textos de las licencias: CREDITI.md, en el proyecto.</string>
 </resources>

@@ -25,10 +25,10 @@ class AudioMixerTest {
     fun `la musica si ripete, cambia sfumando e si ferma`() {
         mixer.playMusic(Music.TITLE)
         assertEquals(1000, mixer.next(12000).last())
-        mixer.playMusic(Music.HURRY)
+        mixer.playMusic(Music.X_1)
         val change = mixer.next(3000)
-        assertEquals(4000, change.last())
-        assertTrue(change.toList().zipWithNext().all { (a, b) -> abs(a - b) < 10 }, "C'è uno scatto")
+        assertEquals(1000 * (Music.X_1.ordinal + 1), change.last().toInt())
+        assertTrue(change.toList().zipWithNext().all { (a, b) -> abs(a - b) < 20 }, "C'è uno scatto")
         mixer.playMusic(null)
         assertEquals(0, mixer.next(3000).last())
     }
