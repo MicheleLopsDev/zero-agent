@@ -54,6 +54,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 ## In corso
 
 - Revisione con il maintainer delle [scelte prese in autonomia](25-decisioni-da-rivedere.md).
+- [Robot elettrificati e trappole elettriche](28-elettricita.md): analisi scritta, poi il codice.
 
 ## Prossimi passi
 
