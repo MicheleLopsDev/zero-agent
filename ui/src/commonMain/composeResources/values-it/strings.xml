@@ -78,7 +78,7 @@
     <string name="help_more_x">Lo scatto usa una tacca di batteria. La batteria si ricarica da sola, più in fretta per ogni batteria che trovi. Resti invisibile ai robot finché stai ferma, ma la batteria si consuma.\nDopo un po' il rivale viene a richiudere i terminali: se resti davanti, rinuncia.\nCon il disturbo radio in mano, tieni premuto %1$s per tornare all'invisibilità.</string>
     <string name="cipher">Cifrario</string>
     <string name="cipher_back">Indietro</string>
-    <string name="cipher_hint">Suggerimento: -%1$d s</string>
+    <string name="cipher_hint">Aiuto: -%1$d s</string>
     <string name="cipher_help">Ruota l'anello acceso finché le linee continuano. Trascinalo in tondo, o toccalo per uno scatto.</string>
     <string name="cipher_help_keys">Ruota l'anello acceso finché le linee continuano. Frecce sinistra e destra, o trascinalo con il mouse.</string>
     <string name="cipher_missing">Per il prossimo anello serve un altro frammento: completa una stanza.</string>

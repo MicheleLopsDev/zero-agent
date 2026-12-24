@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -164,7 +166,11 @@ private fun RoomBox(room: MapRoom, isSelected: Boolean, modifier: Modifier, onCl
             .clickable(onClick = onClick).padding(horizontal = 8.dp),
         Arrangement.Center, Alignment.CenterHorizontally,
     ) {
-        GameText(if (isKnown) stringResource(roomName(room.id)) else "?", size = 16.sp)
+        // I nomi lunghi si rimpiccioliscono, invece di finire con i puntini.
+        BasicText(
+            if (isKnown) stringResource(roomName(room.id)) else "?", style = gameTextStyle(BunkerColors.Paper, 16.sp),
+            maxLines = 1, autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 16.sp, stepSize = 1.sp),
+        )
         // La mappa dice dove cercare anche nelle stanze mai viste.
         if (isKnown || (room.status as? RoomStatus.Terminals)?.bonuses != null) RoomStatusText(room.status)
     }

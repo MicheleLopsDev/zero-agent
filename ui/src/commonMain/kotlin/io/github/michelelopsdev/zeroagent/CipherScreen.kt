@@ -2,10 +2,13 @@ package io.github.michelelopsdev.zeroagent
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -74,13 +77,16 @@ fun CipherScreen(hud: HudState, device: InputDevice, onTurn: (Int) -> Unit, onHi
         if (shownDisk != cipher.disk) delay(SOLVED_DISK_MILLIS)
         shownDisk = cipher.disk
     }
-    Row(modifier.padding(start = 24.dp, top = 36.dp, end = 72.dp, bottom = 12.dp), Arrangement.spacedBy(24.dp), Alignment.CenterVertically) {
+    Row(modifier.padding(start = 24.dp, top = 36.dp, end = 48.dp, bottom = 12.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
         key(shownDisk) {
             val canTurn = hud.canTurnRing && shownDisk == cipher.disk
             CipherDisk(cipher, shownDisk, hud.fragmentsFound, canTurn, onTurn, Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true))
         }
         Column(Modifier.weight(1f), Arrangement.spacedBy(10.dp)) {
-            for (disk in 0 until Cipher.DISKS) DiskText(hud.level, disk, isSolved = cipher.solvedRings >= (disk + 1) * Cipher.RINGS_PER_DISK)
+            // Sugli schermi bassi scorrono le righe dei piani, così i tasti restano sempre interi.
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) {
+                for (disk in 0 until Cipher.DISKS) DiskText(hud.level, disk, isSolved = cipher.solvedRings >= (disk + 1) * Cipher.RINGS_PER_DISK)
+            }
             val help = when {
                 cipher.isSolved -> Res.string.cipher_solved
                 !hud.canTurnRing -> Res.string.cipher_missing
@@ -89,8 +95,8 @@ fun CipherScreen(hud: HudState, device: InputDevice, onTurn: (Int) -> Unit, onHi
                 else -> Res.string.cipher_help_pad
             }
             GameText(stringResource(help), color = BunkerColors.Light, align = TextAlign.Start, maxLines = 5)
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Option(stringResource(Res.string.cipher_back) + device.keyLabel("Esc", "B"), onClose)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Option(stringResource(Res.string.cipher_back), onClose)
                 if (hud.canTurnRing) {
                     val label = stringResource(Res.string.cipher_hint, Tuning.HINT_SECONDS) + device.keyLabel("H", "X")
                     // Con troppo poco tempo il suggerimento non si può usare.

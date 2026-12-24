@@ -170,15 +170,15 @@ fun GameScreen(model: GameViewModel) {
             // Gli avvisi compaiono nello stesso punto.
             hud.notice == null -> SearchHint(hud.reachable, model.device, Modifier.align(hud.messagePlace).padding(vertical = viewport.topDp + 40.dp))
         }
-        CornerIcons(model, viewport, hasTouch)
+        val hasMessage = model.isIntroVisible || hud.phase.isOver || (model.isPaused && !model.areControlsUnlocked)
+        if (!hasMessage) CornerIcons(model, viewport, hasTouch)
         val reader = model.reader
         if (reader != null) {
             StoryScreen(reader, model.device, onNext = model::readNext, onSkip = model::closeStory)
             return@BoxWithConstraints
         }
         Messages(model, hud)
-        val hasMessage = model.isIntroVisible || hud.phase.isOver || (model.isPaused && !model.areControlsUnlocked)
-        if (hasMessage) AudioSwitches(model.audio, model.device == InputDevice.KEYBOARD, Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.displayCutout).padding(8.dp))
+        if (hasMessage) AudioSwitches(model.audio, model.device == InputDevice.KEYBOARD, Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.displayCutout).padding(8.dp).background(BunkerColors.Background))
     }
 }
 

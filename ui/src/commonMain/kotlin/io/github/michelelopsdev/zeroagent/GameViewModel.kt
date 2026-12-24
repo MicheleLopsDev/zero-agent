@@ -200,6 +200,7 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
         agentKind = loop.current.agentKind
         level = loop.current.level
         isIntroVisible = false
+        isPaused = false
     }
 
     /** Il cifrario si apre in ascensore, a cabina ferma. */
