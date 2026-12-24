@@ -84,6 +84,7 @@ import io.github.michelelopsdev.zeroagent.resources.lost_title
 import io.github.michelelopsdev.zeroagent.resources.more_time
 import io.github.michelelopsdev.zeroagent.resources.new_game
 import io.github.michelelopsdev.zeroagent.resources.new_record
+import io.github.michelelopsdev.zeroagent.resources.note
 import io.github.michelelopsdev.zeroagent.resources.pause
 import io.github.michelelopsdev.zeroagent.resources.pause_text
 import io.github.michelelopsdev.zeroagent.resources.press_to_next
@@ -191,6 +192,12 @@ fun GameScreen(model: GameViewModel) {
         val card = model.story.cardOf(model.agentKind)
         if (model.isCardOpen && card != null) {
             CardScreen(card, model.device, onClose = model::closeCard)
+            return@BoxWithConstraints
+        }
+        val note = loop.current.note
+        if (model.isNoteOpen && note != null) {
+            val room = stringResource(roomName(model.roomIdOf(note)))
+            NoteScreen(note.tip, room, model.story.noteOf(hud.agentKind, hud.level), writer = hud.agentKind.rival, model.device, onClose = model::closeNote)
             return@BoxWithConstraints
         }
         Messages(model, hud)
@@ -422,7 +429,10 @@ private fun Messages(model: GameViewModel, hud: HudState) {
                 ),
             ).joinToString("\n\n"),
             if (hasTouch) stringResource(Res.string.tap_to_resume) else stringResource(Res.string.press_to_resume, confirmKey),
-            options = { Option(stringResource(Res.string.new_game) + device.keyLabel("R", "Y"), model::askNewGame) },
+            options = {
+                if (model.loop.current.note != null) Option(stringResource(Res.string.note) + device.keyLabel("I", "X"), model::openNote)
+                Option(stringResource(Res.string.new_game) + device.keyLabel("R", "Y"), model::askNewGame)
+            },
             onTap = model::confirm,
         )
     }

@@ -14,8 +14,11 @@ data class Story(
     val meetings: List<Talk> = emptyList(),
     /** Le battute del percorso finale: [Talk.number] è la stanza, da 1. */
     val runTalks: List<Talk> = emptyList(),
+    val notes: List<NoteText> = emptyList(),
 ) {
     fun cardOf(agent: AgentKind): AgentCard? = cards.find { it.agent == agent }
+
+    fun noteOf(agent: AgentKind, level: Int): NoteText? = notes.find { it.agent == agent && it.level == level }
 
     fun goalOf(agent: AgentKind, level: Int): Goal? = goals.find { it.agent == agent && it.level == level }
 }
@@ -67,3 +70,7 @@ data class AgentCard(val agent: AgentKind, val name: String, val image: String, 
 
 @Serializable
 data class CardRow(val label: String, val text: String)
+
+/** La riga personale del biglietto che [agent] trova in un livello, e la firma. */
+@Serializable
+data class NoteText(val agent: AgentKind, val level: Int, val text: String, val signature: String = "")

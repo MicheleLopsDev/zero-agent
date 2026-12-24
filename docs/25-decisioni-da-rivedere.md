@@ -121,6 +121,7 @@ Le scelte sulla trama non sono qui, per non anticipare nulla.
 | Pagina divisa in due: immagine a sinistra, testo a destra | Si legge bene anche sugli schermi piccoli | Immagine a tutto schermo con il testo sopra |
 | Avviso *opera di fantasia* una volta sola, nella prima pagina dell'introduzione | **Deciso dal maintainer** | |
 | Vignette a tutto schermo, un fumetto per tocco e al massimo due insieme | I volti si vedono bene anche sul telefono | Più vignette nella stessa schermata, più piccole |
+| Il biglietto sta nel primo mobile aperto dalla seconda stanza in poi, insieme al resto | Si trova sempre, e c'è ancora il tempo di seguire il consiglio | Un mobile a caso: si può non trovarlo mai |
 | Fumetti nelle stanze senza fermare il gioco, ognuno una volta sola per livello | Non spezzano il ritmo | Fermare il gioco finché non si leggono |
 | Ritratto e scheda dell'agente nella schermata iniziale | **Deciso dal maintainer** | |
 | Foto d'epoca in due colori, blu e crema | Si accordano con il bunker | Bianco e nero |

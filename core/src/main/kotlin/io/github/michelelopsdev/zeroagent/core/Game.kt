@@ -132,7 +132,7 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
     private fun finishSearch(current: GameState, id: SpotId): GameState = when (id.spot.kind) {
         Cell.CONSOLE -> current.copy(phase = Phase.WON)
         Cell.TERMINAL -> unlockTerminal(current, id)
-        else -> openFurniture(current, id)
+        else -> openFurniture(current, id).withNote(rooms)
     }
 
     companion object {

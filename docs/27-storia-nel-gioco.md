@@ -20,6 +20,7 @@
 | Schermata iniziale, *Dossier* | Tutti i capitoli già scoperti |
 | Schermata iniziale, ritratto | La scheda dell'agente scelto; con la tastiera I, con il gamepad X |
 | Schermata iniziale, pausa, livello vinto | L'obiettivo del livello o il suo risultato |
+| Nel primo mobile aperto dalla seconda stanza in poi | Un biglietto scritto a mano: una riga personale e un [consiglio](20-prototipo.md) |
 | Nelle stanze, quando compare il rivale | Un [fumetto](#2-una-pagina) sopra la testa di chi parla |
 
 Mentre si legge il tempo di gioco è fermo. I fumetti nelle stanze invece non fermano niente: durano quanto serve per leggerli, compaiono una volta sola per livello e spariscono se si esce.
@@ -45,7 +46,7 @@ Solo le pagine con la storia vera, `HISTORY`, hanno un'etichetta, *Storia*: cos�
 | `en.json`, `it.json`, `es.json`, `fr.json`, `de.json` | Capitoli (l'introduzione, uno per livello, quello del percorso finale perso), schede, obiettivi e battute |
 | `nome.webp` | Le immagini: 1280x720, quelle delle schede 900x1200 |
 
-Ogni file contiene `chapters` (i capitoli), `cards` (le schede), `goals` (gli obiettivi), `meetings` (le battute nelle stanze) e `runTalks` (quelle del percorso finale). La struttura esatta è in `Story.kt`.
+Ogni file contiene `chapters` (i capitoli), `cards` (le schede), `goals` (gli obiettivi), `meetings` (le battute nelle stanze), `runTalks` (quelle del percorso finale) e `notes` (le righe personali dei biglietti). La struttura esatta è in `Story.kt`.
 
 I campi di una pagina:
 

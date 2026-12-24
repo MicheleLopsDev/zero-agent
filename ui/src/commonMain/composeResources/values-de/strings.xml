@@ -162,4 +162,9 @@
     <string name="run_lost_text">Du kannst den letzten Weg so oft versuchen, wie du willst.</string>
     <string name="tap_to_retry">Tippen, um es erneut zu versuchen</string>
     <string name="press_to_retry">%1$s, um es erneut zu versuchen</string>
+
+    <!-- Biglietto -->
+    <string name="note">Zettel</string>
+    <string name="note_lamp">%1$s: Ich habe dir ein Licht mehr angemacht.</string>
+    <string name="note_traps">%1$s: Da sind versteckte Fallen. Ich habe sie markiert.</string>
 </resources>

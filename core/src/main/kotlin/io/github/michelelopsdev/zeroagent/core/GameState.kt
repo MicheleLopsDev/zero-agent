@@ -60,6 +60,8 @@ data class GameState(
     val scannedRoom: Int? = null,
     /** Le stanze in cui si sa dove sono le trappole nascoste. */
     val foundTraps: Set<Int> = emptySet(),
+    /** Il biglietto del livello, da quando si trova. */
+    val note: Note? = null,
     /** I terminali sbloccati, dal primo all'ultimo. */
     val unlockedTerminals: Set<SpotId> = emptySet(),
     /** I terminali richiusi dal rivale: sbloccarli di nuovo richiede più tempo. */

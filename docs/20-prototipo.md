@@ -16,12 +16,13 @@ Qui le regole con i numeri del livello 1. Vincendolo si passa al **[livello 2](2
 4. Un terminale rimette anche a posto i montacarichi e ferma i robot per 20 secondi.
 5. **L'Agente X** arriva dopo 90 secondi passati in una stanza, con un avviso 10 secondi prima, e richiude l'ultimo terminale sbloccato. Mai nella prima stanza, né in quelle completate ([regole](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)).
 6. **Nei mobili ci sono bonus.** In ogni stanza due danno 75 secondi, e uno di questi ha una **spia accesa**. Gli altri: batterie, mappa, Scudo, Rampino, Disturbo radio, 3 allarmi e due **potenziamenti** che durano fino alla fine: terminali sbloccati in metà tempo e montacarichi chiamati da lontano ([elenco](18-bilanciamento.md#3-cosa-cè-nei-mobili)).
-7. Toccare un robot o cadere nel vuoto costa un minuto e riporta all'ingresso della stanza. Ciò che si è fatto resta.
-8. In ascensore si risolve il [**cifrario**](17-cifrario.md): ogni frammento è un anello da ruotare finché le linee continuano. Con i 12 anelli a posto si apre la sala finale: lì si usa la console e si vince il livello. Nel livello 4 c'è invece il [percorso finale](29-percorso-finale.md). Si perde solo a tempo scaduto; dopo tre sconfitte di fila si può ripartire con 5 minuti in più.
+7. **Un biglietto scritto a mano per livello**, nel primo mobile aperto dalla seconda stanza in poi, con un consiglio vero su un'altra stanza: una spia accesa in più sul tempo oppure le trappole nascoste, che da quel momento si vedono. Mentre si legge il gioco è in pausa, e dalla pausa si rilegge.
+8. Toccare un robot o cadere nel vuoto costa un minuto e riporta all'ingresso della stanza. Ciò che si è fatto resta.
+9. In ascensore si risolve il [**cifrario**](17-cifrario.md): ogni frammento è un anello da ruotare finché le linee continuano. Con i 12 anelli a posto si apre la sala finale: lì si usa la console e si vince il livello. Nel livello 4 c'è invece il [percorso finale](29-percorso-finale.md). Si perde solo a tempo scaduto; dopo tre sconfitte di fila si può ripartire con 5 minuti in più.
 
-9. **I robot inseguono chi vedono**, restando sul loro piano: luce rossa, mezzo secondo di avviso, poi partono ([regole](08-stanze-mappa-e-robot.md#quando-un-robot-ti-vede)).
-10. **La pistola EMP** spegne il primo robot davanti, fino a 8 caselle. Un colpo **svuota la batteria**: il robot resta spento 2,5 secondi per ogni tacca che c'era, quindi 10 con le 4 iniziali. Si parte con 4 tacche di batteria su 6. **La batteria si ricarica da sola**, una tacca ogni 20 secondi, e più in fretta per ognuna delle 6 batterie trovate nei mobili ([regole](14-abilita-e-strumenti.md#2-energia)).
-11. **Doppia capriola e bordi:** con due tocchi su SALTA si arriva a un bordo alto un piano, ci si resta appesi e si sale. Usa una tacca ([movimenti](14-abilita-e-strumenti.md#1-movimenti)).
+10. **I robot inseguono chi vedono**, restando sul loro piano: luce rossa, mezzo secondo di avviso, poi partono ([regole](08-stanze-mappa-e-robot.md#quando-un-robot-ti-vede)).
+11. **La pistola EMP** spegne il primo robot davanti, fino a 8 caselle. Un colpo **svuota la batteria**: il robot resta spento 2,5 secondi per ogni tacca che c'era, quindi 10 con le 4 iniziali. Si parte con 4 tacche di batteria su 6. **La batteria si ricarica da sola**, una tacca ogni 20 secondi, e più in fretta per ognuna delle 6 batterie trovate nei mobili ([regole](14-abilita-e-strumenti.md#2-energia)).
+12. **Doppia capriola e bordi:** con due tocchi su SALTA si arriva a un bordo alto un piano, ci si resta appesi e si sale. Usa una tacca ([movimenti](14-abilita-e-strumenti.md#1-movimenti)).
 
 ![L'agente in cabina con il pad e la mappa dell'ascensore: le stanze ai due lati del pozzo, con i terminali sbloccati e i bonus rimasti in ognuna](immagini/ascensore.png)
 
@@ -107,6 +108,7 @@ La [storia](27-storia-nel-gioco.md) c'è, ma i suoi testi non sono nel repositor
 | `:core` | `Dash` | Il movimento in aria dell'Agente X |
 | `:core` | `Cipher`, `NewGame` | Il cifrario e l'inizio di una partita |
 | `:core` | `Contents`, `Searching` | Cosa c'è nei mobili e cosa succede aprendoli |
+| `:core`, `:ui` | `Note`, `NoteScreen` | Il biglietto del livello: che consiglio dà e come si legge |
 | `:core` | `Tuning` | **Tutti i numeri del bilanciamento** |
 | `:data` | `RoomLibrary`, `rooms.json` | Le stanze, livello per livello |
 | `:data` | `GameJson` | La partita da salvare, in JSON |
@@ -132,7 +134,7 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **225 test verdi**, lint senza segnalazioni.
+- **230 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con ognuno senza usare la batteria, con Zero e la doppia capriola, con X e i suoi movimenti in aria. **I robot non sono considerati.**
 - Una partita salvata e riletta è identica e continua allo stesso modo: provato con entrambi gli agenti in 300 momenti casuali.
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.

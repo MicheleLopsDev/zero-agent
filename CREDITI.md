@@ -42,4 +42,5 @@ Per la musica servono **due licenze**: una per la composizione e una per la regi
 
 | File | Nome e autore | Origine | Licenza | Verificata il | Modifiche |
 | --- | --- | --- | --- | --- | --- |
-| Nessuno per ora | | | | | |
+| `ui/src/commonMain/composeResources/font/hand_x.ttf` | Caveat, The Caveat Project Authors | [google/fonts, ofl/caveat](https://github.com/google/fonts/tree/main/ofl/caveat) | [SIL Open Font License 1.1](licenze/OFL-Caveat.txt) | 2026-12-24 | Un solo peso, solo i caratteri latini |
+| `ui/src/commonMain/composeResources/font/hand_zero.ttf` | Kalam, Indian Type Foundry | [google/fonts, ofl/kalam](https://github.com/google/fonts/tree/main/ofl/kalam) | [SIL Open Font License 1.1](licenze/OFL-Kalam.txt) | 2026-12-24 | Solo i caratteri latini |

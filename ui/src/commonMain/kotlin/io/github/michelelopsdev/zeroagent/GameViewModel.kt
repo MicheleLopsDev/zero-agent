@@ -14,6 +14,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Game
 import io.github.michelelopsdev.zeroagent.core.GameState
+import io.github.michelelopsdev.zeroagent.core.Note
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Side
@@ -97,6 +98,11 @@ class GameViewModel(
     /** Vero mentre si legge la scheda dell'agente scelto. */
     var isCardOpen by mutableStateOf(false)
         private set
+
+    /** Vero mentre si legge il biglietto del livello: il gioco è in pausa. */
+    var isNoteOpen by mutableStateOf(false)
+        private set
+    private var wasPausedBeforeNote = false
 
     /** La storia che si sta leggendo, sopra a tutto il resto. */
     var reader: StoryReader? by mutableStateOf(null)
@@ -234,6 +240,19 @@ class GameViewModel(
         isCardOpen = false
     }
 
+    fun openNote() {
+        if (loop.current.note == null) return
+        wasPausedBeforeNote = isPaused
+        isPaused = true
+        isNoteOpen = true
+    }
+
+    /** Appena trovato si torna a giocare; riletto dalla pausa, si resta in pausa. */
+    fun closeNote() {
+        isNoteOpen = false
+        isPaused = wasPausedBeforeNote
+    }
+
     /** Dalla pausa o dopo il percorso finale perso: si torna alla schermata iniziale, dove si può cambiare agente. */
     fun askNewGame() {
         loop.retryRun()
@@ -267,6 +286,7 @@ class GameViewModel(
         when {
             reader != null -> closeStory()
             isCardOpen -> closeCard()
+            isNoteOpen -> closeNote()
             isCipherOpen -> closeCipher()
             else -> pause()
         }
@@ -277,7 +297,13 @@ class GameViewModel(
         lockControls()
     }
 
-    fun rooms(): List<MapRoom> = loop.current.toMap(levelsOf.getValue(loop.current.agentKind)[loop.current.level - 1])
+    private val currentRooms: List<RoomMap>
+        get() = levelsOf.getValue(loop.current.agentKind)[loop.current.level - 1]
+
+    fun rooms(): List<MapRoom> = loop.current.toMap(currentRooms)
+
+    /** Il nome della pianta di cui parla il biglietto. */
+    fun roomIdOf(note: Note): String = currentRooms[note.roomIndex].plan.id
 
     /** Un tasto premuto o lasciato, sulla tastiera o sul [Gamepad]. */
     fun onKey(key: Key, isDown: Boolean, from: InputDevice = InputDevice.KEYBOARD) {
@@ -286,6 +312,7 @@ class GameViewModel(
         if (!isNewPress) return
         if (reader != null) return onStoryKey(key)
         if (isCardOpen) return if (key in CONFIRM_KEYS + Key.I + Key.Escape) closeCard() else Unit
+        if (isNoteOpen) return if (key in CONFIRM_KEYS + Key.I + Key.Escape) closeNote() else Unit
         val isChoosing = isIntroVisible || (loop.current.phase.isOver && !loop.current.isRunLost)
         when {
             key == Key.M -> audio.switchMusic()
@@ -294,6 +321,7 @@ class GameViewModel(
             isIntroVisible && key in KeyControls.UP -> level = (level - 1).coerceAtLeast(1)
             isIntroVisible && key in KeyControls.DOWN -> level = (level + 1).coerceAtMost(levelsOpen)
             key == Key.I && isIntroVisible -> openCard()
+            key == Key.I && isPaused -> openNote()
             key == Key.T && canAskForTime && !isIntroVisible -> retryWithMoreTime()
             key == Key.Escape && canKeepGame -> keepGame()
             key == Key.R && (isPaused || loop.current.isRunLost) && !isIntroVisible -> askNewGame()
@@ -361,7 +389,10 @@ class GameViewModel(
 
     private fun newLoop(extraSeconds: Int = 0) = loopOf(Game(levels[level - 1], seed = Random.nextLong(), agentKind, level, extraSeconds))
 
-    private fun loopOf(game: Game) = GameLoop(game) { before, now -> playChanges(before, now, audio::play) }
+    private fun loopOf(game: Game) = GameLoop(game) { before, now ->
+        playChanges(before, now, audio::play)
+        if (before.note == null && now.note != null) openNote()
+    }
 
     override fun onCleared() = audio.release()
 

@@ -164,4 +164,9 @@
     <string name="run_lost_text">You can try the final route again, as many times as you like.</string>
     <string name="tap_to_retry">Tap to try again</string>
     <string name="press_to_retry">Press %1$s to try again</string>
+
+    <!-- Biglietto -->
+    <string name="note">Note</string>
+    <string name="note_lamp">%1$s: I left one more light on for you.</string>
+    <string name="note_traps">%1$s: there are hidden traps. I marked them.</string>
 </resources>
