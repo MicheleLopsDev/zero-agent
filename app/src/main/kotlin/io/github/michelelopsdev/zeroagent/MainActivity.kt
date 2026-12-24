@@ -1,6 +1,7 @@
 package io.github.michelelopsdev.zeroagent
 
 import android.content.Context
+import android.media.AudioManager
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -20,7 +21,7 @@ private val Context.savedData by preferencesDataStore("buttons")
 
 class MainActivity : ComponentActivity() {
     private val model: GameViewModel by viewModels {
-        viewModelFactory { initializer { GameViewModel(applicationContext.savedData) } }
+        viewModelFactory { initializer { GameViewModel(applicationContext.savedData) { AndroidAudioPlayer(applicationContext) } } }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,6 +29,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         hideSystemBars()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        // I tasti del volume regolano il gioco anche nei momenti di silenzio.
+        volumeControlStream = AudioManager.STREAM_MUSIC
         setContent {
             BackHandler(enabled = !model.isPaused || model.areControlsUnlocked, onBack = model::goBack)
             GameScreen(model, hasTouch = true)

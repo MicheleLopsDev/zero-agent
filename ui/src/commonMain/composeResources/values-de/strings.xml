@@ -137,4 +137,6 @@
     <string name="more_time">Neuer Versuch mit %1$d Minuten mehr</string>
     <string name="record">Rekord: %1$d</string>
     <string name="new_record">Neuer Rekord!</string>
+    <string name="audio_music">Musik</string>
+    <string name="audio_sounds">Soundeffekte</string>
 </resources>

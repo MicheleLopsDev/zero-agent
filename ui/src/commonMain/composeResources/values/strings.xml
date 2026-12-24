@@ -139,4 +139,6 @@
     <string name="more_time">Retry with %1$d more minutes</string>
     <string name="record">Best score: %1$d</string>
     <string name="new_record">New best score!</string>
+    <string name="audio_music">Music</string>
+    <string name="audio_sounds">Sound effects</string>
 </resources>

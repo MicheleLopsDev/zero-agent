@@ -51,13 +51,29 @@ Numeri e metodo: [Bilanciamento](18-bilanciamento.md#10-le-misure-sulle-stanze-v
 | Cifrario con la stessa difficoltà in tutti i livelli | Provvisorio: [il cifrario](17-cifrario.md) prevede versioni più dure |
 | Schermata di vittoria generica dopo il livello 4 | Provvisoria |
 
-## 4. Da ricordare prima di pubblicare
+## 4. Suoni e musica
+
+Si giudicano ascoltando: ogni volume è un numero in `strumenti/audio/genera.py` ([come funziona](26-suoni-e-musica.md)).
+
+| Scelta | Perché | Alternativa |
+| --- | --- | --- |
+| Tutto sintetizzato da zero, niente da raccolte esterne | Nessun dubbio sui diritti e uno stile solo | Effetti CC0, più realistici |
+| Quattro musiche: tema, stanze, ascensore, fretta | Ognuna dice in che momento si è | Una musica diversa per ogni livello |
+| In ascensore una musica leggera e caraibica | Il tempo è fermo e si respira | Continuare la musica delle stanze |
+| La musica cambia sotto i 2 minuti | È quando gli agenti si innervosiscono | Una soglia diversa, o nessun cambio |
+| In pausa silenzio | Chi mette in pausa di solito vuole parlare o ascoltare altro | Musica più bassa |
+| Musica ed effetti accesi alla prima partita, con due interruttori | Senza, molti non saprebbero che ci sono | Aggiungere due cursori per il volume |
+| Con la musica accesa si ferma quella delle altre app; spenta, no | È il comportamento normale di Android | Non fermarla mai |
+| File WAV, circa 6 megabyte in più nell'app | Un solo formato per Android e PC, senza librerie | Ogg su Android |
+
+## 5. Da ricordare prima di pubblicare
 
 - **Tutti i livelli sono aperti da subito**, solo per le prove: `ARE_ALL_LEVELS_OPEN` in `GameViewModel.kt` va messo a `false`.
 - Il secondo agente si può scegliere già dal livello 1, sempre solo per le prove.
 
-## 5. Domande ancora senza risposta
+## 6. Domande ancora senza risposta
 
 1. I 9 minuti iniziali del livello 1 vanno bene?
 2. Con X, lo scatto in aria parte a volte per sbaglio?
 3. Il cifrario è troppo facile?
+4. Suoni e musiche: quali danno fastidio, quali non si sentono?

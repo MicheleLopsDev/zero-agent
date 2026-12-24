@@ -60,6 +60,7 @@ Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **A
 | **SPARISCI**, al posto di EMP con l'Agente X | Il suo potere, spiegato nella schermata iniziale |
 | **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console. Per un'altra ricerca bisogna lasciarlo e premerlo di nuovo. Con il Telecomando, dove non c'è niente da cercare, chiama il montacarichi |
 | Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
+| Nota e altoparlante, in alto a destra nella schermata iniziale e in pausa | Accendere e spegnere la [musica e gli effetti](26-suoni-e-musica.md) |
 | Lucchetto, in alto a sinistra | Scegliere tocco o joystick e spostare i tasti |
 
 **Sul PC** si gioca con la tastiera: vedi [Versione PC](21-versione-pc-e-itch.md#4-comandi-sul-pc).
@@ -76,7 +77,7 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 
 | Manca | Arriva in |
 | --- | --- |
-| Suoni, storia, grafica definitiva | Fase 6 |
+| Storia, grafica definitiva | Fase 6 |
 
 ## 4. Schermo e lingue
 
@@ -112,6 +113,8 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 | `:ui` | `GameStore` | Salvataggio della partita e dei livelli finiti con DataStore |
 | `:ui` | `Hud`, `GameTexts` | Barra in alto, messaggi |
 | `:ui` | `RoomViewport`, `BunkerPainter`, `ActorPainter`, `Sprites`, `BunkerColors` | Disegno |
+| `:ui` | `Sound`, `GameSounds`, `GameAudio`, `AudioSwitches` | Suoni e musiche: quali sono, quando servono, scelte del giocatore |
+| `:ui` | `AudioPlayer`, `AndroidAudioPlayer`, `DesktopAudioPlayer`, `AudioMixer` | Come si suona su Android e sul PC |
 | `:ui` | `KeyControls` | Tastiera, per il PC |
 | `:ui` | `GameScreen` | Mette insieme il tutto |
 | `:app` | `MainActivity` | Avvio su Android |
@@ -121,7 +124,7 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **153 test verdi**, lint senza segnalazioni.
+- **169 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con ognuno senza usare la batteria, con Zero e la doppia capriola, con X e i suoi movimenti in aria. **I robot non sono considerati.**
 - Una partita salvata e riletta è identica e continua allo stesso modo: provato con entrambi gli agenti in 300 momenti casuali.
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.

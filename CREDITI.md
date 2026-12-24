@@ -30,13 +30,13 @@ Per la musica servono **due licenze**: una per la composizione e una per la regi
 
 | File | Composizione: autore e licenza | Registrazione: esecutore e licenza | Origine | Verificata il | Modifiche |
 | --- | --- | --- | --- | --- | --- |
-| Nessuna per ora | | | | | |
+| `ui/src/commonMain/composeResources/files/audio/music_*.wav` | Quattro brani originali, progetto Zero Agent; scritti con l'aiuto dell'IA; GPL-3.0-or-later | Sintesi al computer, nessun esecutore; GPL-3.0-or-later | Originale, creati da `strumenti/audio/genera.py` | 2026-12-24 | Nessuna |
 
 ## Suoni
 
 | File | Titolo e autore | Origine | Licenza | Verificata il | Modifiche |
 | --- | --- | --- | --- | --- | --- |
-| Nessuno per ora | | | | | |
+| `ui/src/commonMain/composeResources/files/audio/*.wav`, tranne le musiche | 33 effetti, progetto Zero Agent; realizzati con l'aiuto dell'IA | Originale, creati da `strumenti/audio/genera.py` | GPL-3.0-or-later | 2026-12-24 | Nessuna |
 
 ## Caratteri
 

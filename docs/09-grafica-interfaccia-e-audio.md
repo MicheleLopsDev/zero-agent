@@ -96,7 +96,7 @@ Il funzionamento di ogni pulsante, con la scelta dello strumento e le frecce per
 
 ## 7. Audio
 
-Audio sintetico originale o con [licenza aperta](03-licenze-e-marchi.md#musiche-e-suoni). **Proposta per l'MVP:** solo effetti (passi, salto, ricerca, robot, cattura, frammento trovato) e un fondo ambientale. Niente voci e nessun riferimento alle frasi del vecchio gioco.
+Audio sintetico originale o con [licenza aperta](03-licenze-e-marchi.md#musiche-e-suoni). Niente voci e nessun riferimento alle frasi del vecchio gioco. **Dal 24 dicembre 2026** ci sono 33 effetti e quattro musiche, tutti originali: il documento è [Suoni e musica](26-suoni-e-musica.md).
 
 ## 8. Lingue
 

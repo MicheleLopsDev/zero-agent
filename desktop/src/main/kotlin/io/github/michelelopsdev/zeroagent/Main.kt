@@ -28,7 +28,7 @@ import java.io.File
 import kotlinx.coroutines.runBlocking
 
 fun main() = application {
-    val model = remember { GameViewModel(PreferenceDataStoreFactory.create { settingsFile() }) }
+    val model = remember { GameViewModel(PreferenceDataStoreFactory.create { settingsFile() }, ::DesktopAudioPlayer) }
     val state = rememberWindowState(size = DpSize(1280.dp, 760.dp))
     Window(
         onCloseRequest = {
