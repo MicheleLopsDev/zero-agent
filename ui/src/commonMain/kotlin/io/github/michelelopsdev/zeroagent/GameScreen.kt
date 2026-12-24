@@ -51,6 +51,7 @@ import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.core.Tuning
+import io.github.michelelopsdev.zeroagent.data.PageMusic
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.agent_x
 import io.github.michelelopsdev.zeroagent.resources.agent_x_goal
@@ -61,6 +62,7 @@ import io.github.michelelopsdev.zeroagent.resources.app_name
 import io.github.michelelopsdev.zeroagent.resources.buttons_lock
 import io.github.michelelopsdev.zeroagent.resources.buttons_unlock
 import io.github.michelelopsdev.zeroagent.resources.cipher
+import io.github.michelelopsdev.zeroagent.resources.credits
 import io.github.michelelopsdev.zeroagent.resources.elevator
 import io.github.michelelopsdev.zeroagent.resources.elevator_help
 import io.github.michelelopsdev.zeroagent.resources.elevator_help_keys
@@ -129,7 +131,8 @@ fun GameScreen(model: GameViewModel) {
         model.audio.sleep()
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.audio.wake() }
-    val music = musicFor(hud.agentKind, hud.level, hud.phase, hud.secondsLeft, model.isIntroVisible, model.isPaused, model.reader?.music)
+    val pageMusic = if (model.areCreditsOpen) PageMusic.CREDITS else model.reader?.music
+    val music = musicFor(hud.agentKind, hud.level, hud.phase, hud.secondsLeft, model.isIntroVisible, model.isPaused, pageMusic)
     val talks = remember(loop, model.story) { TalkPlayer(model.story) }
     LaunchedEffect(music) { model.audio.playMusic(music) }
     // Si salva entrando e uscendo da una stanza, dopo una cattura e a fine partita.
@@ -193,6 +196,10 @@ fun GameScreen(model: GameViewModel) {
         val card = model.story.cardOf(model.agentKind)
         if (model.isCardOpen && card != null) {
             CardScreen(card, model.device, onClose = model::closeCard)
+            return@BoxWithConstraints
+        }
+        if (model.areCreditsOpen) {
+            CreditsScreen(model.story.credits, model.device, onClose = model::closeCredits)
             return@BoxWithConstraints
         }
         val note = loop.current.note
@@ -375,6 +382,7 @@ private fun Messages(model: GameViewModel, hud: HudState) {
             options = {
                 agentChoice()
                 if (model.hasStory) Option(stringResource(Res.string.story_dossier), model::readDossier)
+                Option(stringResource(Res.string.credits) + device.keyLabel("C", "Y"), model::openCredits)
                 if (model.levelsOpen > 1) LevelChoice(model)
                 model.record?.let { GameText(stringResource(Res.string.record, it), color = BunkerColors.Light) }
                 if (model.canKeepGame) Option(stringResource(Res.string.keep_game) + device.keyLabel("Esc", "B"), model::keepGame)

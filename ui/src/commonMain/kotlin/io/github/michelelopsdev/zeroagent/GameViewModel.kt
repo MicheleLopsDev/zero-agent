@@ -106,6 +106,9 @@ class GameViewModel(
     var isCardOpen by mutableStateOf(false)
         private set
 
+    var areCreditsOpen by mutableStateOf(false)
+        private set
+
     /** Vero mentre si legge il biglietto del livello: il gioco è in pausa. */
     var isNoteOpen by mutableStateOf(false)
         private set
@@ -265,6 +268,14 @@ class GameViewModel(
         isCardOpen = false
     }
 
+    fun openCredits() {
+        areCreditsOpen = isIntroVisible
+    }
+
+    fun closeCredits() {
+        areCreditsOpen = false
+    }
+
     fun openNote() {
         if (loop.current.note == null) return
         wasPausedBeforeNote = isPaused
@@ -311,6 +322,7 @@ class GameViewModel(
         when {
             reader != null -> closeStory()
             isCardOpen -> closeCard()
+            areCreditsOpen -> closeCredits()
             isNoteOpen -> closeNote()
             isCipherOpen -> closeCipher()
             else -> pause()
@@ -337,6 +349,7 @@ class GameViewModel(
         if (!isNewPress) return
         if (reader != null) return onStoryKey(key)
         if (isCardOpen) return if (key in CONFIRM_KEYS + Key.I + Key.Escape) closeCard() else Unit
+        if (areCreditsOpen) return if (key in CONFIRM_KEYS + Key.C + Key.Escape) closeCredits() else Unit
         if (isNoteOpen) return if (key in CONFIRM_KEYS + Key.I + Key.Escape) closeNote() else Unit
         val isChoosing = isIntroVisible || (loop.current.phase.isOver && !loop.current.isRunLost)
         when {
@@ -346,6 +359,7 @@ class GameViewModel(
             isIntroVisible && key in KeyControls.UP -> level = (level - 1).coerceAtLeast(1)
             isIntroVisible && key in KeyControls.DOWN -> level = (level + 1).coerceAtMost(levelsOpen)
             key == Key.I && isIntroVisible -> openCard()
+            key == Key.C && isIntroVisible -> openCredits()
             key == Key.I && isPaused -> openNote()
             key == Key.T && canAskForTime && !isIntroVisible -> retryWithMoreTime()
             key == Key.Escape && canKeepGame -> keepGame()

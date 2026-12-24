@@ -19,6 +19,7 @@
 | Tempo scaduto nel [percorso finale](29-percorso-finale.md) | Un capitolo diverso, prima di ritentare |
 | Schermata iniziale, *Dossier* | Tutti i capitoli già scoperti |
 | Schermata iniziale, ritratto | La scheda dell'agente scelto; con la tastiera I, con il gamepad X |
+| Schermata iniziale, *Crediti* | Chi ha fatto il gioco, fatti veri e fonti, licenze |
 | Schermata iniziale, pausa, livello vinto | L'obiettivo del livello o il suo risultato |
 | Nel primo mobile aperto dalla seconda stanza in poi | Un biglietto scritto a mano: una riga personale e un [consiglio](20-prototipo.md) |
 | Nelle stanze, quando compare il rivale | Un [fumetto](#2-una-pagina) sopra la testa di chi parla |
@@ -35,7 +36,7 @@ L'immagine è a sinistra, il testo a destra; se non ci sta, scorre. Le vignette,
 | Aprire *I fatti*, la storia vera, quando c'è | Pulsante | F | Y |
 | Saltare tutto | Pulsante, o Indietro | Esc | B |
 
-Solo le pagine con la storia vera, `HISTORY`, hanno un'etichetta, *Storia*: così [vero e inventato](16-fatti-e-immagini.md#1-vero-e-inventato-sempre-separati) non si confondono. L'avviso che è un'opera di fantasia compare una volta sola, nella prima pagina dell'introduzione.
+Solo le pagine con la storia vera, `HISTORY`, hanno un'etichetta, *Storia*: così [vero e inventato](16-fatti-e-immagini.md#1-vero-e-inventato-sempre-separati) non si confondono. L'avviso che è un'opera di fantasia, le fonti e i crediti delle foto non sono nelle pagine: stanno nei [crediti](#6-i-crediti).
 
 ## 3. La cartella
 
@@ -46,7 +47,7 @@ Solo le pagine con la storia vera, `HISTORY`, hanno un'etichetta, *Storia*: cos�
 | `en.json`, `it.json`, `es.json`, `fr.json`, `de.json` | Capitoli (l'introduzione, uno per livello, quello del percorso finale perso), schede, obiettivi e battute |
 | `nome.webp` | Le immagini: 1280x720, quelle delle schede 900x1200 |
 
-Ogni file contiene `chapters` (i capitoli), `cards` (le schede), `goals` (gli obiettivi), `meetings` (le battute nelle stanze), `runTalks` (quelle del percorso finale) e `notes` (le righe personali dei biglietti). La struttura esatta è in `Story.kt`.
+Ogni file contiene `chapters` (i capitoli), `cards` (le schede), `goals` (gli obiettivi), `meetings` (le battute nelle stanze), `runTalks` (quelle del percorso finale) `notes` (le righe personali dei biglietti) e `credits` (le parti dei crediti sulla storia). La struttura esatta è in `Story.kt`.
 
 I campi di una pagina:
 
@@ -56,7 +57,7 @@ I campi di una pagina:
 | `title`, `text` | Il testo; ciò che sta tra `[[` e `]]` nasce cancellato |
 | `image` | Nome dell'immagine, senza estensione |
 | `agent` | `ZERO` o `X`, se la pagina è solo per uno dei due |
-| `credit` | Per le foto: cosa mostrano, autore, archivio |
+| `note` | Una riga scritta a mano dall'agente X in fondo a un documento |
 | `facts` | La pagina con la storia vera |
 | `lines` | I fumetti di una vignetta: chi parla e che cosa dice |
 | `effect` | Il movimento di una vignetta: `SHAKE` trema, `FLASH` lampeggia, `ZOOM` si avvicina |
@@ -73,7 +74,20 @@ Se una lingua manca si usa l'inglese. Un test controlla che tutte le lingue abbi
 | `StoryScreen`, `ComicScreen` in `:ui` | Disegnano la pagina o la vignetta |
 | `TalkPlayer`, `TalkBubble` in `:ui` | I fumetti nelle stanze: quando e dove |
 | `CardScreen` in `:ui` | Il ritratto e la scheda |
+| `CreditsScreen` in `:ui` | I crediti |
 
 ## 5. Come si pubblica
 
 **Deciso dal maintainer il 24 dicembre 2026:** la storia resta privata fino all'uscita. I suoi file si pubblicano insieme al gioco, in un archivio a parte, così chi riceve il gioco può avere tutto il sorgente.
+
+## 6. I crediti
+
+Voce *Crediti* della schermata iniziale; con la tastiera C, con il gamepad Y. **Deciso dal maintainer**: i dossier raccontano, i crediti dicono che cosa è vero e da dove viene.
+
+| Parte | Dove sono i testi |
+| --- | --- |
+| Il gioco, vero e inventato, musiche e suoni, caratteri e software | Nei testi del gioco: ci sono sempre |
+| I fatti veri dei dossier con le fonti, le foto d'epoca | In `credits`, con la storia: senza la cartella non compaiono e niente è anticipato |
+
+- **Scorrono da soli**, con la loro musica; trascinandoli si fermano. Un tocco li chiude.
+- **Nessuna licenza chiede il credito accanto all'immagine.** Le foto degli Archivi nazionali USA sono senza restrizioni d'uso e i caratteri hanno la Open Font License: basta indicarli in un punto solo del gioco.

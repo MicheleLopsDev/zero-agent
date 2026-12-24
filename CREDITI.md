@@ -48,8 +48,15 @@ Per la musica servono **due licenze**: una per la composizione e una per la regi
 | `ui/src/commonMain/composeResources/font/hand_x.ttf` | Caveat, The Caveat Project Authors | [google/fonts, ofl/caveat](https://github.com/google/fonts/tree/main/ofl/caveat) | [SIL Open Font License 1.1](licenze/OFL-Caveat.txt) | 2026-12-24 | Un solo peso, solo i caratteri latini |
 | `ui/src/commonMain/composeResources/font/hand_zero.ttf` | Kalam, Indian Type Foundry | [google/fonts, ofl/kalam](https://github.com/google/fonts/tree/main/ofl/kalam) | [SIL Open Font License 1.1](licenze/OFL-Kalam.txt) | 2026-12-24 | Solo i caratteri latini |
 
-## Librerie da citare
+## Software
 
-| Libreria | Dove | Licenza |
+Librerie incluse nel gioco. Le versioni sono in [libs.versions.toml](gradle/libs.versions.toml).
+
+| Libreria | Origine | Licenza |
 | --- | --- | --- |
-| [JOrbis](https://github.com/ymnk/jorbis), JCraft | Versione PC, legge le musiche | LGPL 2.1, compatibile con la GPL-3.0 del progetto |
+| Kotlin, kotlinx.coroutines, kotlinx.serialization | [JetBrains](https://github.com/JetBrains/kotlin) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| Compose Multiplatform | [JetBrains](https://github.com/JetBrains/compose-multiplatform) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| Jetpack: Activity, DataStore, Lifecycle | [Android Open Source Project](https://github.com/androidx/androidx) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| Jamepad, solo su PC | [libGDX](https://github.com/libgdx/Jamepad) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| SDL, dentro Jamepad | [libsdl.org](https://www.libsdl.org) | [zlib](https://www.libsdl.org/license.php) |
+| [JOrbis](https://github.com/ymnk/jorbis), JCraft, solo su PC: legge le musiche | [JCraft](https://github.com/ymnk/jorbis) | LGPL 2.1, compatibile con la GPL-3.0 del progetto |

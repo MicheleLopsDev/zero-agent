@@ -168,4 +168,15 @@
     <string name="note">Zettel</string>
     <string name="note_lamp">%1$s: Ich habe dir ein Licht mehr angemacht.</string>
     <string name="note_traps">%1$s: Da sind versteckte Fallen. Ich habe sie markiert.</string>
+
+    <!-- Crediti -->
+    <string name="credits">Mitwirkende</string>
+    <string name="credits_game">DAS SPIEL</string>
+    <string name="credits_game_text">Zero Agent ist ein eigenständiges, kostenloses Open-Source-Spiel von MicheleLopsDev.\nCode, Zeichnungen, Musik und Geräusche entstanden mit Hilfe von KI. Das Symbol wurde mit Google Gemini erzeugt.\nInspiriert von der Spielmechanik der Raum-für-Raum-Spiele der 1980er.\n\nCode, Zeichnungen und Geräusche: Lizenz GPL-3.0-or-later.\ngithub.com/MicheleLopsDev/zero-agent</string>
+    <string name="credits_truth">WAHR UND ERFUNDEN</string>
+    <string name="credits_truth_text">Dies ist eine Fiktion ohne Verbindung zu einer Regierung oder Behörde. Agenten, Bunker, Roboter und Geheimpläne sind erfunden.\n\nDer historische Hintergrund ist echt: Am 17. April 1961 landeten rund 1.400 von der CIA ausgebildete Exilkubaner der Brigade 2506 in der Schweinebucht.\nQuelle: JFK Library.</string>
+    <string name="credits_sounds">MUSIK UND GERÄUSCHE</string>
+    <string name="credits_sounds_text">Eigene Musik und Effekte, für dieses Spiel von einem Programm erzeugt, das zum Projekt gehört.\n\nZwei gemeinfreie Melodien, für dieses Spiel arrangiert: „Schwarze Augen“ aus der „Valse Hommage“ von Florian Hermann, 1879, und „Wayfaring Stranger“, ein amerikanisches Volkslied.</string>
+    <string name="credits_libraries">SCHRIFTEN UND SOFTWARE</string>
+    <string name="credits_libraries_text">Handschriften: Caveat von The Caveat Project Authors und Kalam von Indian Type Foundry. SIL Open Font License 1.1.\n\nKotlin, Compose Multiplatform, Jetpack und Jamepad: Apache License 2.0. SDL: zlib-Lizenz. JOrbis: LGPL 2.1.\n\nVollständige Liste und Lizenztexte: CREDITI.md im Projekt.</string>
 </resources>

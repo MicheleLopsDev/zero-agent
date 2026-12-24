@@ -49,10 +49,11 @@ class StoryLibraryTest {
         cards.map { card -> listOf(card.agent, card.image, card.rows.size) },
         goals.map { it.agent to it.level },
         (meetings + runTalks).map { talk -> listOf(talk.agent, talk.level, talk.number, talk.lines.map { it.agent }) },
+        credits.size,
     )
 
     private fun StoryPage.shape(): List<Any?> =
-        listOf(kind, image, agent, text.split("[[").size, credit != null, facts?.shape(), lines.map { it.agent }, effect, music)
+        listOf(kind, image, agent, text.split("[[").size, note != null, facts?.shape(), lines.map { it.agent }, effect, music)
 
     private companion object {
         const val LEVELS = 4
