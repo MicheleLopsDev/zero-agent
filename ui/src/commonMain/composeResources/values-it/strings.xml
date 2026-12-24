@@ -69,7 +69,8 @@
     <string name="rival_x">L'Agente X</string>
     <string name="rival_zero">L'Agente Zero</string>
     <string name="agent_zero">Agente Zero</string>
-    <string name="agent_x_trial">Agente X · prova</string>
+    <string name="agent_x">Agente X</string>
+    <string name="agent_x_locked">Finisci i quattro livelli per giocare con l'Agente X</string>
     <string name="new_game">Nuova partita</string>
     <string name="button_hide">SPARISCI</string>
     <string name="notice_keep_still">Per sparire resta a terra, senza muoverti</string>

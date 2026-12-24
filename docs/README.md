@@ -33,6 +33,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 27. [La storia nel gioco](27-storia-nel-gioco.md): quando si legge, come è fatta una pagina e perché i testi non sono qui.
 28. [Robot elettrificati e trappole elettriche](28-elettricita.md): regole, posizioni, scossa e bilanciamento.
 29. [Il percorso finale](29-percorso-finale.md): come si chiude il livello 4, con le piante dei due agenti.
+30. [Versione candidata all'uscita](30-uscita.md): versione definitiva e di prova, chiave di firma, che cosa manca per pubblicare.
 
 ## Da dove vengono i contenuti
 

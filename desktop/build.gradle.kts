@@ -17,13 +17,17 @@ dependencies {
     implementation(libs.jamepad)
 }
 
+// Con -Pprova si crea la versione di prova: tutto aperto da subito e salvataggi a parte.
+val isTrial = providers.gradleProperty("prova").isPresent
+
 compose.desktop.application {
+    jvmArgs("-Dzeroagent.prova=$isTrial")
     mainClass = "io.github.michelelopsdev.zeroagent.MainKt"
     // Il Java di Android Studio non sa creare i pacchetti: si usa quello scaricato da Gradle.
     javaHome = javaToolchains.launcherFor(java.toolchain).get().metadata.installationPath.asFile.path
     nativeDistributions {
         targetFormats(TargetFormat.AppImage)
-        packageName = "Zero Agent"
+        packageName = if (isTrial) "Zero Agent prova" else "Zero Agent"
         packageVersion = libs.versions.app.version.get().substringBefore("-")
         modules("jdk.unsupported")
         windows.iconFile = file("icon.ico")
@@ -34,7 +38,7 @@ compose.desktop.application {
 tasks.register<Zip>("zipForPlayers") {
     group = "distribution"
     from(tasks.named("createDistributable"))
-    from(rootProject.files("LICENSE", "CREDITI.md")) { into("Zero Agent") }
-    archiveFileName = "zero-agent-pc-${libs.versions.app.version.get()}.zip"
+    from(rootProject.files("LICENSE", "CREDITI.md")) { into(if (isTrial) "Zero Agent prova" else "Zero Agent") }
+    archiveFileName = "zero-agent-pc${if (isTrial) "-prova" else ""}-${libs.versions.app.version.get()}.zip"
     destinationDirectory = layout.buildDirectory.dir("zip")
 }

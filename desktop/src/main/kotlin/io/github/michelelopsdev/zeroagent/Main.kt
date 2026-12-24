@@ -27,6 +27,9 @@ import java.awt.Dimension
 import java.io.File
 import kotlinx.coroutines.runBlocking
 
+/** Lo decide Gradle, con l'opzione -Pprova. */
+private val isTrial = System.getProperty("zeroagent.prova").toBoolean()
+
 fun main() {
     val data = PreferenceDataStoreFactory.create { settingsFile() }
     val windowStore = WindowStore(data)
@@ -37,7 +40,7 @@ fun main() {
 
 @Composable
 private fun ApplicationScope.GameWindow(data: DataStore<Preferences>, windowStore: WindowStore, state: WindowState) {
-    val model = remember { GameViewModel(data, InputDevice.KEYBOARD, ::DesktopAudioPlayer) }
+    val model = remember { GameViewModel(data, InputDevice.KEYBOARD, isTrial, ::DesktopAudioPlayer) }
     Window(
         onCloseRequest = {
             runBlocking {
@@ -47,7 +50,7 @@ private fun ApplicationScope.GameWindow(data: DataStore<Preferences>, windowStor
             exitApplication()
         },
         state = state,
-        title = "Zero Agent",
+        title = if (isTrial) "Zero Agent (prova)" else "Zero Agent",
         icon = remember { icon() },
         onPreviewKeyEvent = { event ->
             val isDown = event.type == KeyEventType.KeyDown
@@ -72,7 +75,8 @@ private fun ScaledToWindow(content: @Composable () -> Unit) = BoxWithConstraints
 
 private fun icon() = BitmapPainter(checkNotNull(object {}.javaClass.getResource("/icon.png")).readBytes().decodeToImageBitmap())
 
-private fun settingsFile() = File(System.getProperty("user.home"), ".zero-agent/controls.preferences_pb")
+// La versione di prova ha le sue partite: non deve sbloccare niente in quella definitiva.
+private fun settingsFile() = File(System.getProperty("user.home"), "${if (isTrial) ".zero-agent-prova" else ".zero-agent"}/controls.preferences_pb")
 
 private fun WindowState.toggleFullScreen() {
     placement = if (placement == WindowPlacement.Fullscreen) WindowPlacement.Floating else WindowPlacement.Fullscreen

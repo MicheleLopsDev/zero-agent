@@ -25,8 +25,16 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Tiene la partita quando Android ricrea la schermata, per esempio al cambio di lingua. */
-class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, loadAudio: () -> AudioPlayer) : ViewModel() {
+/**
+ * Tiene la partita quando Android ricrea la schermata, per esempio al cambio di lingua.
+ * Nella versione di prova, [isTrial], livelli e agenti sono tutti aperti da subito.
+ */
+class GameViewModel(
+    data: DataStore<Preferences>,
+    startDevice: InputDevice,
+    private val isTrial: Boolean,
+    loadAudio: () -> AudioPlayer,
+) : ViewModel() {
     /** I livelli di ogni agente: cambia solo il percorso finale. */
     private val levelsOf = AgentKind.entries.associateWith { kind -> RoomLibrary.load(kind).map { rooms -> rooms.map(::RoomMap) } }
     private val levels get() = levelsOf.getValue(agentKind)
@@ -34,7 +42,7 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
     private val gameStore = GameStore(data, levelsOf.values.flatten().flatten())
     val audio = GameAudio(data, viewModelScope, loadAudio)
 
-    /** Con chi si gioca la prossima partita. Poterlo scegliere da subito è provvisorio. */
+    /** Con chi si gioca la prossima partita. */
     var agentKind by mutableStateOf(AgentKind.ZERO)
 
     /** Il livello della prossima partita, contato da 1. */
@@ -50,9 +58,13 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
     private val nextLevel: Int
         get() = (levelsDone + 1).coerceAtMost(levels.size)
 
-    /** I livelli che si possono scegliere: quelli finiti e il successivo, o tutti durante le prove. */
+    /** I livelli che si possono scegliere: quelli finiti e il successivo. */
     val levelsOpen: Int
-        get() = if (ARE_ALL_LEVELS_OPEN) levels.size else nextLevel
+        get() = if (isTrial) levels.size else nextLevel
+
+    /** Il secondo agente si sblocca finendo il gioco una volta. */
+    val canChooseAgent: Boolean
+        get() = isTrial || levelsDone == levels.size
 
     /** Vero a livello vinto, se ce n'è un altro. */
     val hasNextLevel: Boolean
@@ -185,7 +197,7 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
     fun readLostEnding() = read(story().drop(levels.size + 1))
 
     /** Tutto quello che si è già scoperto; finito il gioco, anche l'altro finale. */
-    fun readDossier() = read(if (ARE_ALL_LEVELS_OPEN || levelsDone == levels.size) story() else story().take(levelsDone + 1))
+    fun readDossier() = read(if (isTrial || levelsDone == levels.size) story() else story().take(levelsDone + 1))
 
     fun readNext() {
         reader?.next()
@@ -246,11 +258,11 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
         val isNewPress = keys.onKey(key, isDown)
         if (!isNewPress) return
         if (reader != null) return onStoryKey(key)
-        val canChooseAgent = isIntroVisible || (loop.current.phase.isOver && !loop.current.isRunLost)
+        val isChoosing = isIntroVisible || (loop.current.phase.isOver && !loop.current.isRunLost)
         when {
             key == Key.M -> audio.switchMusic()
             key == Key.N -> audio.switchSounds()
-            canChooseAgent && key in KeyControls.LEFT + KeyControls.RIGHT -> agentKind = agentKind.rival
+            isChoosing && canChooseAgent && key in KeyControls.LEFT + KeyControls.RIGHT -> agentKind = agentKind.rival
             isIntroVisible && key in KeyControls.UP -> level = (level - 1).coerceAtLeast(1)
             isIntroVisible && key in KeyControls.DOWN -> level = (level + 1).coerceAtMost(levelsOpen)
             key == Key.T && canAskForTime && !isIntroVisible -> retryWithMoreTime()
@@ -325,9 +337,6 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
     override fun onCleared() = audio.release()
 
     private companion object {
-        /** Provvisorio, per provare il prototipo: da mettere a false prima di pubblicare il gioco. */
-        const val ARE_ALL_LEVELS_OPEN = true
-
         val CONFIRM_KEYS = setOf(Key.Enter, Key.NumPadEnter)
     }
 }

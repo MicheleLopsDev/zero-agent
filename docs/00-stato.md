@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 24 dicembre 2026
-**Fase attuale:** [prototipo giocabile](20-prototipo.md) su Android, con tutti e [quattro i livelli](15-livelli-e-progressione.md); [versione PC](21-versione-pc-e-itch.md) scritta e provata su Windows.
+**Fase attuale:** [versione candidata all'uscita](30-uscita.md), per Android e Windows, con tutti e [quattro i livelli](15-livelli-e-progressione.md). Il maintainer deve giudicarla; niente è pubblicato.
 
 Questo documento dice a che punto è il progetto e si aggiorna a ogni passo. I dettagli stanno nei documenti elencati nell'[indice](README.md).
 
@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-24 | Versione candidata 1.0.0-rc1: quella definitiva, con i livelli da sbloccare, separata da quella di prova. Non pubblicata | [Uscita](30-uscita.md) |
 | 2026-12-24 | Trappole elettriche, anche nascoste, dal livello 2 e robot elettrificati nel livello 4. I robot si illuminano prima di sparare | [Elettricità](28-elettricita.md) |
 | 2026-12-24 | Percorso finale del livello 4: tre stanze diverse per ogni agente, trappole accese dal rivale, cronometro a parte. Da provare | [Il percorso finale](29-percorso-finale.md) |
 | 2026-12-24 | Schermate della storia: introduzione, capitoli e dossier da rileggere. I testi non sono nel repository | [La storia nel gioco](27-storia-nel-gioco.md) |

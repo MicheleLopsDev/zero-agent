@@ -1,17 +1,21 @@
 # Decisioni da rivedere
 
-*Scritto il 24 dicembre 2026.* Il maintainer ha chiesto di proseguire nella notte e di rivedere insieme le scelte. Questo è l'elenco completo di quelle prese dall'assistente. **Sono tutte modificabili**: quasi sempre basta un numero in `Tuning.kt` o una riga in `rooms.json`.
+*Scritto il 24 dicembre 2026.* Il maintainer ha chiesto di proseguire fino alla fine e di giudicare dopo. Questo è l'elenco completo di quelle prese dall'assistente. **Sono tutte modificabili**: quasi sempre basta un numero in `Tuning.kt` o una riga in `rooms.json`.
 
 *Qui non ci sono anticipazioni sulla storia.*
 
 ## In breve
 
-Le quattro che contano di più, da giudicare giocando:
+Quelle che contano di più, da giudicare giocando la [versione di prova](30-uscita.md#1-le-due-versioni):
 
 1. **Livello 4 a 7 minuti** invece di 8, perché era più facile del livello 3.
 2. **5 minuti in più dopo tre sconfitte di fila**, facoltativi.
 3. **Agente con il pad in ascensore**, solo dove lo schermo è abbastanza largo.
 4. **Piante e nomi delle stanze** dei livelli 2, 3 e 4.
+5. **Agente X dopo aver finito il gioco una volta**, con tutti i livelli già aperti.
+6. **Percorso finale in 2 minuti.**
+
+Quello che invece deve **fare** il maintainer prima dell'uscita, come la chiave di firma, è nel [documento 30](30-uscita.md#4-prima-di-pubblicare).
 
 ## 1. Bilanciamento
 
@@ -49,7 +53,6 @@ Numeri e metodo: [Bilanciamento](18-bilanciamento.md#10-le-misure-sulle-stanze-v
 | Il rivale aspetta almeno 5 secondi dopo uno sblocco | Prima poteva comparire nello stesso istante, e il Passe-partout sembrava sprecato |
 | Quanti bonus e allarmi in ogni livello | Tabelle nei documenti dei due livelli |
 | Cifrario con 12 posizioni e 5 linee | Già proposto nel documento del [cifrario](17-cifrario.md#7-nei-livelli-successivi); nei livelli 1 e 2 restano 8 e 3 |
-| Schermata di vittoria generica dopo il livello 4 | Provvisoria |
 
 ### Percorso finale
 
@@ -74,6 +77,9 @@ Regole e piante: [documento 29](29-percorso-finale.md).
 | Il robot elettrificato scarica a 2,5 caselle, poi resta scarico 2 secondi | C'è un trucco da imparare | Scarica più lunga o più frequente |
 | Il terminale ferma i robot elettrificati, non le trappole | Le trappole non si spengono mai | |
 | La scossa colpisce anche X invisibile sopra una piastra | L'invisibilità protegge solo dai robot | |
+| Il robot si carica a 3 caselle ma colpisce a 2,5 | Chi lo sfiora fa in tempo ad allontanarsi | Stessa distanza, più severo |
+| Tempi dei livelli invariati dopo le trappole | Nella [stima](28-elettricita.md#8-che-cosa-è-stato-controllato) chi segue la spia perde al massimo un punto su cento | Meno trappole, se risulta troppo difficile |
+| **Nessun robot vede chi è sul montacarichi** accanto | È un posto sicuro, uguale per tutti i robot, e il cono di luce finisce al bordo | Farli vedere anche lì: più difficile aspettare il momento giusto |
 
 ## 4. Suoni e musica
 
@@ -114,11 +120,17 @@ Le scelte sulla trama non sono qui, per non anticipare nulla.
 | R dalla pausa per una nuova partita, Esc per tornare a quella in corso | Prima serviva il mouse | |
 | La finestra ricorda la misura, non la posizione | Potrebbe finire fuori da uno schermo che non c'è più | Ricordarle tutte e due |
 
-## 7. Da ricordare prima di pubblicare
+## 7. Versione definitiva
 
-- **Tutti i livelli sono aperti da subito**, solo per le prove: `ARE_ALL_LEVELS_OPEN` in `GameViewModel.kt` va messo a `false`.
-- I file della storia vanno pubblicati insieme al gioco, in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica).
-- Il secondo agente si può scegliere già dal livello 1, sempre solo per le prove.
+Come si crea e che cosa manca: [documento 30](30-uscita.md).
+
+| Scelta | Perché | Alternativa |
+| --- | --- | --- |
+| L'agente X si sblocca finendo i quattro livelli una volta, e può giocarli subito tutti | I livelli già aperti restano aperti | Farle ricominciare dal primo livello |
+| Due versioni separate: definitiva e di prova | Si giudica tutto senza dover prima finire il gioco | Una sola, con un codice segreto |
+| Si installano una accanto all'altra, con salvataggi separati | Provare non rovina la partita vera | |
+| Numero di versione 1.0.0-rc1 | È una candidata; la 1.0.0 sarà quella pubblicata | |
+| I file della storia escono insieme al gioco, in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica) | **Deciso dal maintainer** | |
 
 ## 8. Domande ancora senza risposta
 

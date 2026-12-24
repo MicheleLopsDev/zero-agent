@@ -41,7 +41,7 @@ Qui le regole con i numeri del livello 1. Vincendolo si passa al **[livello 2](2
 
 ### Il secondo agente, in prova
 
-Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **Agente X · prova**. È **provvisorio**: nel gioco finito il primo livello si gioca solo con Zero ([livelli](15-livelli-e-progressione.md#1-i-livelli)). Per cambiare agente a metà partita: pausa, poi *Nuova partita*.
+Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **Agente X**. Nella versione definitiva l'Agente X si sblocca dopo aver finito i quattro livelli; in quella [di prova](30-uscita.md#1-le-due-versioni) c'è da subito. Per cambiare agente a metà partita: pausa, poi *Nuova partita*.
 
 - Stanze, tempo, batteria e bonus sono gli stessi. A richiudere i terminali viene l'altro agente.
 - X non ha pistola, doppia capriola né arrampicata. Cosa sa fare lo dice la schermata iniziale.

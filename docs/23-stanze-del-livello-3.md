@@ -236,9 +236,9 @@ D.==............R...........==.D
 
 È [più difficile](17-cifrario.md#7-nei-livelli-successivi) che nei primi due livelli: 12 posizioni e 5 linee per anello. Le righe scoperte sono **inventate**.
 
-## 7. Tutti i livelli aperti, per ora
+## 7. Tutti i livelli aperti, solo per provare
 
-Durante le prove la schermata iniziale lascia scegliere **qualsiasi livello**, senza aver vinto i precedenti. È **provvisorio**: prima di pubblicare il gioco si mette a `false` `ARE_ALL_LEVELS_OPEN` in `GameViewModel.kt`, e si torna alla regola del [livello 2](22-stanze-del-livello-2.md#6-passare-da-un-livello-allaltro).
+Nella [versione di prova](30-uscita.md#1-le-due-versioni) la schermata iniziale lascia scegliere **qualsiasi livello**. In quella definitiva vale la regola del [livello 2](22-stanze-del-livello-2.md#6-passare-da-un-livello-allaltro): ogni livello finito apre il successivo.
 
 ## 8. Cosa è stato controllato
 

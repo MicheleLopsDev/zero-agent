@@ -2,6 +2,9 @@ package io.github.michelelopsdev.zeroagent.core
 
 import kotlinx.serialization.Serializable
 
+// La corrente non arriva fino ai bordi della piastra.
+private const val TRAP_EDGE = 0.2f
+
 /**
  * Una trappola elettrica nel pavimento, lunga [length] caselle. È sempre accesa e niente la spegne: si salta.
  * Se è nascosta la tradisce solo una scintilla, finché non dà la prima scossa o non la mostra lo scanner.
@@ -13,11 +16,7 @@ data class ElectricTrap(val column: Int, val row: Int, val length: Int, val isHi
 
     /** Dove passa la corrente: un po' più stretta della piastra, a favore di chi salta. */
     val box: Box
-        get() = Box(column + EDGE, floor - Tuning.TRAP_HEIGHT, column + length - EDGE, floor)
-
-    private companion object {
-        const val EDGE = 0.2f
-    }
+        get() = Box(column + TRAP_EDGE, floor - Tuning.TRAP_HEIGHT, column + length - TRAP_EDGE, floor)
 }
 
 /** Le trappole colpiscono anche chi è invisibile, la scarica di un robot no. */

@@ -69,7 +69,8 @@
     <string name="rival_x">La Agente X</string>
     <string name="rival_zero">El Agente Zero</string>
     <string name="agent_zero">Agente Zero</string>
-    <string name="agent_x_trial">Agente X · prueba</string>
+    <string name="agent_x">Agente X</string>
+    <string name="agent_x_locked">Termina los cuatro niveles para jugar con la Agente X</string>
     <string name="new_game">Nueva partida</string>
     <string name="button_hide">OCULTA</string>
     <string name="notice_keep_still">Para desaparecer, quédate quieta en el suelo</string>

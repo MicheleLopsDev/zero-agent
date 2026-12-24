@@ -71,7 +71,8 @@
     <string name="rival_x">Agent X</string>
     <string name="rival_zero">Agent Zero</string>
     <string name="agent_zero">Agent Zero</string>
-    <string name="agent_x_trial">Agent X · trial</string>
+    <string name="agent_x">Agent X</string>
+    <string name="agent_x_locked">Win all four levels to play as Agent X</string>
     <string name="new_game">New game</string>
     <string name="button_hide">HIDE</string>
     <string name="notice_keep_still">To vanish, stand still on the ground</string>

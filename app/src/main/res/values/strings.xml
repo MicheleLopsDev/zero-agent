@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Gli altri testi sono in :ui, comuni alla versione PC. -->
-<resources>
-    <string name="app_name" translatable="false">Zero Agent</string>
-</resources>

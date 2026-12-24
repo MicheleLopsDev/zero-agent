@@ -25,7 +25,7 @@ private val Context.savedData by preferencesDataStore("buttons")
 class MainActivity : ComponentActivity() {
     private val model: GameViewModel by viewModels {
         viewModelFactory {
-            initializer { GameViewModel(applicationContext.savedData, InputDevice.TOUCH) { AndroidAudioPlayer(applicationContext) } }
+            initializer { GameViewModel(applicationContext.savedData, InputDevice.TOUCH, BuildConfig.IS_TRIAL) { AndroidAudioPlayer(applicationContext) } }
         }
     }
 

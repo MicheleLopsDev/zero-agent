@@ -100,6 +100,10 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 24 | [Stanze del livello 4](docs/24-stanze-del-livello-4.md) | Piante dell'ultimo livello, Passe-partout |
 | 25 | [Decisioni da rivedere](docs/25-decisioni-da-rivedere.md) | Scelte prese in autonomia, da confermare con il maintainer |
 | 26 | [Suoni e musica](docs/26-suoni-e-musica.md) | Brani, effetti e come sono fatti |
+| 27 | [La storia nel gioco](docs/27-storia-nel-gioco.md) | Come si legge e perché i testi non sono qui |
+| 28 | [Elettricità](docs/28-elettricita.md) | Robot elettrificati e trappole elettriche |
+| 29 | [Percorso finale](docs/29-percorso-finale.md) | Come si chiude il livello 4 |
+| 30 | [Uscita](docs/30-uscita.md) | Versione definitiva e di prova, chiave di firma, che cosa manca |
 | | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 
 ## Compilare
@@ -109,18 +113,20 @@ Serve Android Studio Quail 4 (2026.1.4) o [più recente](https://developer.andro
 | Configurazione | Cosa fa | Da terminale, su Windows |
 | --- | --- | --- |
 | **app** | Installa e avvia sul telefono; la crea Android Studio | |
-| **installa** | Installa la versione di prova, senza avviarla | `.\gradlew.bat :app:installDebug` |
+| **installa** | Installa la versione per lo sviluppo, con tutti i livelli aperti, senza avviarla | `.\gradlew.bat :app:installDebug` |
 | **installa release** | Installa la versione release, senza debug: serve per misurare la fluidità | `.\gradlew.bat :app:installRelease` |
-| **gioca su PC** | Avvia la versione PC | `.\gradlew.bat :desktop:run` |
-| **zip PC** | Crea lo zip per PC, in `desktop/build/zip` | `.\gradlew.bat :desktop:zipForPlayers` |
+| **gioca su PC** | Avvia la versione PC di prova | `.\gradlew.bat :desktop:run -Pprova` |
+| **zip PC** | Crea lo zip definitivo per PC, in `desktop/build/zip` | `.\gradlew.bat :desktop:zipForPlayers` |
+| **zip PC prova** | Come sopra, con tutti i livelli aperti | `.\gradlew.bat :desktop:zipForPlayers -Pprova` |
 | **test** | Tutti i test, sul PC | `.\gradlew.bat :core:test :data:test :ui:jvmTest` |
 | **lint** | Controllo automatico del codice | `.\gradlew.bat :app:lintDebug` |
-| **apk** | APK di prova, in `app/build/outputs/apk/debug` | `.\gradlew.bat :app:assembleDebug` |
-| **apk release** | APK release, in `app/build/outputs/apk/release` | `.\gradlew.bat :app:assembleRelease` |
+| **apk** | APK per lo sviluppo, in `app/build/outputs/apk/debug` | `.\gradlew.bat :app:assembleDebug` |
+| **apk prova** | APK veloce con tutti i livelli aperti, in `app/build/outputs/apk/prova` | `.\gradlew.bat :app:assembleProva` |
+| **apk release** | APK definitivo, in `app/build/outputs/apk/release` | `.\gradlew.bat :app:assembleRelease` |
 | **build completo** | Compila tutto, con test e lint | `.\gradlew.bat build` |
 | **pulisci** | Cancella i file generati | `.\gradlew.bat clean` |
 
-La versione release è firmata con la chiave di prova: va bene per il proprio telefono, non per Google Play.
+La versione release è firmata con la chiave definitiva solo se c'è `keystore.properties`; altrimenti usa quella di debug, che va bene per provare ma non per pubblicare. I passaggi sono in [Uscita](docs/30-uscita.md#3-la-chiave-di-firma).
 
 ## Contribuire
 
