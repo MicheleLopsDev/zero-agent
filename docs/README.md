@@ -30,6 +30,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 24. [Stanze del livello 4](24-stanze-del-livello-4.md): piante e Passe-partout.
 25. [Decisioni da rivedere](25-decisioni-da-rivedere.md): scelte prese in autonomia, da confermare.
 26. [Suoni e musica](26-suoni-e-musica.md): brani, effetti, da dove vengono e come si suonano.
+27. [La storia nel gioco](27-storia-nel-gioco.md): quando si legge, come è fatta una pagina e perché i testi non sono qui.
 
 ## Da dove vengono i contenuti
 

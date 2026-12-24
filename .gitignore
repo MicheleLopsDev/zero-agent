@@ -1,6 +1,9 @@
 # Schermate e materiale di terzi, solo sul PC del maintainer
 /doc/temp/
 
+# La storia del gioco: non si pubblica, per non anticipare niente
+/private/
+
 # Gradle e build
 .gradle/
 .kotlin/

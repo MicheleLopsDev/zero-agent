@@ -139,4 +139,13 @@
     <string name="new_record">Nuovo record!</string>
     <string name="audio_music">Musica</string>
     <string name="audio_sounds">Effetti sonori</string>
+    <string name="story_dossier">Dossier</string>
+    <string name="story_document">DOCUMENTO IMMAGINARIO</string>
+    <string name="story_history">STORIA</string>
+    <string name="story_facts">I fatti</string>
+    <string name="story_skip">Salta</string>
+    <string name="tap_to_continue">Tocca per continuare</string>
+    <string name="press_to_continue">Premi Invio per continuare</string>
+    <string name="story_disclaimer">Opera di fantasia ispirata a fatti storici. Questo documento non è mai esistito. Il gioco non è collegato ad alcun governo o agenzia.</string>
+    <string name="language">it</string>
 </resources>

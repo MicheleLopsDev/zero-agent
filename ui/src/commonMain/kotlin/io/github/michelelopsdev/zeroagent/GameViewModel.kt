@@ -18,6 +18,8 @@ import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.data.RoomLibrary
+import io.github.michelelopsdev.zeroagent.data.StoryLibrary
+import io.github.michelelopsdev.zeroagent.data.StoryPage
 import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -68,6 +70,16 @@ class GameViewModel(data: DataStore<Preferences>, loadAudio: () -> AudioPlayer) 
     var isCipherOpen by mutableStateOf(false)
         private set
     var controlSettings by mutableStateOf(ControlSettings())
+
+    /** La lingua dei testi sullo schermo, da usare anche per la storia. */
+    var language = "en"
+
+    /** La storia che si sta leggendo, sopra a tutto il resto. */
+    var reader: StoryReader? by mutableStateOf(null)
+        private set
+
+    /** Falso se il gioco è stato compilato senza la storia. */
+    val hasStory = story().isNotEmpty()
 
     /** Vuoti solo nei primi istanti, mentre si legge l'introduzione. */
     var sprites: Sprites? by mutableStateOf(null)
@@ -126,12 +138,37 @@ class GameViewModel(data: DataStore<Preferences>, loadAudio: () -> AudioPlayer) 
     fun retryWithMoreTime() = startNewGame(Tuning.HELP_SECONDS)
 
     private fun startNewGame(extraSeconds: Int = 0) {
+        val isFirstGame = isIntroVisible && level == 1 && levelsDone == 0
         if (!isIntroVisible && hasNextLevel) level = loop.current.level + 1
         loop = newLoop(extraSeconds)
         selectedRoom = 0
         isCipherOpen = false
         isIntroVisible = false
         isPaused = false
+        // Si legge in ascensore, dove il tempo è fermo.
+        if (isFirstGame) read(story().take(1))
+    }
+
+    private fun story(): List<List<StoryPage>> = StoryLibrary.load(language)
+
+    private fun read(chapters: List<List<StoryPage>>) {
+        val pages = chapters.flatten().filter { it.agent == null || it.agent == agentKind }
+        if (pages.isNotEmpty()) reader = StoryReader(pages)
+    }
+
+    /** Il capitolo che si scopre finendo un livello. */
+    fun readChapter(level: Int) = read(story().drop(level).take(1))
+
+    /** Tutto quello che si è già scoperto. */
+    fun readDossier() = read(story().take(if (ARE_ALL_LEVELS_OPEN) levels.size + 1 else levelsDone + 1))
+
+    fun readNext() {
+        reader?.next()
+        if (reader?.isFinished == true) closeStory()
+    }
+
+    fun closeStory() {
+        reader = null
     }
 
     /** Dalla pausa: si torna alla schermata iniziale, dove si può cambiare agente. */
@@ -161,7 +198,11 @@ class GameViewModel(data: DataStore<Preferences>, loadAudio: () -> AudioPlayer) 
 
     /** Il tasto Indietro o Esc durante la partita. */
     fun goBack() {
-        if (isCipherOpen) closeCipher() else pause()
+        when {
+            reader != null -> closeStory()
+            isCipherOpen -> closeCipher()
+            else -> pause()
+        }
     }
 
     fun pause() {
@@ -175,6 +216,7 @@ class GameViewModel(data: DataStore<Preferences>, loadAudio: () -> AudioPlayer) 
     fun onKey(key: Key, isDown: Boolean) {
         val isNewPress = keys.onKey(key, isDown)
         if (!isNewPress) return
+        if (reader != null) return onStoryKey(key)
         val canChooseAgent = isIntroVisible || loop.current.phase.isOver
         when {
             key == Key.M -> audio.switchMusic()
@@ -188,6 +230,14 @@ class GameViewModel(data: DataStore<Preferences>, loadAudio: () -> AudioPlayer) 
             isCipherOpen -> onCipherKey(key)
             key == Key.C -> openCipher()
             loop.current.phase == Phase.IN_ELEVATOR -> onElevatorKey(key)
+        }
+    }
+
+    private fun onStoryKey(key: Key) {
+        when (key) {
+            in CONFIRM_KEYS -> readNext()
+            Key.F -> reader?.openFacts()
+            Key.Escape -> closeStory()
         }
     }
 

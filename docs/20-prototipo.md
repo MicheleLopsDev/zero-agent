@@ -77,7 +77,9 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 
 | Manca | Arriva in |
 | --- | --- |
-| Storia, grafica definitiva | Fase 6 |
+| Grafica definitiva | Fase 6 |
+
+La [storia](27-storia-nel-gioco.md) c'è, ma i suoi testi non sono nel repository: chi compila il gioco da qui gioca senza.
 
 ## 4. Schermo e lingue
 

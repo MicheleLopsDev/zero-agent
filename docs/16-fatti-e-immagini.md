@@ -13,7 +13,7 @@
 | Solo immagini, musiche e suoni con licenza aperta ([regole](03-licenze-e-marchi.md#6-solo-materiale-aperto)) | Deciso |
 | Trattamento grafico | Proposta |
 
-Nessuna foto è stata aggiunta al progetto: qui ci sono solo i link.
+Nessuna foto è nel repository: qui ci sono solo i link. Quelle scelte stanno con la [storia](27-storia-nel-gioco.md), ognuna con la sua didascalia nel gioco.
 
 ## 1. Vero e inventato, sempre separati
 
@@ -43,8 +43,10 @@ Stato controllato sulle pagine di origine il 23 dicembre 2026. "Pubblico dominio
 | 7 | [Analisti al centro di interpretazione delle foto](https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000472372/) | US Air Force | Durante la crisi; giorno non indicato | Pubblico dominio |
 | 8 | [Nave sovietica *Kasimov* con casse di aerei, verso Cuba](https://catalog.archives.gov/id/404793162) | US Air Force | 28 settembre 1962 | Uso senza restrizioni |
 | 9 | [Posa della prima pietra della sede CIA](https://catalog.archives.gov/id/563882616), 13 foto | National Park Service | 3 novembre 1959 | Uso senza restrizioni |
+| 10 | [Registro del fascicolo *Northwoods*](https://catalog.archives.gov/id/305036) | Joint Chiefs of Staff | 1962 | Uso senza restrizioni |
+| 11 | [Breve storia di Radio Swan](https://catalog.archives.gov/id/193240), allegato al rapporto Taylor | Kennedy Library | 1961 | Uso senza restrizioni |
 
-I numeri 7 e 9 si usano solo ritagliati, senza volti riconoscibili.
+I numeri 10 e 11 sono documenti, controllati il 24 dicembre 2026 come i numeri 6, 8 e 9. I numeri 7 e 9 si usano solo ritagliati, senza volti riconoscibili.
 
 ### Da chiarire prima di usarle
 
@@ -54,7 +56,6 @@ I numeri 7 e 9 si usano solo ritagliati, senza volti riconoscibili.
 | [Tecnico a Swan Island](https://noaa.gov/media/44482), gennaio-aprile 1960 | La pagina NOAA non indica autore né diritti e mostra una persona identificata per nome |
 | [Mappe dei siti missilistici](https://maps.lib.utexas.edu/maps/cuba.html), 11 e 26 ottobre 1962 | Prodotte dalla CIA e ripubblicate dall'Università del Texas; manca una nota sui diritti |
 | [Edificio di Langley](https://www.cia.gov/legacy/headquarters/original-headquarters-building-ohb) | Foto senza autore né data |
-| [Pagina originale di Northwoods](https://nsarchive.gwu.edu/CMC-60/joint-chiefs-pretexts-to-invade-Cuba-1962) | Il documento è del governo, ma il sito che lo ospita chiede il permesso per i propri contenuti: servirebbe una copia dagli Archivi nazionali USA |
 
 ### Da scartare
 
@@ -113,6 +114,5 @@ Avviso all'avvio e nei crediti:
 
 ## 5. Prossimi passi
 
-1. Si guardano insieme le foto 1-9 e si scelgono quelle da usare.
-2. Quando riparte la grafica, si prova il trattamento su una sola foto e su un documento ricostruito.
-3. Ogni immagine scelta entra nel progetto con la sua riga nel [registro dei crediti](../CREDITI.md).
+1. Si rivedono insieme le foto scelte e il loro trattamento.
+2. Se le immagini entrano nel repository, ognuna porta la sua riga nel [registro dei crediti](../CREDITI.md).

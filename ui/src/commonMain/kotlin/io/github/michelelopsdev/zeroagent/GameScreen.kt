@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -71,6 +72,7 @@ import io.github.michelelopsdev.zeroagent.resources.ic_lock_open
 import io.github.michelelopsdev.zeroagent.resources.ic_pause
 import io.github.michelelopsdev.zeroagent.resources.intro
 import io.github.michelelopsdev.zeroagent.resources.keep_game
+import io.github.michelelopsdev.zeroagent.resources.language
 import io.github.michelelopsdev.zeroagent.resources.level
 import io.github.michelelopsdev.zeroagent.resources.lost_text
 import io.github.michelelopsdev.zeroagent.resources.lost_title
@@ -84,6 +86,7 @@ import io.github.michelelopsdev.zeroagent.resources.press_to_restart
 import io.github.michelelopsdev.zeroagent.resources.press_to_resume
 import io.github.michelelopsdev.zeroagent.resources.press_to_start
 import io.github.michelelopsdev.zeroagent.resources.record
+import io.github.michelelopsdev.zeroagent.resources.story_dossier
 import io.github.michelelopsdev.zeroagent.resources.tap_to_next
 import io.github.michelelopsdev.zeroagent.resources.tap_to_restart
 import io.github.michelelopsdev.zeroagent.resources.tap_to_resume
@@ -100,6 +103,8 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
     val loop = model.loop
+    val language = stringResource(Res.string.language)
+    SideEffect { model.language = language }
     val controls = remember { TouchControls() }
     var hud by remember(loop) { mutableStateOf(loop.current.toHud()) }
     // Si legge solo mentre si disegna: a ogni fotogramma si ridisegna, senza ricomporre la schermata.
@@ -118,6 +123,7 @@ fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
     // Si salva entrando e uscendo da una stanza, dopo una cattura e a fine partita.
     LaunchedEffect(loop, hud.phase) {
         if (hud.phase != Phase.IN_ELEVATOR) model.closeCipher()
+        if (hud.phase == Phase.WON) model.readChapter(hud.level)
         model.saveGame()
     }
     LaunchedEffect(loop, model.isPaused) {
@@ -161,6 +167,11 @@ fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
             hud.notice == null -> SearchHint(hud.reachable, Modifier.align(hud.messagePlace).padding(vertical = viewport.topDp + 40.dp))
         }
         CornerIcons(model, viewport, hasTouch)
+        val reader = model.reader
+        if (reader != null) {
+            StoryScreen(reader, hasTouch, onNext = model::readNext, onSkip = model::closeStory)
+            return@BoxWithConstraints
+        }
         Messages(model, hud, hasTouch)
         val hasMessage = model.isIntroVisible || hud.phase.isOver || (model.isPaused && !model.areControlsUnlocked)
         if (hasMessage) AudioSwitches(model.audio, hasTouch, Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.displayCutout).padding(8.dp))
@@ -321,6 +332,7 @@ private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
                 agentChoice()
                 if (model.levelsOpen > 1) LevelChoice(model)
                 model.record?.let { GameText(stringResource(Res.string.record, it), color = BunkerColors.Light) }
+                if (model.hasStory) Option(stringResource(Res.string.story_dossier), model::readDossier)
                 if (model.canKeepGame) Option(stringResource(Res.string.keep_game), model::keepGame)
             },
             onTap = model::confirm,

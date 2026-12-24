@@ -139,4 +139,13 @@
     <string name="new_record">¡Nuevo récord!</string>
     <string name="audio_music">Música</string>
     <string name="audio_sounds">Efectos de sonido</string>
+    <string name="story_dossier">Expediente</string>
+    <string name="story_document">DOCUMENTO IMAGINARIO</string>
+    <string name="story_history">HISTORIA</string>
+    <string name="story_facts">Los hechos</string>
+    <string name="story_skip">Saltar</string>
+    <string name="tap_to_continue">Toca para continuar</string>
+    <string name="press_to_continue">Pulsa Intro para continuar</string>
+    <string name="story_disclaimer">Obra de ficción inspirada en hechos históricos. Este documento nunca existió. El juego no está vinculado a ningún gobierno ni agencia.</string>
+    <string name="language">es</string>
 </resources>

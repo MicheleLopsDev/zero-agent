@@ -14,6 +14,11 @@ dependencies {
     testImplementation(libs.kotlin.test)
 }
 
+// La storia non è nel repository: chi ha la cartella la trova nel gioco, gli altri giocano senza.
+sourceSets.main {
+    resources.srcDir(rootProject.file("private"))
+}
+
 tasks.test {
     useJUnitPlatform()
 }

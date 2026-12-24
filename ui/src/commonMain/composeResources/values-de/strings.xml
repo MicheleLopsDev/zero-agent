@@ -139,4 +139,13 @@
     <string name="new_record">Neuer Rekord!</string>
     <string name="audio_music">Musik</string>
     <string name="audio_sounds">Soundeffekte</string>
+    <string name="story_dossier">Dossier</string>
+    <string name="story_document">ERFUNDENES DOKUMENT</string>
+    <string name="story_history">GESCHICHTE</string>
+    <string name="story_facts">Die Fakten</string>
+    <string name="story_skip">Überspringen</string>
+    <string name="tap_to_continue">Tippen, um fortzufahren</string>
+    <string name="press_to_continue">Enter drücken, um fortzufahren</string>
+    <string name="story_disclaimer">Ein fiktives Werk, inspiriert von historischen Ereignissen. Dieses Dokument hat es nie gegeben. Das Spiel steht in keiner Verbindung zu einer Regierung oder Behörde.</string>
+    <string name="language">de</string>
 </resources>

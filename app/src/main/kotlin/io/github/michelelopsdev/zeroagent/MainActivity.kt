@@ -32,7 +32,7 @@ class MainActivity : ComponentActivity() {
         // I tasti del volume regolano il gioco anche nei momenti di silenzio.
         volumeControlStream = AudioManager.STREAM_MUSIC
         setContent {
-            BackHandler(enabled = !model.isPaused || model.areControlsUnlocked, onBack = model::goBack)
+            BackHandler(enabled = !model.isPaused || model.areControlsUnlocked || model.reader != null, onBack = model::goBack)
             GameScreen(model, hasTouch = true)
         }
     }

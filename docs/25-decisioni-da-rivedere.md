@@ -66,12 +66,25 @@ Si giudicano ascoltando: ogni volume è un numero in `strumenti/audio/genera.py`
 | Con la musica accesa si ferma quella delle altre app; spenta, no | È il comportamento normale di Android | Non fermarla mai |
 | File WAV, circa 6 megabyte in più nell'app | Un solo formato per Android e PC, senza librerie | Ogg su Android |
 
-## 5. Da ricordare prima di pubblicare
+## 5. Storia
+
+Le scelte sulla trama non sono qui, per non anticipare nulla.
+
+| Scelta | Perché | Alternativa |
+| --- | --- | --- |
+| Testi e immagini della storia in una [cartella locale](27-storia-nel-gioco.md#3-la-cartella), fuori dal repository | Nessuna anticipazione nel progetto pubblico | Pubblicarli, subito o insieme al gioco |
+| Introduzione solo alla prima partita; poi si rilegge dal *Dossier* | Chi riprova non deve saltarla ogni volta | Mostrarla sempre |
+| Un tocco scopre le righe cancellate, il successivo va avanti | Si usa un solo gesto | Scoprirle da sole, con il tempo |
+| Pagina divisa in due: immagine a sinistra, testo a destra | Si legge bene anche sugli schermi piccoli | Immagine a tutto schermo con il testo sopra |
+| Avviso *opera di fantasia* sui documenti immaginari, non all'avvio | Compare dove serve, senza una schermata in più | Una schermata all'avvio |
+| Foto d'epoca in due colori, blu e crema | Si accordano con il bunker | Bianco e nero |
+
+## 6. Da ricordare prima di pubblicare
 
 - **Tutti i livelli sono aperti da subito**, solo per le prove: `ARE_ALL_LEVELS_OPEN` in `GameViewModel.kt` va messo a `false`.
 - Il secondo agente si può scegliere già dal livello 1, sempre solo per le prove.
 
-## 6. Domande ancora senza risposta
+## 7. Domande ancora senza risposta
 
 1. I 9 minuti iniziali del livello 1 vanno bene?
 2. Con X, lo scatto in aria parte a volte per sbaglio?
