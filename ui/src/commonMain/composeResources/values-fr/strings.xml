@@ -69,7 +69,7 @@
     <string name="rival_zero">L'Agent Zero</string>
     <string name="agent_zero">Agent Zero</string>
     <string name="agent_x">Agente X</string>
-    <string name="agent_x_locked">Terminez le jeu avec Zero pour découvrir tous les secrets de Langley et l’histoire du super espion du Kremlin. Vous débloquerez ainsi l’Agente X.</string>
+    <string name="agent_x_locked">Terminez le jeu avec Zero pour découvrir tous les secrets de Langley, l’histoire du super espion du Kremlin et pour débloquer X.</string>
     <string name="agent_x_trial">Ici, vous pouvez déjà la jouer : c’est la version d’essai.</string>
     <string name="agent_x_goal">Terminez le jeu avec X pour découvrir tous les secrets du Kremlin et l’histoire de la super espionne de Langley.</string>
     <string name="new_game">Nouvelle partie</string>

@@ -69,7 +69,7 @@
     <string name="rival_zero">Agent Zero</string>
     <string name="agent_zero">Agent Zero</string>
     <string name="agent_x">Agentin X</string>
-    <string name="agent_x_locked">Schließe das Spiel mit Zero ab, um alle Geheimnisse von Langley und die Geschichte des Superspions des Kremls zu entdecken. So schaltest du Agentin X frei.</string>
+    <string name="agent_x_locked">Schließe das Spiel mit Zero ab, um alle Geheimnisse von Langley und die Geschichte des Superspions des Kremls zu entdecken und X freizuschalten.</string>
     <string name="agent_x_trial">Hier kannst du sie schon spielen: Das ist die Testversion.</string>
     <string name="agent_x_goal">Schließe das Spiel mit X ab, um alle Geheimnisse des Kremls und die Geschichte der Superspionin von Langley zu entdecken.</string>
     <string name="new_game">Neues Spiel</string>
