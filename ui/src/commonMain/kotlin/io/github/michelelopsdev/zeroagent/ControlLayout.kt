@@ -1,7 +1,6 @@
 package io.github.michelelopsdev.zeroagent
 
 import androidx.compose.ui.geometry.Offset
-import io.github.michelelopsdev.zeroagent.core.RoomPlan
 
 /** Un comando tondo, in pixel. */
 data class ButtonArea(val center: Offset, val radius: Float) {
@@ -16,17 +15,12 @@ data class ControlSettings(
 
 /** Dove stanno i comandi su uno schermo di [width] per [height] pixel. [unit] sono i pixel di un dp. */
 data class ControlLayout(val width: Float, val height: Float, val unit: Float, val settings: ControlSettings) {
-    // Sugli schermi lunghi i tasti stanno in colonna di fianco alla stanza, senza coprirla.
-    private val isLong = width - height * RoomPlan.COLUMNS / RoomPlan.ROWS >= COLUMN_SPACE * unit
-    private val power =
-        if (isLong) Offset(width - 56 * unit, height - 268 * unit) else Offset(width - 144 * unit, height - 104 * unit)
-
-    // Lontani dal bordo in basso: lì il pollice sta scomodo e partono i gesti di Android.
+    // In colonna di fianco alla stanza, che lascia libero BUTTON_SPACE. Lontani dal bordo in basso: lì il pollice sta scomodo e partono i gesti di Android.
     private val initial = mapOf(
         GameButton.STICK to ButtonArea(Offset(88 * unit, height - 120 * unit), 62 * unit),
         GameButton.JUMP to ButtonArea(Offset(width - 56 * unit, height - 104 * unit), 38 * unit),
         GameButton.SEARCH to ButtonArea(Offset(width - 56 * unit, height - 188 * unit), 34 * unit),
-        GameButton.POWER to ButtonArea(power, 34 * unit),
+        GameButton.POWER to ButtonArea(Offset(width - 56 * unit, height - 268 * unit), 34 * unit),
     )
 
     val areas: Map<GameButton, ButtonArea> = initial
@@ -65,9 +59,10 @@ data class ControlLayout(val width: Float, val height: Float, val unit: Float, v
         center.y.coerceAtMost(height - radius).coerceAtLeast(radius),
     )
 
-    private companion object {
-        const val TOUCH_MARGIN = 1.3f
-        const val FREE_REACH = 20f
-        const val COLUMN_SPACE = 100f
+    companion object {
+        /** Quanti dp servono a destra della stanza per i tasti. */
+        const val BUTTON_SPACE = 96
+        private const val TOUCH_MARGIN = 1.3f
+        private const val FREE_REACH = 20f
     }
 }

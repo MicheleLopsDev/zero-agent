@@ -18,6 +18,7 @@ class Sprites(
     val shoot: ImageBitmap,
     val dash: ImageBitmap,
     val robot: ImageBitmap,
+    val sentinel: ImageBitmap,
     val terminal: ImageBitmap,
     val furniture: List<ImageBitmap>,
 ) {
@@ -36,6 +37,7 @@ class Sprites(
             shoot = image("zero_shoot"),
             dash = image("x_dash"),
             robot = image("robot"),
+            sentinel = image("sentinel"),
             terminal = image("terminal"),
             furniture = listOf("cabinet", "books", "safe", "tapes").map { image("furniture_$it") },
         )

@@ -48,7 +48,7 @@ Numeri e metodo: [Bilanciamento](18-bilanciamento.md#10-le-misure-sulle-stanze-v
 | Il Passe-partout usato nel posto sbagliato resta in mano | Stesso motivo |
 | Il rivale aspetta almeno 5 secondi dopo uno sblocco | Prima poteva comparire nello stesso istante, e il Passe-partout sembrava sprecato |
 | Quanti bonus e allarmi in ogni livello | Tabelle nei documenti dei due livelli |
-| Cifrario con la stessa difficoltà in tutti i livelli | Provvisorio: [il cifrario](17-cifrario.md) prevede versioni più dure |
+| Cifrario con 12 posizioni e 5 linee | Già proposto nel documento del [cifrario](17-cifrario.md#7-nei-livelli-successivi); nei livelli 1 e 2 restano 8 e 3 |
 | Schermata di vittoria generica dopo il livello 4 | Provvisoria |
 
 ## 4. Suoni e musica
@@ -79,14 +79,25 @@ Le scelte sulla trama non sono qui, per non anticipare nulla.
 | Avviso *opera di fantasia* sui documenti immaginari, non all'avvio | Compare dove serve, senza una schermata in più | Una schermata all'avvio |
 | Foto d'epoca in due colori, blu e crema | Si accordano con il bunker | Bianco e nero |
 
-## 6. Da ricordare prima di pubblicare
+## 6. Schermo e comandi
+
+| Scelta | Perché | Alternativa |
+| --- | --- | --- |
+| Dove i tasti coprirebbero la stanza, la stanza si sposta a sinistra e si rimpicciolisce di circa un decimo | Si vede sempre tutta | Tasti più piccoli o sopra la stanza |
+| Sentinella: torretta su una ruota, con un occhio solo | Si riconosce subito da chi fa la ronda | Lo stesso robot con un altro colore |
+| Gamepad: A salta, X cerca, Y potere, Start pausa | Sono i tasti più comuni | Tasti da scegliere nelle opzioni |
+| Sul PC il gamepad si legge con Jamepad | Resta il Java 21 e riconosce i modelli da sola | input4j, più recente ma con Java 22 |
+| R dalla pausa per una nuova partita, Esc per tornare a quella in corso | Prima serviva il mouse | |
+| La finestra ricorda la misura, non la posizione | Potrebbe finire fuori da uno schermo che non c'è più | Ricordarle tutte e due |
+
+## 7. Da ricordare prima di pubblicare
 
 - **Tutti i livelli sono aperti da subito**, solo per le prove: `ARE_ALL_LEVELS_OPEN` in `GameViewModel.kt` va messo a `false`.
 - Il secondo agente si può scegliere già dal livello 1, sempre solo per le prove.
 
-## 7. Domande ancora senza risposta
+## 8. Domande ancora senza risposta
 
 1. I 9 minuti iniziali del livello 1 vanno bene?
 2. Con X, lo scatto in aria parte a volte per sbaglio?
-3. Il cifrario è troppo facile?
+3. Il cifrario è troppo facile nei primi livelli, o troppo difficile negli ultimi?
 4. Suoni e musiche: quali danno fastidio, quali non si sentono?

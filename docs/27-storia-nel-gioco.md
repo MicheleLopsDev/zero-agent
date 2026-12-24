@@ -24,11 +24,11 @@ Mentre si legge il tempo di gioco è fermo.
 
 L'immagine è a sinistra, il testo a destra; se non ci sta, scorre.
 
-| Comando | Telefono | PC |
-| --- | --- | --- |
-| Avanti; se ci sono righe cancellate, prima si scoprono | Un tocco | Invio |
-| Aprire *I fatti*, la storia vera, quando c'è | Pulsante | F |
-| Saltare tutto | Pulsante, o Indietro | Esc |
+| Comando | Telefono | Tastiera | Gamepad |
+| --- | --- | --- | --- |
+| Avanti; se ci sono righe cancellate, prima si scoprono | Un tocco | Invio | A |
+| Aprire *I fatti*, la storia vera, quando c'è | Pulsante | F | Y |
+| Saltare tutto | Pulsante, o Indietro | Esc | B |
 
 I tre tipi di pagina hanno etichette diverse, così [vero e inventato](16-fatti-e-immagini.md#1-vero-e-inventato-sempre-separati) non si confondono: `SCENE` nessuna, `DOCUMENT` *Documento immaginario* con l'avviso che è un'opera di fantasia, `HISTORY` *Storia*.
 

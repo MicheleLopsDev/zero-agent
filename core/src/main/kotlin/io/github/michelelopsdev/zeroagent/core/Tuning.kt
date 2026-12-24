@@ -29,11 +29,11 @@ object Tuning {
         LevelRules(Supplies(batteries = 4, maps = 1, shields = 1, jammers = 1, scanners = 2, alarms = 3)),
         LevelRules(
             Supplies(batteries = 4, maps = 1, shields = 1, jammers = 1, scanners = 1, lures = 2, alarms = 2),
-            gameSeconds = 8 * 60, startEnergy = 3, robotPace = 1.07f,
+            gameSeconds = 8 * 60, startEnergy = 3, robotPace = 1.07f, ringPositions = 12, linesPerRing = 5,
         ),
         LevelRules(
             Supplies(batteries = 5, maps = 1, shields = 2, jammers = 1, scanners = 1, lures = 1, passKeys = 2, alarms = 2),
-            gameSeconds = 7 * 60, startEnergy = 3, robotPace = 1.11f,
+            gameSeconds = 7 * 60, startEnergy = 3, robotPace = 1.11f, ringPositions = 12, linesPerRing = 5,
         ),
     )
 
@@ -41,7 +41,7 @@ object Tuning {
     const val ELEVATOR_SPEED = 2.5f
     const val ELEVATOR_STOPS_CLOCK = true
 
-    // Cifrario: 4 dischi con 3 anelli, un anello per frammento
+    // Cifrario: 4 dischi con 3 anelli, un anello per frammento. Nei livelli avanzati posizioni e linee aumentano
     const val RING_POSITIONS = 8
     const val LINES_PER_RING = 3
     const val HINT_SECONDS = 60
@@ -151,4 +151,6 @@ class LevelRules(
     val gameSeconds: Int = Tuning.GAME_SECONDS,
     val startEnergy: Int = Tuning.START_ENERGY,
     val robotPace: Float = 1f,
+    val ringPositions: Int = Tuning.RING_POSITIONS,
+    val linesPerRing: Int = Tuning.LINES_PER_RING,
 )

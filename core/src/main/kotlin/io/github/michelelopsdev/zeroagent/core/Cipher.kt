@@ -15,6 +15,8 @@ data class Cipher(
     /** Di quanti scatti è girato ogni anello: è a posto quando ha fatto solo giri interi. */
     val turns: List<Int>,
     val solvedRings: Int = 0,
+    /** Gli scatti di un giro intero. */
+    val positions: Int = Tuning.RING_POSITIONS,
 ) {
     val isSolved: Boolean
         get() = solvedRings == turns.size
@@ -25,14 +27,14 @@ data class Cipher(
 
     internal fun turn(direction: Int): Cipher {
         val turned = copy(turns = turns.mapIndexed { ring, turn -> if (ring == solvedRings) turn + direction else turn })
-        val isAligned = turned.turns[solvedRings] % Tuning.RING_POSITIONS == 0
+        val isAligned = turned.turns[solvedRings] % positions == 0
         return if (isAligned) turned.copy(solvedRings = solvedRings + 1) else turned
     }
 
     /** Il suggerimento: porta l'anello al suo posto per la via più breve. */
     internal fun align(): Cipher {
-        val fullTurns = (turns[solvedRings].toFloat() / Tuning.RING_POSITIONS).roundToInt()
-        val aligned = turns.mapIndexed { ring, turn -> if (ring == solvedRings) fullTurns * Tuning.RING_POSITIONS else turn }
+        val fullTurns = (turns[solvedRings].toFloat() / positions).roundToInt()
+        val aligned = turns.mapIndexed { ring, turn -> if (ring == solvedRings) fullTurns * positions else turn }
         return copy(turns = aligned, solvedRings = solvedRings + 1)
     }
 
@@ -42,8 +44,9 @@ data class Cipher(
     }
 }
 
-/** All'inizio nessun anello è al suo posto. Con 3 linee su 8 posizioni la soluzione è sempre una sola. */
-internal fun createCipher(random: Random) = Cipher(
-    borders = List(Tuning.FRAGMENTS) { (0 until Tuning.RING_POSITIONS).shuffled(random).take(Tuning.LINES_PER_RING).sorted() },
-    turns = List(Tuning.FRAGMENTS) { random.nextInt(1, Tuning.RING_POSITIONS) },
+/** All'inizio nessun anello è al suo posto. Le linee non dividono mai il giro in parti uguali: la soluzione è una sola. */
+internal fun createCipher(random: Random, positions: Int = Tuning.RING_POSITIONS, lines: Int = Tuning.LINES_PER_RING) = Cipher(
+    borders = List(Tuning.FRAGMENTS) { (0 until positions).shuffled(random).take(lines).sorted() },
+    turns = List(Tuning.FRAGMENTS) { random.nextInt(1, positions) },
+    positions = positions,
 )

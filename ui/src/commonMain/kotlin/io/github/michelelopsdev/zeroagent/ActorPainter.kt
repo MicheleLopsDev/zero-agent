@@ -68,7 +68,8 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, icons: Map<Content, P
         val isBeamer = robot.patrol.kind == RobotKind.BEAMER
         // Chi va verso un'esca non guarda nient'altro.
         if (hasLight && !isBeamer && state.room.lure?.attracts(robot) != true) drawSight(robot, x, isAlarmed = robot.mode != RobotMode.PATROL, viewport)
-        drawSprite(sprites.robot, x, robot.patrol.y, ROBOT_SCALE, viewport, isFlipped = robot.facing > 0)
+        val image = if (robot.patrol.kind == RobotKind.SENTINEL) sprites.sentinel else sprites.robot
+        drawSprite(image, x, robot.patrol.y, ROBOT_SCALE, viewport, isFlipped = robot.facing > 0)
         if (isBeamer) drawBeamer(robot, x, hasLight, isStopped = state.room.robotStopSeconds > 0f, viewport, frameNanos)
     }
     state.room.lure?.let { drawLure(it, icons.getValue(Content.LURE), viewport, frameNanos) }

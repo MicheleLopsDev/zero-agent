@@ -244,7 +244,7 @@ D.==......R.........R.......==.D
 
 ## 5. La fine del livello
 
-Per ora la vittoria mostra la stessa schermata degli altri livelli. La conclusione della storia arriva con la [storia](15-livelli-e-progressione.md#8-la-storia) e non si racconta in questi documenti. Il cifrario ha ancora la difficoltà dei primi livelli.
+Per ora la vittoria mostra la stessa schermata degli altri livelli. La conclusione della storia arriva con la [storia](15-livelli-e-progressione.md#8-la-storia) e non si racconta in questi documenti. Il cifrario è [quello difficile](17-cifrario.md#7-nei-livelli-successivi) del livello 3.
 
 ## 6. Cosa è stato controllato
 

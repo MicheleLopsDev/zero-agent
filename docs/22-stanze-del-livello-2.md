@@ -246,7 +246,7 @@ Con gli stessi test delle prime stanze, partendo da tutti e due gli ingressi:
 
 ## 8. Da provare
 
-- Le sentinelle si riconoscono subito dagli altri robot? Per ora il disegno è lo stesso.
+- Le sentinelle si riconoscono subito dagli altri robot? Dal 24 dicembre 2026 hanno un disegno loro: una torretta con un occhio solo.
 - Con 3 terminali il rivale arriva troppo spesso?
 - Nel *Magazzino* si capisce che il muro si aggira dall'alto o dal basso?
 - Il livello è più difficile del primo, o solo diverso?

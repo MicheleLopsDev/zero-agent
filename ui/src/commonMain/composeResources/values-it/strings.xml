@@ -20,11 +20,11 @@
     <string name="help_touch">Scorri il pollice a sinistra dello schermo per correre, in su e in giù sul montacarichi. Tieni premuto CERCA davanti a mobili e terminali. Con due tocchi su SALTA ti appendi ai bordi. EMP spegne un robot.</string>
     <string name="help_keys">Frecce o WASD per correre e usare i montacarichi, Spazio per saltare, due volte per appenderti ai bordi. E tenuto premuto cerca nei mobili e sblocca i terminali. Q spegne un robot. Esc è la pausa, F11 lo schermo intero.</string>
     <string name="tap_to_start">Tocca per iniziare</string>
-    <string name="press_to_start">Premi Invio per iniziare</string>
+    <string name="press_to_start">Premi %1$s per iniziare</string>
     <string name="pause">Pausa</string>
     <string name="pause_text">Il tempo è fermo.</string>
     <string name="tap_to_resume">Tocca per riprendere</string>
-    <string name="press_to_resume">Premi Invio per riprendere</string>
+    <string name="press_to_resume">Premi %1$s per riprendere</string>
     <string name="buttons_unlock">Comandi</string>
     <string name="buttons_lock">Blocca i comandi</string>
     <string name="buttons_help">Trascina i tasti dove vuoi, poi tocca il lucchetto.</string>
@@ -34,7 +34,7 @@
     <string name="lost_title">TEMPO SCADUTO</string>
     <string name="lost_text">Frammenti trovati: %1$d su 12</string>
     <string name="tap_to_restart">Tocca per giocare ancora</string>
-    <string name="press_to_restart">Premi Invio per giocare ancora</string>
+    <string name="press_to_restart">Premi %1$s per giocare ancora</string>
     <string name="notice_extra_time">Lasciapassare falso: +%1$d s</string>
     <string name="notice_alarm">Allarme! %1$d s</string>
     <string name="elevator">Ascensore</string>
@@ -101,7 +101,7 @@
     <string name="room_sala_di_controllo">Sala di controllo</string>
     <string name="level">Livello %1$d</string>
     <string name="tap_to_next">Tocca per il livello %1$d</string>
-    <string name="press_to_next">Premi Invio per il livello %1$d</string>
+    <string name="press_to_next">Premi %1$s per il livello %2$d</string>
     <string name="notice_scanner_found">Scanner: usalo per vedere cosa c'è nei mobili</string>
     <string name="notice_scanner_used">Scanner: ora vedi cosa c'è in questa stanza</string>
     <string name="disk_place_text_2">Archivio sotterraneo, quinto piano</string>
@@ -137,6 +137,11 @@
     <string name="more_time">Riprova con %1$d minuti in più</string>
     <string name="record">Record: %1$d</string>
     <string name="new_record">Nuovo record!</string>
+    <string name="key_enter">Invio</string>
+    <string name="help_pad">Croce o levetta per correre e usare i montacarichi, A per saltare, due volte per appenderti ai bordi. X tenuto premuto cerca nei mobili e sblocca i terminali. Y spegne un robot. Start è la pausa.</string>
+    <string name="help_pad_x">Croce o levetta per correre e usare i montacarichi, A per saltare: tienilo premuto mentre corri per scattare in aria. X tenuto premuto cerca nei mobili e sblocca i terminali. Y ti rende invisibile finché resti ferma. Start è la pausa.</string>
+    <string name="elevator_help_pad">Scegli una stanza con la croce e A. Il tempo è fermo.</string>
+    <string name="cipher_help_pad">Ruota l'anello acceso finché le linee continuano, con sinistra e destra sulla croce.</string>
     <string name="audio_music">Musica</string>
     <string name="audio_sounds">Effetti sonori</string>
     <string name="story_dossier">Dossier</string>
@@ -145,7 +150,7 @@
     <string name="story_facts">I fatti</string>
     <string name="story_skip">Salta</string>
     <string name="tap_to_continue">Tocca per continuare</string>
-    <string name="press_to_continue">Premi Invio per continuare</string>
+    <string name="press_to_continue">Premi %1$s per continuare</string>
     <string name="story_disclaimer">Opera di fantasia ispirata a fatti storici. Questo documento non è mai esistito. Il gioco non è collegato ad alcun governo o agenzia.</string>
     <string name="language">it</string>
 </resources>

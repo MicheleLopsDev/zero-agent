@@ -86,7 +86,7 @@ Il funzionamento di ogni pulsante, con la scelta dello strumento e le frecce per
 
 **Da risolvere:** con questi pulsanti non c'è modo di accovacciarsi, fare la capriola separata dal salto o scendere nei condotti. Consigliato: capriola dentro il salto e le altre due azioni dopo l'MVP.
 
-**Proposta per gli schermi:** l'area di gioco è 16:9. Sui telefoni più larghi, come i 20:9, i controlli stanno nelle fasce laterali e non coprono la stanza. Sui 16:9 si sovrappongono agli angoli, dove le piante evitano terminali e mobili.
+**Proposta per gli schermi:** l'area di gioco è 16:9. Sui telefoni più larghi, come i 20:9, i controlli stanno nelle fasce laterali e non coprono la stanza. **Dal 24 dicembre 2026 non la coprono su nessuno schermo**: dove le fasce mancano, la stanza si sposta a sinistra e si rimpicciolisce di circa un decimo.
 
 ## 6. Schermata di caricamento C64
 

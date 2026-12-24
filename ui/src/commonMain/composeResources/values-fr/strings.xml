@@ -20,11 +20,11 @@
     <string name="help_touch">Fais glisser ton pouce à gauche de l'écran pour courir, vers le haut et le bas sur le monte-charge. Maintiens FOUILLE devant les meubles et les terminaux. Touche SAUT deux fois pour t'accrocher aux rebords. EMP éteint un robot.</string>
     <string name="help_keys">Flèches ou WASD pour courir et utiliser les monte-charges, Espace pour sauter, deux fois pour t'accrocher aux rebords. Maintiens E pour fouiller et déverrouiller les terminaux. Q éteint un robot. Échap met en pause, F11 passe en plein écran.</string>
     <string name="tap_to_start">Touche pour commencer</string>
-    <string name="press_to_start">Appuie sur Entrée pour commencer</string>
+    <string name="press_to_start">Appuie sur %1$s pour commencer</string>
     <string name="pause">Pause</string>
     <string name="pause_text">Le temps est arrêté.</string>
     <string name="tap_to_resume">Touche pour reprendre</string>
-    <string name="press_to_resume">Appuie sur Entrée pour reprendre</string>
+    <string name="press_to_resume">Appuie sur %1$s pour reprendre</string>
     <string name="buttons_unlock">Commandes</string>
     <string name="buttons_lock">Verrouiller les commandes</string>
     <string name="buttons_help">Fais glisser les boutons où tu veux, puis touche le cadenas.</string>
@@ -34,7 +34,7 @@
     <string name="lost_title">TEMPS ÉCOULÉ</string>
     <string name="lost_text">Fragments trouvés : %1$d sur 12</string>
     <string name="tap_to_restart">Touche pour rejouer</string>
-    <string name="press_to_restart">Appuie sur Entrée pour rejouer</string>
+    <string name="press_to_restart">Appuie sur %1$s pour rejouer</string>
     <string name="notice_extra_time">Faux laissez-passer : +%1$d s</string>
     <string name="notice_alarm">Alarme ! %1$d s</string>
     <string name="elevator">Ascenseur</string>
@@ -101,7 +101,7 @@
     <string name="room_sala_di_controllo">Salle de contrôle</string>
     <string name="level">Niveau %1$d</string>
     <string name="tap_to_next">Touche pour le niveau %1$d</string>
-    <string name="press_to_next">Appuie sur Entrée pour le niveau %1$d</string>
+    <string name="press_to_next">Appuie sur %1$s pour le niveau %2$d</string>
     <string name="notice_scanner_found">Scanner : utilise-le pour voir le contenu des meubles</string>
     <string name="notice_scanner_used">Scanner : tu vois ce que contient cette salle</string>
     <string name="disk_place_text_2">Archives souterraines, cinquième étage</string>
@@ -137,6 +137,11 @@
     <string name="more_time">Réessayer avec %1$d minutes de plus</string>
     <string name="record">Record : %1$d</string>
     <string name="new_record">Nouveau record !</string>
+    <string name="key_enter">Entrée</string>
+    <string name="help_pad">Croix ou stick pour courir et utiliser les monte-charges, A pour sauter, deux fois pour t'accrocher aux rebords. Maintiens X pour fouiller et déverrouiller les terminaux. Y éteint un robot. Start met en pause.</string>
+    <string name="help_pad_x">Croix ou stick pour courir et utiliser les monte-charges, A pour sauter : maintiens-le en courant pour t'élancer dans les airs. Maintiens X pour fouiller et déverrouiller les terminaux. Y te rend invisible tant que tu restes immobile. Start met en pause.</string>
+    <string name="elevator_help_pad">Choisis une salle avec la croix et A. Le temps est arrêté.</string>
+    <string name="cipher_help_pad">Tourne l'anneau allumé jusqu'à ce que les lignes continuent, avec gauche et droite sur la croix.</string>
     <string name="audio_music">Musique</string>
     <string name="audio_sounds">Effets sonores</string>
     <string name="story_dossier">Dossier</string>
@@ -145,7 +150,7 @@
     <string name="story_facts">Les faits</string>
     <string name="story_skip">Passer</string>
     <string name="tap_to_continue">Touchez pour continuer</string>
-    <string name="press_to_continue">Appuyez sur Entrée pour continuer</string>
+    <string name="press_to_continue">Appuyez sur %1$s pour continuer</string>
     <string name="story_disclaimer">Œuvre de fiction inspirée de faits historiques. Ce document n’a jamais existé. Le jeu n’est lié à aucun gouvernement ni à aucune agence.</string>
     <string name="language">fr</string>
 </resources>

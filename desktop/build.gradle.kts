@@ -14,6 +14,7 @@ kotlin {
 dependencies {
     implementation(project(":ui"))
     implementation(libs.kotlinx.coroutines.swing)
+    implementation(libs.jamepad)
 }
 
 compose.desktop.application {

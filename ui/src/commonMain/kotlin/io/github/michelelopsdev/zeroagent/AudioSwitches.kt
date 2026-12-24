@@ -26,10 +26,10 @@ import org.jetbrains.compose.resources.stringResource
 
 /** Musica ed effetti, da accendere e spegnere. Sul PC sotto c'è il tasto che fa lo stesso. */
 @Composable
-fun AudioSwitches(audio: GameAudio, hasTouch: Boolean, modifier: Modifier = Modifier) {
+fun AudioSwitches(audio: GameAudio, hasKeyboard: Boolean, modifier: Modifier = Modifier) {
     Row(modifier) {
-        AudioSwitch(Res.drawable.ic_music, Res.string.audio_music, audio.hasMusic, if (hasTouch) null else "M", audio::switchMusic)
-        AudioSwitch(Res.drawable.ic_sound, Res.string.audio_sounds, audio.hasSounds, if (hasTouch) null else "N", audio::switchSounds)
+        AudioSwitch(Res.drawable.ic_music, Res.string.audio_music, audio.hasMusic, "M".takeIf { hasKeyboard }, audio::switchMusic)
+        AudioSwitch(Res.drawable.ic_sound, Res.string.audio_sounds, audio.hasSounds, "N".takeIf { hasKeyboard }, audio::switchSounds)
     }
 }
 

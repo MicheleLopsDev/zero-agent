@@ -15,24 +15,26 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.application
-import androidx.compose.ui.window.rememberWindowState
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import java.awt.Dimension
 import java.io.File
 import kotlinx.coroutines.runBlocking
 
 fun main() = application {
-    val model = remember { GameViewModel(PreferenceDataStoreFactory.create { settingsFile() }, ::DesktopAudioPlayer) }
-    val state = rememberWindowState(size = DpSize(1280.dp, 760.dp))
+    val data = remember { PreferenceDataStoreFactory.create { settingsFile() } }
+    val model = remember { GameViewModel(data, InputDevice.KEYBOARD, ::DesktopAudioPlayer) }
+    val windowStore = remember { WindowStore(data) }
+    val state = remember { runBlocking { windowStore.load() } }
     Window(
         onCloseRequest = {
-            runBlocking { model.saveGameNow() }
+            runBlocking {
+                model.saveGameNow()
+                windowStore.save(state)
+            }
             exitApplication()
         },
         state = state,
@@ -47,7 +49,8 @@ fun main() = application {
         LaunchedEffect(Unit) { window.minimumSize = Dimension(800, 480) }
         // Su Windows l'icona sparisce dalla barra del titolo tornando dallo schermo intero.
         LaunchedEffect(state.placement) { window.iconImages = window.iconImages }
-        ScaledToWindow { GameScreen(model, hasTouch = false) }
+        ReadGamepad(model)
+        ScaledToWindow { GameScreen(model) }
     }
 }
 
