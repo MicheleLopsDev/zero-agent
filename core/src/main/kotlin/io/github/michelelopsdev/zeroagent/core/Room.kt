@@ -35,9 +35,9 @@ data class Room(
     val hasAgentFallen: Boolean
         get() = agent.y > RoomPlan.ROWS + Agent.HEIGHT
 
-    /** I robot che lo stanno toccando, con i cingoli o con il raggio. Fermi o spenti non catturano. L'invisibilità non ripara dal raggio. */
+    /** I robot che lo stanno toccando, con i cingoli o con il raggio. Fermi o spenti non catturano, e nessuno prende chi è invisibile. */
     val catchingRobots: List<Robot>
-        get() = if (robotStopSeconds > 0f || safeSeconds > 0f) emptyList() else robots.filter { it.catches(agent) }
+        get() = if (robotStopSeconds > 0f || safeSeconds > 0f || agent.isInvisible) emptyList() else robots.filter { it.catches(agent) }
 
     fun isBlocked(box: Box): Boolean = topOfObstacle(box) != null
 
@@ -55,7 +55,7 @@ data class Room(
     }
 
     private fun Robot.catches(agent: Agent): Boolean {
-        val isTouching = !isOff && !agent.isInvisible && box.overlaps(agent.box)
+        val isTouching = !isOff && box.overlaps(agent.box)
         return isTouching || beam?.overlaps(agent.box) == true
     }
 

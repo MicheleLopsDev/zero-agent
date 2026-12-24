@@ -47,9 +47,9 @@ class BeamTest {
     }
 
     @Test
-    fun `l'invisibilità ripara dal contatto ma non dal raggio`() {
+    fun `chi è invisibile non è preso né dal contatto né dal raggio`() {
         val invisible = inFront.copy(kind = AgentKind.X, invisibleSeconds = 3f)
-        assertTrue(firing.copy(agent = invisible).isAgentCaught)
+        assertFalse(firing.copy(agent = invisible).isAgentCaught)
         assertFalse(room.copy(agent = invisible.copy(x = room.beamer.x)).isAgentCaught)
     }
 

@@ -50,8 +50,8 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 ## Prossimi passi
 
-1. Prove del livello 1 completo e ritocchi ai [valori](18-bilanciamento.md).
-2. Livello 4 ([progressione](15-livelli-e-progressione.md)).
+1. Livello 4 ([progressione](15-livelli-e-progressione.md)).
+2. Analisi del bilanciamento di tutti i livelli e ritocchi ai [valori](18-bilanciamento.md).
 
 Le [scelte ancora aperte](01-decisioni.md#scelte-aperte) non bloccano questi passi.
 

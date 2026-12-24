@@ -41,7 +41,7 @@ Nella pianta è `L`. Gli altri simboli sono quelli delle [stanze dell'MVP](13-st
 | Come si spegne | Con la pistola EMP, lo Scudo o un terminale, come gli altri robot |
 | Quanto costa | Come il contatto: 1 minuto |
 
-**Nessuno è immune dal raggio.** Il secondo agente ha un modo per non farsi toccare dai robot, ma il raggio è un altro tipo di pericolo.
+**Deciso dal maintainer il 24 dicembre 2026:** il modo in cui il secondo agente evita i robot vale anche per il raggio.
 
 ## 3. L'Esca
 
