@@ -37,6 +37,8 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 | 2026-12-23 | **Tutto su `main`, senza pull request**, per documenti e codice; un ramo `experimental` per le prove | Scelta del maintainer: lavora da solo |
 | 2026-12-23 | **Via al codice della sessione 1**: lo scrive tutto l'assistente, il maintainer lo rivede e fa le sue correzioni ([19](19-sessione-1-scheletro.md)) | Scelta del maintainer |
 | 2026-12-23 | **Il cifrario si ricompone ruotando dischi**: 4 dischi con 3 anelli ciascuno ([17](17-cifrario.md)) | Scelta del maintainer: rompicapo originale, adatto al touch e con una sola soluzione. Scartate l'unione automatica e le tessere |
+| 2026-12-24 | **Livello 4 nel prototipo**: 6 stanze e Passe-partout ([24](24-stanze-del-livello-4.md)) | Completa i 4 livelli già decisi. Piante, nomi e numeri proposti |
+| 2026-12-24 | **Il raggio non colpisce chi è invisibile** ([23](23-stanze-del-livello-3.md#2-il-robot-con-il-raggio)) | Scelta del maintainer: chi non si vede non si può mirare |
 | 2026-12-23 | **Livello 3 nel prototipo**: 5 stanze, robot con il raggio, Esca; tutti i livelli aperti finché si prova ([23](23-stanze-del-livello-3.md)) | Il maintainer ha chiesto di continuare. Piante, nomi e numeri proposti |
 | 2026-12-23 | **Livello 2 nel prototipo**: 5 stanze, sentinelle, Scanner, un frammento per terminale ([22](22-stanze-del-livello-2.md)) | Il maintainer ha chiesto di proseguire. Piante, nomi e numeri proposti |
 | 2026-12-23 | **Due potenziamenti da trovare**, validi fino alla fine del livello: terminali più veloci e montacarichi chiamati da lontano ([14](14-abilita-e-strumenti.md#potenziamenti)) | Scelta del maintainer. Durata, valori e comando proposti |

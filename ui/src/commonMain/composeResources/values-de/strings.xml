@@ -121,4 +121,17 @@
     <string name="disk_date_text_3">3. März 1962</string>
     <string name="disk_forces_text_3">Neun Mann, Nachtschicht</string>
     <string name="disk_unit_text_3">Kuriertrupp, ohne Abzeichen</string>
+    <string name="room_sala_radar">Radarraum</string>
+    <string name="room_caldaie">Kesselraum</string>
+    <string name="room_mensa">Kantine</string>
+    <string name="room_poligono">Schießstand</string>
+    <string name="room_pozzo_di_ventilazione">Lüftungsschacht</string>
+    <string name="room_archivio_segreto">Geheimarchiv</string>
+    <string name="room_sala_operativa">Einsatzzentrale</string>
+    <string name="notice_pass_key_found">Generalschlüssel: entsperrt ein Terminal sofort</string>
+    <string name="notice_pass_key_useless">Benutze ihn vor einem gesperrten Terminal</string>
+    <string name="disk_place_text_4">Unterste Ebene, auf keiner Karte</string>
+    <string name="disk_date_text_4">30. November 1962</string>
+    <string name="disk_forces_text_4">Die Rechnung geht nicht auf</string>
+    <string name="disk_unit_text_4">Diese Zeile wurde nie geschrieben</string>
 </resources>

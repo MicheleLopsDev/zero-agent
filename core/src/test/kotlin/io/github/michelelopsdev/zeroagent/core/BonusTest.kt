@@ -109,4 +109,23 @@ class BonusTest {
         assertEquals(Content.ALARM, used.visibleContent(hidden))
         assertNull(used.visibleContent(hidden.copy(roomIndex = 0)))
     }
+
+    @Test
+    fun `il passe-partout sblocca subito il terminale davanti, altrove resta in mano`() {
+        val terminals = spots.filter { it.spot.kind == Cell.TERMINAL }
+        val atTerminal = start.room.agent.copy(x = terminals[0].spot.x, y = terminals[0].spot.floor, onGround = true)
+        val before = start.copy(bonus = Bonus.PASS_KEY, room = start.room.copy(agent = atTerminal), lockedTerminals = setOf(terminals[0]))
+        val used = before.usePower(held).usePower(released)
+        assertNull(used.bonus)
+        assertTrue(terminals[0] in used.unlockedTerminals && used.lockedTerminals.isEmpty())
+        assertEquals(Tuning.ROBOT_STOP_SECONDS, used.room.robotStopSeconds)
+
+        val last = before.copy(unlockedTerminals = terminals.drop(1).toSet()).usePower(held).usePower(released)
+        assertEquals(Notice.ROOM_DONE, last.notice)
+        for (useless in listOf(before.copy(unlockedTerminals = setOf(terminals[0])), start.copy(bonus = Bonus.PASS_KEY))) {
+            val kept = useless.usePower(held).usePower(released)
+            assertEquals(Bonus.PASS_KEY, kept.bonus)
+            assertEquals(Notice.PASS_KEY_USELESS, kept.notice)
+        }
+    }
 }

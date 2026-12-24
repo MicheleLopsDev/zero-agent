@@ -4,7 +4,7 @@ Gioco action-puzzle originale per **Android e PC**, gratuito e open source: un a
 
 *An original, free and open source action-puzzle game for Android and PC, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
 
-> **Stato del progetto:** c'è un [primo prototipo giocabile](docs/20-prototipo.md), con tre livelli, robot che inseguono, terminali da sbloccare e cifrario. Le stanze si raggiungono dall'ascensore, in posti diversi a ogni partita. Gira su Android e su PC. Mancano l'ultimo livello, la storia e i suoni. A che punto siamo: [Stato del progetto](docs/00-stato.md).
+> **Stato del progetto:** c'è un [primo prototipo giocabile](docs/20-prototipo.md), con tutti e quattro i livelli, robot che inseguono, terminali da sbloccare e cifrario. Le stanze si raggiungono dall'ascensore, in posti diversi a ogni partita. Gira su Android e su PC. Mancano la storia, i suoni e la grafica definitiva. A che punto siamo: [Stato del progetto](docs/00-stato.md).
 
 ![Bozza grafica: l'Agente Zero in rosso con contorno azzurro, l'Agente X in blu con contorno rosso, il robot e i mobili del bunker blu](docs/immagini/bozza-grafica.png)
 
@@ -97,6 +97,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 21 | [Versione PC e itch.io](docs/21-versione-pc-e-itch.md) | Come fare la versione PC, pacchetti, requisiti di itch.io |
 | 22 | [Stanze del livello 2](docs/22-stanze-del-livello-2.md) | Piante, robot sentinella, Scanner, passaggio dal primo livello |
 | 23 | [Stanze del livello 3](docs/23-stanze-del-livello-3.md) | Piante, robot con il raggio, Esca, difficoltà |
+| 24 | [Stanze del livello 4](docs/24-stanze-del-livello-4.md) | Piante dell'ultimo livello, Passe-partout |
 | | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 
 ## Compilare

@@ -120,26 +120,6 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
         else -> openFurniture(current, id)
     }
 
-    /** Montacarichi a posto e robot fermi. Con tutti i terminali sbloccati insieme la stanza è finita. */
-    private fun unlockTerminal(current: GameState, id: SpotId): GameState {
-        val room = current.room.copy(
-            lifts = current.room.map.liftsAtStart(),
-            robots = current.room.robots.map { it.calmed() },
-            robotStopSeconds = Tuning.ROBOT_STOP_SECONDS,
-        )
-        val unlocked = current.copy(
-            room = room,
-            searchSeconds = current.searchSeconds - id,
-            unlockedTerminals = current.unlockedTerminals - id + id,
-            lockedTerminals = current.lockedTerminals - id,
-        )
-        val terminals = room.map.spots.filter { it.kind == Cell.TERMINAL }.map { SpotId(current.roomIndex, it) }
-        val isFinished = unlocked.unlockedTerminals.containsAll(terminals)
-        if (!isFinished || current.roomIndex in current.finishedRooms) return unlocked.withNotice(Notice.TERMINAL_UNLOCKED)
-        return unlocked.copy(room = room.copy(rival = room.rival?.leave()), finishedRooms = current.finishedRooms + current.roomIndex)
-            .withNotice(Notice.ROOM_DONE)
-    }
-
     companion object {
         const val STEPS_PER_SECOND = 60
         const val STEP_SECONDS = 1f / STEPS_PER_SECOND

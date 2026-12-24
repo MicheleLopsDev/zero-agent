@@ -123,4 +123,17 @@
     <string name="disk_date_text_3">3 March 1962</string>
     <string name="disk_forces_text_3">Nine men, night shift</string>
     <string name="disk_unit_text_3">Courier section, no insignia</string>
+    <string name="room_sala_radar">Radar room</string>
+    <string name="room_caldaie">Boiler room</string>
+    <string name="room_mensa">Canteen</string>
+    <string name="room_poligono">Firing range</string>
+    <string name="room_pozzo_di_ventilazione">Ventilation shaft</string>
+    <string name="room_archivio_segreto">Secret archive</string>
+    <string name="room_sala_operativa">Operations room</string>
+    <string name="notice_pass_key_found">Pass key: unlocks a terminal at once</string>
+    <string name="notice_pass_key_useless">Use it in front of a locked terminal</string>
+    <string name="disk_place_text_4">Lowest level, not on any map</string>
+    <string name="disk_date_text_4">30 November 1962</string>
+    <string name="disk_forces_text_4">The count does not add up</string>
+    <string name="disk_unit_text_4">This line was never written</string>
 </resources>

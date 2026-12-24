@@ -121,4 +121,17 @@
     <string name="disk_date_text_3">3 mars 1962</string>
     <string name="disk_forces_text_3">Neuf hommes, équipe de nuit</string>
     <string name="disk_unit_text_3">Section des courriers, sans insigne</string>
+    <string name="room_sala_radar">Salle radar</string>
+    <string name="room_caldaie">Chaufferie</string>
+    <string name="room_mensa">Réfectoire</string>
+    <string name="room_poligono">Stand de tir</string>
+    <string name="room_pozzo_di_ventilazione">Puits de ventilation</string>
+    <string name="room_archivio_segreto">Archives secrètes</string>
+    <string name="room_sala_operativa">Salle des opérations</string>
+    <string name="notice_pass_key_found">Passe-partout : déverrouille un terminal aussitôt</string>
+    <string name="notice_pass_key_useless">Utilise-le devant un terminal verrouillé</string>
+    <string name="disk_place_text_4">Dernier niveau, sur aucune carte</string>
+    <string name="disk_date_text_4">30 novembre 1962</string>
+    <string name="disk_forces_text_4">Le compte n'y est pas</string>
+    <string name="disk_unit_text_4">Cette ligne n'a jamais été écrite</string>
 </resources>

@@ -35,14 +35,14 @@ Il confronto da cui nasce la scelta:
 | 1 | Le 6 dell'MVP | Imparare movimenti, robot, terminali e pistola EMP |
 | 2 | 5 | Due percorsi, uno per agente; imparare lo Scanner |
 | 3 | 5 | [Raggi ed Esca](23-stanze-del-livello-3.md) |
-| 4 | 6 | Passe-partout e combinazioni |
+| 4 | 6 | [Passe-partout e combinazioni](24-stanze-del-livello-4.md) |
 
 - **Nel livello si visitano tutte le sue stanze**: posizione e contenuti cambiano a ogni tentativo. È superata l'estrazione di 12 stanze per partita.
 - **Nessuna stanza è impossibile senza uno strumento da trovare.**
 - **Stesse stanze per i due agenti** (deciso). Dove serve ci sono due strade: bordi da scalare per Zero e un passaggio diverso per l'altro. Disegnarle doppie costerebbe quasi il doppio.
 - **Il livello 1 non cambia**, perché si gioca solo con Zero.
 
-Mancano le 6 stanze del livello 4 e la sua sala finale.
+Le piante ci sono tutte, una sala finale per ogni livello.
 
 ## 2. Percorso casuale
 

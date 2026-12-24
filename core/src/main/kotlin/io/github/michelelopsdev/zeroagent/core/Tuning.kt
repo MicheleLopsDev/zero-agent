@@ -21,11 +21,15 @@ object Tuning {
 
     // Cosa cambia da un livello all'altro
     val LEVELS = listOf(
-        LevelRules(Supplies(batteries = 6, maps = 2, shields = 2, jammers = 2, scanners = 0, lures = 0, alarms = 3)),
-        LevelRules(Supplies(batteries = 4, maps = 1, shields = 1, jammers = 1, scanners = 2, lures = 0, alarms = 3)),
+        LevelRules(Supplies(batteries = 6, maps = 2, shields = 2, jammers = 2, alarms = 3)),
+        LevelRules(Supplies(batteries = 4, maps = 1, shields = 1, jammers = 1, scanners = 2, alarms = 3)),
         LevelRules(
             Supplies(batteries = 4, maps = 1, shields = 1, jammers = 1, scanners = 1, lures = 2, alarms = 2),
             gameSeconds = 8 * 60, startEnergy = 3, robotPace = 1.07f,
+        ),
+        LevelRules(
+            Supplies(batteries = 5, maps = 1, shields = 2, jammers = 1, scanners = 1, lures = 1, passKeys = 2, alarms = 2),
+            gameSeconds = 8 * 60, startEnergy = 3, robotPace = 1.11f,
         ),
     )
 
@@ -123,7 +127,16 @@ object Tuning {
 }
 
 /** Quante cose di ogni tipo ci sono nei mobili di un livello, oltre al tempo, a un rampino e ai due potenziamenti. */
-class Supplies(val batteries: Int, val maps: Int, val shields: Int, val jammers: Int, val scanners: Int, val lures: Int, val alarms: Int)
+class Supplies(
+    val batteries: Int,
+    val maps: Int,
+    val shields: Int,
+    val jammers: Int,
+    val alarms: Int,
+    val scanners: Int = 0,
+    val lures: Int = 0,
+    val passKeys: Int = 0,
+)
 
 /** Le regole di un livello. [robotPace] moltiplica le velocità dei robot. */
 class LevelRules(

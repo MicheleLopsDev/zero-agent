@@ -8,7 +8,7 @@
 
 ## 1. La partita
 
-Qui le regole con i numeri del livello 1. Vincendolo si passa al **[livello 2](22-stanze-del-livello-2.md)**: 5 stanze nuove, robot sentinella e Scanner. Poi al **[livello 3](23-stanze-del-livello-3.md)**: altre 5, robot con il raggio ed Esca. Durante le prove i livelli sono tutti aperti da subito.
+Qui le regole con i numeri del livello 1. Vincendolo si passa al **[livello 2](22-stanze-del-livello-2.md)**: 5 stanze nuove, robot sentinella e Scanner. Poi al **[livello 3](23-stanze-del-livello-3.md)**: altre 5, robot con il raggio ed Esca. L'ultimo è il **[livello 4](24-stanze-del-livello-4.md)**: 6 stanze e il Passe-partout. Durante le prove i livelli sono tutti aperti da subito.
 
 1. Si parte in **ascensore**, con **9 minuti** e la mappa del bunker. Si tocca una stanza per andarci. In ascensore il cronometro è fermo.
 2. Le 7 stanze sono ai due lati del pozzo, su 4 piani, **in posti diversi a ogni partita**. Si entra e si esce dalla porta verso l'ascensore.
@@ -54,7 +54,7 @@ Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **A
 | **SALTA** | Saltare. L'altezza è sempre la stessa, anche tenendo premuto |
 | **SALTA** di nuovo, in aria | Doppia capriola, una casella più in alto, con una tacca di batteria. Appesi a un bordo, stacca dalla parete |
 | **EMP** | Sparare davanti a sé. Svuota la batteria anche se va a vuoto |
-| **RADIO**, **SCAN** o **LURE**, al posto di EMP con il Disturbo radio, lo Scanner o l'Esca in mano | Un tocco lo usa; tenuto premuto mezzo secondo si torna alla pistola |
+| **RADIO**, **SCAN**, **LURE** o **KEY**, al posto di EMP con il Disturbo radio, lo Scanner, l'Esca o il Passe-partout in mano | Un tocco lo usa; tenuto premuto mezzo secondo si torna alla pistola |
 | **SPARISCI**, al posto di EMP con l'Agente X | Il suo potere, spiegato nella schermata iniziale |
 | **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console. Per un'altra ricerca bisogna lasciarlo e premerlo di nuovo. Con il Telecomando, dove non c'è niente da cercare, chiama il montacarichi |
 | Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
@@ -74,7 +74,6 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 
 | Manca | Arriva in |
 | --- | --- |
-| Livello 4, con il Passe-partout | Fase 7 |
 | Record | Fase 6 |
 | Suoni, storia, grafica definitiva | Fase 6 |
 
@@ -95,6 +94,7 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 | `:core` | `Elevator`, `RoomPlace` | Posizione delle stanze e cabina |
 | `:core` | `Rival`, `RivalVisits` | Il rivale, cioè l'agente con cui non si gioca: dall'arrivo all'uscita, e quando compare |
 | `:core` | `Climbing`, `Shot`, `Power` | Bordi, pistola EMP, tasto POWER con Scudo, Rampino, Disturbo radio, Scanner ed Esca |
+| `:core` | `Terminals` | Lo sblocco dei terminali e il Passe-partout |
 | `:core` | `Lure` | Il lancio dell'Esca e quali robot attira |
 | `:core` | `LiftMovement` | I montacarichi in viaggio, con o senza l'agente sopra, e chiamati da lontano |
 | `:core` | `Dash` | Il movimento in aria dell'Agente X |
@@ -119,7 +119,7 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **148 test verdi**, lint senza segnalazioni.
+- **149 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con ognuno senza usare la batteria, con Zero e la doppia capriola, con X e i suoi movimenti in aria. **I robot non sono considerati.**
 - Una partita salvata e riletta è identica e continua allo stesso modo: provato con entrambi gli agenti in 300 momenti casuali.
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.

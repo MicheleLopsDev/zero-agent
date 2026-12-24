@@ -100,7 +100,7 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 
 **Deciso dal maintainer il 23 dicembre 2026:** i mobili danno **bonus**, non pezzi del cifrario. Il tempo extra deve servire davvero per finire. Danno anche mappa e carica per i poteri. L'elenco è aperto.
 
-**Già nel prototipo**, 30 mobili. Le quantità sono una proposta, da provare giocando. Qui il livello 1; per il secondo vedi [Stanze del livello 2](22-stanze-del-livello-2.md#4-cosa-cè-nei-mobili), per il terzo [Stanze del livello 3](23-stanze-del-livello-3.md#4-cosa-cè-nei-mobili).
+**Già nel prototipo**, 30 mobili. Le quantità sono una proposta, da provare giocando. Qui il livello 1; per il secondo vedi [Stanze del livello 2](22-stanze-del-livello-2.md#4-cosa-cè-nei-mobili), per il terzo [Stanze del livello 3](23-stanze-del-livello-3.md#4-cosa-cè-nei-mobili) e per il quarto [Stanze del livello 4](24-stanze-del-livello-4.md#3-cosa-cè-nei-mobili).
 
 | Contenuto | Quanti | Effetto |
 | --- | --- | --- |

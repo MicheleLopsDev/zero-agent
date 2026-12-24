@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 23 dicembre 2026
-**Fase attuale:** [prototipo giocabile](20-prototipo.md) su Android, con i [livelli 1, 2 e 3](15-livelli-e-progressione.md); [versione PC](21-versione-pc-e-itch.md) scritta e provata su Windows.
+**Fase attuale:** [prototipo giocabile](20-prototipo.md) su Android, con tutti e [quattro i livelli](15-livelli-e-progressione.md); [versione PC](21-versione-pc-e-itch.md) scritta e provata su Windows.
 
 Questo documento dice a che punto è il progetto e si aggiorna a ogni passo. I dettagli stanno nei documenti elencati nell'[indice](README.md).
 
@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-24 | Livello 4 giocabile: 6 stanze e Passe-partout. Ci sono tutte le 22 stanze previste | [Stanze del livello 4](24-stanze-del-livello-4.md) |
 | 2026-12-23 | Livello 3 giocabile: 5 stanze, robot con il raggio ed Esca. Tutti i livelli aperti durante le prove | [Stanze del livello 3](23-stanze-del-livello-3.md) |
 | 2026-12-23 | Livello 2 giocabile: 5 stanze, sentinelle e Scanner | [Stanze del livello 2](22-stanze-del-livello-2.md) |
 | 2026-12-23 | Due potenziamenti nei mobili: terminali più veloci e montacarichi da lontano | [Potenziamenti](14-abilita-e-strumenti.md#potenziamenti) |
@@ -50,8 +51,8 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 ## Prossimi passi
 
-1. Livello 4 ([progressione](15-livelli-e-progressione.md)).
-2. Analisi del bilanciamento di tutti i livelli e ritocchi ai [valori](18-bilanciamento.md).
+1. Analisi del bilanciamento di tutti i livelli e ritocchi ai [valori](18-bilanciamento.md).
+2. Grafica dell'ascensore e animazioni d'attesa.
 
 Le [scelte ancora aperte](01-decisioni.md#scelte-aperte) non bloccano questi passi.
 

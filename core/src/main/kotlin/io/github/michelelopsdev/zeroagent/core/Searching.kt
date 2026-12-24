@@ -43,4 +43,5 @@ private val Bonus.notice: Notice
         Bonus.JAMMER -> Notice.JAMMER_FOUND
         Bonus.SCANNER -> Notice.SCANNER_FOUND
         Bonus.LURE -> Notice.LURE_FOUND
+        Bonus.PASS_KEY -> Notice.PASS_KEY_FOUND
     }

@@ -121,4 +121,17 @@
     <string name="disk_date_text_3">3 marzo 1962</string>
     <string name="disk_forces_text_3">Nove uomini, turno di notte</string>
     <string name="disk_unit_text_3">Sezione corrieri, senza insegne</string>
+    <string name="room_sala_radar">Sala radar</string>
+    <string name="room_caldaie">Caldaie</string>
+    <string name="room_mensa">Mensa</string>
+    <string name="room_poligono">Poligono</string>
+    <string name="room_pozzo_di_ventilazione">Pozzo di ventilazione</string>
+    <string name="room_archivio_segreto">Archivio segreto</string>
+    <string name="room_sala_operativa">Sala operativa</string>
+    <string name="notice_pass_key_found">Passe-partout: sblocca subito un terminale</string>
+    <string name="notice_pass_key_useless">Usalo davanti a un terminale bloccato</string>
+    <string name="disk_place_text_4">Ultimo livello, su nessuna mappa</string>
+    <string name="disk_date_text_4">30 novembre 1962</string>
+    <string name="disk_forces_text_4">Il conto non torna</string>
+    <string name="disk_unit_text_4">Questa riga non è mai stata scritta</string>
 </resources>

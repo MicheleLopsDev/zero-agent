@@ -21,9 +21,9 @@ class RoomLibraryTest {
     private val levels = RoomLibrary.load()
 
     @Test
-    fun `il primo livello ha sette stanze e gli altri sei, tutte con identificativi diversi`() {
-        assertEquals(listOf(7, 6, 6), levels.map { it.size })
-        assertEquals(19, levels.flatten().distinctBy { it.id }.size)
+    fun `ci sono 22 stanze e una sala finale per livello, tutte con identificativi diversi`() {
+        assertEquals(listOf(7, 6, 6, 7), levels.map { it.size })
+        assertEquals(26, levels.flatten().distinctBy { it.id }.size)
     }
 
     @Test
@@ -38,10 +38,10 @@ class RoomLibraryTest {
     @Test
     fun `le sentinelle arrivano nel secondo livello e i raggi nel terzo, uno per stanza`() {
         fun robots(cell: Cell) = levels.map { rooms -> rooms.dropLast(1).sumOf { it.count(cell) } }
-        assertEquals(listOf(15, 10, 10), robots(Cell.ROBOT))
-        assertEquals(listOf(0, 5, 5), robots(Cell.SENTINEL))
-        assertEquals(listOf(0, 0, 5), robots(Cell.BEAMER))
-        for (room in levels[2]) assertEquals(1, room.count(Cell.BEAMER), room.id)
+        assertEquals(listOf(15, 10, 10, 12), robots(Cell.ROBOT))
+        assertEquals(listOf(0, 5, 5, 6), robots(Cell.SENTINEL))
+        assertEquals(listOf(0, 0, 5, 6), robots(Cell.BEAMER))
+        for (room in levels[2] + levels[3]) assertEquals(1, room.count(Cell.BEAMER), room.id)
     }
 
     @Test
@@ -68,8 +68,8 @@ class RoomLibraryTest {
 
     @Test
     fun `chi resta fermo all'ingresso non viene catturato`() {
-        for (map in levels.flatten().map(::RoomMap)) for (entrance in Side.entries) {
-            var room = Room(map, setOf(entrance), map.agentAt(entrance))
+        for ((level, plans) in levels.withIndex()) for (map in plans.map(::RoomMap)) for (entrance in Side.entries) {
+            var room = Room(map, setOf(entrance), map.agentAt(entrance), robotPace = Tuning.LEVELS[level].robotPace)
             repeat(60 * Game.STEPS_PER_SECOND) { room = room.step(GameInput()) }
             assertFalse(room.isAgentCaught, "${map.plan.id}, da $entrance")
             assertTrue(room.robots.none { it.mode == RobotMode.CHASE }, "${map.plan.id}, da $entrance: inseguito")

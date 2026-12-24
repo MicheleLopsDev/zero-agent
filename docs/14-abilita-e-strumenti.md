@@ -149,6 +149,7 @@ Trovando un bonus o un potenziamento, una frase dice a cosa serve. Fermare il te
 
 ### 4.7 Passe-partout
 
+- **Già nel prototipo**, dal [livello 4](24-stanze-del-livello-4.md#2-il-passe-partout).
 - **Effetto:** davanti a un terminale, lo sblocca senza attesa, anche se il rivale lo aveva richiuso.
 - **Limiti:** solo entro la distanza in cui si potrebbe usare `SEARCH`. Altrove il tasto non fa nulla e il bonus non si consuma.
 
