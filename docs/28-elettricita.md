@@ -6,7 +6,8 @@
 
 - **Trappole** dal livello 2, sempre più numerose. **Sono sempre accese e niente le spegne:** si superano saltando o con lo scatto in aria.
 - **Robot elettrificati** solo nel livello 4, al posto di alcuni robot di ronda: scaricano quando ti avvicini.
-- I robot **annunciano** ogni scarica; le trappole si vedono e si sentono sempre.
+- **Alcune trappole sono nascoste**, dal livello 3: le tradisce una scintilla e le mostra lo Scanner.
+- I robot **annunciano** ogni scarica.
 - Una scossa costa **15 secondi**, non un minuto: si resta dove si è e si continua.
 - L'invisibilità protegge dai robot elettrificati, **non dalle trappole**.
 
@@ -16,6 +17,8 @@
 | --- | --- |
 | Robot elettrificati con piccoli raggi a corta distanza | Quando scaricano, quanto lontano, in quale livello |
 | Piccole trappole elettriche, che non si possono disattivare: si saltano o si superano con lo scatto | Lunghezza, quante e dove |
+| Alcune trappole sono nascoste | Da quale livello, e come si possono scoprire |
+| Lo Scudo assorbe una scossa, lo Scanner mostra le trappole nascoste | I dettagli nel [punto 2](#2-le-trappole-elettriche) |
 | L'invisibilità rende immuni ai robot ma non agli altri danni | Le trappole sono il primo di questi altri danni |
 
 ## 2. Le trappole elettriche
@@ -23,9 +26,26 @@
 Una piastra sul pavimento, lunga una o due caselle, con archi elettrici bassi che la percorrono **senza mai fermarsi**.
 
 - **Si supera saltando.** Gli archi arrivano a mezza casella da terra e un salto normale copre circa 4 caselle: basta per tutti e due gli agenti, senza usare la batteria. Doppia capriola e scatto in aria danno più margine.
-- **Niente la spegne:** né la pistola EMP, né il terminale che ferma i robot. Che cosa fanno i bonus è [ancora da decidere](#10-da-decidere).
-- **Non ha bisogno di avvisi:** è sempre visibile e ronza quando si è vicini.
+- **Niente la spegne:** né la pistola EMP, né il terminale che ferma i robot, né il Disturbo radio.
+- **Non ha bisogno di avvisi:** gli archi si vedono da lontano e ronza quando si è vicini.
 - I robot e il rivale ci passano sopra senza danni. Quindi una trappola sulla via di fuga si salta correndo.
+
+### Le trappole nascoste
+
+Sembrano pavimento normale, ma danno la stessa scossa. Per non essere una punizione a caso si possono sempre scoprire:
+
+- **Una piccola scintilla** ogni secondo, nello stesso punto: chi si ferma a guardare la vede.
+- **Lo Scanner** le mostra tutte nella stanza in cui si usa, insieme al contenuto dei mobili.
+- **Dopo la prima scossa** quella trappola resta visibile fino alla fine del livello.
+- Mai due nascoste nella stessa stanza e mai la prima trappola di un livello.
+
+### I bonus
+
+| Bonus | Effetto sulle trappole |
+| --- | --- |
+| Scudo | Assorbe una scossa e si consuma. La trappola resta accesa |
+| Scanner | Mostra quelle nascoste |
+| Tutti gli altri | Nessuno |
 
 ## 3. Il robot elettrificato
 
@@ -74,7 +94,8 @@ Il robot con il raggio del [livello 3](23-stanze-del-livello-3.md#2-il-robot-con
 
 | | Livello 1 | Livello 2 | Livello 3 | Livello 4 |
 | --- | --- | --- | --- | --- |
-| Trappole | 0 | 5, una per stanza | 7 | 9 |
+| Trappole visibili | 0 | 5, una per stanza | 5 | 6 |
+| Trappole nascoste | 0 | 0 | 2 | 3 |
 | Robot elettrificati | 0 | 0 | 0 | 4, al posto di altrettanti robot di ronda |
 
 Il numero totale dei robot non cambia. Le sale finali restano come sono.
@@ -89,7 +110,7 @@ Il numero totale dei robot non cambia. Le sale finali restano come sono.
 
 ### I simboli nelle piante
 
-`Z` è una casella di trappola, `F` un robot elettrificato. Un esempio, il secondo piano della *Sala calcolatori*, con una trappola tra il montacarichi e il mobile:
+`Z` è una casella di trappola, `z` una nascosta, `F` un robot elettrificato. Un esempio, il secondo piano della *Sala calcolatori*, con una trappola tra il montacarichi e il mobile:
 
 ```
 #.........ZZ..M..R.............#
@@ -113,6 +134,7 @@ Le posizioni di tutte le altre si scelgono insieme al codice, perché ognuna va 
 | Posizioni | Le regole del [punto 6](#6-quante-e-dove) valgono per ogni pianta |
 | Avviso | Nessuna scarica di un robot senza il suo avviso |
 | Ingresso | Chi sta fermo all'ingresso per un minuto non prende scosse |
+| Trappole nascoste | La scintilla si vede sempre prima di arrivarci: mai entro 6 caselle dall'ingresso |
 | Invisibilità | Protegge dal robot elettrificato, non dalle trappole |
 | Partite intere | Il giocatore automatico vince ancora tutti i livelli |
 | [Simulazione](18-bilanciamento.md#10-le-misure-sulle-stanze-vere) | Il giocatore medio che segue la spia deve restare vicino al 90% nei livelli 3 e 4 |
@@ -123,8 +145,8 @@ Se i livelli diventano troppo difficili si tolgono trappole, prima di toccare il
 
 | Parte | Modifica |
 | --- | --- |
-| `:core`, `Cell` | I simboli `Z` e `F` |
-| `:core`, `Trap.kt`, nuovo | Le trappole di una stanza, sempre accese |
+| `:core`, `Cell` | I simboli `Z`, `z` e `F` |
+| `:core`, `Trap.kt`, nuovo | Le trappole di una stanza, sempre accese, e quali nascoste sono state scoperte |
 | `:core`, `Robot.kt` | Il nuovo tipo di robot. Il file è già lungo: propongo di dividerlo, un file per ogni comportamento |
 | `:core`, `Game` | La scossa: tempo perso, blocco e secondi al sicuro |
 | `:core`, `Tuning` | Tutti i numeri di questo documento |
@@ -140,6 +162,5 @@ La partita salvata cambia formato: quella in corso si perde una volta, i livelli
 | Domanda | Consigliato | Alternative |
 | --- | --- | --- |
 | Quanto costa una scossa? | 15 secondi, restando sul posto | Come una cattura, oppure batteria scarica |
-| Che effetto hanno i bonus sulle trappole? | Solo lo Scudo: assorbe una scossa e si consuma, la trappola resta accesa | Nessun effetto, oppure un bonus nuovo apposta |
 | Quando scarica il robot elettrificato? | Quando ti avvicini | A ritmo fisso, come il robot con il raggio |
-| Da quale livello? | Trappole dal 2, robot dal 4 | Tutti e due dal 3 |
+| Da quale livello? | Trappole dal 2, nascoste dal 3, robot dal 4 | Tutti e due dal 3 |
