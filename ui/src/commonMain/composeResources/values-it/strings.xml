@@ -16,6 +16,7 @@
     <string name="notice_rival_coming">%2$s viene a chiudere il terminale!</string>
     <string name="notice_door_locked">Porta sigillata: prima risolvi il cifrario</string>
     <string name="notice_caught">Preso! %1$d s</string>
+    <string name="notice_shocked">Scossa! %1$d s</string>
     <string name="intro">Aprile 1961. Sblocca tutti i terminali di una stanza per avere i frammenti del cifrario, poi risolvilo in ascensore per aprire la sala finale. Il tempo non basta: cercane altro nei mobili, prima dove c'è una spia accesa.</string>
     <string name="help_touch">Scorri il pollice a sinistra dello schermo per correre, in su e in giù sul montacarichi. Tieni premuto CERCA davanti a mobili e terminali. Con due tocchi su SALTA ti appendi ai bordi. EMP spegne un robot.</string>
     <string name="help_keys">Frecce o WASD per correre e usare i montacarichi, Spazio per saltare, due volte per appenderti ai bordi. E tenuto premuto cerca nei mobili e sblocca i terminali. Q spegne un robot. Esc è la pausa, F11 lo schermo intero.</string>

@@ -22,8 +22,11 @@ data class Room(
     val rival: Rival? = null,
     /** L'ultimo punto in cui l'agente era in piedi su una piattaforma: qui lo riporta il rampino. */
     val lastFooting: Agent = agent,
-    /** Per quanto i robot non possono prenderlo. */
+    val traps: List<ElectricTrap> = map.traps,
+    /** Per quanto niente può prenderlo. */
     val safeSeconds: Float = 0f,
+    /** Per quanto resta bloccato da una scossa: i comandi non rispondono. */
+    val stunSeconds: Float = 0f,
     val shot: Shot? = null,
     val lure: Lure? = null,
     /** Quanto sono veloci i robot rispetto al primo livello. */
@@ -56,7 +59,8 @@ data class Room(
 
     private fun Robot.catches(agent: Agent): Boolean {
         val isTouching = !isOff && box.overlaps(agent.box)
-        return isTouching || beam?.overlaps(agent.box) == true
+        // La scarica di un robot elettrificato non cattura: dà la scossa.
+        return isTouching || patrol.kind != RobotKind.SPARKER && beam?.overlaps(agent.box) == true
     }
 
     private fun isSolid(column: Int, row: Int): Boolean = map.isSolid(column, row) || isClosedDoor(column, row)

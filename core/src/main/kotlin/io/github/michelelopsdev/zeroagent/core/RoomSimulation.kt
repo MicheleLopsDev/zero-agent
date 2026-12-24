@@ -28,6 +28,7 @@ private fun Room.moveOthers(): Room = copy(
     robotStopSeconds = (robotStopSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
     calmSeconds = (calmSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
     safeSeconds = (safeSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
+    stunSeconds = (stunSeconds - Game.STEP_SECONDS).coerceAtLeast(0f),
     shot = shot?.step(),
     lure = lure?.step(),
     rival = rival?.step(isTerminalGuarded = rival.terminal.isReachableBy(agent)),

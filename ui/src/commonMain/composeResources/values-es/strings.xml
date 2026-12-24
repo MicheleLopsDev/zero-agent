@@ -16,6 +16,7 @@
     <string name="notice_rival_coming">¡%2$s viene a cerrar el terminal!</string>
     <string name="notice_door_locked">Puerta sellada: primero resuelve el cifrador</string>
     <string name="notice_caught">¡Atrapado! %1$d s</string>
+    <string name="notice_shocked">¡Descarga! %1$d s</string>
     <string name="intro">Abril de 1961. Desbloquea todos los terminales de una sala para conseguir fragmentos del cifrador y resuélvelo en el ascensor para abrir la sala final. El tiempo no alcanza: busca más en los muebles, primero donde hay una luz encendida.</string>
     <string name="help_touch">Desliza el pulgar a la izquierda de la pantalla para correr, arriba y abajo en el montacargas. Mantén BUSCAR ante muebles y terminales. Toca SALTAR dos veces para colgarte de los bordes. EMP apaga un robot.</string>
     <string name="help_keys">Flechas o WASD para correr y usar los montacargas, Espacio para saltar, dos veces para colgarte de los bordes. Mantén E para buscar en los muebles y desbloquear terminales. Q apaga un robot. Esc es la pausa, F11 la pantalla completa.</string>

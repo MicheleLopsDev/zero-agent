@@ -57,6 +57,7 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, icons: Map<Content, P
     // Entrando in una stanza non c'è una posizione precedente da cui partire.
     val before = if (previous.room.map === state.room.map && previous.phase == state.phase) previous.room else state.room
 
+    for (trap in state.room.traps) drawElectricTrap(trap, state.isVisible(trap), viewport, frameNanos)
     state.room.map.spots.forEachIndexed { index, spot -> drawSpot(spot, index, state, sprites, icons, viewport) }
     state.room.lifts.forEachIndexed { index, lift ->
         drawLift(lift.shaft.column, lerp(before.lifts[index].y, lift.y, loop.blend), viewport)
@@ -66,11 +67,16 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, icons: Map<Content, P
         val hasLight = hasLight(state.room.robotStopSeconds, STOP_WARNING_SECONDS, frameNanos) &&
             hasLight(robot.offSeconds, EMP_WARNING_SECONDS, frameNanos)
         val isBeamer = robot.patrol.kind == RobotKind.BEAMER
+        val isSparker = robot.patrol.kind == RobotKind.SPARKER
+        val isStopped = state.room.robotStopSeconds > 0f
+        // Prima di sparare si illumina tutto, sempre di più.
+        if ((isBeamer || isSparker) && robot.mode == RobotMode.WARNING && !isStopped && !robot.isOff) drawChargeGlow(robot, x, viewport)
         // Chi va verso un'esca non guarda nient'altro.
-        if (hasLight && !isBeamer && state.room.lure?.attracts(robot) != true) drawSight(robot, x, isAlarmed = robot.mode != RobotMode.PATROL, viewport)
+        if (hasLight && !isBeamer && !isSparker && state.room.lure?.attracts(robot) != true) drawSight(robot, x, isAlarmed = robot.mode != RobotMode.PATROL, viewport)
         val image = if (robot.patrol.kind == RobotKind.SENTINEL) sprites.sentinel else sprites.robot
         drawSprite(image, x, robot.patrol.y, ROBOT_SCALE, viewport, isFlipped = robot.facing > 0)
-        if (isBeamer) drawBeamer(robot, x, hasLight, isStopped = state.room.robotStopSeconds > 0f, viewport, frameNanos)
+        if (isBeamer) drawBeamer(robot, x, hasLight, isStopped, viewport, frameNanos)
+        if (isSparker) drawCoils(robot, x, hasLight, isStopped, viewport, frameNanos)
     }
     state.room.lure?.let { drawLure(it, icons.getValue(Content.LURE), viewport, frameNanos) }
     state.room.rival?.let { rival ->

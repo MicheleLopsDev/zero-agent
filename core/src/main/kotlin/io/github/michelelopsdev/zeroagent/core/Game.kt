@@ -17,7 +17,7 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
     fun step(input: GameInput) {
         state = when (state.phase) {
             Phase.IN_ELEVATOR -> rideElevator(state.tick(isClockRunning = !Tuning.ELEVATOR_STOPS_CLOCK))
-            Phase.PLAYING -> play(state.tick(isClockRunning = true), input)
+            Phase.PLAYING -> play(state.tick(isClockRunning = true), if (state.room.stunSeconds > 0f) GameInput() else input)
             Phase.CAUGHT -> waitAfterCapture(state)
             Phase.WON, Phase.TIME_OVER -> state
         }
@@ -64,6 +64,7 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
             .lockedByRival(current.room.rival).usePower(input).recharged().expectRival()
         return when {
             moved.room.isAgentCaught -> moved.savedByBonus() ?: capture(moved)
+            moved.room.isAgentShocked -> moved.shocked()
             moved.room.agent.isOutside -> moved.copy(phase = Phase.IN_ELEVATOR, notice = null, scannedRoom = null)
             input.search && input.horizontal == 0 && !moved.isSearchFinished -> search(moved)
             else -> moved

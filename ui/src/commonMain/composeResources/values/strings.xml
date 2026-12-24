@@ -18,6 +18,7 @@
     <string name="notice_rival_coming">%2$s is coming for the terminal!</string>
     <string name="notice_door_locked">Sealed door: solve the cipher first</string>
     <string name="notice_caught">Caught! %1$d s</string>
+    <string name="notice_shocked">Shock! %1$d s</string>
     <string name="intro">April 1961. Unlock every terminal in a room to get fragments of the cipher, then solve it in the elevator to open the final room. There is not enough time: find more in the furniture, first where a lamp is lit.</string>
     <string name="help_touch">Slide your thumb on the left of the screen to run, up and down on a lift. Hold SEARCH at furniture and terminals. Tap JUMP twice to hang from ledges. EMP shuts down a robot.</string>
     <string name="help_keys">Arrow keys or WASD to run and ride the lifts, Space to jump, twice to hang from ledges. Hold E to search furniture and unlock terminals. Q shuts down a robot. Esc pauses, F11 is full screen.</string>

@@ -142,6 +142,9 @@ def effects():
         "beam_charge": (0.34, fade(sweep(300, 1500, 0.95, "square"), attack=0.8) * (1 + 0.5 * np.sin(2 * np.pi * 22 * time(0.95)))),
         "beam": (0.48, fade(sweep(2600, 300, 0.28, "square") + 0.7 * noise(0.28, 1500, 9000, 6), decay=0.09)),
         "rival": (0.42, sequence(*((0.13 * n, 0.8 * beep("F5", 0.1, 0.2)) for n in range(3)), (0.42, beep("F#5", 0.5, 0.25)), (0.42, beep("C5", 0.5, 0.25)))),
+        "crackle": (0.2, fade(noise(0.5, 1800, 7000, 9) * (np.sin(2 * np.pi * 50 * time(0.5)) > 0.55) + 0.4 * sweep(100, 100, 0.5, "square"), attack=0.08, decay=0.3)),
+        "spark": (0.45, fade(noise(0.25, 2500, 9500, 11) + 0.5 * sweep(1400, 200, 0.25, "square"), decay=0.07)),
+        "shock": (0.5, fade(noise(0.45, 900, 9000, 10) * (np.sin(2 * np.pi * 70 * time(0.45)) > 0) + 0.8 * sweep(180, 60, 0.45, "square"), decay=0.16)),
         "caught": (0.55, fade(sweep(520, 90, 0.7, "square"), decay=0.35) + 0.5 * fade(noise(0.7, 200, 2500, 7), decay=0.12)),
         "fall": (0.42, fade(sweep(900, 130, 0.8), attack=0.03, decay=0.6)),
         # Poteri

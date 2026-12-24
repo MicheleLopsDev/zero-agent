@@ -33,6 +33,9 @@ fun musicFor(phase: Phase, secondsLeft: Int, isIntroVisible: Boolean, isPaused: 
     else -> Music.ROOMS
 }
 
+/** Da quante caselle si sente ronzare una trappola visibile. */
+private const val TRAP_HEARING = 4f
+
 /** Gli effetti di ciò che è cambiato tra due momenti vicini della stessa partita. */
 fun playChanges(before: GameState, now: GameState, play: (Sound) -> Unit) {
     if (now.phase != before.phase) phaseSound(before, now)?.let(play)
@@ -43,6 +46,7 @@ fun playChanges(before: GameState, now: GameState, play: (Sound) -> Unit) {
     if (before.phase == Phase.PLAYING && now.phase == Phase.PLAYING) {
         playAgent(before.room.agent, now.room.agent, play)
         playRoom(before.room, now.room, play)
+        if (now.isNearTrap && !before.isNearTrap) play(Sound.CRACKLE)
         if (now.searching != null && now.searchTicks != before.searchTicks) play(Sound.SEARCH)
     }
 }
@@ -62,6 +66,7 @@ private fun noticeSound(notice: Notice): Sound? = when (notice) {
     Notice.ALARM -> Sound.ALARM
     Notice.SHIELD_USED, Notice.GRAPPLE_USED, Notice.JAMMER_USED, Notice.SCANNER_USED, Notice.LURE_USED -> Sound.BONUS
     Notice.BATTERY_EMPTY, Notice.KEEP_STILL, Notice.JAMMER_USELESS, Notice.LURE_USELESS, Notice.PASS_KEY_USELESS, Notice.DOOR_LOCKED -> Sound.DENIED
+    Notice.SHOCKED -> Sound.SHOCK
     Notice.TERMINAL_UNLOCKED -> Sound.UNLOCKED
     Notice.ROOM_DONE -> Sound.ROOM_DONE
     Notice.TERMINAL_LOCKED -> Sound.LOCKED
@@ -108,11 +113,18 @@ private fun playRoom(before: Room, now: Room, play: (Sound) -> Unit) {
 private fun robotSound(robot: Robot, agent: Agent): Sound? {
     val isFarBeam = robot.patrol.kind == RobotKind.BEAMER && abs(robot.patrol.y - agent.y) > BEAM_HEARING
     return when (robot.mode) {
-        RobotMode.WARNING -> if (robot.patrol.kind == RobotKind.BEAMER) Sound.BEAM_CHARGE else Sound.ROBOT_ALERT
-        RobotMode.FIRING -> Sound.BEAM
+        RobotMode.WARNING -> when (robot.patrol.kind) {
+            RobotKind.BEAMER -> Sound.BEAM_CHARGE
+            RobotKind.SPARKER -> Sound.CRACKLE
+            else -> Sound.ROBOT_ALERT
+        }
+        RobotMode.FIRING -> if (robot.patrol.kind == RobotKind.SPARKER) Sound.SPARK else Sound.BEAM
         RobotMode.PATROL, RobotMode.CHASE -> null
     }.takeUnless { isFarBeam }
 }
+
+private val GameState.isNearTrap: Boolean
+    get() = room.traps.any { isVisible(it) && it.floor == room.agent.y && abs(it.column + it.length / 2f - room.agent.x) < TRAP_HEARING }
 
 private val Agent.footfalls: Int
     get() = floor(x * STEPS_PER_CELL).toInt()

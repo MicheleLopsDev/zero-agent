@@ -14,7 +14,7 @@ enum class Notice {
     SHIELD_FOUND, GRAPPLE_FOUND, JAMMER_FOUND, HANDS_FULL, SHIELD_USED, GRAPPLE_USED, JAMMER_USED, JAMMER_USELESS,
     SCANNER_FOUND, SCANNER_USED, LURE_FOUND, LURE_USED, LURE_USELESS, PASS_KEY_FOUND, PASS_KEY_USELESS,
     DECODER_FOUND, LIFT_REMOTE_FOUND,
-    TERMINAL_UNLOCKED, ROOM_DONE, TERMINAL_LOCKED, RIVAL_NEAR, RIVAL_COMING, DOOR_LOCKED, HINT_USED, CAUGHT,
+    TERMINAL_UNLOCKED, ROOM_DONE, TERMINAL_LOCKED, RIVAL_NEAR, RIVAL_COMING, DOOR_LOCKED, HINT_USED, CAUGHT, SHOCKED,
 }
 
 @Serializable
@@ -58,6 +58,8 @@ data class GameState(
     val hasMap: Boolean = false,
     /** La stanza in cui si è usato lo scanner, finché non si esce. */
     val scannedRoom: Int? = null,
+    /** Le stanze in cui si sa dove sono le trappole nascoste. */
+    val foundTraps: Set<Int> = emptySet(),
     /** I terminali sbloccati, dal primo all'ultimo. */
     val unlockedTerminals: Set<SpotId> = emptySet(),
     /** I terminali richiusi dal rivale: sbloccarli di nuovo richiede più tempo. */
@@ -113,6 +115,8 @@ data class GameState(
 
     /** Cosa si vede in un mobile: tutto con lo scanner, altrimenti solo ciò che ci è rimasto dopo averlo aperto. */
     fun visibleContent(id: SpotId): Content? = contents[id].takeIf { id in openedSpots || scannedRoom == id.roomIndex }
+
+    fun isVisible(trap: ElectricTrap): Boolean = !trap.isHidden || roomIndex in foundTraps
 
     internal fun secondsNeeded(id: SpotId): Float = when {
         id in openedSpots -> Tuning.SWAP_SECONDS

@@ -10,6 +10,7 @@ import io.github.michelelopsdev.zeroagent.core.RoomPlan
 import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.core.isAgentCaught
+import io.github.michelelopsdev.zeroagent.core.isAgentShocked
 import io.github.michelelopsdev.zeroagent.core.step
 import kotlin.math.abs
 import kotlin.test.Test
@@ -36,12 +37,31 @@ class RoomLibraryTest {
     }
 
     @Test
-    fun `le sentinelle arrivano nel secondo livello e i raggi nel terzo, uno per stanza`() {
+    fun `le sentinelle arrivano nel secondo livello e i raggi nel terzo, uno per stanza, i robot elettrificati nel quarto`() {
         fun robots(cell: Cell) = levels.map { rooms -> rooms.dropLast(1).sumOf { it.count(cell) } }
-        assertEquals(listOf(15, 10, 10, 12), robots(Cell.ROBOT))
+        assertEquals(listOf(15, 10, 10, 8), robots(Cell.ROBOT))
+        assertEquals(listOf(0, 0, 0, 4), robots(Cell.SPARKER))
         assertEquals(listOf(0, 5, 5, 6), robots(Cell.SENTINEL))
         assertEquals(listOf(0, 0, 5, 6), robots(Cell.BEAMER))
         for (room in levels[2] + levels[3]) assertEquals(1, room.count(Cell.BEAMER), room.id)
+    }
+
+    @Test
+    fun `le trappole arrivano nel secondo livello, quelle nascoste nel terzo e mai più di una per stanza`() {
+        val traps = levels.map { plans -> plans.dropLast(1).flatMap { RoomMap(it).traps } }
+        assertEquals(listOf(0, 5, 5, 6), traps.map { level -> level.count { !it.isHidden } })
+        assertEquals(listOf(0, 0, 2, 3), traps.map { level -> level.count { it.isHidden } })
+        for (plan in levels.flatten()) assertTrue(RoomMap(plan).traps.count { it.isHidden } <= 1, plan.id)
+    }
+
+    @Test
+    fun `le trappole stanno lontane da ingressi, montacarichi, mobili e terminali`() {
+        for (map in levels.flatten().map(::RoomMap)) for (trap in map.traps) {
+            fun cells(distance: Int) = (trap.column - distance until trap.column + trap.length + distance)
+                .filter { it in 0 until RoomPlan.COLUMNS }.map { map.plan.cellAt(it, trap.row) to map.plan.cellAt(it, trap.row + 1) }
+            assertTrue(cells(if (trap.isHidden) 6 else 3).none { it.first == Cell.DOOR }, "${map.plan.id}: $trap")
+            assertTrue(cells(2).none { it.first in listOf(Cell.FURNITURE, Cell.TERMINAL) || it.second.isLift }, "${map.plan.id}: $trap")
+        }
     }
 
     @Test
@@ -71,7 +91,7 @@ class RoomLibraryTest {
         for ((level, plans) in levels.withIndex()) for (map in plans.map(::RoomMap)) for (entrance in Side.entries) {
             var room = Room(map, setOf(entrance), map.agentAt(entrance), robotPace = Tuning.LEVELS[level].robotPace)
             repeat(60 * Game.STEPS_PER_SECOND) { room = room.step(GameInput()) }
-            assertFalse(room.isAgentCaught, "${map.plan.id}, da $entrance")
+            assertFalse(room.isAgentCaught || room.isAgentShocked, "${map.plan.id}, da $entrance")
             assertTrue(room.robots.none { it.mode == RobotMode.CHASE }, "${map.plan.id}, da $entrance: inseguito")
         }
     }

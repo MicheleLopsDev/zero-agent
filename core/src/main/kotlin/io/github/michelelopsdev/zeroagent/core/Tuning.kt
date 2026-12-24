@@ -114,6 +114,19 @@ object Tuning {
     const val LURE_FLIGHT_SECONDS = 0.3f
     const val LURE_SECONDS = 6f
 
+    // Il robot elettrificato: si illumina, scarica vicino e resta scarico
+    const val SPARK_SIGHT = 3f
+    const val SPARK_REACH = 2.5f
+    const val SPARK_CHARGE_SECONDS = 0.6f
+    const val SPARK_SECONDS = 0.2f
+    const val SPARK_REST_SECONDS = 2f
+
+    // Trappole elettriche: la scossa costa tempo e blocca, poi c'è il tempo di scendere dalla piastra
+    const val TRAP_HEIGHT = 0.3f
+    const val SHOCK_PENALTY_SECONDS = 15
+    const val SHOCK_STUN_SECONDS = 0.5f
+    const val SHOCK_SAFE_SECONDS = 2f
+
     // Stanza
     const val LIFT_SPEED = 4f
     const val ROBOT_SPEED = 2.5f

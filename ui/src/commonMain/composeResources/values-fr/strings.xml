@@ -16,6 +16,7 @@
     <string name="notice_rival_coming">%2$s vient fermer le terminal !</string>
     <string name="notice_door_locked">Porte scellée : résous d'abord le chiffreur</string>
     <string name="notice_caught">Attrapé ! %1$d s</string>
+    <string name="notice_shocked">Décharge ! %1$d s</string>
     <string name="intro">Avril 1961. Déverrouille tous les terminaux d'une salle pour obtenir des fragments du chiffreur, puis résous-le dans l'ascenseur pour ouvrir la salle finale. Le temps ne suffit pas : cherches-en dans les meubles, d'abord là où un voyant est allumé.</string>
     <string name="help_touch">Fais glisser ton pouce à gauche de l'écran pour courir, vers le haut et le bas sur le monte-charge. Maintiens FOUILLE devant les meubles et les terminaux. Touche SAUT deux fois pour t'accrocher aux rebords. EMP éteint un robot.</string>
     <string name="help_keys">Flèches ou WASD pour courir et utiliser les monte-charges, Espace pour sauter, deux fois pour t'accrocher aux rebords. Maintiens E pour fouiller et déverrouiller les terminaux. Q éteint un robot. Échap met en pause, F11 passe en plein écran.</string>

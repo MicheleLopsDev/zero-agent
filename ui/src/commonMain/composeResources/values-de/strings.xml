@@ -16,6 +16,7 @@
     <string name="notice_rival_coming">%2$s will das Terminal sperren!</string>
     <string name="notice_door_locked">Versiegelte Tür: Löse zuerst die Chiffre</string>
     <string name="notice_caught">Erwischt! %1$d s</string>
+    <string name="notice_shocked">Stromschlag! %1$d s</string>
     <string name="intro">April 1961. Entsperre alle Terminals eines Raums, um Fragmente der Chiffre zu bekommen, und löse sie im Aufzug, um den letzten Raum zu öffnen. Die Zeit reicht nicht: Such in den Möbeln nach mehr, zuerst dort, wo ein Lämpchen leuchtet.</string>
     <string name="help_touch">Wische links auf dem Bildschirm, um zu laufen, auf dem Aufzug nach oben und unten. Halte SUCHEN vor Möbeln und Terminals gedrückt. Tippe zweimal auf SPRUNG, um dich an Kanten zu hängen. EMP schaltet einen Roboter ab.</string>
     <string name="help_keys">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen, zweimal, um dich an Kanten zu hängen. E gedrückt halten durchsucht Möbel und entsperrt Terminals. Q schaltet einen Roboter ab. Esc pausiert, F11 ist Vollbild.</string>

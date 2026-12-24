@@ -27,13 +27,22 @@ class RoomMap(val plan: RoomPlan) {
     /** Vero se da qualche parte si può cadere fuori dalla stanza. */
     val hasVoid: Boolean = (0 until RoomPlan.COLUMNS).any { plan.cellAt(it, RoomPlan.ROWS - 1) == Cell.EMPTY }
 
-    val patrols: List<Patrol> = cells { it == Cell.ROBOT || it == Cell.SENTINEL || it == Cell.BEAMER }.map { (column, row) ->
+    val patrols: List<Patrol> = cells { it == Cell.ROBOT || it == Cell.SENTINEL || it == Cell.BEAMER || it == Cell.SPARKER }.map { (column, row) ->
         val kind = when (plan.cellAt(column, row)) {
             Cell.SENTINEL -> RobotKind.SENTINEL
             Cell.BEAMER -> RobotKind.BEAMER
+            Cell.SPARKER -> RobotKind.SPARKER
             else -> RobotKind.PATROL
         }
         patrolFrom(column, row).copy(kind = kind)
+    }
+
+    /** Le caselle vicine dello stesso tipo sono una trappola sola. */
+    val traps: List<ElectricTrap> = listOf(Cell.TRAP, Cell.HIDDEN_TRAP).flatMap { kind ->
+        cells { it == kind }.filter { (column, row) -> plan.cellAt(column - 1, row) != kind }.map { (column, row) ->
+            val length = generateSequence(column) { it + 1 }.takeWhile { plan.cellAt(it, row) == kind }.count()
+            ElectricTrap(column, row, length, isHidden = kind == Cell.HIDDEN_TRAP)
+        }
     }
 
     fun isSolid(column: Int, row: Int): Boolean = when {

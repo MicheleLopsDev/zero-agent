@@ -52,6 +52,7 @@ import io.github.michelelopsdev.zeroagent.resources.notice_scanner_found
 import io.github.michelelopsdev.zeroagent.resources.notice_scanner_used
 import io.github.michelelopsdev.zeroagent.resources.notice_shield_found
 import io.github.michelelopsdev.zeroagent.resources.notice_shield_used
+import io.github.michelelopsdev.zeroagent.resources.notice_shocked
 import io.github.michelelopsdev.zeroagent.resources.notice_terminal_locked
 import io.github.michelelopsdev.zeroagent.resources.notice_terminal_unlocked
 import io.github.michelelopsdev.zeroagent.resources.rival_x
@@ -148,6 +149,7 @@ fun noticeText(notice: Notice): StringResource = when (notice) {
     Notice.DOOR_LOCKED -> Res.string.notice_door_locked
     Notice.HINT_USED -> Res.string.notice_hint_used
     Notice.CAUGHT -> Res.string.notice_caught
+    Notice.SHOCKED -> Res.string.notice_shocked
 }
 
 /** Il nome con cui gli avvisi annunciano il rivale. */

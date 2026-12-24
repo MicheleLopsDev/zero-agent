@@ -16,4 +16,5 @@ object BunkerColors {
     val Amber = Color(0xFFEEB04A)
     val Light = Color(0xFFFFC65C)
     val Alarm = Color(0xFFE2382E)
+    val Electric = Color(0xFFC9A6FF)
 }

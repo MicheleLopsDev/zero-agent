@@ -42,7 +42,7 @@ private fun GameState.usePersonalPower(input: GameInput): GameState {
 
 /** I bonus che si usano con POWER; gli altri scattano da soli. */
 private fun GameState.useBonus(): GameState = when (bonus) {
-    Bonus.SCANNER -> copy(scannedRoom = roomIndex, bonus = null).withNotice(Notice.SCANNER_USED)
+    Bonus.SCANNER -> copy(scannedRoom = roomIndex, foundTraps = foundTraps + roomIndex, bonus = null).withNotice(Notice.SCANNER_USED)
     Bonus.LURE -> throwLure()
     Bonus.PASS_KEY -> usePassKey()
     else -> jamRadio()

@@ -12,6 +12,9 @@ enum class RobotKind {
 
     /** Va avanti e indietro e ogni tanto si ferma a emettere un raggio. Non insegue nessuno. */
     BEAMER,
+
+    /** Elettrificato: va avanti e indietro e scarica a corta distanza su chi si avvicina. */
+    SPARKER,
 }
 
 /** Il tratto di piattaforma che un robot percorre. [y] è l'altezza dei cingoli, [start] il posto da cui parte. */
@@ -27,7 +30,7 @@ data class Robot(
     val x: Float = patrol.start,
     val facing: Int = 1,
     val mode: RobotMode = RobotMode.PATROL,
-    /** Da quanto avvisa oppure, durante l'inseguimento, da quanto non vede più l'agente. Per una sentinella di guardia, da quanto non si gira; per un robot con il raggio, da quanto cammina o spara. */
+    /** Da quanto avvisa oppure, durante l'inseguimento, da quanto non vede più l'agente. Per una sentinella di guardia, da quanto non si gira; per un robot con il raggio, da quanto cammina o spara; per uno elettrificato in ronda, quanto manca alla ricarica. */
     val seconds: Float = 0f,
     val lastSeenX: Float = x,
     /** Per quanto resta spento, colpito dalla pistola EMP o respinto dallo scudo. */
@@ -47,14 +50,15 @@ data class Robot(
             return Box(minOf(x, end), patrol.y - BEAM_HEIGHT - BEAM_HALF, maxOf(x, end), patrol.y - BEAM_HEIGHT + BEAM_HALF)
         }
 
-    /** Fin dove arriva il raggio. */
+    /** Fin dove arriva il raggio, o la scarica di un robot elettrificato. */
     val beamEnd: Float
-        get() = (x + facing * Tuning.BEAM_REACH).coerceIn(patrol.from - 0.5f, patrol.to + 0.5f)
+        get() = (x + facing * if (patrol.kind == RobotKind.SPARKER) Tuning.SPARK_REACH else Tuning.BEAM_REACH).coerceIn(patrol.from - 0.5f, patrol.to + 0.5f)
 
     /** [pace] moltiplica le velocità: cresce con il livello. */
     internal fun step(agent: Agent, isCalm: Boolean, pace: Float): Robot = when {
         isOff -> copy(offSeconds = (offSeconds - Game.STEP_SECONDS).coerceAtLeast(0f))
         patrol.kind == RobotKind.BEAMER -> patrolWithBeam(pace)
+        patrol.kind == RobotKind.SPARKER -> patrolWithSparks(agent, isCalm, pace)
         mode == RobotMode.PATROL ->
             if (!isCalm && sees(agent)) copy(mode = RobotMode.WARNING, seconds = 0f, lastSeenX = agent.x) else if (patrol.kind == RobotKind.SENTINEL) keepWatch(pace) else advance(pace)
         mode == RobotMode.WARNING -> {
@@ -86,7 +90,7 @@ data class Robot(
 
     fun calmed() = copy(mode = RobotMode.PATROL, seconds = 0f)
 
-    private fun advance(pace: Float): Robot {
+    internal fun advance(pace: Float): Robot {
         val next = x + Tuning.ROBOT_SPEED * pace * Game.STEP_SECONDS * facing
         return when {
             next > patrol.to -> copy(x = patrol.to, facing = -1)
@@ -117,10 +121,10 @@ data class Robot(
     }
 
     /** Vede solo davanti a sé e lungo il suo tratto, che finisce dove c'è un muro. */
-    fun sees(agent: Agent): Boolean {
+    fun sees(agent: Agent, reach: Float = Tuning.ROBOT_SIGHT): Boolean {
         val ahead = (agent.x - x) * facing
         val isOnPatrol = agent.x in patrol.from - 0.5f..patrol.to + 0.5f
-        return !agent.isHanging && !agent.isInvisible && isOnPatrol && ahead in 0f..Tuning.ROBOT_SIGHT && abs(agent.y - patrol.y) < 1f
+        return !agent.isHanging && !agent.isInvisible && isOnPatrol && ahead in 0f..reach && abs(agent.y - patrol.y) < 1f
     }
 
     companion object {

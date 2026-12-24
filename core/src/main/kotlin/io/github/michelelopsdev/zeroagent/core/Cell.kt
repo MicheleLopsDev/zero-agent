@@ -1,6 +1,6 @@
 package io.github.michelelopsdev.zeroagent.core
 
-/** Una casella della pianta, con il simbolo usato in docs/13-stanze-dell-mvp.md e docs/22-stanze-del-livello-2.md e docs/23-stanze-del-livello-3.md. */
+/** Una casella della pianta, con il simbolo usato in docs/13-stanze-dell-mvp.md e docs/22, docs/23 e docs/28. */
 enum class Cell(val symbol: Char) {
     EMPTY('.'),
     WALL('#'),
@@ -12,6 +12,9 @@ enum class Cell(val symbol: Char) {
     ROBOT('R'),
     SENTINEL('S'),
     BEAMER('L'),
+    SPARKER('F'),
+    TRAP('Z'),
+    HIDDEN_TRAP('z'),
     DOOR('D'),
     CONSOLE('X');
 

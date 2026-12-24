@@ -9,6 +9,7 @@ import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.RoomPlan
 import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.core.isAgentCaught
+import io.github.michelelopsdev.zeroagent.core.isAgentShocked
 import io.github.michelelopsdev.zeroagent.core.isReachableBy
 import io.github.michelelopsdev.zeroagent.core.step
 import kotlin.math.roundToInt
@@ -76,7 +77,7 @@ class RoomSolvabilityTest {
         return reached
     }
 
-    /** Esegue la mossa e aspetta che l'agente sia fermo. Null se è caduto nel vuoto. */
+    /** Esegue la mossa e aspetta che l'agente sia fermo. Null se è caduto nel vuoto o ha preso la scossa. */
     private fun perform(start: Room, move: Move): Position? {
         var room = start.step(GameInput()) // tra una mossa e l'altra si lasciano i tasti
         for (step in 0 until MAX_STEPS) {
@@ -85,7 +86,7 @@ class RoomSolvabilityTest {
             val isStill = room.agent.onGround && room.lifts.none { it.isMoving }
             if (!isHeld && (isStill || isHanging)) return Position(room)
             room = room.step(if (isHeld) move.inputAt(step) else GameInput(), hasEnergy = move.isJumpHeld || move.secondJump != null)
-            if (room.isAgentCaught) return null
+            if (room.isAgentCaught || room.isAgentShocked) return null
             if (Position(room).isOutside) return Position(room)
         }
         error("La mossa $move non finisce mai")
