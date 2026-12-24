@@ -64,12 +64,18 @@ private fun GameState.enterRunRoom(rooms: List<RoomMap>, index: Int): GameState 
     return copy(roomIndex = index, room = room.copy(openSides = exits), visitedRooms = visitedRooms + index)
 }
 
-/** Dopo un errore: stessa stanza, dall'ultimo punto di ripresa, con la batteria carica e le trappole a riposo. */
+/** Dopo un errore: stessa stanza, dall'ultimo punto di ripresa, con la batteria carica, le trappole a riposo e un attimo di protezione. */
 internal fun GameState.returnToCheckpoint(): GameState {
     val run = finalRun ?: return this
     return copy(
         phase = Phase.PLAYING,
-        room = room.copy(agent = run.checkpoint, robots = room.map.robotsAtStart(), traps = emptyList(), shot = null),
+        room = room.copy(
+            agent = run.checkpoint,
+            robots = room.map.robotsAtStart(),
+            traps = emptyList(),
+            shot = null,
+            safeSeconds = Tuning.RUN_SAFE_SECONDS,
+        ),
         finalRun = run.copy(trapSeconds = Tuning.TRAP_FIRST_SECONDS),
         energy = maxOf(energy, Tuning.MAX_ENERGY),
         notice = null,

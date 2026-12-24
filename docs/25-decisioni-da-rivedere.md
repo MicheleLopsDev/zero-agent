@@ -64,6 +64,7 @@ Regole e piante: [documento 29](29-percorso-finale.md).
 | Una trappola ogni 2,5, poi 2, poi 1,6 secondi; al massimo due insieme | Diventa più difficile stanza dopo stanza | Sempre una sola |
 | Avviso di 0,8 secondi | Il tempo di vedere e saltare | 1 secondo, più facile |
 | Punti di ripresa che ricaricano la batteria | Nessuno resta bloccato senza poteri | Ripartire sempre dall'inizio della stanza |
+| 2 secondi di protezione dopo ogni ripresa | Nella prima stanza di Zero chi restava fermo veniva preso più volte di fila | Nessuna protezione, più severo |
 | Una scossa costa 10 secondi, non 15 | Nel percorso ogni errore costa uguale | 15, come nel resto del gioco |
 | Trappole elettriche sempre visibili | Con il tempo così stretto una nascosta sarebbe solo sfortuna | Nasconderne una nella terza stanza |
 | Il raggio dal muro colpisce anche chi è invisibile | Non mira nessuno: esce dal muro | Farlo ignorare, come quello dei robot |
@@ -141,7 +142,7 @@ Come si crea e che cosa manca: [documento 30](30-uscita.md).
 | L'agente X si sblocca finendo i quattro livelli una volta, e può giocarli subito tutti | I livelli già aperti restano aperti | Farle ricominciare dal primo livello |
 | Due versioni separate: definitiva e di prova | Si giudica tutto senza dover prima finire il gioco | Una sola, con un codice segreto |
 | Si installano una accanto all'altra, con salvataggi separati | Provare non rovina la partita vera | |
-| Numero di versione 1.0.0-rc3 | È una candidata; la 1.0.0 sarà quella pubblicata | |
+| Numero di versione 1.0.0-rc4 | È una candidata; la 1.0.0 sarà quella pubblicata | |
 | I file della storia escono insieme al gioco, in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica) | **Deciso dal maintainer** | |
 
 ## 8. Domande ancora senza risposta

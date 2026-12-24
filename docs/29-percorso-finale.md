@@ -10,7 +10,7 @@
 2. Il cronometro del livello si ferma e ne parte uno di **2 minuti**, uguale per tutti.
 3. Batteria piena, nessun bonus: contano solo precisione, velocità e bravura.
 4. Il rivale si vede sempre, in una cabina di vetro. Va a una leva e accende una trappola.
-5. Un errore costa **10 secondi** e si riparte dall'ultimo punto di ripresa. Dopo una scossa invece si resta sul posto.
+5. Un errore costa **10 secondi** e si riparte dall'ultimo punto di ripresa, protetti per **2 secondi** mentre l'agente lampeggia. La pedana non è un riparo: poi bisogna muoversi. Dopo una scossa invece si resta sul posto.
 6. In fondo si tiene premuto CERCA sul terminale per **4,5 secondi**. Se ci si interrompe, il lavoro fatto resta.
 7. A tempo scaduto si può ritentare il solo percorso, tutte le volte che si vuole.
 

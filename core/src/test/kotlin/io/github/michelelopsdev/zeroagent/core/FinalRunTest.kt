@@ -64,6 +64,17 @@ class FinalRunTest {
     }
 
     @Test
+    fun `appena ripartiti si è protetti per un attimo`() {
+        val game = run(beamRoom, last)
+        game.runUntil(wait) { it.phase == Phase.CAUGHT }
+        game.runUntil(wait) { it.phase == Phase.PLAYING }
+        val beam = Trap(index = 0, seconds = Tuning.TRAP_WARNING_SECONDS)
+        assertFalse(game.state.room.copy(traps = listOf(beam)).isAgentCaught)
+        repeat((Tuning.RUN_SAFE_SECONDS * Game.STEPS_PER_SECOND).toInt() + 1) { game.step(wait) }
+        assertEquals(0f, game.state.room.safeSeconds)
+    }
+
+    @Test
     fun `una scossa costa 10 secondi e lascia sul posto`() {
         val game = run(room(4 to ".V", 16 to "P....Z........................").map, last)
         game.runUntil(right) { it.room.stunSeconds > 0f }

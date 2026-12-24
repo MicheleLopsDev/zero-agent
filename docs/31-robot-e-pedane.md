@@ -98,7 +98,7 @@ I bonus non sono cambiati: la loro verifica si fa dopo, insieme.
 
 I robot vanno più lontano, ma restano meno tempo in ogni punto: la difficoltà non cambia e i tempi dei livelli restano uguali. La stima non conta le scosse, e non considera che adesso i robot cercano per 5 secondi e raggiungono altri piani con le pedane.
 
-**Sul telefono del maintainer**, il 24 dicembre 2026: robot che attraversano le pedane e scendono al piano di sotto, CERCA dal bordo, ricerca intorno a X invisibile, mezza tacca per la doppia capriola e trappola nascosta funzionano. Al livello 4, 12 fotogrammi in ritardo su 9.245. La prova ha trovato un difetto: sotto un soffitto basso lo scatto di X partiva anche con un tocco breve. Ora serve tenere SALTA per almeno 0,2 secondi, ma questa correzione è provata solo con i test.
+**Sul telefono del maintainer**, il 24 dicembre 2026: robot che attraversano le pedane e scendono al piano di sotto, CERCA dal bordo, ricerca intorno a X invisibile, mezza tacca per la doppia capriola e trappola nascosta funzionano. Al livello 4, 12 fotogrammi in ritardo su 9.245. La prova ha trovato un difetto: sotto un soffitto basso lo scatto di X partiva anche con un tocco breve. Ora serve tenere SALTA per almeno 0,2 secondi, e sul telefono funziona.
 
 **Non controllato:** quanto è divertente.
 

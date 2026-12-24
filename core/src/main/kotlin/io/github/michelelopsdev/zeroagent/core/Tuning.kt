@@ -153,6 +153,7 @@ object Tuning {
     // Percorso finale (docs/29-percorso-finale.md). Il cronometro è solo suo; ogni errore toglie tempo e riporta all'ultimo punto di ripresa
     const val RUN_SECONDS = 2 * 60
     const val RUN_PENALTY_SECONDS = 10
+    const val RUN_SAFE_SECONDS = 2f // appena ripartiti niente può colpire
     const val RUN_CONSOLE_SECONDS = 4.5f
     const val RUN_NOTICE_SECONDS = 3f
 
