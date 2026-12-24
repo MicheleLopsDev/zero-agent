@@ -15,6 +15,7 @@ import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Side
+import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.data.RoomLibrary
 import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
@@ -33,6 +34,7 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
     /** Il livello della prossima partita, contato da 1. */
     var level by mutableIntStateOf(1)
     private var levelsDone by mutableIntStateOf(0)
+    private var losses by mutableIntStateOf(0)
 
     /** Il primo livello ancora da finire. */
     private val nextLevel: Int
@@ -45,6 +47,10 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
     /** Vero a livello vinto, se ce n'è un altro. */
     val hasNextLevel: Boolean
         get() = loop.current.phase == Phase.WON && loop.current.level < levels.size
+
+    /** Vero dopo una sconfitta, se se ne sono già accumulate un po' di fila. */
+    val canAskForTime: Boolean
+        get() = loop.current.phase == Phase.TIME_OVER && losses >= Tuning.LOSSES_BEFORE_HELP
 
     var loop by mutableStateOf(newLoop())
         private set
@@ -89,6 +95,7 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
         if (isIntroVisible) return
         if (loop.current.phase == Phase.WON) levelsDone = maxOf(levelsDone, loop.current.level)
         gameStore.save(loop.current)
+        losses = gameStore.loadLosses()
     }
 
     /** La stanza evidenziata in ascensore, quando si gioca con la tastiera. */
@@ -101,9 +108,12 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
         if (isIntroVisible || loop.current.phase.isOver) startNewGame() else isPaused = false
     }
 
-    private fun startNewGame() {
+    /** Si riprova lo stesso livello con qualche minuto in più. */
+    fun retryWithMoreTime() = startNewGame(Tuning.HELP_SECONDS)
+
+    private fun startNewGame(extraSeconds: Int = 0) {
         if (!isIntroVisible && hasNextLevel) level = loop.current.level + 1
-        loop = newLoop()
+        loop = newLoop(extraSeconds)
         selectedRoom = 0
         isCipherOpen = false
         isIntroVisible = false
@@ -156,6 +166,7 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
             canChooseAgent && key in KeyControls.LEFT + KeyControls.RIGHT -> agentKind = agentKind.rival
             isIntroVisible && key in KeyControls.UP -> level = (level - 1).coerceAtLeast(1)
             isIntroVisible && key in KeyControls.DOWN -> level = (level + 1).coerceAtMost(levelsOpen)
+            key == Key.T && canAskForTime && !isIntroVisible -> retryWithMoreTime()
             isPaused || loop.current.phase.isOver -> if (key in CONFIRM_KEYS || (key == Key.Escape && !isIntroVisible)) confirm()
             key == Key.Escape -> goBack()
             isCipherOpen -> onCipherKey(key)
@@ -210,7 +221,7 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
         viewModelScope.launch { controlStore.save(controlSettings) }
     }
 
-    private fun newLoop() = GameLoop(Game(levels[level - 1], seed = Random.nextLong(), agentKind, level))
+    private fun newLoop(extraSeconds: Int = 0) = GameLoop(Game(levels[level - 1], seed = Random.nextLong(), agentKind, level, extraSeconds))
 
     private companion object {
         /** Provvisorio, per provare il prototipo: da mettere a false prima di pubblicare il gioco. */

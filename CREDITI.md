@@ -21,7 +21,7 @@ Per la musica servono **due licenze**: una per la composizione e una per la regi
 
 | File | Titolo e autore | Origine | Licenza | Verificata il | Modifiche |
 | --- | --- | --- | --- | --- | --- |
-| `app/src/main/res/drawable-nodpi/*.webp` | Agente, robot, terminale e mobili, progetto Zero Agent; realizzati con l'aiuto dell'IA | Originale | GPL-3.0-or-later | 2026-12-23 | Nessuna |
+| `ui/src/commonMain/composeResources/drawable/*` | Agente, robot, terminale e mobili, progetto Zero Agent; realizzati con l'aiuto dell'IA | Originale | GPL-3.0-or-later | 2026-12-23 | Nessuna |
 | `app/src/main/res/mipmap-xxxhdpi/ic_launcher_*.webp` | Icona dell'app, fornita dal maintainer | `icona.jpeg` del maintainer, generata con l'IA **Gemini** di Google | GPL-3.0-or-later, per la parte su cui esistono diritti ([dettagli](docs/03-licenze-e-marchi.md#7-immagini-generate-con-lia)) | 2026-12-23, sulle condizioni di Google | Inquadratura sul mirino e sulle scritte, senza cornice; versione a un colore senza l'isola |
 | `docs/immagini/prototipo.png` | Schermata simulata del prototipo, progetto Zero Agent | Originale | GPL-3.0-or-later | 2026-12-23 | Nessuna |
 | `docs/immagini/bozza-grafica.png` | Bozza grafica, progetto Zero Agent; realizzata con l'aiuto dell'IA | Originale | GPL-3.0-or-later | 2026-12-23 | Nessuna |

@@ -74,9 +74,9 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 
 | Regola | Valore |
 | --- | --- |
-| Tempo all'inizio, livello 1 | 20 minuti nel prototipo; proposti 9 con i [nuovi bonus](#3-cosa-cè-nei-mobili) |
+| Tempo all'inizio | 9 minuti nei livelli 1 e 2, 8 nel livello 3, 7 nel livello 4 |
 | **Durata massima, livello 1** | 25 minuti, contando il tempo già giocato e quello rimasto |
-| Tempo trovato in un mobile | 1 minuto nel prototipo; proposti 75 secondi. Mai oltre la durata massima |
+| Tempo trovato in un mobile | 75 secondi. Mai oltre la durata massima |
 | Allarme, scattato aprendo un mobile | 30 secondi in meno |
 | Durata dei livelli 2-4 | 20 minuti, massimo [da 25 a 23](15-livelli-e-progressione.md#3-come-cresce-la-difficoltà) |
 | Cattura o caduta nel vuoto | 1 minuto |
@@ -86,9 +86,9 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 | Arrivo del rivale | Dopo 90 secondi nella stessa stanza; ritorno dopo 30 |
 | Avvisi | A 5 minuti e a 1 minuto: suono e cronometro lampeggiante |
 
-**Il tempo scorre** nelle stanze e mentre si risolve il cifrario.
+**Il tempo scorre** nelle stanze.
 
-**Il tempo è fermo** in ascensore, davanti alla mappa. È fermo anche in pausa, nelle schermate di storia, quando si sceglie uno strumento e quando compare una spiegazione.
+**Il tempo è fermo** in ascensore, davanti alla mappa e mentre si risolve il cifrario. È fermo anche in pausa, nelle schermate di storia, quando si sceglie uno strumento e quando compare una spiegazione.
 
 **Casi limite:**
 
@@ -157,7 +157,7 @@ Chi perde ottiene solo i punti dei frammenti, quindi al massimo 1.200. Chi vince
 ## 6. Aiuti per chi è in difficoltà
 
 - **Dopo una sconfitta** si vede quanto si era vicini, per esempio *10 frammenti su 12*, e si riparte con un tocco.
-- **Dopo 3 sconfitte di fila** si possono accettare 5 minuti in più. Vale in [ogni livello](15-livelli-e-progressione.md#4-difficile-mai-impossibile).
+- **Dopo 3 sconfitte di fila** la schermata di fine partita offre *Riprova con 5 minuti in più*. È già nel prototipo, in [ogni livello](15-livelli-e-progressione.md#4-difficile-mai-impossibile). Il conto si azzera con una vittoria.
 - **La prima stanza** affacciata sul pozzo di partenza, nella prima partita in assoluto, è sempre *Protocollo*, la più facile.
 
 ## 7. Cosa cambiare se non funziona
@@ -181,10 +181,61 @@ Dalla fase 5, a fine partita una schermata visibile **solo nelle versioni di pro
 
 Con **10 partite vere** si sostituiscono le ipotesi del punto 1 e si ricalcolano i limiti. Vale la regola già scritta: il limite deve lasciare almeno un quarto di tempo in più della durata media di una partita vinta.
 
-## 9. Limiti di questa analisi
+## 9. Limiti delle prime stime
+
+Valgono per i punti da 1 a 8. Quelli delle misure più recenti sono nel [punto 10](#limiti-di-queste-misure).
 
 - I tre giocatori sono inventati: i risultati valgono come ordine di grandezza.
 - I robot entrano solo nel numero di catture, non sono simulati uno per uno.
 - Le 16 stanze nuove possono essere più lente delle 6 note.
 - L'inseguimento e l'arrampicata non sono nei calcoli: il primo allunga la partita, la seconda la accorcia.
 - L'effetto dei poteri non è calcolato.
+
+## 10. Le misure sulle stanze vere
+
+*Aggiunto il 24 dicembre 2026, con tutti e quattro i livelli giocabili.* Prima un programma ha misurato 26 stanze con la fisica vera del gioco: quanto si cammina, e per quanto tempo ogni mobile e ogni terminale resta sotto gli occhi di un robot. Poi quei numeri sono entrati in una simulazione di migliaia di partite, con i tre giocatori immaginari del [punto 1](#una-stima-realistica).
+
+### Le stanze
+
+| | Livello 1 | Livello 2 | Livello 3 | Livello 4 |
+| --- | --- | --- | --- | --- |
+| Percorso minimo, solo terminali | 54 s | 54 s | 51 s | 67 s |
+| Percorso minimo, anche tutti i mobili | 93 s | 72 s | 76 s | 96 s |
+| Tempo in cui un punto è sorvegliato, in media | 14% | 16% | 19% | 16% |
+
+Sono i valori con Zero, somma di tutte le stanze del livello. Con X il percorso è quasi uguale, tranne nel livello 4: 73 e 106 secondi.
+
+Sei mobili e un terminale erano sorvegliati quasi sempre: sono stati **spostati di poche caselle**, in Sala macchine, Cisterna, Centralino, Sala radar, Caldaie (due) e Archivio segreto.
+
+### Quante partite si vincono
+
+Con Zero, per tre modi di giocare. Il tempo iniziale è quello attuale: 9, 9, 8 e 7 minuti.
+
+| Giocatore medio | Livello 1 | Livello 2 | Livello 3 | Livello 4 |
+| --- | --- | --- | --- | --- |
+| Solo i terminali | 91% | 77% | 57% | 31% |
+| Anche il mobile con la spia | 100% | 98% | 91% | 90% |
+| Tutti e due i mobili con il tempo | 100% | 99% | 97% | 97% |
+| Tutti i mobili, alla cieca | 78% | 74% | 44% | 41% |
+
+| Alla prima partita | Livello 1 | Livello 2 | Livello 3 | Livello 4 |
+| --- | --- | --- | --- | --- |
+| Anche il mobile con la spia | 46% | 20% | 7% | 5% |
+| Lo stesso, con 5 minuti in più | 90% | 67% | 45% | 40% |
+
+Con X, nel livello 4, il giocatore medio vince il 22% delle volte con i soli terminali e l'84% con la spia. Negli altri livelli la differenza con Zero è di pochi punti.
+
+### Che cosa se ne ricava
+
+1. **La difficoltà cresce da un livello all'altro**, come voluto. Con 8 minuti il livello 4 era facile quanto il 3, per questo ora ne ha 7.
+2. **La spia fa il suo lavoro**: seguirla conviene sempre, cercare alla cieca mai.
+3. **Chi comincia ha bisogno dell'aiuto.** I 5 minuti in più fanno molto di più che abbassare la penalità di cattura a 45 secondi, che nel livello 3 porterebbe chi comincia solo dal 7 al 10%.
+4. **Le partite vinte durano 8-13 minuti sul cronometro**, meno dei 20 previsti. Il tempo in ascensore e sul cifrario non conta, quindi la partita vera dura di più. Se risulta corta, è la prima cosa da ritoccare.
+5. **Restano sei mobili difficili**: cinque nel livello 1 e uno in Sala macchine. La finestra libera è di circa 2,5 secondi e la ricerca ne chiede 3, quindi serve la pistola, un terminale o una seconda visita.
+
+### Limiti di queste misure
+
+- **I giocatori sono immaginari**: i numeri servono a confrontare i livelli tra loro, non a prevedere quante persone vinceranno.
+- I poteri e i bonus diversi dal tempo non sono nel conto. Aiutano, quindi le partite vere dovrebbero essere un po' più facili.
+- I robot contano solo per il tempo in cui sorvegliano un punto: l'inseguimento non è simulato.
+- Vale più di tutto il giudizio di chi gioca. Le scelte fatte sono in [Decisioni da rivedere](25-decisioni-da-rivedere.md).

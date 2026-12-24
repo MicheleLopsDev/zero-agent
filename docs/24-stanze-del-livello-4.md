@@ -19,7 +19,7 @@
 | Stanze, senza la finale | 5 | 6 |
 | Terminali per stanza | 2, 2, 2, 3, 3 | 2 |
 | Robot | 10 di ronda, 5 sentinelle e 5 con il raggio | 12 di ronda, 6 sentinelle e 6 con il raggio |
-| Tempo iniziale | 8 minuti | 8 minuti |
+| Tempo iniziale | 8 minuti | 7 minuti ([perché](18-bilanciamento.md#10-le-misure-sulle-stanze-vere)) |
 | Tacche di batteria all'inizio | 3 | 3 |
 | Velocità dei robot in ronda | 2,7 caselle al secondo | 2,8 |
 | Velocità dei robot che inseguono | 4,8 caselle al secondo | 5 |
@@ -72,7 +72,7 @@ Quattro piani larghi con un vuoto ciascuno. Sotto ogni vuoto un blocco fa da gra
 #============...============EE=#
 #..............................#
 #.............==...............#
-#......M..R...==.........T.....#
+#.....M...R...==.........T.....#
 #..=ee=============...=========#
 #..............................#
 D...................==.........#
@@ -95,11 +95,11 @@ In fondo il pavimento è a pezzi: si scende solo dove serve. In alto una sentine
 #....==ee==================....#
 #..............................#
 D..==......................==..#
-D..==...........M.R........==..#
+D..==........M....R........==..#
 #======EE=...==========...=====#
 #..............................#
 #..........=............=......#
-#....R.M...=............=...T..#
+#..M.R.....=............=...T..#
 #..==========...====ee=======..#
 #..............................#
 #.............=..............=.D
@@ -211,7 +211,7 @@ D..M......M=...##...=..........#
 #=====...======##======...==ee=#
 #..............##..............#
 #.......=......##.......=......#
-#...R.T.=......##..L.T..=.M....#
+#...R..T=......##..L.T..=.M....#
 #===========================EE=#
 ```
 
@@ -252,7 +252,7 @@ Gli stessi controlli automatici degli [altri livelli](22-stanze-del-livello-2.md
 
 **Sul telefono:** ancora da provare.
 
-**Non controllato:** se il livello è divertente e se 8 minuti bastano.
+**Non controllato:** se il livello è divertente e se 7 minuti bastano.
 
 ## 7. Da provare
 

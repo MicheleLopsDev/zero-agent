@@ -28,6 +28,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 22. [Stanze del livello 2](22-stanze-del-livello-2.md): piante, sentinelle, Scanner e passaggio dal primo livello.
 23. [Stanze del livello 3](23-stanze-del-livello-3.md): piante, robot con il raggio, Esca e difficoltà.
 24. [Stanze del livello 4](24-stanze-del-livello-4.md): piante e Passe-partout.
+25. [Decisioni da rivedere](25-decisioni-da-rivedere.md): scelte prese in autonomia, da confermare.
 
 ## Da dove vengono i contenuti
 

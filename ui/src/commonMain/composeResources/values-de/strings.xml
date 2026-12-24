@@ -134,4 +134,5 @@
     <string name="disk_date_text_4">30. November 1962</string>
     <string name="disk_forces_text_4">Die Rechnung geht nicht auf</string>
     <string name="disk_unit_text_4">Diese Zeile wurde nie geschrieben</string>
+    <string name="more_time">Neuer Versuch mit %1$d Minuten mehr</string>
 </resources>

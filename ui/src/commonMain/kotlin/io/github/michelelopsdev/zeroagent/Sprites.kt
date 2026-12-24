@@ -5,8 +5,8 @@ import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.resources.Res
 import org.jetbrains.compose.resources.decodeToImageBitmap
 
-/** Le pose che hanno tutti e due gli agenti. */
-class AgentSprites(val idle: ImageBitmap, val run: List<ImageBitmap>, val jump: ImageBitmap, val search: List<ImageBitmap>)
+/** Le pose che hanno tutti e due gli agenti. [wait] sono quelle di chi si annoia, [pad] quelle in ascensore. */
+class AgentSprites(val idle: ImageBitmap, val run: List<ImageBitmap>, val jump: ImageBitmap, val search: List<ImageBitmap>, val wait: List<ImageBitmap>, val pad: List<ImageBitmap>)
 
 /** I disegni del gioco. Ogni immagine misura 200x200 unità, con i piedi alla riga 192 e al centro. */
 class Sprites(
@@ -45,6 +45,8 @@ class Sprites(
             run = (1..8).map { image("${name}_run_$it") },
             jump = image("${name}_jump"),
             search = (1..2).map { image("${name}_search_$it") },
+            wait = (1..2).map { image("${name}_wait_$it") },
+            pad = (1..2).map { image("${name}_pad_$it") },
         )
 
         // I byte del file, e non `imageResource`: quella ridimensiona i disegni in base allo schermo.

@@ -357,4 +357,9 @@ class GameTest {
         level3.enter(0)
         assertTrue(level3.state.room.robotPace > 1f)
     }
+
+    @Test
+    fun `il tempo in più si aggiunge a quello del livello`() {
+        assertEquals(Tuning.GAME_SECONDS + 300, Game(rooms, seed = 1, extraSeconds = 300).state.secondsLeft)
+    }
 }

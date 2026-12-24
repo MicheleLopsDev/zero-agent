@@ -10,9 +10,9 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
     var state: GameState = state
         private set
 
-    /** [rooms] sono le stanze di [level], contato da 1. */
-    constructor(rooms: List<RoomMap>, seed: Long, agentKind: AgentKind = AgentKind.ZERO, level: Int = 1) :
-        this(rooms, newGame(rooms, Random(seed), agentKind, level))
+    /** [rooms] sono le stanze di [level], contato da 1; [extraSeconds] è il tempo in più di chi ha chiesto aiuto. */
+    constructor(rooms: List<RoomMap>, seed: Long, agentKind: AgentKind = AgentKind.ZERO, level: Int = 1, extraSeconds: Int = 0) :
+        this(rooms, newGame(rooms, Random(seed), agentKind, level, extraSeconds))
 
     fun step(input: GameInput) {
         state = when (state.phase) {

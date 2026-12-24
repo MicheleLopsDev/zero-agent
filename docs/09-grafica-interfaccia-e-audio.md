@@ -54,6 +54,12 @@ La tavola di prova 02 mostra sette pose dell'agente (fermo, corsa 1, corsa 2, sa
 
 **Scelta aperta:** il cappello. L'icona ha un cappello a tesa larga, il mock un berretto. Consigliata la tesa larga, più riconoscibile e coerente con l'icona.
 
+### In ascensore e in attesa
+
+**Idea del maintainer, realizzata il 24 dicembre 2026.** In ascensore si vede l'agente nella cabina, con in mano un pad che controlla di continuo; la mappa da toccare è lo schermo del pad. Sotto i 640 punti di larghezza resta solo la mappa.
+
+Nelle stanze, dopo 4 secondi senza muoversi, Zero batte il piede e X si sistema il vestito. Quando restano meno di 2 minuti si innervosiscono: aspettano solo 1,5 secondi e i gesti sono tre volte più rapidi. Le nuove pose sono disegni originali dell'assistente, come le altre ([crediti](../CREDITI.md)).
+
 ## 3. Icona
 
 Cartina di Cuba con il logo dell'Agente Zero in rosso, su sfondo scuro a griglia. Nessuna bandiera o sigla governativa come soggetto principale. La bozza del maintainer segue già questa idea.

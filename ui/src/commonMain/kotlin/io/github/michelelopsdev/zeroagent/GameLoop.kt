@@ -3,6 +3,7 @@ package io.github.michelelopsdev.zeroagent
 import io.github.michelelopsdev.zeroagent.core.Game
 import io.github.michelelopsdev.zeroagent.core.GameInput
 import io.github.michelelopsdev.zeroagent.core.GameState
+import io.github.michelelopsdev.zeroagent.core.Phase
 
 private const val STEP_NANOS = 1_000_000_000L / Game.STEPS_PER_SECOND
 
@@ -18,6 +19,10 @@ class GameLoop(private val game: Game) {
     var previous: GameState = game.state
         private set
     val current: GameState get() = game.state
+
+    /** Da quanto l'agente è fermo nella stanza, senza fare niente. */
+    val stillSeconds: Float get() = stillSteps.toFloat() / Game.STEPS_PER_SECOND
+    private var stillSteps = 0
     val blend: Float get() = pendingNanos.toFloat() / STEP_NANOS
 
     fun advanceTo(frameNanos: Long, readInput: () -> GameInput) {
@@ -28,7 +33,15 @@ class GameLoop(private val game: Game) {
             pendingNanos -= STEP_NANOS
             previous = game.state
             game.step(readInput())
+            stillSteps = if (isStill()) stillSteps + 1 else 0
         }
+    }
+
+    private fun isStill(): Boolean {
+        val before = previous.room.agent
+        val now = current.room.agent
+        val isIdle = current.phase == Phase.PLAYING && current.searching == null && now.onGround && !now.isInvisible
+        return isIdle && now.x == before.x && now.y == before.y && now.facing == before.facing
     }
 
     fun chooseRoom(roomIndex: Int) = game.chooseRoom(roomIndex)

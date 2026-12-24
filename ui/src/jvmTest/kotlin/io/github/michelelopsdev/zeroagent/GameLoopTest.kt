@@ -2,6 +2,7 @@ package io.github.michelelopsdev.zeroagent
 
 import io.github.michelelopsdev.zeroagent.core.Game
 import io.github.michelelopsdev.zeroagent.core.GameInput
+import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.data.RoomLibrary
 import kotlin.test.Test
@@ -19,6 +20,17 @@ class GameLoopTest {
     @Test
     fun `dopo un blocco lungo il gioco non recupera tutto il tempo`() {
         assertEquals(5, stepsIn(frames = 1, frameNanos = 10_000_000_000L))
+    }
+
+    @Test
+    fun `il tempo da fermo riparte da zero appena ci si muove`() {
+        val start = Game(rooms, seed = 1).state.copy(phase = Phase.PLAYING, visitedRooms = setOf(0))
+        val loop = GameLoop(Game(rooms, start))
+        for (frame in 0..300) loop.advanceTo(frame * 1_000_000_000L / 60) { GameInput() }
+        assertTrue(loop.stillSeconds > 4f)
+        assertTrue(isWaiting(loop.stillSeconds, isNervous = false))
+        for (frame in 301..303) loop.advanceTo(frame * 1_000_000_000L / 60) { GameInput(horizontal = 1) }
+        assertEquals(0f, loop.stillSeconds)
     }
 
     private fun stepsIn(frames: Int, frameNanos: Long): Int {

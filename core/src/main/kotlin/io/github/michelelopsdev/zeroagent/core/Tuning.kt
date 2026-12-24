@@ -13,6 +13,10 @@ object Tuning {
     const val FRAGMENTS = 12
     const val POINTS_PER_FRAGMENT = 100
 
+    // Dopo qualche sconfitta di fila si può riprovare con più tempo
+    const val LOSSES_BEFORE_HELP = 3
+    const val HELP_SECONDS = 5 * 60
+
     // Cosa c'è nei mobili. Il tempo è garantito in ogni stanza: senza trovarne un po' è difficile finire
     const val EXTRA_TIMES_PER_ROOM = 2
     const val EXTRA_TIME_SECONDS = 75
@@ -29,7 +33,7 @@ object Tuning {
         ),
         LevelRules(
             Supplies(batteries = 5, maps = 1, shields = 2, jammers = 1, scanners = 1, lures = 1, passKeys = 2, alarms = 2),
-            gameSeconds = 8 * 60, startEnergy = 3, robotPace = 1.11f,
+            gameSeconds = 7 * 60, startEnergy = 3, robotPace = 1.11f,
         ),
     )
 

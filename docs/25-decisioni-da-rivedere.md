@@ -1,0 +1,60 @@
+# Decisioni da rivedere
+
+*Scritto il 24 dicembre 2026.* Il maintainer ha chiesto di proseguire nella notte e di rivedere insieme le scelte. Questo è l'elenco completo di quelle prese dall'assistente. **Sono tutte modificabili**: quasi sempre basta un numero in `Tuning.kt` o una riga in `rooms.json`.
+
+*Qui non ci sono anticipazioni sulla storia.*
+
+## In breve
+
+Le quattro che contano di più, da giudicare giocando:
+
+1. **Livello 4 a 7 minuti** invece di 8, perché era più facile del livello 3.
+2. **5 minuti in più dopo tre sconfitte di fila**, facoltativi.
+3. **Agente con il pad in ascensore**, solo dove lo schermo è abbastanza largo.
+4. **Piante e nomi delle stanze** dei livelli 2, 3 e 4.
+
+## 1. Bilanciamento
+
+| Scelta | Perché | Alternativa |
+| --- | --- | --- |
+| Livello 4: 7 minuti all'inizio, non 8 | Nella simulazione, con 8 minuti il giocatore medio vinceva quanto o più che nel livello 3 | Tornare a 8, o rendere i robot più veloci |
+| 5 minuti in più dopo 3 sconfitte di fila; il conto si azzera vincendo | Il giocatore alla prima partita vince molto poco dal livello 2 in poi | Cattura da 60 a 45 secondi, per tutti |
+| Tempo dei livelli 1, 2 e 3 invariato | Le misure non chiedono di cambiarlo | |
+| Spostati 6 mobili e un terminale nei livelli 3 e 4 | Erano quasi sempre sotto gli occhi di un robot | |
+| Lasciati 5 mobili difficili nel livello 1 | Si aprono, ma servono due passaggi | Spostarli, o rallentare quei robot |
+
+Numeri e metodo: [Bilanciamento](18-bilanciamento.md#10-le-misure-sulle-stanze-vere).
+
+## 2. Ascensore e animazioni
+
+| Scelta | Perché | Alternativa |
+| --- | --- | --- |
+| L'agente è nella cabina, a sinistra, con il pad; la mappa grande è lo schermo del pad | È l'idea del maintainer, e le stanze restano grandi da toccare | Pad più piccolo tra le mani |
+| Sotto i 640 punti di larghezza si vede solo la mappa | Sugli schermi piccoli i nomi delle stanze non ci starebbero | Agente più piccolo |
+| Fermo da 4 secondi: Zero batte il piede, X si sistema il vestito | Abbastanza da non disturbare chi sta solo pensando | Un altro tempo |
+| Sotto i 2 minuti: attesa dopo 1,5 secondi e gesti tre volte più rapidi, anche in ascensore | Più nervosi quando il tempo stringe | Una soglia diversa |
+
+## 3. Livelli 3 e 4
+
+| Scelta | Dettagli |
+| --- | --- |
+| Piante, nomi delle stanze e righe inventate del cifrario | [Livello 3](23-stanze-del-livello-3.md), [Livello 4](24-stanze-del-livello-4.md) |
+| Raggio: 3 secondi di cammino, 1 di carica, 0,15 di sparo, 6 caselle, si salta | Fa perdere tempo ma si può leggere e prevedere |
+| Livello 3: 8 minuti, 3 tacche, robot più veloci del 7% | [Difficoltà](15-livelli-e-progressione.md#3-come-cresce-la-difficoltà) |
+| Livello 4: 3 tacche, robot più veloci dell'11% | [Difficoltà](15-livelli-e-progressione.md#3-come-cresce-la-difficoltà) |
+| L'Esca non cade mai nel vuoto | Perderla così sarebbe solo una beffa |
+| Il Passe-partout usato nel posto sbagliato resta in mano | Stesso motivo |
+| Quanti bonus e allarmi in ogni livello | Tabelle nei documenti dei due livelli |
+| Cifrario con la stessa difficoltà in tutti i livelli | Provvisorio: [il cifrario](17-cifrario.md) prevede versioni più dure |
+| Schermata di vittoria generica dopo il livello 4 | Provvisoria |
+
+## 4. Da ricordare prima di pubblicare
+
+- **Tutti i livelli sono aperti da subito**, solo per le prove: `ARE_ALL_LEVELS_OPEN` in `GameViewModel.kt` va messo a `false`.
+- Il secondo agente si può scegliere già dal livello 1, sempre solo per le prove.
+
+## 5. Domande ancora senza risposta
+
+1. I 9 minuti iniziali del livello 1 vanno bene?
+2. Con X, lo scatto in aria parte a volte per sbaglio?
+3. Il cifrario è troppo facile?

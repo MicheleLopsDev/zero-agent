@@ -56,7 +56,7 @@ Durata totale: circa 80 minuti senza errori, da 2 a 3 ore con i tentativi fallit
 
 | | Livello 1 | Livello 2 | Livello 3 | Livello 4 |
 | --- | --- | --- | --- | --- |
-| Tempo iniziale, il resto si trova [nei mobili](18-bilanciamento.md#3-cosa-cè-nei-mobili) | 9 min | 9 min | 8 min | 8 min |
+| Tempo iniziale, il resto si trova [nei mobili](18-bilanciamento.md#3-cosa-cè-nei-mobili) | 9 min | 9 min | 8 min | 7 min |
 | Durata massima | 25 min | 25 min | 24 min | 23 min |
 | Ronda dei robot, caselle al secondo | 2,5 | 2,5 | 2,7 | 2,8 |
 | Inseguimento, caselle al secondo | 4,5 | 4,5 | 4,8 | 5 |
@@ -72,7 +72,7 @@ L'agente corre a 6 caselle al secondo: scappare resta sempre possibile.
 3. **Il tempo si misura.** Il limite di un livello deve lasciare almeno un quarto di tempo in più rispetto a una partita vinta media.
 4. **Il [controllo di completabilità](08-stanze-mappa-e-robot.md#7-controllo-di-risolvibilità)** vale per ogni livello e per ogni agente.
 
-Dopo 3 sconfitte nello stesso livello si possono accettare **5 minuti in più**. È facoltativo e non cambia la storia.
+Dopo 3 sconfitte di fila si possono accettare **5 minuti in più**, già nel prototipo. È facoltativo e non cambia la storia.
 
 ## 5. Perché non diventa troppo facile
 

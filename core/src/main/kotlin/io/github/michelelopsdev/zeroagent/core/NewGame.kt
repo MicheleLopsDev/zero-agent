@@ -3,7 +3,7 @@ package io.github.michelelopsdev.zeroagent.core
 import kotlin.random.Random
 
 /** Una partita appena iniziata: posizione delle stanze, contenuto dei mobili e cifrario dipendono da [random]. */
-internal fun newGame(rooms: List<RoomMap>, random: Random, agentKind: AgentKind, level: Int): GameState {
+internal fun newGame(rooms: List<RoomMap>, random: Random, agentKind: AgentKind, level: Int, extraSeconds: Int): GameState {
     val rules = Tuning.LEVELS[level - 1]
     val furniture = fillFurniture(rooms, random, rules.supplies)
     val places = placeRooms(rooms.size, random)
@@ -16,7 +16,7 @@ internal fun newGame(rooms: List<RoomMap>, random: Random, agentKind: AgentKind,
         contents = furniture.contents,
         lamps = furniture.lamps,
         level = level,
-        stepsLeft = rules.gameSeconds * Game.STEPS_PER_SECOND,
+        stepsLeft = (rules.gameSeconds + extraSeconds) * Game.STEPS_PER_SECOND,
         energy = rules.startEnergy,
     )
 }

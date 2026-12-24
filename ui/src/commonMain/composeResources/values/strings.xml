@@ -136,4 +136,5 @@
     <string name="disk_date_text_4">30 November 1962</string>
     <string name="disk_forces_text_4">The count does not add up</string>
     <string name="disk_unit_text_4">This line was never written</string>
+    <string name="more_time">Retry with %1$d more minutes</string>
 </resources>

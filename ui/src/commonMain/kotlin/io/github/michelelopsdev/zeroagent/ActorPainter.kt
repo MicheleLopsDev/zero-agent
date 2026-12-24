@@ -82,7 +82,7 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, icons: Map<Content, P
     val isBlinking = state.phase == Phase.CAUGHT || state.room.safeSeconds > 0f
     val isVisible = !isBlinking || isBlinkOn(frameNanos)
     if (state.bonus == Bonus.SHIELD) drawShield(x, y, viewport)
-    if (isVisible) drawAgent(agent.copy(x = x, y = y), state, sprites, viewport, frameNanos)
+    if (isVisible) drawAgent(agent.copy(x = x, y = y), state, loop.stillSeconds, sprites, viewport, frameNanos)
     state.room.shot?.let { drawShot(it, viewport) }
 }
 
@@ -219,9 +219,10 @@ private fun DrawScope.drawSight(robot: Robot, x: Float, isAlarmed: Boolean, view
     drawPath(cone, Brush.horizontalGradient(0f to color.copy(alpha = 0.6f), 1f to Color.Transparent, startX = eye.x, endX = fade))
 }
 
-private fun DrawScope.drawAgent(agent: Agent, state: GameState, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
+private fun DrawScope.drawAgent(agent: Agent, state: GameState, stillSeconds: Float, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
     agent.ledge?.let { return drawHangingAgent(agent, it, sprites, viewport) }
     val poses = sprites.of(agent.kind)
+    val isNervous = state.secondsLeft < NERVOUS_SECONDS
     val rotation = if (agent.kind != AgentKind.ZERO || agent.onGround || state.room.shot != null) null else agent.rollDegrees()
     val image = when {
         state.searching != null -> poses.search[(frameNanos / SEARCH_POSE_NANOS % 2).toInt()]
@@ -230,6 +231,7 @@ private fun DrawScope.drawAgent(agent: Agent, state: GameState, sprites: Sprites
         agent.isDashing -> sprites.dash
         !agent.onGround -> poses.jump
         agent.velocityX != 0f -> poses.runAt(agent.x)
+        isWaiting(stillSeconds, isNervous) -> poses.wait.waitingAt(frameNanos, isNervous)
         else -> poses.idle
     }
     if (agent.isDashing) drawDashTrail(agent, viewport)

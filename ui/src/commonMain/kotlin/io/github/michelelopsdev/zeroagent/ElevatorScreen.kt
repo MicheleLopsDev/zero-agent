@@ -16,9 +16,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -68,13 +72,17 @@ fun List<MapRoom>.nextFloor(from: MapRoom, direction: Int): MapRoom =
 
 fun List<MapRoom>.across(from: MapRoom, side: Side): MapRoom = find { it.floor == from.floor && it.side == side } ?: from
 
-/** L'ascensore con la mappa del bunker: si tocca una stanza per andarci. Con la tastiera [selected] è quella evidenziata. */
+/**
+ * L'ascensore: la mappa del bunker è lo schermo del pad che tiene in mano [agent], disegnato accanto se c'è posto.
+ * Si tocca una stanza per andarci. Con la tastiera [selected] è quella evidenziata.
+ */
 @Composable
 fun ElevatorScreen(
     rooms: List<MapRoom>,
     selected: Int?,
     help: String,
     readFloor: () -> Float,
+    agent: (@Composable (Modifier) -> Unit)?,
     onChoose: (Int) -> Unit,
     modifier: Modifier = Modifier,
     cipherButton: @Composable () -> Unit,
@@ -84,16 +92,51 @@ fun ElevatorScreen(
             GameText(help, Modifier.weight(1f), color = BunkerColors.Light, maxLines = 2)
             cipherButton()
         }
-        val floors = rooms.maxOf { it.floor } + 1
-        Row(Modifier.weight(1f).widthOfMap(), Arrangement.spacedBy(8.dp)) {
-            Column(Modifier.weight(1f), Arrangement.spacedBy(FLOOR_GAP.dp)) { Floors(rooms, selected, floors, Side.LEFT, onChoose) }
-            Shaft(floors, readFloor)
-            Column(Modifier.weight(1f), Arrangement.spacedBy(FLOOR_GAP.dp)) { Floors(rooms, selected, floors, Side.RIGHT, onChoose) }
+        BoxWithConstraints(Modifier.weight(1f).widthOfMap()) {
+            val hasPlaceForAgent = maxWidth >= MIN_WIDTH_WITH_AGENT
+            val cabinWidth = maxWidth * 0.21f
+            Row(Modifier.fillMaxSize(), Arrangement.spacedBy(12.dp)) {
+                if (agent != null && hasPlaceForAgent) Cabin(agent, Modifier.width(cabinWidth))
+                PadScreen(rooms, selected, readFloor, onChoose, Modifier.weight(1f))
+            }
         }
     }
 }
 
+/** L'interno della cabina: pannelli, corrimano e l'agente che aspetta. */
+@Composable
+private fun Cabin(agent: @Composable (Modifier) -> Unit, modifier: Modifier) {
+    Box(
+        modifier.fillMaxHeight().background(BunkerColors.Wall).border(2.dp, BunkerColors.Steel).drawBehind {
+            val panel = size.width / 3
+            for (index in 1..2) drawLine(BunkerColors.Outline, Offset(panel * index, 0f), Offset(panel * index, size.height), 2.dp.toPx())
+            val rail = size.height * 0.62f
+            drawLine(BunkerColors.Platform, Offset(0f, rail), Offset(size.width, rail), 4.dp.toPx())
+            val floor = 10.dp.toPx()
+            drawRect(BunkerColors.Amber, Offset(0f, size.height - floor), Size(size.width, floor))
+        },
+        Alignment.BottomCenter,
+    ) {
+        agent(Modifier.padding(bottom = 4.dp).fillMaxWidth().fillMaxHeight(0.85f))
+    }
+}
+
+@Composable
+private fun PadScreen(rooms: List<MapRoom>, selected: Int?, readFloor: () -> Float, onChoose: (Int) -> Unit, modifier: Modifier) {
+    val floors = rooms.maxOf { it.floor } + 1
+    val shape = RoundedCornerShape(14.dp)
+    Row(
+        modifier.fillMaxHeight().background(BunkerColors.Outline, shape).border(4.dp, BunkerColors.Steel, shape).padding(12.dp),
+        Arrangement.spacedBy(8.dp),
+    ) {
+        Column(Modifier.weight(1f), Arrangement.spacedBy(FLOOR_GAP.dp)) { Floors(rooms, selected, floors, Side.LEFT, onChoose) }
+        Shaft(floors, readFloor)
+        Column(Modifier.weight(1f), Arrangement.spacedBy(FLOOR_GAP.dp)) { Floors(rooms, selected, floors, Side.RIGHT, onChoose) }
+    }
+}
+
 private const val FLOOR_GAP = 6
+private val MIN_WIDTH_WITH_AGENT = 640.dp
 
 // Ai lati resta lo spazio per pausa e lucchetto.
 private fun Modifier.widthOfMap() = padding(horizontal = 72.dp).fillMaxWidth()

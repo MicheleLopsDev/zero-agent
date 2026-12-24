@@ -49,6 +49,7 @@ import io.github.michelelopsdev.zeroagent.core.Content
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Side
+import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.agent_x_trial
 import io.github.michelelopsdev.zeroagent.resources.agent_zero
@@ -73,6 +74,7 @@ import io.github.michelelopsdev.zeroagent.resources.keep_game
 import io.github.michelelopsdev.zeroagent.resources.level
 import io.github.michelelopsdev.zeroagent.resources.lost_text
 import io.github.michelelopsdev.zeroagent.resources.lost_title
+import io.github.michelelopsdev.zeroagent.resources.more_time
 import io.github.michelelopsdev.zeroagent.resources.new_game
 import io.github.michelelopsdev.zeroagent.resources.pause
 import io.github.michelelopsdev.zeroagent.resources.pause_text
@@ -133,7 +135,7 @@ fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
                     .padding(top = viewport.topDp),
             )
         } else if (isInElevator) {
-            ElevatorLayer(model, hud, viewport, hasTouch) { elevatorFloor }
+            ElevatorLayer(model, hud, viewport, hasTouch, readFrame = { frame }) { elevatorFloor }
         } else {
             RoomCanvas(loop, model.sprites, loop.current.room.map, hud.openSides, viewport) { frame }
         }
@@ -187,7 +189,7 @@ private fun CacheDrawScope.drawToImage(map: RoomMap, openSides: Set<Side>, viewp
 }
 
 @Composable
-private fun ElevatorLayer(model: GameViewModel, hud: HudState, viewport: RoomViewport, hasTouch: Boolean, readFloor: () -> Float) {
+private fun ElevatorLayer(model: GameViewModel, hud: HudState, viewport: RoomViewport, hasTouch: Boolean, readFrame: () -> Long, readFloor: () -> Float) {
     val rooms = remember(model.loop, hud) { model.rooms() }
     ElevatorScreen(
         rooms,
@@ -199,6 +201,9 @@ private fun ElevatorLayer(model: GameViewModel, hud: HudState, viewport: RoomVie
             else -> stringResource(Res.string.elevator_help_keys)
         },
         readFloor,
+        agent = model.sprites?.let { sprites ->
+            { modifier -> WaitingAgent(sprites.of(hud.agentKind).pad, isNervous = hud.secondsLeft < NERVOUS_SECONDS, readFrame, modifier) }
+        },
         onChoose = model.loop::chooseRoom,
         Modifier.fillMaxSize().background(BunkerColors.Background).windowInsetsPadding(WindowInsets.displayCutout)
             .padding(top = viewport.topDp),
@@ -322,7 +327,14 @@ private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
         }
         hud.phase == Phase.TIME_OVER -> MessageScreen(
             stringResource(Res.string.lost_title), stringResource(Res.string.lost_text, hud.fragmentsFound), restart,
-            options = agentChoice, onTap = model::confirm,
+            options = {
+                agentChoice()
+                if (model.canAskForTime) {
+                    val key = if (hasTouch) "" else " · T"
+                    Option(stringResource(Res.string.more_time, Tuning.HELP_SECONDS / 60) + key, model::retryWithMoreTime)
+                }
+            },
+            onTap = model::confirm,
         )
         model.isPaused && !model.areControlsUnlocked -> MessageScreen(
             stringResource(Res.string.pause),

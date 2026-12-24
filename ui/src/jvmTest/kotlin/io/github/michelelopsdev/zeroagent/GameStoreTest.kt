@@ -31,4 +31,20 @@ class GameStoreTest {
         store.save(game.copy(phase = Phase.WON, level = 1))
         assertEquals(2, store.loadLevelsDone())
     }
+
+    @Test
+    fun lossesInARowAreCountedOnceAndAWinClearsThem() = runBlocking {
+        val rooms = RoomLibrary.load().first().map(::RoomMap)
+        val file = File.createTempFile("zero", ".preferences_pb").also { it.delete() }
+        val store = GameStore(PreferenceDataStoreFactory.create { file }, rooms)
+        val game = Game(rooms, seed = 1).state
+        repeat(2) {
+            store.save(game)
+            repeat(3) { store.save(game.copy(phase = Phase.TIME_OVER)) }
+        }
+        assertEquals(2, store.loadLosses())
+        store.save(game)
+        store.save(game.copy(phase = Phase.WON))
+        assertEquals(0, store.loadLosses())
+    }
 }

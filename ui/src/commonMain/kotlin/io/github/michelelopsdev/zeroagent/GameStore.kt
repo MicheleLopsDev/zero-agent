@@ -14,8 +14,9 @@ import kotlinx.coroutines.flow.first
 // Il numero si aumenta quando le partite salvate prima non valgono più: per esempio se cambia la pianta di una stanza.
 private val gameKey = stringPreferencesKey("game_2")
 private val levelsDoneKey = intPreferencesKey("levels_done")
+private val lossesKey = intPreferencesKey("losses")
 
-/** Conserva la partita in corso e quanti livelli si sono finiti. */
+/** Conserva la partita in corso, quanti livelli si sono finiti e quante volte di fila si è perso. */
 class GameStore(private val data: DataStore<Preferences>, rooms: List<RoomMap>) {
     private val json = GameJson(rooms)
 
@@ -23,9 +24,14 @@ class GameStore(private val data: DataStore<Preferences>, rooms: List<RoomMap>) 
 
     suspend fun loadLevelsDone(): Int = data.data.first()[levelsDoneKey] ?: 0
 
+    suspend fun loadLosses(): Int = data.data.first()[lossesKey] ?: 0
+
     /** Una partita finita non si riprende. La vittoria si scrive insieme: non si può perdere né contare due volte. */
     suspend fun save(state: GameState) {
         data.edit { saved ->
+            // Una sconfitta si conta una volta sola, quando c'è ancora la partita da togliere.
+            if (state.phase == Phase.TIME_OVER && gameKey in saved) saved[lossesKey] = (saved[lossesKey] ?: 0) + 1
+            if (state.phase == Phase.WON) saved -= lossesKey
             if (state.phase.isOver) saved -= gameKey else saved[gameKey] = json.write(state)
             if (state.phase == Phase.WON) saved[levelsDoneKey] = maxOf(saved[levelsDoneKey] ?: 0, state.level)
         }
