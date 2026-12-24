@@ -12,11 +12,20 @@ class AudioFilesTest {
 
     @Test
     fun `ogni effetto e ogni brano ha il suo file, nel formato giusto e senza distorsione`() {
+        for (sound in Sound.entries) {
+            val format = AudioSystem.getAudioFileFormat(URI(sound.uri).toURL()).format
+            assertEquals(listOf(22050, 16, 1), listOf(format.sampleRate.toInt(), format.sampleSizeInBits, format.channels), sound.name)
+        }
         for (uri in uris) {
-            val format = AudioSystem.getAudioFileFormat(URI(uri).toURL()).format
-            assertEquals(listOf(22050, 16, 1), listOf(format.sampleRate.toInt(), format.sampleSizeInBits, format.channels), uri)
             assertTrue(readSamples(uri).maxOf { abs(it.toInt()) } in 1000..25000, uri)
         }
+    }
+
+    /** Le misure sono quelle scritte in genera.py: se manca anche solo un pezzetto alla fine, la ripetizione inciampa. */
+    @Test
+    fun `una musica dura esattamente le sue battute`() {
+        val tempos = mapOf(Music.ZERO_1 to 100, Music.ZERO_4 to 134, Music.ZERO_HURRY to 172, Music.X_1 to 92, Music.X_4 to 126, Music.X_HURRY to 164)
+        for ((music, tempo) in tempos) assertEquals(32 * 3 * 60.0 / tempo, readSamples(music.uri).size / 22050.0, 0.001, music.name)
     }
 
     @Test

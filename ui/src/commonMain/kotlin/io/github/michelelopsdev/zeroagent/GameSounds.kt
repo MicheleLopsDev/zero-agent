@@ -1,6 +1,7 @@
 package io.github.michelelopsdev.zeroagent
 
 import io.github.michelelopsdev.zeroagent.core.Agent
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Notice
 import io.github.michelelopsdev.zeroagent.core.Phase
@@ -26,16 +27,24 @@ private const val BEAM_HEARING = 2.5f
 private val TIME_WARNINGS = listOf(5 * 60, 60)
 private const val LAST_SECONDS = 10
 
+private val ZERO_MUSIC = listOf(Music.ZERO_1, Music.ZERO_2, Music.ZERO_3, Music.ZERO_4)
+private val X_MUSIC = listOf(Music.X_1, Music.X_2, Music.X_3, Music.X_4)
+
+private fun levelMusic(agentKind: AgentKind, level: Int): Music = (if (agentKind == AgentKind.ZERO) ZERO_MUSIC else X_MUSIC)[level - 1]
+
+private fun hurryMusic(agentKind: AgentKind): Music = if (agentKind == AgentKind.ZERO) Music.ZERO_HURRY else Music.X_HURRY
+
 /** La musica giusta per il momento, o null se ci vuole silenzio. */
-fun musicFor(phase: Phase, secondsLeft: Int, isIntroVisible: Boolean, isPaused: Boolean, story: PageMusic? = null): Music? = when {
+fun musicFor(agentKind: AgentKind, level: Int, phase: Phase, secondsLeft: Int, isIntroVisible: Boolean, isPaused: Boolean, story: PageMusic? = null): Music? = when {
     story == PageMusic.SILENCE -> null
     story == PageMusic.CALM -> Music.TITLE
-    story == PageMusic.TENSE -> Music.HURRY
+    story == PageMusic.TENSE -> hurryMusic(agentKind)
+    story == PageMusic.CREDITS -> Music.CREDITS
     isIntroVisible -> Music.TITLE
     isPaused || phase.isOver -> null
     phase == Phase.IN_ELEVATOR -> Music.ELEVATOR
-    secondsLeft < NERVOUS_SECONDS -> Music.HURRY
-    else -> Music.ROOMS
+    secondsLeft < NERVOUS_SECONDS -> hurryMusic(agentKind)
+    else -> levelMusic(agentKind, level)
 }
 
 /** Da quante caselle si sente ronzare una trappola visibile. */

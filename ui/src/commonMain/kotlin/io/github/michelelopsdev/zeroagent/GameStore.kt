@@ -15,8 +15,10 @@ import kotlinx.coroutines.flow.first
 
 // Il numero si aumenta quando le partite salvate prima non valgono più: per esempio se cambia la pianta di una stanza.
 private val gameKey = stringPreferencesKey("game_6")
-private val levelsDoneKey = intPreferencesKey("levels_done")
 private val lossesKey = intPreferencesKey("losses")
+
+// Ogni agente ha il suo percorso; quello di Zero tiene il nome di quando ce n'era uno solo.
+private fun levelsDoneKey(agentKind: AgentKind) = intPreferencesKey(if (agentKind == AgentKind.ZERO) "levels_done" else "levels_done_$agentKind")
 
 private fun introKey(agentKind: AgentKind) = booleanPreferencesKey("intro_read_$agentKind")
 
@@ -28,7 +30,8 @@ class GameStore(private val data: DataStore<Preferences>, rooms: List<RoomMap>) 
 
     suspend fun load(): GameState? = data.data.first()[gameKey]?.let(json::read)
 
-    suspend fun loadLevelsDone(): Int = data.data.first()[levelsDoneKey] ?: 0
+    /** Quanti livelli sono stati finiti con quell'agente. */
+    suspend fun loadLevelsDone(agentKind: AgentKind): Int = data.data.first()[levelsDoneKey(agentKind)] ?: 0
 
     suspend fun loadLosses(): Int = data.data.first()[lossesKey] ?: 0
 
@@ -51,6 +54,7 @@ class GameStore(private val data: DataStore<Preferences>, rooms: List<RoomMap>) 
             if (isOver && state.phase == Phase.TIME_OVER && gameKey in saved) saved[lossesKey] = (saved[lossesKey] ?: 0) + 1
             if (isOver) saved -= gameKey else saved[gameKey] = json.write(state)
             if (state.phase == Phase.WON) {
+                val levelsDoneKey = levelsDoneKey(state.agentKind)
                 val recordKey = recordKey(state.agentKind, state.level)
                 saved -= lossesKey
                 saved[levelsDoneKey] = maxOf(saved[levelsDoneKey] ?: 0, state.level)

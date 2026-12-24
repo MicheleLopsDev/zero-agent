@@ -65,8 +65,7 @@ fun CardScreen(card: AgentCard, device: InputDevice, onClose: () -> Unit) {
                     }
                 }
             }
-            // Le frecce compaiono solo se sotto c'è altro testo.
-            GameText(continueText(device) + if (scroll.canScrollForward) "   ▼▼▼" else "", Modifier.padding(top = 8.dp), color = BunkerColors.Light, size = 12.sp)
+            GameText(continueText(device) + scroll.moreMark, Modifier.padding(top = 8.dp), color = BunkerColors.Light, size = 12.sp)
         }
     }
 }

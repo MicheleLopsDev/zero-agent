@@ -8,6 +8,8 @@ import io.github.michelelopsdev.zeroagent.core.AgentKind
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.runBlocking
@@ -19,7 +21,7 @@ class UnlockTest {
         Dispatchers.setMain(Dispatchers.Unconfined)
     }
 
-    /** Il gioco di chi ha già finito [levelsDone] livelli. */
+    /** Il gioco di chi ha già finito [levelsDone] livelli con Zero. */
     private fun modelAfter(levelsDone: Int, isTrial: Boolean = false): GameViewModel {
         val file = File.createTempFile("zero", ".preferences_pb").also { it.delete() }
         val data = PreferenceDataStoreFactory.create { file }
@@ -28,11 +30,32 @@ class UnlockTest {
     }
 
     @Test
-    fun `all'inizio c'è solo il primo livello, con l'agente che si vuole`() {
-        val model = modelAfter(levelsDone = 0)
-        assertEquals(1, model.levelsOpen)
-        assertEquals(AgentKind.ZERO, model.agentKind)
+    fun `X resta bloccata finché non si finisce il gioco con Zero`() {
+        val model = modelAfter(levelsDone = 3)
         model.onKey(Key.DirectionRight, isDown = true)
+        assertTrue(model.isXLocked)
+        assertTrue(model.isLockHintVisible)
+        assertEquals(AgentKind.ZERO, model.agentKind)
+    }
+
+    @Test
+    fun `X sbloccata parte dal suo primo livello`() {
+        val model = modelAfter(levelsDone = 4)
+        model.onKey(Key.DirectionRight, isDown = true)
+        assertFalse(model.isLockHintVisible)
+        assertEquals(AgentKind.X, model.agentKind)
+        assertEquals(1, model.level)
+        assertEquals(1, model.levelsOpen)
+        model.onKey(Key.DirectionLeft, isDown = true)
+        assertEquals(4, model.level)
+    }
+
+    @Test
+    fun `nella versione di prova X è bloccata ma si può giocare`() {
+        val model = modelAfter(levelsDone = 0, isTrial = true)
+        model.onKey(Key.DirectionRight, isDown = true)
+        assertTrue(model.isXLocked)
+        assertTrue(model.isLockHintVisible)
         assertEquals(AgentKind.X, model.agentKind)
     }
 

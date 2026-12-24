@@ -13,6 +13,7 @@ object BunkerColors {
     val Platform = Color(0xFF5A96CC)
     val Paper = Color(0xFFD5E3EF)
     val Label = Color(0xFF9DB6CC)
+    val Locked = Color(0xFF7D8288)
     val Amber = Color(0xFFEEB04A)
     val Light = Color(0xFFFFC65C)
     val Alarm = Color(0xFFE2382E)

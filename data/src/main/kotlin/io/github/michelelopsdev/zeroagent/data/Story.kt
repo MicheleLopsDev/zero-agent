@@ -29,7 +29,7 @@ enum class PageKind { SCENE, DOCUMENT, HISTORY, COMIC }
 /** Il movimento di una vignetta. */
 enum class PageEffect { SHAKE, FLASH, ZOOM }
 
-enum class PageMusic { SILENCE, CALM, TENSE }
+enum class PageMusic { SILENCE, CALM, TENSE, CREDITS }
 
 /**
  * Una pagina della storia. Nel testo, ciò che sta tra [[ e ]] è cancellato in nero finché non si scopre.

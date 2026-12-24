@@ -29,6 +29,9 @@ kotlin {
             api(libs.lifecycle.viewmodel)
             implementation(libs.lifecycle.runtime.compose)
         }
+        jvmMain.dependencies {
+            implementation(libs.jorbis)
+        }
         jvmTest.dependencies {
             implementation(libs.kotlin.test)
             implementation(libs.kotlinx.coroutines.test)

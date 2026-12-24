@@ -20,15 +20,19 @@ enum class Sound {
     TIME_WARNING, HEARTBEAT, RING_TURN, RING_SOLVED, CIPHER_SOLVED, WON, LOST;
 
     val uri: String
-        get() = audioUri(name)
+        get() = audioUri(name, "wav")
 }
 
 /** Le musiche: ognuna si ripete finché serve. */
 enum class Music {
-    TITLE, ELEVATOR, ROOMS, HURRY;
+    TITLE, ELEVATOR, CREDITS,
+
+    // Il tema russo di Zero e quello americano di X: una variazione per livello, e una per quando il tempo stringe
+    ZERO_1, ZERO_2, ZERO_3, ZERO_4, ZERO_HURRY,
+    X_1, X_2, X_3, X_4, X_HURRY;
 
     val uri: String
-        get() = audioUri("music_$name")
+        get() = audioUri("music_$name", "ogg")
 }
 
-private fun audioUri(name: String) = Res.getUri("files/audio/${name.lowercase()}.wav")
+private fun audioUri(name: String, extension: String) = Res.getUri("files/audio/${name.lowercase()}.$extension")

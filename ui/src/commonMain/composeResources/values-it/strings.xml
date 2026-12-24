@@ -69,6 +69,9 @@
     <string name="rival_zero">L'Agente Zero</string>
     <string name="agent_zero">Agente Zero</string>
     <string name="agent_x">Agente X</string>
+    <string name="agent_x_locked">Finisci il gioco con Zero per scoprire tutti i segreti di Langley, la storia della super spia del Cremlino e per sbloccare X.</string>
+    <string name="agent_x_trial">Qui puoi già giocarla: è la versione di prova.</string>
+    <string name="agent_x_goal">Finisci il gioco con X per scoprire tutti i segreti del Cremlino e la storia della super spia di Langley.</string>
     <string name="new_game">Nuova partita</string>
     <string name="button_hide">SPARISCI</string>
     <string name="notice_keep_still">Per sparire resta a terra, senza muoverti</string>

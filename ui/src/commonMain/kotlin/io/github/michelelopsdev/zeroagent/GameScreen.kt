@@ -53,6 +53,9 @@ import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.agent_x
+import io.github.michelelopsdev.zeroagent.resources.agent_x_goal
+import io.github.michelelopsdev.zeroagent.resources.agent_x_locked
+import io.github.michelelopsdev.zeroagent.resources.agent_x_trial
 import io.github.michelelopsdev.zeroagent.resources.agent_zero
 import io.github.michelelopsdev.zeroagent.resources.app_name
 import io.github.michelelopsdev.zeroagent.resources.buttons_lock
@@ -126,7 +129,7 @@ fun GameScreen(model: GameViewModel) {
         model.audio.sleep()
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.audio.wake() }
-    val music = musicFor(hud.phase, hud.secondsLeft, model.isIntroVisible, model.isPaused, model.reader?.music)
+    val music = musicFor(hud.agentKind, hud.level, hud.phase, hud.secondsLeft, model.isIntroVisible, model.isPaused, model.reader?.music)
     val talks = remember(loop, model.story) { TalkPlayer(model.story) }
     LaunchedEffect(music) { model.audio.playMusic(music) }
     // Si salva entrando e uscendo da una stanza, dopo una cattura e a fine partita.
@@ -359,7 +362,7 @@ private fun Messages(model: GameViewModel, hud: HudState) {
     val hasTouch = device == InputDevice.TOUCH
     val confirmKey = if (device == InputDevice.GAMEPAD) "A" else stringResource(Res.string.key_enter)
     val restart = if (hasTouch) stringResource(Res.string.tap_to_restart) else stringResource(Res.string.press_to_restart, confirmKey)
-    val agentChoice = @Composable { AgentChoice(model.agentKind, onChoose = { model.agentKind = it }) }
+    val agentChoice = @Composable { AgentChoice(model) }
     when {
         model.isIntroVisible -> MessageScreen(
             stringResource(Res.string.app_name),
@@ -437,13 +440,22 @@ private fun recordText(record: Int?, score: Int): String =
     if (record == null || score >= record) stringResource(Res.string.new_record) else stringResource(Res.string.record, record)
 
 @Composable
-private fun AgentChoice(chosen: AgentKind, onChoose: (AgentKind) -> Unit) {
+private fun AgentChoice(model: GameViewModel) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         for (kind in AgentKind.entries) {
             val name = if (kind == AgentKind.ZERO) Res.string.agent_zero else Res.string.agent_x
-            Option(stringResource(name), onClick = { onChoose(kind) }, isSelected = kind == chosen)
+            val color = if (kind == AgentKind.X && model.isXLocked) BunkerColors.Locked else BunkerColors.Light
+            Option(stringResource(name), onClick = { model.chooseAgent(kind) }, isSelected = kind == model.agentKind, color = color)
         }
     }
+    val isX = model.agentKind == AgentKind.X
+    val hints = when {
+        // X si può scegliere anche bloccata solo nella versione di prova.
+        model.isLockHintVisible -> listOfNotNull(Res.string.agent_x_locked, Res.string.agent_x_trial.takeIf { isX })
+        isX && !model.hasFinishedWith(AgentKind.X) -> listOf(Res.string.agent_x_goal)
+        else -> emptyList()
+    }
+    for (hint in hints) GameText(stringResource(hint), maxLines = 3)
 }
 
 @Composable

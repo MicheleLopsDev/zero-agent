@@ -30,13 +30,16 @@ Per la musica servono **due licenze**: una per la composizione e una per la regi
 
 | File | Composizione: autore e licenza | Registrazione: esecutore e licenza | Origine | Verificata il | Modifiche |
 | --- | --- | --- | --- | --- | --- |
-| `ui/src/commonMain/composeResources/files/audio/music_*.wav` | Quattro brani originali, progetto Zero Agent; scritti con l'aiuto dell'IA; GPL-3.0-or-later | Sintesi al computer, nessun esecutore; GPL-3.0-or-later | Originale, creati da `strumenti/audio/genera.py` | 2026-12-24 | Nessuna |
+| `ui/src/commonMain/composeResources/files/audio/music_title.ogg`, `music_elevator.ogg` | Due brani originali, progetto Zero Agent; scritti con l'aiuto dell'IA; GPL-3.0-or-later | Sintesi al computer, nessun esecutore; GPL-3.0-or-later | Originale, creati da `strumenti/audio/genera.py` | 2026-12-24 | Nessuna |
+| `ui/src/commonMain/composeResources/files/audio/music_zero_*.ogg` | «Oci ciornie» (Очи чёрные): melodia della «Valse Hommage» op. 21 di Florian Hermann (1822-1892), 1879, pubblico dominio. Arrangiamento originale del progetto, scritto con l'aiuto dell'IA; GPL-3.0-or-later | Sintesi al computer, nessun esecutore; GPL-3.0-or-later | [IMSLP](https://imslp.org/wiki/Hommage-Valse,_Op.21_(Hermann,_Florian)), [storia della melodia](https://en.wikipedia.org/wiki/Dark_Eyes_(Russian_song)); arrangiamento in `strumenti/audio/genera.py` | 2026-12-24 | In re minore, con variazioni di velocità, tono e strumenti |
+| `ui/src/commonMain/composeResources/files/audio/music_x_*.ogg` | «Wayfaring Stranger»: canto popolare americano, autore ignoto, già stampato nel 1882, pubblico dominio. Arrangiamento originale del progetto, scritto con l'aiuto dell'IA; GPL-3.0-or-later | Sintesi al computer, nessun esecutore; GPL-3.0-or-later | [CPDL](https://cpdl.org/wiki/index.php/Wayfaring_Stranger_(Traditional)), [Hymnary](https://hymnary.org/tune/wayfaring_stranger); arrangiamento in `strumenti/audio/genera.py` | 2026-12-24 | In re minore, con variazioni di velocità, tono e strumenti |
+| `ui/src/commonMain/composeResources/files/audio/music_credits.ogg` | Le due melodie qui sopra, alternate. Arrangiamento originale del progetto, scritto con l'aiuto dell'IA; GPL-3.0-or-later | Sintesi al computer, nessun esecutore; GPL-3.0-or-later | Come sopra | 2026-12-24 | Come sopra |
 
 ## Suoni
 
 | File | Titolo e autore | Origine | Licenza | Verificata il | Modifiche |
 | --- | --- | --- | --- | --- | --- |
-| `ui/src/commonMain/composeResources/files/audio/*.wav`, tranne le musiche | 33 effetti, progetto Zero Agent; realizzati con l'aiuto dell'IA | Originale, creati da `strumenti/audio/genera.py` | GPL-3.0-or-later | 2026-12-24 | Nessuna |
+| `ui/src/commonMain/composeResources/files/audio/*.wav` | Tutti gli effetti, progetto Zero Agent; realizzati con l'aiuto dell'IA | Originale, creati da `strumenti/audio/genera.py` | GPL-3.0-or-later | 2026-12-24 | Nessuna |
 
 ## Caratteri
 
@@ -44,3 +47,9 @@ Per la musica servono **due licenze**: una per la composizione e una per la regi
 | --- | --- | --- | --- | --- | --- |
 | `ui/src/commonMain/composeResources/font/hand_x.ttf` | Caveat, The Caveat Project Authors | [google/fonts, ofl/caveat](https://github.com/google/fonts/tree/main/ofl/caveat) | [SIL Open Font License 1.1](licenze/OFL-Caveat.txt) | 2026-12-24 | Un solo peso, solo i caratteri latini |
 | `ui/src/commonMain/composeResources/font/hand_zero.ttf` | Kalam, Indian Type Foundry | [google/fonts, ofl/kalam](https://github.com/google/fonts/tree/main/ofl/kalam) | [SIL Open Font License 1.1](licenze/OFL-Kalam.txt) | 2026-12-24 | Solo i caratteri latini |
+
+## Librerie da citare
+
+| Libreria | Dove | Licenza |
+| --- | --- | --- |
+| [JOrbis](https://github.com/ymnk/jorbis), JCraft | Versione PC, legge le musiche | LGPL 2.1, compatibile con la GPL-3.0 del progetto |

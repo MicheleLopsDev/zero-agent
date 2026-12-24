@@ -101,13 +101,14 @@ Si giudicano ascoltando: ogni volume è un numero in `strumenti/audio/genera.py`
 | Scelta | Perché | Alternativa |
 | --- | --- | --- |
 | Tutto sintetizzato da zero, niente da raccolte esterne | Nessun dubbio sui diritti e uno stile solo | Effetti CC0, più realistici |
-| Quattro musiche: tema, stanze, ascensore, fretta | Ognuna dice in che momento si è | Una musica diversa per ogni livello |
+| Per Zero «Oci ciornie», per X «Wayfaring Stranger» | Melodie famose, di pubblico dominio e facili da intrecciare: stesso tono e stesso tempo | Per X «When Johnny Comes Marching Home» (1863), più marziale |
+| Da un livello all'altro il tema diventa più veloce, più alto e con più tamburi | La tensione cresce, ma la melodia resta riconoscibile | Melodie diverse in ogni livello |
 | In ascensore una musica leggera e caraibica | Il tempo è fermo e si respira | Continuare la musica delle stanze |
 | La musica cambia sotto i 2 minuti | È quando gli agenti si innervosiscono | Una soglia diversa, o nessun cambio |
 | In pausa silenzio | Chi mette in pausa di solito vuole parlare o ascoltare altro | Musica più bassa |
 | Musica ed effetti accesi alla prima partita, con due interruttori | Senza, molti non saprebbero che ci sono | Aggiungere due cursori per il volume |
 | Con la musica accesa si ferma quella delle altre app; spenta, no | È il comportamento normale di Android | Non fermarla mai |
-| File WAV, circa 6 megabyte in più nell'app | Un solo formato per Android e PC, senza librerie | Ogg su Android |
+| Musiche in Ogg, con la piccola libreria JOrbis sul PC | 13 brani pesano meno della metà dei primi 4 | WAV, senza libreria ma con oltre 25 MB |
 
 ## 5. Storia
 
@@ -143,11 +144,12 @@ Come si crea e che cosa manca: [documento 30](30-uscita.md).
 
 | Scelta | Perché | Alternativa |
 | --- | --- | --- |
-| L'agente X si sceglie dall'inizio, livello 1 compreso | **Deciso dal maintainer** | |
-| I livelli finiti valgono per tutti e due gli agenti | Chi cambia agente non ricomincia da capo | Un percorso separato per ognuno |
+| X è grigia e si sblocca finendo il gioco con Zero | **Deciso dal maintainer**: per conoscere tutta la storia servono due partite | |
+| Ogni agente ha i suoi livelli da aprire: X parte dal livello 1 | Così la seconda partita è completa | Livelli in comune |
+| Nella versione di prova X è grigia ma si può giocare | Si vede come sarà, senza dover prima finire il gioco | |
 | Due versioni separate: definitiva e di prova | Si giudica tutto senza dover prima finire il gioco | Una sola, con un codice segreto |
 | Si installano una accanto all'altra, con salvataggi separati | Provare non rovina la partita vera | |
-| Numero di versione 1.0.0-rc6 | È una candidata; la 1.0.0 sarà quella pubblicata | |
+| Numero di versione 1.0.0-rc7 | È una candidata; la 1.0.0 sarà quella pubblicata | |
 | I file della storia escono insieme al gioco, in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica) | **Deciso dal maintainer** | |
 
 ## 8. Domande ancora senza risposta

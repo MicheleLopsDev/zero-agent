@@ -31,8 +31,8 @@ L'**MVP è il livello 1**. Il [livello 2](22-stanze-del-livello-2.md), il [livel
 
 - **Il ciclo è sempre lo stesso:** ascensore, stanze, 12 frammenti, cifrario, stanza finale. Cambiano stanze, robot e numeri.
 - **Le stanze sono fisse per livello**; la loro posizione nel bunker e i contenuti cambiano a ogni tentativo. Non c'è più l'estrazione di 12 stanze su 22.
-- **L'agente si sceglie dall'inizio** e si può cambiare a ogni nuova partita. Zero è *normale*, l'altra *esperta*. **Deciso il 24 dicembre 2026**; supera lo sblocco a gioco finito.
-- **I livelli finiti valgono per tutti e due**, e si possono rigiocare per il record, che è separato.
+- **Si comincia con Zero.** X si vede già, grigia, e si sblocca finendo tutti e quattro i livelli con lui ([33](33-correzioni-dopo-la-rc6.md#1-x-si-sblocca-finendo-il-gioco-con-zero)). Poi si può cambiare a ogni nuova partita. Zero è *normale*, l'altra *esperta*. **Deciso il 24 dicembre 2026**.
+- **Ogni agente ha i suoi livelli:** X parte dal livello 1. Quelli finiti si possono rigiocare per il record.
 
 Durata totale: circa 80 minuti senza errori, da 2 a 3 ore con i tentativi falliti. È una stima.
 

@@ -1,6 +1,7 @@
 package io.github.michelelopsdev.zeroagent
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -165,6 +166,7 @@ fun MessageScreen(
     side: (@Composable (Modifier) -> Unit)? = null,
     onTap: () -> Unit,
 ) {
+    val scroll = rememberScrollState()
     BoxWithConstraints(Modifier.fillMaxSize().background(BunkerColors.Background.copy(alpha = 0.9f)).clickable(onClick = onTap)) {
         val isWide = maxWidth > maxHeight * WIDE_RATIO
         Row(
@@ -179,19 +181,23 @@ fun MessageScreen(
             ) {
                 GameText(title, color = titleColor, size = 28.sp, maxLines = 2)
                 GameText(
-                    text, Modifier.widthIn(max = 760.dp).weight(1f, fill = false).verticalScroll(rememberScrollState()),
-                    size = 16.sp, maxLines = Int.MAX_VALUE,
+                    text, Modifier.widthIn(max = 760.dp).weight(1f, fill = false).verticalScroll(scroll),
+                    size = 14.sp, maxLines = Int.MAX_VALUE,
                 )
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterHorizontally),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     itemVerticalAlignment = Alignment.CenterVertically,
                 ) { options() }
-                GameText(action, color = BunkerColors.Light, size = 16.sp, maxLines = 2)
+                GameText(action + scroll.moreMark, color = BunkerColors.Light, size = 16.sp, maxLines = 2)
             }
         }
     }
 }
+
+/** Le frecce da aggiungere a una scritta: compaiono solo se sotto c'è altro testo. */
+val ScrollState.moreMark: String
+    get() = if (canScrollForward) "   ▼▼▼" else ""
 
 @Composable
 fun GameText(
