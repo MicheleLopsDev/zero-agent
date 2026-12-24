@@ -23,15 +23,16 @@ class GameStoreTest {
 
         store.save(game)
         assertEquals(game, store.load())
-        assertEquals(0, store.loadLevelsDone())
+        assertEquals(0, store.loadLevelsDone(AgentKind.ZERO))
 
         store.save(game.copy(phase = Phase.TIME_OVER))
         assertNull(store.load())
-        assertEquals(0, store.loadLevelsDone())
+        assertEquals(0, store.loadLevelsDone(AgentKind.ZERO))
 
         store.save(game.copy(phase = Phase.WON))
         store.save(game.copy(phase = Phase.WON, level = 1))
-        assertEquals(2, store.loadLevelsDone())
+        assertEquals(2, store.loadLevelsDone(AgentKind.ZERO))
+        assertEquals(0, store.loadLevelsDone(AgentKind.X))
     }
 
     @Test

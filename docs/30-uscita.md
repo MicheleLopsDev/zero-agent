@@ -16,7 +16,7 @@
 | | Definitiva | Di prova |
 | --- | --- | --- |
 | Livelli | Il primo; ogni livello finito apre il successivo | Tutti aperti |
-| Agente X | Subito | Subito |
+| Agente X | Grigia, si sblocca finendo il gioco con Zero | Grigia, ma si può giocare |
 | Dossier | Solo i capitoli già scoperti | Tutti |
 | Nome su Android | Zero Agent | Zero Agent (prova) |
 | Salvataggi su PC | `.zero-agent` | `.zero-agent-prova` |

@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-24 | In preparazione, per la prossima candidata: X grigia finché non si finisce il gioco con Zero, testi della pausa più compatti | [Correzioni dopo la rc6](33-correzioni-dopo-la-rc6.md) |
 | 2026-12-24 | Versione candidata 1.0.0-rc6: anche X si aggrappa e si sceglie dall'inizio, chi cammina nel vuoto cade, tempi più stretti. Non pubblicata | [Correzioni dopo la rc5](32-correzioni-dopo-la-rc5.md) |
 | 2026-12-24 | Correzioni dopo la prima prova: robot su tutto il pavimento e sulle pedane, che sono più larghe; ricerca dopo averti perso; mezza tacca per capriola e scatto | [Robot, pedane e batteria](31-robot-e-pedane.md) |
 | 2026-12-24 | Versione candidata 1.0.0-rc1: quella definitiva, con i livelli da sbloccare, separata da quella di prova. Non pubblicata | [Uscita](30-uscita.md) |

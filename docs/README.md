@@ -35,7 +35,8 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 29. [Il percorso finale](29-percorso-finale.md): come si chiude il livello 4, con le piante dei due agenti.
 30. [Versione candidata all'uscita](30-uscita.md): versione definitiva e di prova, chiave di firma, che cosa manca per pubblicare.
 31. [Robot, pedane e batteria](31-robot-e-pedane.md): le correzioni dopo la prima prova della versione candidata.
-32. [Correzioni dopo la rc5](32-correzioni-dopo-la-rc5.md): aggrapparsi con tutti e due gli agenti, X dall'inizio, tempi più stretti.
+32. [Correzioni dopo la rc5](32-correzioni-dopo-la-rc5.md): aggrapparsi con tutti e due gli agenti, tempi più stretti.
+33. [Correzioni dopo la rc6](33-correzioni-dopo-la-rc6.md): X si sblocca finendo il gioco con Zero.
 
 ## Da dove vengono i contenuti
 

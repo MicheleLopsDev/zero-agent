@@ -69,6 +69,8 @@
     <string name="rival_zero">El Agente Zero</string>
     <string name="agent_zero">Agente Zero</string>
     <string name="agent_x">Agente X</string>
+    <string name="agent_x_locked">Termina el juego con Zero, los cuatro niveles, para jugar con la Agente X</string>
+    <string name="agent_x_trial">Bloqueada en el juego real: aquí se puede jugar porque es la versión de prueba</string>
     <string name="new_game">Nueva partida</string>
     <string name="button_hide">OCULTA</string>
     <string name="notice_keep_still">Para desaparecer, quédate quieta en el suelo</string>

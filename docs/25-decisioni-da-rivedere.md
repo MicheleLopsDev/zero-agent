@@ -143,8 +143,9 @@ Come si crea e che cosa manca: [documento 30](30-uscita.md).
 
 | Scelta | Perché | Alternativa |
 | --- | --- | --- |
-| L'agente X si sceglie dall'inizio, livello 1 compreso | **Deciso dal maintainer** | |
-| I livelli finiti valgono per tutti e due gli agenti | Chi cambia agente non ricomincia da capo | Un percorso separato per ognuno |
+| X è grigia e si sblocca finendo il gioco con Zero | **Deciso dal maintainer**: per conoscere tutta la storia servono due partite | |
+| Ogni agente ha i suoi livelli da aprire: X parte dal livello 1 | Così la seconda partita è completa | Livelli in comune |
+| Nella versione di prova X è grigia ma si può giocare | Si vede come sarà, senza dover prima finire il gioco | |
 | Due versioni separate: definitiva e di prova | Si giudica tutto senza dover prima finire il gioco | Una sola, con un codice segreto |
 | Si installano una accanto all'altra, con salvataggi separati | Provare non rovina la partita vera | |
 | Numero di versione 1.0.0-rc6 | È una candidata; la 1.0.0 sarà quella pubblicata | |

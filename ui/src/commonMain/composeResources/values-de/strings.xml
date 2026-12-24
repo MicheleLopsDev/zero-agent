@@ -69,6 +69,8 @@
     <string name="rival_zero">Agent Zero</string>
     <string name="agent_zero">Agent Zero</string>
     <string name="agent_x">Agentin X</string>
+    <string name="agent_x_locked">Schließe das Spiel mit Zero ab, alle vier Level, um Agentin X zu spielen</string>
+    <string name="agent_x_trial">Im echten Spiel gesperrt: hier spielbar, weil dies die Testversion ist</string>
     <string name="new_game">Neues Spiel</string>
     <string name="button_hide">TARNEN</string>
     <string name="notice_keep_still">Zum Tarnen still auf dem Boden stehen</string>

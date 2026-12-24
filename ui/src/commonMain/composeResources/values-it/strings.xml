@@ -69,6 +69,8 @@
     <string name="rival_zero">L'Agente Zero</string>
     <string name="agent_zero">Agente Zero</string>
     <string name="agent_x">Agente X</string>
+    <string name="agent_x_locked">Finisci il gioco con Zero, tutti e quattro i livelli, per giocare con l’Agente X</string>
+    <string name="agent_x_trial">Bloccata nel gioco vero: qui si può giocare perché è la versione di prova</string>
     <string name="new_game">Nuova partita</string>
     <string name="button_hide">SPARISCI</string>
     <string name="notice_keep_still">Per sparire resta a terra, senza muoverti</string>

@@ -38,6 +38,8 @@ Da ferma il gomito si piegava in avanti e la mano finiva dietro la schiena. Ora 
 
 ## 4. X dall'inizio
 
+> **Superato:** dalla rc7 X si sblocca finendo il gioco con Zero, e ogni agente ha i suoi livelli ([33](33-correzioni-dopo-la-rc6.md)). Le misure qui sotto restano valide.
+
 La scelta tra Zero e X è nella schermata iniziale anche nella versione definitiva. I livelli invece si aprono ancora uno alla volta, e quelli finiti valgono per tutti e due gli agenti.
 
 **Il livello 1 non è più facile con lei.** La strada più breve per i terminali richiede 53 secondi con tutti e due. Un giocatore automatico, con i robot veri, impiega in media 76 secondi con X e 78 con Zero. Lei però non può spegnere i robot. Per questo tempi e robot restano uguali.
