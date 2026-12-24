@@ -86,7 +86,7 @@ Il funzionamento di ogni pulsante, con la scelta dello strumento e le frecce per
 
 **Da risolvere:** con questi pulsanti non c'è modo di accovacciarsi, fare la capriola separata dal salto o scendere nei condotti. Consigliato: capriola dentro il salto e le altre due azioni dopo l'MVP.
 
-**Proposta per gli schermi:** l'area di gioco è 16:9. Sui telefoni più larghi, come i 20:9, i controlli stanno nelle fasce laterali e non coprono la stanza. Sui 16:9 si sovrappongono agli angoli, dove le piante evitano terminali e mobili.
+**Proposta per gli schermi:** l'area di gioco è 16:9. Sui telefoni più larghi, come i 20:9, i controlli stanno nelle fasce laterali e non coprono la stanza. **Dal 24 dicembre 2026 non la coprono su nessuno schermo**: dove le fasce mancano, la stanza si sposta a sinistra e si rimpicciolisce di circa un decimo.
 
 ## 6. Schermata di caricamento C64
 
@@ -96,7 +96,7 @@ Il funzionamento di ogni pulsante, con la scelta dello strumento e le frecce per
 
 ## 7. Audio
 
-Audio sintetico originale o con [licenza aperta](03-licenze-e-marchi.md#musiche-e-suoni). **Proposta per l'MVP:** solo effetti (passi, salto, ricerca, robot, cattura, frammento trovato) e un fondo ambientale. Niente voci e nessun riferimento alle frasi del vecchio gioco.
+Audio sintetico originale o con [licenza aperta](03-licenze-e-marchi.md#musiche-e-suoni). Niente voci e nessun riferimento alle frasi del vecchio gioco. **Dal 24 dicembre 2026** ci sono 33 effetti e quattro musiche, tutti originali: il documento è [Suoni e musica](26-suoni-e-musica.md).
 
 ## 8. Lingue
 

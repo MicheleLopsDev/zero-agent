@@ -1,6 +1,8 @@
 package io.github.michelelopsdev.zeroagent
 
+import android.annotation.SuppressLint
 import android.content.Context
+import android.media.AudioManager
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -22,7 +24,9 @@ private val Context.savedData by preferencesDataStore("buttons")
 
 class MainActivity : ComponentActivity() {
     private val model: GameViewModel by viewModels {
-        viewModelFactory { initializer { GameViewModel(applicationContext.savedData, InputDevice.TOUCH) } }
+        viewModelFactory {
+            initializer { GameViewModel(applicationContext.savedData, InputDevice.TOUCH) { AndroidAudioPlayer(applicationContext) } }
+        }
     }
 
     private val pad by lazy { PadReader(Gamepad(model)) }
@@ -32,12 +36,16 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         hideSystemBars()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        // I tasti del volume regolano il gioco anche nei momenti di silenzio.
+        volumeControlStream = AudioManager.STREAM_MUSIC
         setContent {
             BackHandler(enabled = !model.isPaused || model.areControlsUnlocked, onBack = model::goBack)
             GameScreen(model)
         }
     }
 
+    // È una funzione pubblica di Android: il divieto riguarda solo una classe interna di Jetpack.
+    @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent) = pad.onKey(event) || super.dispatchKeyEvent(event)
 
     override fun dispatchGenericMotionEvent(event: MotionEvent) = pad.onMotion(event) || super.dispatchGenericMotionEvent(event)

@@ -24,10 +24,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Tiene la partita quando Android ricrea la schermata, per esempio al cambio di lingua. */
-class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice) : ViewModel() {
+class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, loadAudio: () -> AudioPlayer) : ViewModel() {
     private val levels = RoomLibrary.load().map { rooms -> rooms.map(::RoomMap) }
     private val controlStore = ControlStore(data)
     private val gameStore = GameStore(data, levels.flatten())
+    val audio = GameAudio(data, viewModelScope, loadAudio)
 
     /** Con chi si gioca la prossima partita. Poterlo scegliere da subito è provvisorio. */
     var agentKind by mutableStateOf(AgentKind.ZERO)
@@ -92,7 +93,7 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice) : Vi
     /** Una partita salvata riprende dalla pausa. */
     private fun resume(saved: GameState) {
         if (!isIntroVisible) return
-        loop = GameLoop(Game(levels[saved.level - 1], saved))
+        loop = loopOf(Game(levels[saved.level - 1], saved))
         agentKind = saved.agentKind
         level = saved.level
         isIntroVisible = false
@@ -192,12 +193,14 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice) : Vi
         if (!isNewPress) return
         val canChooseAgent = isIntroVisible || loop.current.phase.isOver
         when {
+            key == Key.M -> audio.switchMusic()
+            key == Key.N -> audio.switchSounds()
             canChooseAgent && key in KeyControls.LEFT + KeyControls.RIGHT -> agentKind = agentKind.rival
             isIntroVisible && key in KeyControls.UP -> level = (level - 1).coerceAtLeast(1)
             isIntroVisible && key in KeyControls.DOWN -> level = (level + 1).coerceAtMost(levelsOpen)
             key == Key.T && canAskForTime && !isIntroVisible -> retryWithMoreTime()
             key == Key.Escape && canKeepGame -> keepGame()
-            key == Key.N && isPaused && !isIntroVisible -> askNewGame()
+            key == Key.R && isPaused && !isIntroVisible -> askNewGame()
             isPaused || loop.current.phase.isOver -> if (key in CONFIRM_KEYS || (key == Key.Escape && !isIntroVisible)) confirm()
             key == Key.Escape -> goBack()
             isCipherOpen -> onCipherKey(key)
@@ -252,7 +255,11 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice) : Vi
         viewModelScope.launch { controlStore.save(controlSettings) }
     }
 
-    private fun newLoop(extraSeconds: Int = 0) = GameLoop(Game(levels[level - 1], seed = Random.nextLong(), agentKind, level, extraSeconds))
+    private fun newLoop(extraSeconds: Int = 0) = loopOf(Game(levels[level - 1], seed = Random.nextLong(), agentKind, level, extraSeconds))
+
+    private fun loopOf(game: Game) = GameLoop(game) { before, now -> playChanges(before, now, audio::play) }
+
+    override fun onCleared() = audio.release()
 
     private companion object {
         /** Provvisorio, per provare il prototipo: da mettere a false prima di pubblicare il gioco. */

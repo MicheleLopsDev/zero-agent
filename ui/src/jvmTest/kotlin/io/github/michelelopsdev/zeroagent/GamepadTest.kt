@@ -18,7 +18,7 @@ class GamepadTest {
     }
 
     private val file = File.createTempFile("zero", ".preferences_pb").also { it.delete() }
-    private val model = GameViewModel(PreferenceDataStoreFactory.create { file }, InputDevice.TOUCH)
+    private val model = GameViewModel(PreferenceDataStoreFactory.create { file }, InputDevice.TOUCH) { SilentPlayer }
     private val gamepad = Gamepad(model)
 
     @Test
@@ -56,5 +56,11 @@ class GamepadTest {
     private fun press(button: PadButton) {
         gamepad.update(setOf(button))
         gamepad.update(emptySet())
+    }
+
+    private object SilentPlayer : AudioPlayer {
+        override fun play(sound: Sound) = Unit
+        override fun playMusic(music: Music?) = Unit
+        override fun release() = Unit
     }
 }

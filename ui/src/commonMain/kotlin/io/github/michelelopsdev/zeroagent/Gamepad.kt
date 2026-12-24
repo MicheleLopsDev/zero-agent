@@ -57,7 +57,7 @@ class Gamepad(private val model: GameViewModel) {
         PadButton.X -> if (model.isCipherOpen) Key.H else Key.E
         PadButton.Y -> when {
             model.isInRoom -> Key.Q
-            model.isPaused -> Key.N
+            model.isPaused -> Key.R
             model.loop.current.phase == Phase.TIME_OVER -> Key.T
             else -> Key.C
         }

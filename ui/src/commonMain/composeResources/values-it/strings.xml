@@ -142,4 +142,6 @@
     <string name="help_pad_x">Croce o levetta per correre e usare i montacarichi, A per saltare: tienilo premuto mentre corri per scattare in aria. X tenuto premuto cerca nei mobili e sblocca i terminali. Y ti rende invisibile finché resti ferma. Start è la pausa.</string>
     <string name="elevator_help_pad">Scegli una stanza con la croce e A. Il tempo è fermo.</string>
     <string name="cipher_help_pad">Ruota l'anello acceso finché le linee continuano, con sinistra e destra sulla croce.</string>
+    <string name="audio_music">Musica</string>
+    <string name="audio_sounds">Effetti sonori</string>
 </resources>

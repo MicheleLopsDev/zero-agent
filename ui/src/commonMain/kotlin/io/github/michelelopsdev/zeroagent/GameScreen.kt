@@ -114,7 +114,11 @@ fun GameScreen(model: GameViewModel) {
         model.isPaused = true
         model.keys.release()
         model.saveGame()
+        model.audio.sleep()
     }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.audio.wake() }
+    val music = musicFor(hud.phase, hud.secondsLeft, model.isIntroVisible, model.isPaused)
+    LaunchedEffect(music) { model.audio.playMusic(music) }
     // Si salva entrando e uscendo da una stanza, dopo una cattura e a fine partita.
     LaunchedEffect(loop, hud.phase) {
         if (hud.phase != Phase.IN_ELEVATOR) model.closeCipher()
@@ -162,6 +166,8 @@ fun GameScreen(model: GameViewModel) {
         }
         CornerIcons(model, viewport, hasTouch)
         Messages(model, hud)
+        val hasMessage = model.isIntroVisible || hud.phase.isOver || (model.isPaused && !model.areControlsUnlocked)
+        if (hasMessage) AudioSwitches(model.audio, model.device == InputDevice.KEYBOARD, Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.displayCutout).padding(8.dp))
     }
 }
 
@@ -369,7 +375,7 @@ private fun Messages(model: GameViewModel, hud: HudState) {
                 ),
             ).joinToString("\n\n"),
             if (hasTouch) stringResource(Res.string.tap_to_resume) else stringResource(Res.string.press_to_resume, confirmKey),
-            options = { Option(stringResource(Res.string.new_game) + device.keyLabel("N", "Y"), model::askNewGame) },
+            options = { Option(stringResource(Res.string.new_game) + device.keyLabel("R", "Y"), model::askNewGame) },
             onTap = model::confirm,
         )
     }

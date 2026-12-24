@@ -142,4 +142,6 @@
     <string name="help_pad_x">Steuerkreuz oder Stick zum Laufen und für die Aufzüge, A zum Springen: Halte es beim Laufen gedrückt, um durch die Luft zu schnellen. X gedrückt halten durchsucht Möbel und entsperrt Terminals. Y macht dich unsichtbar, solange du still stehst. Start pausiert.</string>
     <string name="elevator_help_pad">Wähle einen Raum mit dem Steuerkreuz und A. Die Zeit steht still.</string>
     <string name="cipher_help_pad">Drehe den leuchtenden Ring, bis die Linien weiterlaufen, mit links und rechts auf dem Steuerkreuz.</string>
+    <string name="audio_music">Musik</string>
+    <string name="audio_sounds">Soundeffekte</string>
 </resources>

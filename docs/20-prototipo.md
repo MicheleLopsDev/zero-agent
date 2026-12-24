@@ -60,13 +60,16 @@ Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **A
 | **SPARISCI**, al posto di EMP con l'Agente X | Il suo potere, spiegato nella schermata iniziale |
 | **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console. Per un'altra ricerca bisogna lasciarlo e premerlo di nuovo. Con il Telecomando, dove non c'è niente da cercare, chiama il montacarichi |
 | Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
+| Nota e altoparlante, in alto a destra nella schermata iniziale e in pausa | Accendere e spegnere la [musica e gli effetti](26-suoni-e-musica.md) |
 | Lucchetto, in alto a sinistra | Scegliere tocco o joystick e spostare i tasti |
 
 **Sul PC** si gioca con la tastiera: vedi [Versione PC](21-versione-pc-e-itch.md#4-comandi-sul-pc).
 
+**Con un gamepad**, su Android e sul PC, si gioca subito, senza configurare niente: vedi gli stessi comandi. Le scritte cambiano da sole secondo l'ultima cosa usata; toccando lo schermo tornano i tasti.
+
 **Tocco o joystick.** Il tocco è quello iniziale. Il joystick è lo stick virtuale di Pagan Rebirth, dello stesso autore: ha un posto fisso, che si può spostare. Si cambia toccando *Movimento* con il lucchetto aperto.
 
-**Dove stanno.** Sui telefoni lunghi i tre tasti sono in colonna di fianco alla stanza e non la coprono, da qualunque lato sia la fotocamera. Sugli schermi più corti `POWER` è accanto al salto.
+**Dove stanno.** Sui telefoni lunghi i tre tasti sono in colonna di fianco alla stanza e non la coprono, da qualunque lato sia la fotocamera. Dove di fianco non c'è posto, la stanza si sposta a sinistra e si rimpicciolisce un po'.
 
 **Spostare i tasti.** Toccando il lucchetto, in alto a sinistra, si apre, il gioco si ferma e compaiono i tasti. Si trascinano dove si vuole, senza poter uscire dallo schermo. *Posizioni iniziali* li rimette a posto. Un altro tocco sul lucchetto li blocca e lascia il gioco in pausa, per riprendere con calma. Le scelte restano salvate anche chiudendo l'app.
 
@@ -76,7 +79,7 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 
 | Manca | Arriva in |
 | --- | --- |
-| Suoni, storia, grafica definitiva | Fase 6 |
+| Storia, grafica definitiva | Fase 6 |
 
 ## 4. Schermo e lingue
 
@@ -112,16 +115,20 @@ I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di l
 | `:ui` | `GameStore` | Salvataggio della partita e dei livelli finiti con DataStore |
 | `:ui` | `Hud`, `GameTexts` | Barra in alto, messaggi |
 | `:ui` | `RoomViewport`, `BunkerPainter`, `ActorPainter`, `Sprites`, `BunkerColors` | Disegno |
+| `:ui` | `Sound`, `GameSounds`, `GameAudio`, `AudioSwitches` | Suoni e musiche: quali sono, quando servono, scelte del giocatore |
+| `:ui` | `AudioPlayer`, `AndroidAudioPlayer`, `DesktopAudioPlayer`, `AudioMixer` | Come si suona su Android e sul PC |
 | `:ui` | `KeyControls` | Tastiera, per il PC |
 | `:ui` | `GameScreen` | Mette insieme il tutto |
 | `:app` | `MainActivity` | Avvio su Android |
-| `:desktop` | `Main` | Finestra del PC |
+| `:ui` | `Gamepad` | Traduce i tasti del gamepad in quelli della tastiera |
+| `:app`, `:desktop` | `PadReader` | Legge il gamepad collegato |
+| `:desktop` | `Main`, `WindowStore` | Finestra del PC, con la misura ricordata |
 
 Per provare un salto più alto o un robot più lento si cambia un numero in `core/src/main/kotlin/io/github/michelelopsdev/zeroagent/core/Tuning.kt`.
 
 ## 6. Verifiche
 
-- **153 test verdi**, lint senza segnalazioni.
+- **172 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con ognuno senza usare la batteria, con Zero e la doppia capriola, con X e i suoi movimenti in aria. **I robot non sono considerati.**
 - Una partita salvata e riletta è identica e continua allo stesso modo: provato con entrambi gli agenti in 300 momenti casuali.
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
@@ -142,7 +149,7 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 **Da giudicare giocando:** prontezza dei comandi, comodità dei tasti, difficoltà dei robot.
 
-Difetto noto: sugli schermi 16:9 non ci sono fasce laterali, quindi i tasti, trasparenti, coprono un pezzo della stanza. Si possono spostare.
+I tre tasti non coprono la stanza su nessuno schermo. Il joystick, per chi lo sceglie, sugli schermi 16:9 ne copre l'angolo in basso a sinistra.
 
 ## 7. Cosa guardare giocando
 

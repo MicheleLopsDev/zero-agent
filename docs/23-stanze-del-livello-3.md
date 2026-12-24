@@ -233,7 +233,7 @@ D.==............R...........==.D
 
 ## 6. Il cifrario
 
-Per ora ha la stessa difficoltà dei primi due livelli. La [versione più difficile](17-cifrario.md#7-nei-livelli-successivi), con più posizioni, si decide dopo aver provato questa. Le righe scoperte sono **inventate**.
+È [più difficile](17-cifrario.md#7-nei-livelli-successivi) che nei primi due livelli: 12 posizioni e 5 linee per anello. Le righe scoperte sono **inventate**.
 
 ## 7. Tutti i livelli aperti, per ora
 

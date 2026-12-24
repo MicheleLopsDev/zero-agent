@@ -77,7 +77,7 @@ Stima da verificare: 30-45 secondi per disco, quindi **2-3 minuti in tutto** su 
 
 ## 7. Nei livelli successivi
 
-Una proposta, non ancora nel gioco: per ora il livello 3 usa le regole dei primi due.
+**Nel gioco dal 24 dicembre 2026**, numeri da provare.
 
 | | Livelli 1 e 2 | Livelli 3 e 4 |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Una proposta, non ancora nel gioco: per ora il livello 3 usa le regole dei primi
 | Linee su ogni bordo | 3 | 5 |
 | Costo del suggerimento | 1 minuto | 1 minuto |
 
-Cambiano solo due numeri: regole e schermata restano le stesse.
+Cambiano solo due numeri, in `Tuning.kt`: regole e schermata restano le stesse. Una partita iniziata prima conserva il suo cifrario da 8 posizioni.
 
 ## 8. Cosa si salva
 
@@ -106,4 +106,4 @@ Disegni, posizione di ogni anello e quanti sono a posto fanno parte della [parti
 - Si capisce cosa fare senza leggere istruzioni?
 - Con il tempo fermo è una pausa piacevole, o toglie tensione?
 - Quante volte si usa il suggerimento in una partita?
-- Otto posizioni sono troppo facili? Un anello giusto si blocca da solo, quindi si può anche girare senza guardare.
+- Otto posizioni sono troppo facili, e dodici sono il passo giusto? Un anello giusto si blocca da solo, quindi si può anche girare senza guardare.

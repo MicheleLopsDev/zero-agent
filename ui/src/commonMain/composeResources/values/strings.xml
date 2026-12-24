@@ -144,4 +144,6 @@
     <string name="help_pad_x">D-pad or stick to run and ride the lifts, A to jump: hold it while running to dash through the air. Hold X to search furniture and unlock terminals. Y makes you invisible while you stand still. Start pauses.</string>
     <string name="elevator_help_pad">Choose a room with the d-pad and A. The clock is stopped.</string>
     <string name="cipher_help_pad">Turn the lit ring until the lines continue, with left and right on the d-pad.</string>
+    <string name="audio_music">Music</string>
+    <string name="audio_sounds">Sound effects</string>
 </resources>

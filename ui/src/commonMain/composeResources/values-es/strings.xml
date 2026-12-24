@@ -142,4 +142,6 @@
     <string name="help_pad_x">Cruceta o palanca para correr y usar los montacargas, A para saltar: mantenlo mientras corres para lanzarte por el aire. Mantén X para buscar en los muebles y desbloquear terminales. Y te hace invisible mientras estés quieta. Start es la pausa.</string>
     <string name="elevator_help_pad">Elige una sala con la cruceta y A. El tiempo está parado.</string>
     <string name="cipher_help_pad">Gira el anillo iluminado hasta que las líneas continúen, con izquierda y derecha en la cruceta.</string>
+    <string name="audio_music">Música</string>
+    <string name="audio_sounds">Efectos de sonido</string>
 </resources>

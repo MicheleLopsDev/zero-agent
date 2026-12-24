@@ -53,7 +53,7 @@ Nessuna regola del gioco cambia, e i test esistenti restano.
 
 ## 4. Comandi sul PC
 
-Senza schermata di configurazione. La tastiera c'è già, il gamepad è una proposta:
+Senza schermata di configurazione. I nomi dei tasti del gamepad sono quelli Xbox; su un gamepad PlayStation valgono quelli nella stessa posizione.
 
 | Azione | Tastiera | Gamepad |
 | --- | --- | --- |
@@ -63,15 +63,25 @@ Senza schermata di configurazione. La tastiera c'è già, il gamepad è una prop
 | Potere dell'agente o bonus | Q o Maiusc; tenuto premuto cambia | Y |
 | Cercare | E o Invio, tenuto premuto | X |
 | Pausa | Esc | Start |
-| Cifrario: aprire e chiudere | C, o mouse | |
-| Cifrario: girare, suggerimento | Frecce sinistra e destra o mouse; H | |
+| Confermare e andare avanti | Invio | A |
+| Dalla pausa, nuova partita | R | Y |
+| Tornare alla partita in corso | Esc | B |
+| Cifrario: aprire, chiudere | C, Esc o mouse | Y, B |
+| Cifrario: girare, suggerimento | Frecce sinistra e destra o mouse; H | Croce, X |
+| Cinque minuti in più, dopo tre sconfitte | T | Y |
+| Musica ed effetti | M e N | |
 | Schermo intero | F11 | |
-| Scegliere l'agente nella schermata iniziale | Mouse, oppure frecce sinistra e destra | Croce |
+| Scegliere agente e livello | Mouse, oppure frecce | Croce |
 | Scegliere la stanza in ascensore | Mouse, oppure frecce e Invio | Croce e A |
 
-`GameInput` contiene già solo direzione, salto, ricerca e potere: tastiera e gamepad riempiono gli stessi campi del tocco. Sul PC i tasti disegnati sullo schermo non servono.
+**Gamepad, dal 24 dicembre 2026.** `Gamepad`, in `:ui`, traduce ogni tasto in quello della tastiera che in quel momento fa la stessa cosa: le regole restano scritte una volta sola. Su Android basta il sistema. Sul PC lo legge [Jamepad](https://github.com/libgdx/Jamepad), con licenza Apache 2.0, che contiene SDL e conosce già centinaia di modelli.
 
-**Il gamepad si può rimandare.** Compose non lo legge, serve una libreria. Una candidata è [input4j](https://gurkenlabs.github.io/input4j/), con licenza MIT, per Windows, Linux e Mac; richiede Java 22, quindi andrebbe usato un Java più recente nella versione PC. Su Android i gamepad funzionano senza librerie.
+| Libreria per il PC | Pro | Contro |
+| --- | --- | --- |
+| **Jamepad 2.30** (scelta) | Funziona con il Java 21 del progetto, riconosce i modelli da sola | Ultima versione del marzo 2024 |
+| input4j 1.5 | Aggiornata di recente | Richiede Java 22, quindi un altro Java per la versione PC |
+
+Se la libreria non parte, il gioco continua con la tastiera. **Non ancora provato con un gamepad vero.**
 
 ## 5. Pacchetti
 
@@ -171,4 +181,6 @@ Fino ad allora, nel codice nuovo si evitano librerie solo Android dove non servo
 - **I disegni si caricano una volta sola**, all'avvio e fuori dal thread della schermata; prima si rileggevano a ogni ingresso in una stanza. Vale anche per Android.
 - **Una differenza su Android:** se la prima lingua del telefono non è tra le cinque del gioco, i testi sono in inglese anche quando la seconda lingua lo sarebbe.
 
-**Mancano:** gamepad, dimensione della finestra ricordata, versioni Linux e browser.
+- **La finestra ricorda** misura, ingrandimento e schermo intero. Non la posizione, perché lo schermo potrebbe essere cambiato.
+
+**Mancano:** versioni Linux e browser.

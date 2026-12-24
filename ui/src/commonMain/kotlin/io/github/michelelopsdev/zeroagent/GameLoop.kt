@@ -10,8 +10,8 @@ private const val STEP_NANOS = 1_000_000_000L / Game.STEPS_PER_SECOND
 // Dopo una pausa lunga il tempo in eccesso si scarta, così il gioco non fa salti.
 private const val MAX_STEPS_PER_FRAME = 5
 
-/** Fa avanzare la partita a passi fissi, qualunque sia la velocità dello schermo. */
-class GameLoop(private val game: Game) {
+/** Fa avanzare la partita a passi fissi, qualunque sia la velocità dello schermo. [onChange] riceve ogni cambiamento, uno alla volta. */
+class GameLoop(private val game: Game, private val onChange: (before: GameState, now: GameState) -> Unit = { _, _ -> }) {
     private var lastFrameNanos: Long? = null
     private var pendingNanos = 0L
 
@@ -32,7 +32,7 @@ class GameLoop(private val game: Game) {
         while (pendingNanos >= STEP_NANOS) {
             pendingNanos -= STEP_NANOS
             previous = game.state
-            game.step(readInput())
+            change { game.step(readInput()) }
             stillSteps = if (isStill()) stillSteps + 1 else 0
         }
     }
@@ -44,9 +44,15 @@ class GameLoop(private val game: Game) {
         return isIdle && now.x == before.x && now.y == before.y && now.facing == before.facing
     }
 
-    fun chooseRoom(roomIndex: Int) = game.chooseRoom(roomIndex)
-    fun turnRing(direction: Int) = game.turnRing(direction)
-    fun alignRing() = game.alignRing()
+    fun chooseRoom(roomIndex: Int) = change { game.chooseRoom(roomIndex) }
+    fun turnRing(direction: Int) = change { game.turnRing(direction) }
+    fun alignRing() = change { game.alignRing() }
+
+    private inline fun change(action: () -> Unit) {
+        val before = game.state
+        action()
+        onChange(before, game.state)
+    }
 
     /** Da chiamare quando il gioco riparte dopo una pausa. */
     fun forgetTime() {

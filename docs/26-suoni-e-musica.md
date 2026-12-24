@@ -1,6 +1,6 @@
 # Suoni e musica
 
-*Scritto il 24 dicembre 2026, prima del codice.* Il maintainer ha chiesto di proseguire in autonomia: le scelte sono dell'assistente e si rivedono insieme ([elenco](25-decisioni-da-rivedere.md)).
+*Scritto il 24 dicembre 2026, prima del codice; il punto 8 dice com'è andata.* Il maintainer ha chiesto di proseguire in autonomia: le scelte sono dell'assistente e si rivedono insieme ([elenco](25-decisioni-da-rivedere.md)).
 
 ## 1. Cosa serve
 
@@ -55,7 +55,7 @@ I pericoli hanno i suoni più acuti e riconoscibili; i passi sono i più bassi d
 
 ## 5. Le scelte del giocatore
 
-Due interruttori separati, **Musica** ed **Effetti**, nella schermata iniziale e in pausa. Sul PC anche con i tasti `M` e `N`. Restano salvati. Il volume si regola con i tasti del telefono o con il mixer del PC: un cursore nel gioco si può aggiungere se serve.
+Due interruttori separati, **Musica** ed **Effetti**, nella schermata iniziale, in pausa e a fine partita. Sul PC anche con i tasti `M` e `N`. Restano salvati. Il volume si regola con i tasti del telefono o con il mixer del PC: un cursore nel gioco si può aggiungere se serve.
 
 Se si toglie la musica, su Android il gioco non interrompe quella che si sta ascoltando da un'altra app.
 
@@ -85,3 +85,20 @@ Se si toglie la musica, su Android il gioco non interrompe quella che si sta asc
 - Ogni effetto e ogni brano ha il suo file, e nessun file distorce: test automatici.
 - Il punto in cui un brano ricomincia non deve avere scatti: misura sul file.
 - Volumi e gusto: **solo ascoltando**. Lo deve fare una persona, meglio con telefono e cuffie.
+
+## 8. Esito
+
+**Fatto il 24 dicembre 2026:** 33 effetti e 4 brani, su Android e PC. I raggi si sentono solo se il robot è circa allo stesso piano dell'agente: sparano di continuo e gli altri sarebbero un disturbo.
+
+| Controllo | Risultato |
+| --- | --- |
+| Test su effetti, musiche, file e mixer del PC | 16 nuovi, verdi |
+| Partite simulate con comandi a caso, in tutti i livelli e con i due agenti | Nessun suono ripetuto a raffica |
+| Punto in cui i brani ricominciano | Nessuno scatto, misurato sui file |
+| Uscita audio del PC | Provata su Linux con una scheda audio finta, che ha ricevuto i suoni |
+| Schermate con i due interruttori | Viste simulate, su schermi 20:9 e 16:9 e sul PC |
+| Android | Compila, il lint non segnala niente e i file sono nell'APK. **Mai avviato su un telefono** |
+| Windows | **Mai avviato** |
+| Ascolto | **Da fare**: nessuno ha ancora sentito questi suoni |
+
+**Come si cambia un suono:** si modifica la sua riga in `strumenti/audio/genera.py`, si lancia `python3 strumenti/audio/genera.py` e si ricompila. Il primo numero di ogni riga è il volume, da 0 a 1.

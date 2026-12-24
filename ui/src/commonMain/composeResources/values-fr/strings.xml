@@ -142,4 +142,6 @@
     <string name="help_pad_x">Croix ou stick pour courir et utiliser les monte-charges, A pour sauter : maintiens-le en courant pour t'élancer dans les airs. Maintiens X pour fouiller et déverrouiller les terminaux. Y te rend invisible tant que tu restes immobile. Start met en pause.</string>
     <string name="elevator_help_pad">Choisis une salle avec la croix et A. Le temps est arrêté.</string>
     <string name="cipher_help_pad">Tourne l'anneau allumé jusqu'à ce que les lignes continuent, avec gauche et droite sur la croix.</string>
+    <string name="audio_music">Musique</string>
+    <string name="audio_sounds">Effets sonores</string>
 </resources>

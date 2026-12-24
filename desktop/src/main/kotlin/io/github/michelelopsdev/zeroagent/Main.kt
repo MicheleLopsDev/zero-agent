@@ -26,7 +26,7 @@ import kotlinx.coroutines.runBlocking
 
 fun main() = application {
     val data = remember { PreferenceDataStoreFactory.create { settingsFile() } }
-    val model = remember { GameViewModel(data, InputDevice.KEYBOARD) }
+    val model = remember { GameViewModel(data, InputDevice.KEYBOARD, ::DesktopAudioPlayer) }
     val windowStore = remember { WindowStore(data) }
     val state = remember { runBlocking { windowStore.load() } }
     Window(
