@@ -1,6 +1,6 @@
 # Le correzioni dopo la rc6
 
-*Scritto il 24 dicembre 2026.* Le richieste del maintainer dopo aver giocato la 1.0.0-rc6. Saranno tutte nella candidata successiva; il documento cresce con le sue note.
+*Scritto il 24 dicembre 2026.* Le richieste del maintainer dopo aver giocato la 1.0.0-rc6. Sono tutte nella 1.0.0-rc7.
 
 *Qui non ci sono anticipazioni sulla storia.*
 

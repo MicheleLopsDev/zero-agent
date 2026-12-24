@@ -6,7 +6,7 @@
 
 ## In breve
 
-- La versione è la **1.0.0-rc6**, cioè la sesta candidata.
+- La versione è la **1.0.0-rc7**, cioè la settima candidata.
 - Ce ne sono due: la **definitiva**, da pubblicare, e quella di **prova**, con tutto aperto per poter giudicare.
 - Si installano una accanto all'altra e hanno salvataggi separati.
 - Manca la **chiave di firma definitiva**, che deve creare il maintainer.
