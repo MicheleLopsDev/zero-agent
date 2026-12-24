@@ -89,6 +89,9 @@ import io.github.michelelopsdev.zeroagent.resources.press_to_restart
 import io.github.michelelopsdev.zeroagent.resources.press_to_resume
 import io.github.michelelopsdev.zeroagent.resources.press_to_start
 import io.github.michelelopsdev.zeroagent.resources.record
+import io.github.michelelopsdev.zeroagent.resources.run_lost_text
+import io.github.michelelopsdev.zeroagent.resources.press_to_retry
+import io.github.michelelopsdev.zeroagent.resources.tap_to_retry
 import io.github.michelelopsdev.zeroagent.resources.story_dossier
 import io.github.michelelopsdev.zeroagent.resources.tap_to_next
 import io.github.michelelopsdev.zeroagent.resources.tap_to_restart
@@ -128,6 +131,7 @@ fun GameScreen(model: GameViewModel) {
     LaunchedEffect(loop, hud.phase) {
         if (hud.phase != Phase.IN_ELEVATOR) model.closeCipher()
         if (hud.phase == Phase.WON) model.readChapter(hud.level)
+        if (hud.isRunLost) model.readLostEnding()
         model.saveGame()
     }
     LaunchedEffect(loop, model.isPaused, hasTouch) {
@@ -362,6 +366,12 @@ private fun Messages(model: GameViewModel, hud: HudState) {
                 titleColor = BunkerColors.Light, options = agentChoice, onTap = model::confirm,
             )
         }
+        hud.isRunLost -> MessageScreen(
+            stringResource(Res.string.lost_title), stringResource(Res.string.run_lost_text),
+            if (hasTouch) stringResource(Res.string.tap_to_retry) else stringResource(Res.string.press_to_retry, confirmKey),
+            options = { Option(stringResource(Res.string.new_game) + device.keyLabel("R", "Y"), model::askNewGame) },
+            onTap = model::confirm,
+        )
         hud.phase == Phase.TIME_OVER -> MessageScreen(
             stringResource(Res.string.lost_title), stringResource(Res.string.lost_text, hud.fragmentsFound), restart,
             options = {

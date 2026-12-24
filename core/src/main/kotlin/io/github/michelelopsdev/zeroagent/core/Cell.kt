@@ -16,7 +16,15 @@ enum class Cell(val symbol: Char) {
     TRAP('Z'),
     HIDDEN_TRAP('z'),
     DOOR('D'),
-    CONSOLE('X');
+    CONSOLE('X'),
+
+    // Solo nel percorso finale (docs/29-percorso-finale.md)
+    CABIN('V'),
+    GLASS('|'),
+    TRAPDOOR('o'),
+    BEAM_TO_LEFT('<'),
+    BEAM_TO_RIGHT('>'),
+    CHECKPOINT('P');
 
     val isLift: Boolean
         get() = this == LIFT_START || this == LIFT_STOP

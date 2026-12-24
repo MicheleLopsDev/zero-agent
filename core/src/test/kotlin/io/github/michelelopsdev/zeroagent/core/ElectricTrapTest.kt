@@ -18,7 +18,7 @@ class ElectricTrapTest {
 
     @Test
     fun `le caselle vicine sono una trappola sola`() {
-        assertEquals(listOf(ElectricTrap(11, 16, 2, isHidden = false), ElectricTrap(21, 16, 1, isHidden = true)), room.traps)
+        assertEquals(listOf(ElectricTrap(11, 16, 2, isHidden = false), ElectricTrap(21, 16, 1, isHidden = true)), room.map.electricTraps)
     }
 
     @Test
@@ -70,10 +70,10 @@ class ElectricTrapTest {
 
     @Test
     fun `lo scanner e la prima scossa mostrano la trappola nascosta`() {
-        val hidden = room.traps.last()
+        val hidden = room.map.electricTraps.last()
         val game = shockedGame { copy(room = room.copy(agent = Agent(5f, 17f)), bonus = Bonus.SCANNER) }
         assertFalse(game.state.isVisible(hidden))
-        assertTrue(game.state.isVisible(room.traps.first()))
+        assertTrue(game.state.isVisible(room.map.electricTraps.first()))
         game.step(GameInput(power = true))
         game.step(GameInput())
         assertTrue(game.state.isVisible(hidden))

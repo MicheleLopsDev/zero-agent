@@ -154,4 +154,12 @@
     <string name="press_to_continue">Appuyez sur %1$s pour continuer</string>
     <string name="story_disclaimer">Œuvre de fiction inspirée de faits historiques. Ce document n’a jamais existé. Le jeu n’est lié à aucun gouvernement ni à aucune agence.</string>
     <string name="language">fr</string>
+
+    <!-- Percorso finale -->
+    <string name="room_corridoio_blindato">Couloir blindé</string>
+    <string name="room_pozzo_dei_cavi">Puits de câbles</string>
+    <string name="notice_run_started">Atteins le dernier terminal avant la fin du temps !</string>
+    <string name="run_lost_text">Tu peux retenter le parcours final autant de fois que tu veux.</string>
+    <string name="tap_to_retry">Touche pour réessayer</string>
+    <string name="press_to_retry">Appuie sur %1$s pour réessayer</string>
 </resources>

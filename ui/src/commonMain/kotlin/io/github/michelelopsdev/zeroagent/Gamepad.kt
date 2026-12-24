@@ -58,7 +58,7 @@ class Gamepad(private val model: GameViewModel) {
         PadButton.Y -> when {
             model.reader != null -> Key.F
             model.isInRoom -> Key.Q
-            model.isPaused -> Key.R
+            model.isPaused || model.loop.current.isRunLost -> Key.R
             model.loop.current.phase == Phase.TIME_OVER -> Key.T
             else -> Key.C
         }

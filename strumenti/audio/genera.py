@@ -147,6 +147,8 @@ def effects():
         "shock": (0.5, fade(noise(0.45, 900, 9000, 10) * (np.sin(2 * np.pi * 70 * time(0.45)) > 0) + 0.8 * sweep(180, 60, 0.45, "square"), decay=0.16)),
         "caught": (0.55, fade(sweep(520, 90, 0.7, "square"), decay=0.35) + 0.5 * fade(noise(0.7, 200, 2500, 7), decay=0.12)),
         "fall": (0.42, fade(sweep(900, 130, 0.8), attack=0.03, decay=0.6)),
+        "lever": (0.40, sequence((0, wood(520)), (0.06, wood(390)), (0.1, 0.8 * fade(sweep(620, 900, 0.12, "square"), decay=0.05)))),
+        "trapdoor": (0.46, sequence((0, fade(sweep(340, 150, 0.22, "square"), decay=0.1)), (0.05, knock), (0.16, 0.8 * knock))),
         # Poteri
         "emp": (0.55, fade(sweep(2000, 80, 0.45, "square"), decay=0.13) + 0.6 * fade(noise(0.45, 2000, 10000, 8), decay=0.05)),
         "vanish": (0.32, fade((sweep(500, 1400, 0.6) + sweep(506, 1430, 0.6)) / 2, attack=0.1, decay=0.3)),

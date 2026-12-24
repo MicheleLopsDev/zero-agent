@@ -27,9 +27,11 @@ import kotlinx.coroutines.withContext
 
 /** Tiene la partita quando Android ricrea la schermata, per esempio al cambio di lingua. */
 class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, loadAudio: () -> AudioPlayer) : ViewModel() {
-    private val levels = RoomLibrary.load().map { rooms -> rooms.map(::RoomMap) }
+    /** I livelli di ogni agente: cambia solo il percorso finale. */
+    private val levelsOf = AgentKind.entries.associateWith { kind -> RoomLibrary.load(kind).map { rooms -> rooms.map(::RoomMap) } }
+    private val levels get() = levelsOf.getValue(agentKind)
     private val controlStore = ControlStore(data)
-    private val gameStore = GameStore(data, levels.flatten())
+    private val gameStore = GameStore(data, levelsOf.values.flatten().flatten())
     val audio = GameAudio(data, viewModelScope, loadAudio)
 
     /** Con chi si gioca la prossima partita. Poterlo scegliere da subito è provvisorio. */
@@ -58,7 +60,7 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
 
     /** Vero dopo una sconfitta, se se ne sono già accumulate un po' di fila. */
     val canAskForTime: Boolean
-        get() = loop.current.phase == Phase.TIME_OVER && losses >= Tuning.LOSSES_BEFORE_HELP
+        get() = loop.current.phase == Phase.TIME_OVER && !loop.current.isRunLost && losses >= Tuning.LOSSES_BEFORE_HELP
 
     var loop by mutableStateOf(newLoop())
         private set
@@ -105,8 +107,9 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
     /** Una partita salvata riprende dalla pausa. */
     private fun resume(saved: GameState) {
         if (!isIntroVisible) return
-        loop = loopOf(Game(levels[saved.level - 1], saved))
         agentKind = saved.agentKind
+        // Chi aveva perso il percorso finale lo ritrova dall'inizio.
+        loop = loopOf(Game(levels[saved.level - 1], saved).apply { retryRun() })
         level = saved.level
         isIntroVisible = false
     }
@@ -146,7 +149,11 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
 
     /** Il tocco o l'Invio su un messaggio a tutto schermo. */
     fun confirm() {
-        if (isIntroVisible || loop.current.phase.isOver) startNewGame() else isPaused = false
+        when {
+            loop.current.isRunLost && !isIntroVisible -> loop.retryRun()
+            isIntroVisible || loop.current.phase.isOver -> startNewGame()
+            else -> isPaused = false
+        }
     }
 
     /** Si riprova lo stesso livello con qualche minuto in più. */
@@ -174,8 +181,11 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
     /** Il capitolo che si scopre finendo un livello. */
     fun readChapter(level: Int) = read(story().drop(level).take(1))
 
-    /** Tutto quello che si è già scoperto. */
-    fun readDossier() = read(story().take(if (ARE_ALL_LEVELS_OPEN) levels.size + 1 else levelsDone + 1))
+    /** Come va a finire se il tempo scade nel percorso finale: è l'ultimo capitolo. */
+    fun readLostEnding() = read(story().drop(levels.size + 1))
+
+    /** Tutto quello che si è già scoperto; finito il gioco, anche l'altro finale. */
+    fun readDossier() = read(if (ARE_ALL_LEVELS_OPEN || levelsDone == levels.size) story() else story().take(levelsDone + 1))
 
     fun readNext() {
         reader?.next()
@@ -186,8 +196,10 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
         reader = null
     }
 
-    /** Dalla pausa: si torna alla schermata iniziale, dove si può cambiare agente. */
+    /** Dalla pausa o dopo il percorso finale perso: si torna alla schermata iniziale, dove si può cambiare agente. */
     fun askNewGame() {
+        loop.retryRun()
+        isPaused = true
         saveGame()
         isIntroVisible = true
     }
@@ -226,7 +238,7 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
         lockControls()
     }
 
-    fun rooms(): List<MapRoom> = loop.current.toMap(levels[loop.current.level - 1])
+    fun rooms(): List<MapRoom> = loop.current.toMap(levelsOf.getValue(loop.current.agentKind)[loop.current.level - 1])
 
     /** Un tasto premuto o lasciato, sulla tastiera o sul [Gamepad]. */
     fun onKey(key: Key, isDown: Boolean, from: InputDevice = InputDevice.KEYBOARD) {
@@ -234,7 +246,7 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
         val isNewPress = keys.onKey(key, isDown)
         if (!isNewPress) return
         if (reader != null) return onStoryKey(key)
-        val canChooseAgent = isIntroVisible || loop.current.phase.isOver
+        val canChooseAgent = isIntroVisible || (loop.current.phase.isOver && !loop.current.isRunLost)
         when {
             key == Key.M -> audio.switchMusic()
             key == Key.N -> audio.switchSounds()
@@ -243,7 +255,7 @@ class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice, load
             isIntroVisible && key in KeyControls.DOWN -> level = (level + 1).coerceAtMost(levelsOpen)
             key == Key.T && canAskForTime && !isIntroVisible -> retryWithMoreTime()
             key == Key.Escape && canKeepGame -> keepGame()
-            key == Key.R && isPaused && !isIntroVisible -> askNewGame()
+            key == Key.R && (isPaused || loop.current.isRunLost) && !isIntroVisible -> askNewGame()
             isPaused || loop.current.phase.isOver -> if (key in CONFIRM_KEYS || (key == Key.Escape && !isIntroVisible)) confirm()
             key == Key.Escape -> goBack()
             isCipherOpen -> onCipherKey(key)

@@ -48,6 +48,7 @@ import io.github.michelelopsdev.zeroagent.resources.notice_pass_key_useless
 import io.github.michelelopsdev.zeroagent.resources.notice_rival_coming
 import io.github.michelelopsdev.zeroagent.resources.notice_rival_near
 import io.github.michelelopsdev.zeroagent.resources.notice_room_done
+import io.github.michelelopsdev.zeroagent.resources.notice_run_started
 import io.github.michelelopsdev.zeroagent.resources.notice_scanner_found
 import io.github.michelelopsdev.zeroagent.resources.notice_scanner_used
 import io.github.michelelopsdev.zeroagent.resources.notice_shield_found
@@ -78,6 +79,8 @@ import io.github.michelelopsdev.zeroagent.resources.room_sala_calcolatori
 import io.github.michelelopsdev.zeroagent.resources.room_sala_cartografica
 import io.github.michelelopsdev.zeroagent.resources.room_sala_di_controllo
 import io.github.michelelopsdev.zeroagent.resources.room_sala_macchine
+import io.github.michelelopsdev.zeroagent.resources.room_corridoio_blindato
+import io.github.michelelopsdev.zeroagent.resources.room_pozzo_dei_cavi
 import io.github.michelelopsdev.zeroagent.resources.room_sala_operativa
 import io.github.michelelopsdev.zeroagent.resources.room_sala_radar
 import io.github.michelelopsdev.zeroagent.resources.room_sala_trasmissioni
@@ -112,7 +115,9 @@ fun roomName(id: String): StringResource = when (id) {
     "poligono" -> Res.string.room_poligono
     "pozzo-di-ventilazione" -> Res.string.room_pozzo_di_ventilazione
     "archivio-segreto" -> Res.string.room_archivio_segreto
-    "sala-operativa" -> Res.string.room_sala_operativa
+    "corridoio-blindato-zero", "corridoio-blindato-x" -> Res.string.room_corridoio_blindato
+    "pozzo-dei-cavi-zero", "pozzo-dei-cavi-x" -> Res.string.room_pozzo_dei_cavi
+    "sala-operativa-zero", "sala-operativa-x" -> Res.string.room_sala_operativa
     else -> error("Manca il nome della stanza $id")
 }
 
@@ -146,6 +151,7 @@ fun noticeText(notice: Notice): StringResource = when (notice) {
     Notice.TERMINAL_UNLOCKED -> Res.string.notice_terminal_unlocked
     Notice.TERMINAL_LOCKED -> Res.string.notice_terminal_locked
     Notice.RIVAL_COMING -> Res.string.notice_rival_coming
+    Notice.RUN_STARTED -> Res.string.notice_run_started
     Notice.DOOR_LOCKED -> Res.string.notice_door_locked
     Notice.HINT_USED -> Res.string.notice_hint_used
     Notice.CAUGHT -> Res.string.notice_caught

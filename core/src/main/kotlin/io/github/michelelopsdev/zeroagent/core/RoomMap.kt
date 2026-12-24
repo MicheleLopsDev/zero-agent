@@ -38,21 +38,32 @@ class RoomMap(val plan: RoomPlan) {
     }
 
     /** Le caselle vicine dello stesso tipo sono una trappola sola. */
-    val traps: List<ElectricTrap> = listOf(Cell.TRAP, Cell.HIDDEN_TRAP).flatMap { kind ->
+    val electricTraps: List<ElectricTrap> = listOf(Cell.TRAP, Cell.HIDDEN_TRAP).flatMap { kind ->
         cells { it == kind }.filter { (column, row) -> plan.cellAt(column - 1, row) != kind }.map { (column, row) ->
             val length = generateSequence(column) { it + 1 }.takeWhile { plan.cellAt(it, row) == kind }.count()
             ElectricTrap(column, row, length, isHidden = kind == Cell.HIDDEN_TRAP)
         }
     }
 
+    /** Dove sta il rivale durante il percorso finale. Null nelle altre stanze. */
+    val cabin: Spot? = spotsOf(Cell.CABIN).firstOrNull()
+
+    /** Vero nelle stanze del percorso finale. */
+    val isRun: Boolean = cabin != null
+
+    /** Qui ci si ricarica, e da qui si riparte dopo un errore nel percorso finale. */
+    val checkpoints: List<Spot> = spotsOf(Cell.CHECKPOINT)
+
+    val traps: List<TrapSpot> = if (isRun) robotTraps() + trapdoors() + wallBeams() else emptyList()
+
     fun isSolid(column: Int, row: Int): Boolean = when {
         row >= RoomPlan.ROWS -> false
         row < 0 || column !in 0 until RoomPlan.COLUMNS -> true
-        else -> plan.cellAt(column, row).let { it == Cell.WALL || it == Cell.PLATFORM }
+        else -> plan.cellAt(column, row).let { it == Cell.WALL || it == Cell.PLATFORM || it == Cell.TRAPDOOR || it == Cell.GLASS }
     }
 
     fun liftsAtStart(): List<Lift> = shafts.map { Lift(it) }
-    fun robotsAtStart(): List<Robot> = patrols.map { Robot(it) }
+    fun robotsAtStart(): List<Robot> = patrols.map { if (isRun) Robot(it).asleep() else Robot(it) }
 
     /** L'agente appena entrato dalla porta di quel lato. */
     fun agentAt(side: Side, kind: AgentKind = AgentKind.ZERO): Agent {
@@ -79,6 +90,27 @@ class RoomMap(val plan: RoomPlan) {
         val from = generateSequence(column) { it - 1 }.takeWhile(::walkable).last()
         val to = generateSequence(column) { it + 1 }.takeWhile(::walkable).last()
         return Patrol(y = row + 1f, from = from + 0.5f, to = to + 0.5f, start = column + 0.5f)
+    }
+
+    private fun spotsOf(kind: Cell): List<Spot> = cells { it == kind }.map { (column, row) -> Spot(kind, column, row) }
+
+    private fun robotTraps(): List<TrapSpot> = patrols.mapIndexed { index, patrol ->
+        TrapSpot(TrapKind.ROBOT, patrol.y, patrol.start - Robot.HALF_WIDTH, patrol.start + Robot.HALF_WIDTH, robotIndex = index)
+    }
+
+    /** Le caselle vicine formano una botola sola. */
+    private fun trapdoors(): List<TrapSpot> = cells { it == Cell.TRAPDOOR }
+        .filter { (column, row) -> plan.cellAt(column - 1, row) != Cell.TRAPDOOR }
+        .map { (column, row) ->
+            val end = (column until RoomPlan.COLUMNS).first { plan.cellAt(it, row) != Cell.TRAPDOOR }
+            TrapSpot(TrapKind.TRAPDOOR, y = row.toFloat(), from = column.toFloat(), to = end.toFloat())
+        }
+
+    /** Il raggio va dal muro al primo ostacolo. */
+    private fun wallBeams(): List<TrapSpot> = cells { it == Cell.BEAM_TO_LEFT || it == Cell.BEAM_TO_RIGHT }.map { (column, row) ->
+        val step = if (plan.cellAt(column, row) == Cell.BEAM_TO_RIGHT) 1 else -1
+        val end = generateSequence(column) { it + step }.first { it !in 0 until RoomPlan.COLUMNS || isSolid(it, row) }
+        TrapSpot(TrapKind.BEAM, y = row + 1f, from = minOf(column, end + 1).toFloat(), to = maxOf(column + 1, end).toFloat())
     }
 
     private fun cells(matches: (Cell) -> Boolean): List<Pair<Int, Int>> =

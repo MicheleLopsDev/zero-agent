@@ -2,9 +2,9 @@ package io.github.michelelopsdev.zeroagent.core
 
 import kotlin.math.floor
 
-/** Un passo della stanza: prima i robot e il rivale, poi i montacarichi, infine l'agente. [hasEnergy]: la batteria basta per doppia capriola, scatto o invisibilità. */
+/** Un passo della stanza: prima le trappole, i robot e il rivale, poi i montacarichi, infine l'agente. [hasEnergy]: la batteria basta per doppia capriola, scatto o invisibilità. */
 fun Room.step(input: GameInput, hasEnergy: Boolean = true): Room =
-    moveOthers().stayInvisible(input, hasEnergy).startLift(input).moveLifts().moveAgent(input, hasEnergy).rememberFooting()
+    stepTraps().moveOthers().stayInvisible(input, hasEnergy).startLift(input).moveLifts().moveAgent(input, hasEnergy).rememberFooting()
 
 /** L'invisibilità dura finché X resta ferma e c'è batteria: finita una tacca se ne usa un'altra. */
 private fun Room.stayInvisible(input: GameInput, hasEnergy: Boolean): Room {
@@ -38,7 +38,7 @@ private fun Room.moveRobot(robot: Robot): Robot =
     if (lure?.attracts(robot) == true) robot.goTo(lure.x, robotPace) else robot.step(agent, isCalm = calmSeconds > 0f, robotPace)
 
 val Room.isAgentCaught: Boolean
-    get() = hasAgentFallen || catchingRobots.isNotEmpty()
+    get() = hasAgentFallen || isHitByTrap || catchingRobots.isNotEmpty()
 
 /** Lo scudo spegne per un attimo i robot che toccano l'agente, invece della cattura. */
 internal fun Room.pushRobotsBack(): Room {

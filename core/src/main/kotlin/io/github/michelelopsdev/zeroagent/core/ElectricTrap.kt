@@ -25,14 +25,14 @@ val Room.isAgentShocked: Boolean
     get() = safeSeconds == 0f && (isOnTrap || (!agent.isInvisible && robotStopSeconds == 0f && isHitBySparks))
 
 private val Room.isOnTrap: Boolean
-    get() = traps.any { it.box.overlaps(agent.box) }
+    get() = map.electricTraps.any { it.box.overlaps(agent.box) }
 
 private val Room.isHitBySparks: Boolean
     get() = robots.any { it.patrol.kind == RobotKind.SPARKER && it.beam?.overlaps(agent.box) == true }
 
 /** La scossa costa tempo e blocca per un attimo, ma si resta dove si è. Lo scudo la assorbe. */
 internal fun GameState.shocked(): GameState {
-    val isFound = room.traps.any { it.isHidden && it.box.overlaps(room.agent.box) }
+    val isFound = room.map.electricTraps.any { it.isHidden && it.box.overlaps(room.agent.box) }
     val found = copy(foundTraps = if (isFound) foundTraps + roomIndex else foundTraps, room = room.copy(safeSeconds = Tuning.SHOCK_SAFE_SECONDS))
     if (bonus == Bonus.SHIELD) return found.copy(bonus = null).withNotice(Notice.SHIELD_USED)
     val stunned = found.room.copy(stunSeconds = Tuning.SHOCK_STUN_SECONDS, agent = room.agent.copy(velocityX = 0f, dashSeconds = 0f))

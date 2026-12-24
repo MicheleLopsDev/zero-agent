@@ -1,5 +1,6 @@
 package io.github.michelelopsdev.zeroagent
 
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Game
 import io.github.michelelopsdev.zeroagent.core.GameInput
 import io.github.michelelopsdev.zeroagent.core.Phase
@@ -10,7 +11,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class GameLoopTest {
-    private val rooms = RoomLibrary.load().first().map(::RoomMap)
+    private val rooms = RoomLibrary.load(AgentKind.ZERO).first().map(::RoomMap)
 
     @Test
     fun `in un secondo si fanno 60 passi a qualsiasi frequenza dello schermo`() {

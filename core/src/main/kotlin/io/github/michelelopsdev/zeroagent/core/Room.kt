@@ -3,6 +3,7 @@ package io.github.michelelopsdev.zeroagent.core
 import kotlin.math.floor
 import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 // Due superfici che si toccano appena non sono una sovrapposizione.
 private const val EDGE = 0.001f
@@ -22,7 +23,6 @@ data class Room(
     val rival: Rival? = null,
     /** L'ultimo punto in cui l'agente era in piedi su una piattaforma: qui lo riporta il rampino. */
     val lastFooting: Agent = agent,
-    val traps: List<ElectricTrap> = map.traps,
     /** Per quanto niente può prenderlo. */
     val safeSeconds: Float = 0f,
     /** Per quanto resta bloccato da una scossa: i comandi non rispondono. */
@@ -31,7 +31,12 @@ data class Room(
     val lure: Lure? = null,
     /** Quanto sono veloci i robot rispetto al primo livello. */
     val robotPace: Float = 1f,
+    /** Le trappole in funzione, solo nel percorso finale. */
+    val traps: List<Trap> = emptyList(),
 ) {
+    @Transient
+    private val openTrapdoors = activeTraps.filter { it.kind == TrapKind.TRAPDOOR }
+
     val currentLift: Lift?
         get() = lifts.find { it.carries(agent) }
 
@@ -41,6 +46,10 @@ data class Room(
     /** I robot che lo stanno toccando, con i cingoli o con il raggio. Fermi o spenti non catturano, e nessuno prende chi è invisibile. */
     val catchingRobots: List<Robot>
         get() = if (robotStopSeconds > 0f || safeSeconds > 0f || agent.isInvisible) emptyList() else robots.filter { it.catches(agent) }
+
+    /** Colpito dal raggio di una trappola. */
+    val isHitByTrap: Boolean
+        get() = safeSeconds == 0f && activeTraps.any { it.kind == TrapKind.BEAM && it.beam.overlaps(agent.box) }
 
     fun isBlocked(box: Box): Boolean = topOfObstacle(box) != null
 
@@ -63,7 +72,10 @@ data class Room(
         return isTouching || patrol.kind != RobotKind.SPARKER && beam?.overlaps(agent.box) == true
     }
 
-    private fun isSolid(column: Int, row: Int): Boolean = map.isSolid(column, row) || isClosedDoor(column, row)
+    private fun isSolid(column: Int, row: Int): Boolean = (map.isSolid(column, row) && !isOpenTrapdoor(column, row)) || isClosedDoor(column, row)
+
+    private fun isOpenTrapdoor(column: Int, row: Int): Boolean =
+        openTrapdoors.any { it.y == row.toFloat() && column + 0.5f in it.from..it.to }
 
     private fun isClosedDoor(column: Int, row: Int): Boolean {
         if (row !in 0 until RoomPlan.ROWS || map.plan.cellAt(column, row) != Cell.DOOR) return false

@@ -154,4 +154,12 @@
     <string name="press_to_continue">%1$s drücken, um fortzufahren</string>
     <string name="story_disclaimer">Ein fiktives Werk, inspiriert von historischen Ereignissen. Dieses Dokument hat es nie gegeben. Das Spiel steht in keiner Verbindung zu einer Regierung oder Behörde.</string>
     <string name="language">de</string>
+
+    <!-- Percorso finale -->
+    <string name="room_corridoio_blindato">Panzerkorridor</string>
+    <string name="room_pozzo_dei_cavi">Kabelschacht</string>
+    <string name="notice_run_started">Erreiche das letzte Terminal, bevor die Zeit abläuft!</string>
+    <string name="run_lost_text">Du kannst den letzten Weg so oft versuchen, wie du willst.</string>
+    <string name="tap_to_retry">Tippen, um es erneut zu versuchen</string>
+    <string name="press_to_retry">%1$s, um es erneut zu versuchen</string>
 </resources>

@@ -9,6 +9,7 @@ import io.github.michelelopsdev.zeroagent.core.RobotKind
 import io.github.michelelopsdev.zeroagent.core.RobotMode
 import io.github.michelelopsdev.zeroagent.core.Room
 import io.github.michelelopsdev.zeroagent.core.SpotId
+import io.github.michelelopsdev.zeroagent.core.TrapKind
 import kotlin.math.abs
 import kotlin.math.floor
 
@@ -70,7 +71,7 @@ private fun noticeSound(notice: Notice): Sound? = when (notice) {
     Notice.TERMINAL_UNLOCKED -> Sound.UNLOCKED
     Notice.ROOM_DONE -> Sound.ROOM_DONE
     Notice.TERMINAL_LOCKED -> Sound.LOCKED
-    Notice.RIVAL_NEAR, Notice.RIVAL_COMING -> Sound.RIVAL
+    Notice.RIVAL_NEAR, Notice.RIVAL_COMING, Notice.RUN_STARTED -> Sound.RIVAL
     // Li dicono già la cattura e l'anello che va a posto.
     Notice.CAUGHT, Notice.HINT_USED -> null
 }
@@ -104,9 +105,30 @@ private fun playAgent(before: Agent, now: Agent, play: (Sound) -> Unit) {
 
 private fun playRoom(before: Room, now: Room, play: (Sound) -> Unit) {
     if (now.shot != null && before.shot == null) play(Sound.EMP)
-    if (now.lifts.indices.any { now.lifts[it].isMoving && !before.lifts[it].isMoving }) play(Sound.LIFT)
+    if (now.map === before.map && now.lifts.indices.any { now.lifts[it].isMoving && !before.lifts[it].isMoving }) play(Sound.LIFT)
+    playTraps(before, now, play)
+    // Nel percorso finale, passando da una stanza all'altra, i robot cambiano.
+    if (now.map !== before.map) return
     for (index in now.robots.indices) {
         if (now.robots[index].mode != before.robots[index].mode) robotSound(now.robots[index], now.agent)?.let(play)
+    }
+}
+
+/** Una leva all'avviso, poi il rumore della trappola che scatta. */
+private fun playTraps(before: Room, now: Room, play: (Sound) -> Unit) {
+    for (trap in now.traps) {
+        val old = before.traps.find { it.index == trap.index }
+        val kind = now.map.traps[trap.index].kind
+        when {
+            old == null -> play(if (kind == TrapKind.BEAM) Sound.BEAM_CHARGE else Sound.LEVER)
+            old.isWarning && !trap.isWarning -> play(
+                when (kind) {
+                    TrapKind.ROBOT -> Sound.ROBOT_ALERT
+                    TrapKind.TRAPDOOR -> Sound.TRAPDOOR
+                    TrapKind.BEAM -> Sound.BEAM
+                },
+            )
+        }
     }
 }
 
@@ -124,7 +146,7 @@ private fun robotSound(robot: Robot, agent: Agent): Sound? {
 }
 
 private val GameState.isNearTrap: Boolean
-    get() = room.traps.any { isVisible(it) && it.floor == room.agent.y && abs(it.column + it.length / 2f - room.agent.x) < TRAP_HEARING }
+    get() = room.map.electricTraps.any { isVisible(it) && it.floor == room.agent.y && abs(it.column + it.length / 2f - room.agent.x) < TRAP_HEARING }
 
 private val Agent.footfalls: Int
     get() = floor(x * STEPS_PER_CELL).toInt()

@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-24 | Percorso finale del livello 4: tre stanze diverse per ogni agente, trappole accese dal rivale, cronometro a parte. Da provare | [Il percorso finale](29-percorso-finale.md) |
 | 2026-12-24 | Schermate della storia: introduzione, capitoli e dossier da rileggere. I testi non sono nel repository | [La storia nel gioco](27-storia-nel-gioco.md) |
 | 2026-12-24 | Suoni e musica originali, su Android e PC. Da ascoltare sul telefono | [Suoni e musica](26-suoni-e-musica.md) |
 | 2026-12-24 | Gamepad su Android e PC, finestra ricordata, cifrario più difficile nei livelli 3 e 4, sentinelle con un disegno loro, tasti che non coprono la stanza | [Versione PC](21-versione-pc-e-itch.md#4-comandi-sul-pc), [Cifrario](17-cifrario.md#7-nei-livelli-successivi) |

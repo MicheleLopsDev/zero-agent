@@ -6,7 +6,7 @@
 
 ## In breve
 
-- Sei stanze nuove con **30 mobili** e **12 terminali**, più la sala finale. Con queste le **22 stanze** previste ci sono tutte.
+- Sei stanze nuove con **30 mobili** e **12 terminali**, più il [percorso finale](29-percorso-finale.md). Con queste le **22 stanze** previste ci sono tutte.
 - Le piante sono **originali**: non ricalcano stanze di Impossible Mission.
 - **Nessun robot nuovo:** in ogni stanza ci sono insieme ronda, sentinella e raggio.
 - Un bonus nuovo, il Passe-partout.
@@ -33,7 +33,7 @@ L'agente corre a 6 caselle al secondo: scappare resta sempre possibile.
 - Davanti a un terminale bloccato lo sblocca **all'istante**, anche se il rivale lo aveva richiuso.
 - Vale come uno sblocco normale: robot fermi per 20 secondi e montacarichi a posto.
 - Lontano da un terminale, o davanti a uno già sbloccato, un avviso lo dice e il bonus **resta in mano**.
-- Nella sala finale non serve: la console non è un terminale.
+- Nel percorso finale non si porta: lì non ci sono bonus.
 
 ## 3. Cosa c'è nei mobili
 
@@ -215,32 +215,9 @@ D..M......M=...##...=..........#
 #===========================EE=#
 ```
 
-### 7. Sala operativa
+### 7. Percorso finale
 
-**Difficoltà:** finale · **Mobili:** 0 · **Terminali:** 0 · **Robot di ronda:** 2 · **Sentinelle:** 1 · **Raggi:** 1
-
-Si apre con il cifrario completo. Due robot in basso, una sentinella e un robot con il raggio ai lati del montacarichi, vicino alla console.
-
-```
-################################
-#..............................#
-#..............................#
-#..............................#
-#..............................#
-#..............................#
-#..............................#
-#..............................#
-#..........S......L..X.........#
-#.......=======ee=======.......#
-#..............................#
-#......=................=......#
-#......=................=......#
-#....======..==EE==..======....#
-#..............................#
-D.==........................==.D
-D.==......R.........R.......==.D
-#==============================#
-```
+Tre stanze di fila, diverse per i due agenti: sono nel [documento 29](29-percorso-finale.md).
 
 ## 5. La fine del livello
 

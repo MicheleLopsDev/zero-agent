@@ -88,6 +88,9 @@ data class Robot(
 
     fun turnedOff(seconds: Float) = calmed().copy(offSeconds = seconds)
 
+    /** Spento finché una trappola non lo sveglia. */
+    internal fun asleep() = turnedOff(ASLEEP_SECONDS)
+
     fun calmed() = copy(mode = RobotMode.PATROL, seconds = 0f)
 
     internal fun advance(pace: Float): Robot {
@@ -128,11 +131,14 @@ data class Robot(
     }
 
     companion object {
+        /** Più di quanto possa durare una partita. */
+        private const val ASLEEP_SECONDS = 1_000_000f
+
         const val HALF_WIDTH = 0.4f
         const val HEIGHT = 0.9f
 
         /** L'altezza del raggio dal pavimento: così bassa da poterlo saltare anche sotto un soffitto alto 3 caselle. */
         const val BEAM_HEIGHT = 0.3f
-        private const val BEAM_HALF = 0.08f
+        internal const val BEAM_HALF = 0.08f
     }
 }

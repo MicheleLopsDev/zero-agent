@@ -51,6 +51,18 @@ Numeri e metodo: [Bilanciamento](18-bilanciamento.md#10-le-misure-sulle-stanze-v
 | Cifrario con 12 posizioni e 5 linee | Già proposto nel documento del [cifrario](17-cifrario.md#7-nei-livelli-successivi); nei livelli 1 e 2 restano 8 e 3 |
 | Schermata di vittoria generica dopo il livello 4 | Provvisoria |
 
+### Percorso finale
+
+Regole e piante: [documento 29](29-percorso-finale.md).
+
+| Scelta | Perché | Alternativa |
+| --- | --- | --- |
+| 2 minuti in tutto | Il giocatore automatico, senza errori, ne usa circa 52 secondi con Zero e 47 con X | 90 secondi, molto teso |
+| Una trappola ogni 2,5, poi 2, poi 1,6 secondi; al massimo due insieme | Diventa più difficile stanza dopo stanza | Sempre una sola |
+| Avviso di 0,8 secondi | Il tempo di vedere e saltare | 1 secondo, più facile |
+| Punti di ripresa che ricaricano la batteria | Nessuno resta bloccato senza poteri | Ripartire sempre dall'inizio della stanza |
+| Il raggio dal muro colpisce anche chi è invisibile | Non mira nessuno: esce dal muro | Farlo ignorare, come quello dei robot |
+
 ## 4. Suoni e musica
 
 Si giudicano ascoltando: ogni volume è un numero in `strumenti/audio/genera.py` ([come funziona](26-suoni-e-musica.md)).
@@ -102,3 +114,4 @@ Le scelte sulla trama non sono qui, per non anticipare nulla.
 2. Con X, lo scatto in aria parte a volte per sbaglio?
 3. Il cifrario è troppo facile nei primi livelli, o troppo difficile negli ultimi?
 4. Suoni e musiche: quali danno fastidio, quali non si sentono?
+5. Nel percorso finale 2 minuti sono pochi o troppi?

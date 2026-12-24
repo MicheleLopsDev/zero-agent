@@ -144,7 +144,31 @@ object Tuning {
     const val BEAM_PAUSE_SECONDS = 3f
     const val BEAM_CHARGE_SECONDS = 1f
     const val BEAM_SECONDS = 0.15f // si deve poter saltare anche nei corridoi bassi
+
+    // Percorso finale (docs/29-percorso-finale.md). Il cronometro è solo suo; ogni errore toglie tempo e riporta all'ultimo punto di ripresa
+    const val RUN_SECONDS = 2 * 60
+    const val RUN_PENALTY_SECONDS = 10
+    const val RUN_CONSOLE_SECONDS = 4.5f
+    const val RUN_NOTICE_SECONDS = 3f
+
+    // Le trappole: si accendono davanti all'agente, a questa distanza, e avvisano sempre
+    const val TRAP_NEAREST = 1.5f
+    const val TRAP_FARTHEST = 9f
+    const val TRAP_WARNING_SECONDS = 0.8f
+    const val TRAP_FIRST_SECONDS = 1f
+    const val TRAP_ROBOT_SECONDS = 5f
+    const val TRAPDOOR_SECONDS = 2f
+
+    // Una riga per stanza: le trappole aumentano
+    val RUN_ROOMS = listOf(
+        RunRules(trapSeconds = 2.5f, trapsAtOnce = 1),
+        RunRules(trapSeconds = 2f, trapsAtOnce = 2),
+        RunRules(trapSeconds = 1.6f, trapsAtOnce = 2),
+    )
 }
+
+/** Quanto spesso il rivale accende una trappola in una stanza del percorso finale, e quante ce ne possono essere insieme. */
+class RunRules(val trapSeconds: Float, val trapsAtOnce: Int)
 
 /** Quante cose di ogni tipo ci sono nei mobili di un livello, oltre al tempo, a un rampino e ai due potenziamenti. */
 class Supplies(

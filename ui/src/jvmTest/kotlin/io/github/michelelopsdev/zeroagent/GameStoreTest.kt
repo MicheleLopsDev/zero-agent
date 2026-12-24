@@ -2,6 +2,7 @@ package io.github.michelelopsdev.zeroagent
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import io.github.michelelopsdev.zeroagent.core.AgentKind
+import io.github.michelelopsdev.zeroagent.core.FinalRun
 import io.github.michelelopsdev.zeroagent.core.Game
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
@@ -15,7 +16,7 @@ import kotlinx.coroutines.runBlocking
 class GameStoreTest {
     @Test
     fun aWonLevelStaysDoneAndTheGameIsCleared() = runBlocking {
-        val levels = RoomLibrary.load().map { it.map(::RoomMap) }
+        val levels = RoomLibrary.load(AgentKind.ZERO).map { it.map(::RoomMap) }
         val file = File.createTempFile("zero", ".preferences_pb").also { it.delete() }
         val store = GameStore(PreferenceDataStoreFactory.create { file }, levels.flatten())
         val game = Game(levels[1], seed = 1, level = 2).state
@@ -34,8 +35,20 @@ class GameStoreTest {
     }
 
     @Test
+    fun theGameStaysWhenOnlyTheFinalRunIsLost() = runBlocking {
+        val rooms = RoomLibrary.load(AgentKind.X).last().map(::RoomMap)
+        val file = File.createTempFile("zero", ".preferences_pb").also { it.delete() }
+        val store = GameStore(PreferenceDataStoreFactory.create { file }, rooms)
+        val game = Game(rooms, seed = 1, agentKind = AgentKind.X, level = 4).state
+        val lost = game.copy(phase = Phase.TIME_OVER, finalRun = FinalRun(seed = 1, checkpoint = game.room.agent, rivalX = 5f))
+        store.save(lost)
+        assertEquals(lost, store.load())
+        assertEquals(0, store.loadLosses())
+    }
+
+    @Test
     fun lossesInARowAreCountedOnceAndAWinClearsThem() = runBlocking {
-        val rooms = RoomLibrary.load().first().map(::RoomMap)
+        val rooms = RoomLibrary.load(AgentKind.ZERO).first().map(::RoomMap)
         val file = File.createTempFile("zero", ".preferences_pb").also { it.delete() }
         val store = GameStore(PreferenceDataStoreFactory.create { file }, rooms)
         val game = Game(rooms, seed = 1).state
@@ -51,7 +64,7 @@ class GameStoreTest {
 
     @Test
     fun theBestScoreIsKeptForEachAgentAndLevel() = runBlocking {
-        val rooms = RoomLibrary.load().first().map(::RoomMap)
+        val rooms = RoomLibrary.load(AgentKind.ZERO).first().map(::RoomMap)
         val file = File.createTempFile("zero", ".preferences_pb").also { it.delete() }
         val store = GameStore(PreferenceDataStoreFactory.create { file }, rooms)
         val won = Game(rooms, seed = 1).state.copy(phase = Phase.WON)
