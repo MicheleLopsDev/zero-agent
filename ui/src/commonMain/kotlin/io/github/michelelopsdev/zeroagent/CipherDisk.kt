@@ -20,14 +20,14 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.util.lerp
 import io.github.michelelopsdev.zeroagent.core.Cipher
-import io.github.michelelopsdev.zeroagent.core.Tuning
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 
-private const val NOTCH_DEGREES = 360f / Tuning.RING_POSITIONS
+/** Quanto gira un anello a ogni scatto. */
+private val Cipher.notchDegrees get() = 360f / positions
 
 /** I raggi, dalla cornice al centro: il primo è il bordo del disco, poi quelli dei tre anelli e la spia. */
 private val RADII = listOf(1f, 0.86f, 0.64f, 0.42f, 0.2f)
@@ -36,18 +36,18 @@ private val RADII = listOf(1f, 0.86f, 0.64f, 0.42f, 0.2f)
 @Composable
 fun CipherDisk(cipher: Cipher, disk: Int, fragmentsFound: Int, canTurn: Boolean, onTurn: (Int) -> Unit, modifier: Modifier) {
     val firstRing = disk * Cipher.RINGS_PER_DISK
-    val angles = List(Cipher.RINGS_PER_DISK) { index -> animateFloatAsState(cipher.turns[firstRing + index] * NOTCH_DEGREES) }
+    val angles = List(Cipher.RINGS_PER_DISK) { index -> animateFloatAsState(cipher.turns[firstRing + index] * cipher.notchDegrees) }
     // Quando un anello va a posto il gesto finisce: per girare il prossimo si ricomincia.
     val gestures = if (canTurn) {
         Modifier.pointerInput(cipher.solvedRings) { detectTapGestures { onTurn(1) } }
-            .pointerInput(cipher.solvedRings) { detectTurns(onTurn) }
+            .pointerInput(cipher.solvedRings) { detectTurns(cipher.notchDegrees, onTurn) }
     } else {
         Modifier
     }
     Canvas(modifier.then(gestures)) {
         val radius = size.minDimension / 2
         drawCircle(BunkerColors.Steel, radius)
-        drawLines(cipher.borders[firstRing], cipher.borders[firstRing], radius, RADII[0], RADII[1], BunkerColors.Light)
+        drawLines(cipher.positions, cipher.borders[firstRing], cipher.borders[firstRing], radius, RADII[0], RADII[1], BunkerColors.Light)
         for (index in 0 until Cipher.RINGS_PER_DISK) {
             val ring = firstRing + index
             val isActive = canTurn && ring == cipher.solvedRings
@@ -68,7 +68,7 @@ fun CipherDisk(cipher: Cipher, disk: Int, fragmentsFound: Int, canTurn: Boolean,
                 val border = cipher.borders[ring]
                 // Le linee dell'anello più interno arrivano dritte alla spia.
                 val next = if (index < Cipher.RINGS_PER_DISK - 1) cipher.borders[ring + 1] else border
-                drawLines(border, next, radius, outer, inner, color)
+                drawLines(cipher.positions, border, next, radius, outer, inner, color)
             }
             drawCircle(if (isActive) BunkerColors.Light else BunkerColors.Outline, radius * outer, style = Stroke(radius * 0.012f))
         }
@@ -79,14 +79,14 @@ fun CipherDisk(cipher: Cipher, disk: Int, fragmentsFound: Int, canTurn: Boolean,
 }
 
 /** Le linee dal bordo [from], di raggio [outer], al bordo [to], di raggio [inner]. */
-private fun DrawScope.drawLines(from: List<Int>, to: List<Int>, radius: Float, outer: Float, inner: Float, color: Color) {
-    for ((start, end) in connect(from, to)) {
+private fun DrawScope.drawLines(positions: Int, from: List<Int>, to: List<Int>, radius: Float, outer: Float, inner: Float, color: Color) {
+    for ((start, end) in connect(from, to, positions)) {
         val line = Path()
         for (step in 0..LINE_STEPS) {
             val progress = step / LINE_STEPS.toFloat()
             // Parte e arriva dritta, e gira a metà strada.
             val bend = progress * progress * (3 - 2 * progress)
-            val angle = lerp(start.toFloat(), end.toFloat(), bend) * NOTCH_DEGREES * PI.toFloat() / 180
+            val angle = lerp(start.toFloat(), end.toFloat(), bend) / positions * 2 * PI.toFloat()
             val point = center + Offset(sin(angle), -cos(angle)) * (radius * lerp(outer, inner, progress))
             if (step == 0) line.moveTo(point.x, point.y) else line.lineTo(point.x, point.y)
         }
@@ -97,19 +97,19 @@ private fun DrawScope.drawLines(from: List<Int>, to: List<Int>, radius: Float, o
 private const val LINE_STEPS = 16
 
 /** Unisce i punti di due bordi con il percorso più corto, senza incroci. Le posizioni possono superare il giro intero. */
-internal fun connect(from: List<Int>, to: List<Int>): List<Pair<Int, Int>> {
+internal fun connect(from: List<Int>, to: List<Int>, positions: Int): List<Pair<Int, Int>> {
     val count = from.size
     val choices = (-count..count).map { shift ->
         from.mapIndexed { index, start ->
             val target = index + shift
-            start to to[target.mod(count)] + target.floorDiv(count) * Tuning.RING_POSITIONS
+            start to to[target.mod(count)] + target.floorDiv(count) * positions
         }
     }
     return choices.minBy { pairs -> pairs.sumOf { (start, end) -> abs(end - start) } }
 }
 
 /** Uno scatto ogni volta che il dito, girando attorno al centro, percorre l'angolo tra due posizioni. */
-private suspend fun PointerInputScope.detectTurns(onTurn: (Int) -> Unit) {
+private suspend fun PointerInputScope.detectTurns(notchDegrees: Float, onTurn: (Int) -> Unit) {
     var degrees = 0f
     detectDragGestures(onDragStart = { degrees = 0f }) { change, _ ->
         val center = size.toSize().center
@@ -117,9 +117,9 @@ private suspend fun PointerInputScope.detectTurns(onTurn: (Int) -> Unit) {
         // Passando dietro il disco l'angolo salta da 180 a -180.
         degrees += (moved + 540).mod(360f) - 180
         change.consume()
-        while (abs(degrees) >= NOTCH_DEGREES) {
+        while (abs(degrees) >= notchDegrees) {
             val direction = if (degrees > 0) 1 else -1
-            degrees -= direction * NOTCH_DEGREES
+            degrees -= direction * notchDegrees
             onTurn(direction)
         }
     }

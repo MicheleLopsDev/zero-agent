@@ -20,11 +20,11 @@
     <string name="help_touch">Wische links auf dem Bildschirm, um zu laufen, auf dem Aufzug nach oben und unten. Halte SUCHEN vor Möbeln und Terminals gedrückt. Tippe zweimal auf SPRUNG, um dich an Kanten zu hängen. EMP schaltet einen Roboter ab.</string>
     <string name="help_keys">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen, zweimal, um dich an Kanten zu hängen. E gedrückt halten durchsucht Möbel und entsperrt Terminals. Q schaltet einen Roboter ab. Esc pausiert, F11 ist Vollbild.</string>
     <string name="tap_to_start">Tippen zum Starten</string>
-    <string name="press_to_start">Eingabetaste zum Starten</string>
+    <string name="press_to_start">%1$s zum Starten</string>
     <string name="pause">Pause</string>
     <string name="pause_text">Die Zeit steht still.</string>
     <string name="tap_to_resume">Tippen zum Fortsetzen</string>
-    <string name="press_to_resume">Eingabetaste zum Fortsetzen</string>
+    <string name="press_to_resume">%1$s zum Fortsetzen</string>
     <string name="buttons_unlock">Steuerung</string>
     <string name="buttons_lock">Steuerung sperren</string>
     <string name="buttons_help">Zieh die Tasten an die gewünschte Stelle und tippe dann auf das Schloss.</string>
@@ -34,7 +34,7 @@
     <string name="lost_title">ZEIT ABGELAUFEN</string>
     <string name="lost_text">Gefundene Fragmente: %1$d von 12</string>
     <string name="tap_to_restart">Tippen, um erneut zu spielen</string>
-    <string name="press_to_restart">Eingabetaste, um erneut zu spielen</string>
+    <string name="press_to_restart">%1$s, um erneut zu spielen</string>
     <string name="notice_extra_time">Falscher Passierschein: +%1$d s</string>
     <string name="notice_alarm">Alarm! %1$d s</string>
     <string name="elevator">Fahrstuhl</string>
@@ -101,7 +101,7 @@
     <string name="room_sala_di_controllo">Kontrollraum</string>
     <string name="level">Level %1$d</string>
     <string name="tap_to_next">Tippen für Level %1$d</string>
-    <string name="press_to_next">Eingabetaste für Level %1$d</string>
+    <string name="press_to_next">%1$s für Level %2$d</string>
     <string name="notice_scanner_found">Scanner: zeigt, was in den Möbeln steckt</string>
     <string name="notice_scanner_used">Scanner: Du siehst jetzt, was in diesem Raum ist</string>
     <string name="disk_place_text_2">Unterirdisches Archiv, fünfter Stock</string>
@@ -137,4 +137,9 @@
     <string name="more_time">Neuer Versuch mit %1$d Minuten mehr</string>
     <string name="record">Rekord: %1$d</string>
     <string name="new_record">Neuer Rekord!</string>
+    <string name="key_enter">Eingabetaste</string>
+    <string name="help_pad">Steuerkreuz oder Stick zum Laufen und für die Aufzüge, A zum Springen, zweimal, um dich an Kanten zu hängen. X gedrückt halten durchsucht Möbel und entsperrt Terminals. Y schaltet einen Roboter ab. Start pausiert.</string>
+    <string name="help_pad_x">Steuerkreuz oder Stick zum Laufen und für die Aufzüge, A zum Springen: Halte es beim Laufen gedrückt, um durch die Luft zu schnellen. X gedrückt halten durchsucht Möbel und entsperrt Terminals. Y macht dich unsichtbar, solange du still stehst. Start pausiert.</string>
+    <string name="elevator_help_pad">Wähle einen Raum mit dem Steuerkreuz und A. Die Zeit steht still.</string>
+    <string name="cipher_help_pad">Drehe den leuchtenden Ring, bis die Linien weiterlaufen, mit links und rechts auf dem Steuerkreuz.</string>
 </resources>

@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Tiene la partita quando Android ricrea la schermata, per esempio al cambio di lingua. */
-class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
+class GameViewModel(data: DataStore<Preferences>, startDevice: InputDevice) : ViewModel() {
     private val levels = RoomLibrary.load().map { rooms -> rooms.map(::RoomMap) }
     private val controlStore = ControlStore(data)
     private val gameStore = GameStore(data, levels.flatten())
@@ -116,6 +116,21 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
         private set
     val keys = KeyControls()
 
+    /** L'ultimo usato: si passa da uno all'altro senza scegliere niente. */
+    var device by mutableStateOf(startDevice)
+        private set
+
+    /** Vero mentre si guida l'agente, e non un menu o la mappa. */
+    val isInRoom: Boolean
+        get() = !isIntroVisible && !isPaused && !loop.current.phase.isOver && loop.current.phase != Phase.IN_ELEVATOR
+
+    /** Un dito sullo schermo: tornano i comandi del tocco. */
+    fun useTouch() {
+        if (device == InputDevice.TOUCH) return
+        device = InputDevice.TOUCH
+        keys.release()
+    }
+
     /** Il tocco o l'Invio su un messaggio a tutto schermo. */
     fun confirm() {
         if (isIntroVisible || loop.current.phase.isOver) startNewGame() else isPaused = false
@@ -170,8 +185,9 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
 
     fun rooms(): List<MapRoom> = loop.current.toMap(levels[loop.current.level - 1])
 
-    /** Un tasto premuto o lasciato sul PC. */
-    fun onKey(key: Key, isDown: Boolean) {
+    /** Un tasto premuto o lasciato, sulla tastiera o sul [Gamepad]. */
+    fun onKey(key: Key, isDown: Boolean, from: InputDevice = InputDevice.KEYBOARD) {
+        if (isDown) device = from
         val isNewPress = keys.onKey(key, isDown)
         if (!isNewPress) return
         val canChooseAgent = isIntroVisible || loop.current.phase.isOver
@@ -180,6 +196,8 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
             isIntroVisible && key in KeyControls.UP -> level = (level - 1).coerceAtLeast(1)
             isIntroVisible && key in KeyControls.DOWN -> level = (level + 1).coerceAtMost(levelsOpen)
             key == Key.T && canAskForTime && !isIntroVisible -> retryWithMoreTime()
+            key == Key.Escape && canKeepGame -> keepGame()
+            key == Key.N && isPaused && !isIntroVisible -> askNewGame()
             isPaused || loop.current.phase.isOver -> if (key in CONFIRM_KEYS || (key == Key.Escape && !isIntroVisible)) confirm()
             key == Key.Escape -> goBack()
             isCipherOpen -> onCipherKey(key)

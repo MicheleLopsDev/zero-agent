@@ -11,13 +11,13 @@ class CipherTest {
 
     @Test
     fun `all'inizio nessun anello è a posto, e ogni anello ha una sola posizione giusta`() {
-        for (seed in 1..500) {
-            val cipher = createCipher(Random(seed))
+        for (seed in 1..500) for (rules in Tuning.LEVELS) {
+            val cipher = createCipher(Random(seed), rules.ringPositions, rules.linesPerRing)
             assertEquals(12, cipher.turns.size)
-            assertTrue(cipher.turns.none { it % Tuning.RING_POSITIONS == 0 })
+            assertTrue(cipher.turns.none { it % cipher.positions == 0 })
             for (border in cipher.borders) {
-                assertEquals(Tuning.LINES_PER_RING, border.toSet().size)
-                val sameDrawing = (0 until Tuning.RING_POSITIONS).count { turn -> border.map { (it + turn) % Tuning.RING_POSITIONS }.toSet() == border.toSet() }
+                assertEquals(rules.linesPerRing, border.toSet().size)
+                val sameDrawing = (0 until cipher.positions).count { turn -> border.map { (it + turn) % cipher.positions }.toSet() == border.toSet() }
                 assertEquals(1, sameDrawing)
             }
         }
@@ -27,7 +27,7 @@ class CipherTest {
     @Test
     fun `girando sempre dalla stessa parte ogni anello va a posto e il cifrario si risolve`() {
         for (direction in listOf(-1, 1)) {
-            val steps = generateSequence(createCipher(Random(1))) { if (it.isSolved) null else it.turn(direction) }.toList()
+            val steps = generateSequence(createCipher(Random(1), positions = 12, lines = 5)) { if (it.isSolved) null else it.turn(direction) }.toList()
             assertEquals((0..12).toList(), steps.map { it.solvedRings }.distinct())
             assertEquals((0..3).toList(), steps.map { it.disk }.distinct())
         }

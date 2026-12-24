@@ -29,14 +29,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.CacheDrawScope
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Canvas
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.graphics.layer.CompositingStrategy
+import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntOffset
@@ -60,8 +59,11 @@ import io.github.michelelopsdev.zeroagent.resources.cipher
 import io.github.michelelopsdev.zeroagent.resources.elevator
 import io.github.michelelopsdev.zeroagent.resources.elevator_help
 import io.github.michelelopsdev.zeroagent.resources.elevator_help_keys
+import io.github.michelelopsdev.zeroagent.resources.elevator_help_pad
 import io.github.michelelopsdev.zeroagent.resources.help_keys
 import io.github.michelelopsdev.zeroagent.resources.help_keys_x
+import io.github.michelelopsdev.zeroagent.resources.help_pad
+import io.github.michelelopsdev.zeroagent.resources.help_pad_x
 import io.github.michelelopsdev.zeroagent.resources.help_more
 import io.github.michelelopsdev.zeroagent.resources.help_more_x
 import io.github.michelelopsdev.zeroagent.resources.help_touch
@@ -71,6 +73,7 @@ import io.github.michelelopsdev.zeroagent.resources.ic_lock_open
 import io.github.michelelopsdev.zeroagent.resources.ic_pause
 import io.github.michelelopsdev.zeroagent.resources.intro
 import io.github.michelelopsdev.zeroagent.resources.keep_game
+import io.github.michelelopsdev.zeroagent.resources.key_enter
 import io.github.michelelopsdev.zeroagent.resources.level
 import io.github.michelelopsdev.zeroagent.resources.lost_text
 import io.github.michelelopsdev.zeroagent.resources.lost_title
@@ -96,9 +99,10 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Senza tocco ([hasTouch] falso) si gioca con la tastiera, letta da [GameViewModel.onKey]. */
+/** I comandi e le scritte cambiano secondo [GameViewModel.device]. Tastiera e gamepad arrivano da [GameViewModel.onKey]. */
 @Composable
-fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
+fun GameScreen(model: GameViewModel) {
+    val hasTouch = model.device == InputDevice.TOUCH
     val loop = model.loop
     val controls = remember { TouchControls() }
     var hud by remember(loop) { mutableStateOf(loop.current.toHud()) }
@@ -116,7 +120,7 @@ fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
         if (hud.phase != Phase.IN_ELEVATOR) model.closeCipher()
         model.saveGame()
     }
-    LaunchedEffect(loop, model.isPaused) {
+    LaunchedEffect(loop, model.isPaused, hasTouch) {
         controls.release()
         loop.forgetTime()
         while (!model.isPaused) withFrameNanos { nanos ->
@@ -128,16 +132,16 @@ fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
     }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val viewport = RoomViewport.fit(constraints.maxWidth, constraints.maxHeight)
+        val viewport = RoomViewport.fit(constraints.maxWidth, constraints.maxHeight, if (hasTouch) buttonSpace(isWide = maxWidth > maxHeight) else 0)
         val isInElevator = hud.phase == Phase.IN_ELEVATOR
         if (isInElevator && model.isCipherOpen) {
             CipherScreen(
-                hud, hasTouch, onTurn = loop::turnRing, onHint = loop::alignRing, onClose = model::closeCipher,
+                hud, model.device, onTurn = loop::turnRing, onHint = loop::alignRing, onClose = model::closeCipher,
                 Modifier.fillMaxSize().background(BunkerColors.Background).windowInsetsPadding(WindowInsets.displayCutout)
                     .padding(top = viewport.topDp),
             )
         } else if (isInElevator) {
-            ElevatorLayer(model, hud, viewport, hasTouch, readFrame = { frame }) { elevatorFloor }
+            ElevatorLayer(model, hud, viewport, readFrame = { frame }) { elevatorFloor }
         } else {
             RoomCanvas(loop, model.sprites, loop.current.room.map, hud.openSides, viewport) { frame }
         }
@@ -154,10 +158,10 @@ fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
             isInElevator -> Unit
             hasTouch -> TouchLayer(model, controls, hud)
             // Gli avvisi compaiono nello stesso punto.
-            hud.notice == null -> SearchHint(hud.reachable, Modifier.align(hud.messagePlace).padding(vertical = viewport.topDp + 40.dp))
+            hud.notice == null -> SearchHint(hud.reachable, model.device, Modifier.align(hud.messagePlace).padding(vertical = viewport.topDp + 40.dp))
         }
         CornerIcons(model, viewport, hasTouch)
-        Messages(model, hud, hasTouch)
+        Messages(model, hud)
     }
 }
 
@@ -174,33 +178,43 @@ private fun RoomCanvas(
     val icons = Content.entries.associateWith { painterResource(contentIcon(it)) }
     Box(
         Modifier.fillMaxSize().drawWithCache {
-            val background = drawToImage(map, openSides, viewport)
+            // Offscreen: la scheda grafica conserva il disegno, invece di rifarlo a ogni fotogramma.
+            val background = obtainGraphicsLayer().apply {
+                compositingStrategy = CompositingStrategy.Offscreen
+                record { drawBunker(map, openSides, viewport) }
+            }
             onDrawBehind {
-                drawImage(background)
+                drawLayer(background)
                 if (sprites != null) drawActors(loop, sprites, icons, viewport, frameNanos = readFrame())
             }
         },
     )
 }
 
-private fun CacheDrawScope.drawToImage(map: RoomMap, openSides: Set<Side>, viewport: RoomViewport): ImageBitmap {
-    // Una finestra ridotta a icona può misurare zero.
-    val image = ImageBitmap(size.width.toInt().coerceAtLeast(1), size.height.toInt().coerceAtLeast(1))
-    CanvasDrawScope().draw(this, layoutDirection, Canvas(image), size) { drawBunker(map, openSides, viewport) }
-    return image
+/** I pixel da lasciare liberi a destra per i tasti. Con lo schermo in verticale stanno sotto la stanza. */
+@Composable
+private fun buttonSpace(isWide: Boolean): Int {
+    if (!isWide) return 0
+    val density = LocalDensity.current
+    return with(density) { ControlLayout.BUTTON_SPACE.dp.roundToPx() } + WindowInsets.displayCutout.getRight(density, LocalLayoutDirection.current)
 }
 
 @Composable
-private fun ElevatorLayer(model: GameViewModel, hud: HudState, viewport: RoomViewport, hasTouch: Boolean, readFrame: () -> Long, readFloor: () -> Float) {
+private fun ElevatorLayer(model: GameViewModel, hud: HudState, viewport: RoomViewport, readFrame: () -> Long, readFloor: () -> Float) {
     val rooms = remember(model.loop, hud) { model.rooms() }
     ElevatorScreen(
         rooms,
-        selected = if (hasTouch) null else model.selectedRoom,
+        selected = model.selectedRoom.takeIf { model.device != InputDevice.TOUCH },
         // L'avviso compare nello stesso punto.
         help = when {
             hud.notice != null -> ""
-            hasTouch -> stringResource(Res.string.elevator_help)
-            else -> stringResource(Res.string.elevator_help_keys)
+            else -> stringResource(
+                when (model.device) {
+                    InputDevice.TOUCH -> Res.string.elevator_help
+                    InputDevice.KEYBOARD -> Res.string.elevator_help_keys
+                    InputDevice.GAMEPAD -> Res.string.elevator_help_pad
+                },
+            )
         },
         readFloor,
         agent = model.sprites?.let { sprites ->
@@ -210,8 +224,7 @@ private fun ElevatorLayer(model: GameViewModel, hud: HudState, viewport: RoomVie
         Modifier.fillMaxSize().background(BunkerColors.Background).windowInsetsPadding(WindowInsets.displayCutout)
             .padding(top = viewport.topDp),
         cipherButton = {
-            val key = if (hasTouch) "" else " · C"
-            Option(stringResource(Res.string.cipher) + key, model::openCipher, isSelected = hud.canTurnRing)
+            Option(stringResource(Res.string.cipher) + model.device.keyLabel("C", "Y"), model::openCipher, isSelected = hud.canTurnRing)
         },
     )
 }
@@ -272,10 +285,10 @@ private val RoomViewport.topDp: Dp
     @Composable get() = with(LocalDensity.current) { top.toDp() }
 
 @Composable
-private fun SearchHint(reachable: Cell?, modifier: Modifier) {
+private fun SearchHint(reachable: Cell?, device: InputDevice, modifier: Modifier) {
     if (reachable == null) return
     GameText(
-        "E · " + stringResource(searchLabel(reachable)),
+        stringResource(searchLabel(reachable)) + device.keyLabel("E", "X"),
         modifier.background(BunkerColors.Outline.copy(alpha = 0.85f)).padding(horizontal = 14.dp, vertical = 6.dp),
         color = BunkerColors.Light,
     )
@@ -303,26 +316,29 @@ private fun CornerIcon(icon: DrawableResource, description: StringResource, onCl
 }
 
 @Composable
-private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
-    val restart = stringResource(if (hasTouch) Res.string.tap_to_restart else Res.string.press_to_restart)
+private fun Messages(model: GameViewModel, hud: HudState) {
+    val device = model.device
+    val hasTouch = device == InputDevice.TOUCH
+    val confirmKey = if (device == InputDevice.GAMEPAD) "A" else stringResource(Res.string.key_enter)
+    val restart = if (hasTouch) stringResource(Res.string.tap_to_restart) else stringResource(Res.string.press_to_restart, confirmKey)
     val agentChoice = @Composable { AgentChoice(model.agentKind, onChoose = { model.agentKind = it }) }
     when {
         model.isIntroVisible -> MessageScreen(
             stringResource(Res.string.app_name),
-            stringResource(Res.string.intro) + "\n\n" + stringResource(helpText(model.agentKind, hasTouch)),
-            stringResource(if (hasTouch) Res.string.tap_to_start else Res.string.press_to_start),
+            stringResource(Res.string.intro) + "\n\n" + stringResource(helpText(model.agentKind, device)),
+            if (hasTouch) stringResource(Res.string.tap_to_start) else stringResource(Res.string.press_to_start, confirmKey),
             options = {
                 agentChoice()
                 if (model.levelsOpen > 1) LevelChoice(model)
                 model.record?.let { GameText(stringResource(Res.string.record, it), color = BunkerColors.Light) }
-                if (model.canKeepGame) Option(stringResource(Res.string.keep_game), model::keepGame)
+                if (model.canKeepGame) Option(stringResource(Res.string.keep_game) + device.keyLabel("Esc", "B"), model::keepGame)
             },
             onTap = model::confirm,
         )
         hud.phase == Phase.WON -> {
             // Lo sbarco vero riguarda solo il primo livello, giocato da Zero.
             val text = if (hud.agentKind == AgentKind.ZERO && hud.level == 1) Res.string.won_text else Res.string.won_text_x
-            val next = stringResource(if (hasTouch) Res.string.tap_to_next else Res.string.press_to_next, hud.level + 1)
+            val next = if (hasTouch) stringResource(Res.string.tap_to_next, hud.level + 1) else stringResource(Res.string.press_to_next, confirmKey, hud.level + 1)
             MessageScreen(
                 stringResource(Res.string.won_title, hud.level), stringResource(text, hud.score) + "\n\n" + recordText(model.record, hud.score), if (model.hasNextLevel) next else restart,
                 titleColor = BunkerColors.Light, options = agentChoice, onTap = model::confirm,
@@ -333,8 +349,7 @@ private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
             options = {
                 agentChoice()
                 if (model.canAskForTime) {
-                    val key = if (hasTouch) "" else " · T"
-                    Option(stringResource(Res.string.more_time, Tuning.HELP_SECONDS / 60) + key, model::retryWithMoreTime)
+                    Option(stringResource(Res.string.more_time, Tuning.HELP_SECONDS / 60) + device.keyLabel("T", "Y"), model::retryWithMoreTime)
                 }
             },
             onTap = model::confirm,
@@ -343,14 +358,18 @@ private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
             stringResource(Res.string.pause),
             listOfNotNull(
                 stringResource(Res.string.pause_text),
-                if (hasTouch) null else stringResource(helpText(hud.agentKind, hasTouch = false)),
+                if (hasTouch) null else stringResource(helpText(hud.agentKind, device)),
                 stringResource(
                     if (hud.agentKind == AgentKind.ZERO) Res.string.help_more else Res.string.help_more_x,
-                    if (hasTouch) "RADIO" else "Q",
+                    when (device) {
+                        InputDevice.TOUCH -> "RADIO"
+                        InputDevice.KEYBOARD -> "Q"
+                        InputDevice.GAMEPAD -> "Y"
+                    },
                 ),
             ).joinToString("\n\n"),
-            stringResource(if (hasTouch) Res.string.tap_to_resume else Res.string.press_to_resume),
-            options = { Option(stringResource(Res.string.new_game), model::askNewGame) },
+            if (hasTouch) stringResource(Res.string.tap_to_resume) else stringResource(Res.string.press_to_resume, confirmKey),
+            options = { Option(stringResource(Res.string.new_game) + device.keyLabel("N", "Y"), model::askNewGame) },
             onTap = model::confirm,
         )
     }
@@ -379,7 +398,11 @@ private fun LevelChoice(model: GameViewModel) {
     }
 }
 
-private fun helpText(agentKind: AgentKind, hasTouch: Boolean): StringResource = when (agentKind) {
-    AgentKind.ZERO -> if (hasTouch) Res.string.help_touch else Res.string.help_keys
-    AgentKind.X -> if (hasTouch) Res.string.help_touch_x else Res.string.help_keys_x
+private fun helpText(agentKind: AgentKind, device: InputDevice): StringResource {
+    val isZero = agentKind == AgentKind.ZERO
+    return when (device) {
+        InputDevice.TOUCH -> if (isZero) Res.string.help_touch else Res.string.help_touch_x
+        InputDevice.KEYBOARD -> if (isZero) Res.string.help_keys else Res.string.help_keys_x
+        InputDevice.GAMEPAD -> if (isZero) Res.string.help_pad else Res.string.help_pad_x
+    }
 }

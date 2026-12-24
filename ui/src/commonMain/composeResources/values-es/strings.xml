@@ -20,11 +20,11 @@
     <string name="help_touch">Desliza el pulgar a la izquierda de la pantalla para correr, arriba y abajo en el montacargas. Mantén BUSCAR ante muebles y terminales. Toca SALTAR dos veces para colgarte de los bordes. EMP apaga un robot.</string>
     <string name="help_keys">Flechas o WASD para correr y usar los montacargas, Espacio para saltar, dos veces para colgarte de los bordes. Mantén E para buscar en los muebles y desbloquear terminales. Q apaga un robot. Esc es la pausa, F11 la pantalla completa.</string>
     <string name="tap_to_start">Toca para empezar</string>
-    <string name="press_to_start">Pulsa Intro para empezar</string>
+    <string name="press_to_start">Pulsa %1$s para empezar</string>
     <string name="pause">Pausa</string>
     <string name="pause_text">El tiempo está parado.</string>
     <string name="tap_to_resume">Toca para continuar</string>
-    <string name="press_to_resume">Pulsa Intro para continuar</string>
+    <string name="press_to_resume">Pulsa %1$s para continuar</string>
     <string name="buttons_unlock">Controles</string>
     <string name="buttons_lock">Bloquear los controles</string>
     <string name="buttons_help">Arrastra los botones donde quieras y toca el candado.</string>
@@ -34,7 +34,7 @@
     <string name="lost_title">SE ACABÓ EL TIEMPO</string>
     <string name="lost_text">Fragmentos encontrados: %1$d de 12</string>
     <string name="tap_to_restart">Toca para jugar otra vez</string>
-    <string name="press_to_restart">Pulsa Intro para jugar otra vez</string>
+    <string name="press_to_restart">Pulsa %1$s para jugar otra vez</string>
     <string name="notice_extra_time">Pase falso: +%1$d s</string>
     <string name="notice_alarm">¡Alarma! %1$d s</string>
     <string name="elevator">Ascensor</string>
@@ -101,7 +101,7 @@
     <string name="room_sala_di_controllo">Sala de control</string>
     <string name="level">Nivel %1$d</string>
     <string name="tap_to_next">Toca para el nivel %1$d</string>
-    <string name="press_to_next">Pulsa Intro para el nivel %1$d</string>
+    <string name="press_to_next">Pulsa %1$s para el nivel %2$d</string>
     <string name="notice_scanner_found">Escáner: úsalo para ver qué hay en los muebles</string>
     <string name="notice_scanner_used">Escáner: ahora ves qué hay en esta sala</string>
     <string name="disk_place_text_2">Archivo subterráneo, quinta planta</string>
@@ -137,4 +137,9 @@
     <string name="more_time">Reintentar con %1$d minutos más</string>
     <string name="record">Récord: %1$d</string>
     <string name="new_record">¡Nuevo récord!</string>
+    <string name="key_enter">Intro</string>
+    <string name="help_pad">Cruceta o palanca para correr y usar los montacargas, A para saltar, dos veces para colgarte de los bordes. Mantén X para buscar en los muebles y desbloquear terminales. Y apaga un robot. Start es la pausa.</string>
+    <string name="help_pad_x">Cruceta o palanca para correr y usar los montacargas, A para saltar: mantenlo mientras corres para lanzarte por el aire. Mantén X para buscar en los muebles y desbloquear terminales. Y te hace invisible mientras estés quieta. Start es la pausa.</string>
+    <string name="elevator_help_pad">Elige una sala con la cruceta y A. El tiempo está parado.</string>
+    <string name="cipher_help_pad">Gira el anillo iluminado hasta que las líneas continúen, con izquierda y derecha en la cruceta.</string>
 </resources>

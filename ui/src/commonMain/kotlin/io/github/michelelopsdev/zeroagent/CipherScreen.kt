@@ -25,6 +25,7 @@ import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.cipher_back
 import io.github.michelelopsdev.zeroagent.resources.cipher_help
 import io.github.michelelopsdev.zeroagent.resources.cipher_help_keys
+import io.github.michelelopsdev.zeroagent.resources.cipher_help_pad
 import io.github.michelelopsdev.zeroagent.resources.cipher_hint
 import io.github.michelelopsdev.zeroagent.resources.cipher_missing
 import io.github.michelelopsdev.zeroagent.resources.cipher_solved
@@ -65,7 +66,7 @@ private const val SOLVED_DISK_MILLIS = 1200L
 
 /** Il disco da ruotare e, accanto, le righe dei piani già scoperte. */
 @Composable
-fun CipherScreen(hud: HudState, hasTouch: Boolean, onTurn: (Int) -> Unit, onHint: () -> Unit, onClose: () -> Unit, modifier: Modifier) {
+fun CipherScreen(hud: HudState, device: InputDevice, onTurn: (Int) -> Unit, onHint: () -> Unit, onClose: () -> Unit, modifier: Modifier) {
     val cipher = hud.cipher
     // Un disco finito resta in vista un momento, acceso, prima di passare al prossimo.
     var shownDisk by remember { mutableIntStateOf(cipher.disk) }
@@ -83,14 +84,15 @@ fun CipherScreen(hud: HudState, hasTouch: Boolean, onTurn: (Int) -> Unit, onHint
             val help = when {
                 cipher.isSolved -> Res.string.cipher_solved
                 !hud.canTurnRing -> Res.string.cipher_missing
-                hasTouch -> Res.string.cipher_help
-                else -> Res.string.cipher_help_keys
+                device == InputDevice.TOUCH -> Res.string.cipher_help
+                device == InputDevice.KEYBOARD -> Res.string.cipher_help_keys
+                else -> Res.string.cipher_help_pad
             }
             GameText(stringResource(help), color = BunkerColors.Light, align = TextAlign.Start, maxLines = 5)
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Option(stringResource(Res.string.cipher_back), onClose)
+                Option(stringResource(Res.string.cipher_back) + device.keyLabel("Esc", "B"), onClose)
                 if (hud.canTurnRing) {
-                    val label = stringResource(Res.string.cipher_hint, Tuning.HINT_SECONDS) + if (hasTouch) "" else " · H"
+                    val label = stringResource(Res.string.cipher_hint, Tuning.HINT_SECONDS) + device.keyLabel("H", "X")
                     // Con troppo poco tempo il suggerimento non si può usare.
                     Option(label, onHint, modifier = Modifier.alpha(if (hud.canAlignRing) 1f else 0.4f))
                 }

@@ -22,11 +22,11 @@
     <string name="help_touch">Slide your thumb on the left of the screen to run, up and down on a lift. Hold SEARCH at furniture and terminals. Tap JUMP twice to hang from ledges. EMP shuts down a robot.</string>
     <string name="help_keys">Arrow keys or WASD to run and ride the lifts, Space to jump, twice to hang from ledges. Hold E to search furniture and unlock terminals. Q shuts down a robot. Esc pauses, F11 is full screen.</string>
     <string name="tap_to_start">Tap to start</string>
-    <string name="press_to_start">Press Enter to start</string>
+    <string name="press_to_start">Press %1$s to start</string>
     <string name="pause">Pause</string>
     <string name="pause_text">The clock is stopped.</string>
     <string name="tap_to_resume">Tap to resume</string>
-    <string name="press_to_resume">Press Enter to resume</string>
+    <string name="press_to_resume">Press %1$s to resume</string>
     <string name="buttons_unlock">Controls</string>
     <string name="buttons_lock">Lock the controls</string>
     <string name="buttons_help">Drag the buttons where you like, then tap the lock.</string>
@@ -36,7 +36,7 @@
     <string name="lost_title">TIME IS UP</string>
     <string name="lost_text">Fragments found: %1$d of 12</string>
     <string name="tap_to_restart">Tap to play again</string>
-    <string name="press_to_restart">Press Enter to play again</string>
+    <string name="press_to_restart">Press %1$s to play again</string>
     <string name="notice_extra_time">Forged pass: +%1$d s</string>
     <string name="notice_alarm">Alarm! %1$d s</string>
     <string name="elevator">Elevator</string>
@@ -103,7 +103,7 @@
     <string name="room_sala_di_controllo">Control room</string>
     <string name="level">Level %1$d</string>
     <string name="tap_to_next">Tap for level %1$d</string>
-    <string name="press_to_next">Press Enter for level %1$d</string>
+    <string name="press_to_next">Press %1$s for level %2$d</string>
     <string name="notice_scanner_found">Scanner: use it to see what is in the furniture</string>
     <string name="notice_scanner_used">Scanner: you can now see what is in this room</string>
     <string name="disk_place_text_2">Underground archive, fifth floor</string>
@@ -139,4 +139,9 @@
     <string name="more_time">Retry with %1$d more minutes</string>
     <string name="record">Best score: %1$d</string>
     <string name="new_record">New best score!</string>
+    <string name="key_enter">Enter</string>
+    <string name="help_pad">D-pad or stick to run and ride the lifts, A to jump, twice to hang from ledges. Hold X to search furniture and unlock terminals. Y shuts down a robot. Start pauses.</string>
+    <string name="help_pad_x">D-pad or stick to run and ride the lifts, A to jump: hold it while running to dash through the air. Hold X to search furniture and unlock terminals. Y makes you invisible while you stand still. Start pauses.</string>
+    <string name="elevator_help_pad">Choose a room with the d-pad and A. The clock is stopped.</string>
+    <string name="cipher_help_pad">Turn the lit ring until the lines continue, with left and right on the d-pad.</string>
 </resources>
