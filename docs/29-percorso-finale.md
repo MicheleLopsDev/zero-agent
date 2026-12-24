@@ -10,7 +10,7 @@
 2. Il cronometro del livello si ferma e ne parte uno di **2 minuti**, uguale per tutti.
 3. Batteria piena, nessun bonus: contano solo precisione, velocità e bravura.
 4. Il rivale si vede sempre, in una cabina di vetro. Va a una leva e accende una trappola.
-5. Un errore costa **10 secondi** e si riparte dall'ultimo punto di ripresa.
+5. Un errore costa **10 secondi** e si riparte dall'ultimo punto di ripresa. Dopo una scossa invece si resta sul posto.
 6. In fondo si tiene premuto CERCA sul terminale per **4,5 secondi**. Se ci si interrompe, il lavoro fatto resta.
 7. A tempo scaduto si può ritentare il solo percorso, tutte le volte che si vuole.
 
@@ -41,9 +41,21 @@ I poteri consumano batteria. Chi la finisce torna a un **punto di ripresa**, la 
 | 2 | 2 secondi | 2 |
 | 3 | 1,6 secondi | 2 |
 
+### I [pericoli elettrici](28-elettricita.md)
+
+| Stanza | Trappole elettriche | Robot elettrificati |
+| --- | --- | --- |
+| 1 | 1 | nessuno |
+| 2 | 2 | 1 |
+| 3 | 2 | 1 |
+
+- **Trappole:** sempre accese, lunghe una casella e sempre visibili. Si superano solo saltando o con lo scatto.
+- **Robot:** prende il posto di uno dei robot, quindi dorme finché il rivale non lo sveglia. Poi si illumina prima di scaricare.
+- **Una scossa costa 10 secondi**, come ogni errore del percorso, e non 15 come nelle altre stanze.
+
 ## 4. Le piante
 
-Legenda, in più rispetto alle [altre stanze](13-stanze-dell-mvp.md): `V` cabina del rivale, `|` vetro, `o` botola, `<` e `>` bocca del raggio con la direzione, `P` punto di ripresa, `X` terminale finale. I robot `R` e `S` partono spenti.
+Legenda, in più rispetto alle [altre stanze](13-stanze-dell-mvp.md): `V` cabina del rivale, `|` vetro, `o` botola, `<` e `>` bocca del raggio con la direzione, `P` punto di ripresa, `X` terminale finale. `Z` trappola elettrica, `F` robot elettrificato. I robot `R`, `S` e `F` partono spenti.
 
 ### 1. Corridoio blindato
 
@@ -62,7 +74,7 @@ Legenda, in più rispetto alle [altre stanze](13-stanze-dell-mvp.md): `V` cabina
 #......=====ooo=======ooo======#
 #..............................#
 #..............................#
-#........S...=.......R.P......<#
+#.....Z..S...=.......R.P......<#
 #=ooo===========ooo======......#
 #..............................#
 D..............................#
@@ -89,7 +101,7 @@ DP.................R...........#
 #......====ooo===.....====.....#
 #..............................#
 D...........................==.#
-DP...................S......==.#
+DP...........Z.......S......==.#
 #=====.....====....====ooo=====#
 ```
 
@@ -102,11 +114,11 @@ DP...................S......==.#
 #..............................#
 #..............................#
 #..............................D
-#>.......P........R.........S..D
+#>.......P........F.........S..D
 #.......=====ooo=====ooo=======#
 #.........................|....#
 #.........................|....#
-#>..................P.....|.V..#
+#>...............Z..P.....|.V..#
 #....=======....======....=====#
 #..............................#
 #..............................#
@@ -114,7 +126,7 @@ DP...................S......==.#
 #......................====....#
 #..............................#
 D..............................#
-DP..........................S.<#
+DP..........Z...............S.<#
 #=====.....====.....===ooo=====#
 ```
 
@@ -125,7 +137,7 @@ DP..........................S.<#
 #..............................#
 #..............................#
 #..............................D
-#>........P.R...............S..D
+#>........P.F.......Z.......S..D
 #........=====......===ooo=====#
 #.........................|....#
 #....==...................|.V..#
@@ -137,7 +149,7 @@ DP..........................S.<#
 #........................==....#
 #..............................#
 D...........................==.#
-DP...................S......==.#
+DP..........Z........S......==.#
 #====......===......====ooo====#
 ```
 
@@ -154,11 +166,11 @@ DP...................S......==.#
 #=========ooo=====ooo====......#
 #..............................#
 #..............................#
-#>......P.R.......=.........S..#
+#>......P.F.......=.......Z.S..#
 #......=====ooo=======ooo======#
 #..............................#
 #..............................#
-#..R........=........S.P......<#
+#..R.Z......=........S.P......<#
 #=====ooo=======ooo======......#
 #..............................#
 D..............................D
@@ -177,7 +189,7 @@ DP...............R............<D
 #=======ooo====.....======.....#
 #..............................#
 #...........................==.#
-#>.....P.R...............S..==.#
+#>.....P.F.......Z.......S..==.#
 #.....=====.....===ooo=========#
 #..............................#
 #.==...........................#
@@ -185,7 +197,7 @@ DP...............R............<D
 #======.....===ooo========.....#
 #..............................#
 D...........................==.D
-DP................R.........==.D
+DP........Z.......R.........==.D
 #===.....====ooo====...========#
 ```
 
@@ -194,8 +206,8 @@ DP................R.........==.D
 | | Zero | Agente X |
 | --- | --- | --- |
 | Tempo minimo, stanze vuote e senza terminale | 45,5 s | 36,8 s |
-| Giocatore automatico, con le trappole e senza errori | circa 52 s | circa 47 s |
-| Margine sui 2 minuti | circa 68 s, 6 errori | circa 73 s, 7 errori |
+| Giocatore automatico, con le trappole e senza errori | circa 54 s | circa 48 s |
+| Margine sui 2 minuti | circa 66 s, 6 errori | circa 72 s, 7 errori |
 
 Il giocatore automatico prova molte strade e sceglie la migliore: una persona ci mette di più. Un altro, che corre senza guardare le trappole, perde sempre. **Non misurato:** quanto è difficile per una persona. Se è facile si scende verso 90 secondi: è un solo numero, `RUN_SECONDS`.
 

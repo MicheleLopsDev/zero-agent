@@ -64,6 +64,15 @@ class FinalRunTest {
     }
 
     @Test
+    fun `una scossa costa 10 secondi e lascia sul posto`() {
+        val game = run(room(4 to ".V", 16 to "P....Z........................").map, last)
+        game.runUntil(right) { it.room.stunSeconds > 0f }
+        assertEquals(Phase.PLAYING, game.state.phase)
+        assertEquals(-Tuning.RUN_PENALTY_SECONDS, game.state.timeChange)
+        assertTrue(game.state.room.agent.x > 5f)
+    }
+
+    @Test
     fun `il raggio delle trappole colpisce anche chi è invisibile`() {
         val trap = Trap(index = 0, seconds = Tuning.TRAP_WARNING_SECONDS)
         val agent = beamRoom.agentAt(Side.LEFT, AgentKind.X).copy(invisibleSeconds = 3f)

@@ -130,7 +130,7 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **192 test verdi**, lint senza segnalazioni.
+- **206 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con ognuno senza usare la batteria, con Zero e la doppia capriola, con X e i suoi movimenti in aria. **I robot non sono considerati.**
 - Una partita salvata e riletta è identica e continua allo stesso modo: provato con entrambi gli agenti in 300 momenti casuali.
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.

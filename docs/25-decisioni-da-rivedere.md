@@ -57,10 +57,12 @@ Regole e piante: [documento 29](29-percorso-finale.md).
 
 | Scelta | Perché | Alternativa |
 | --- | --- | --- |
-| 2 minuti in tutto | Il giocatore automatico, senza errori, ne usa circa 52 secondi con Zero e 47 con X | 90 secondi, molto teso |
+| 2 minuti in tutto | Il giocatore automatico, senza errori, ne usa circa 54 secondi con Zero e 48 con X | 90 secondi, molto teso |
 | Una trappola ogni 2,5, poi 2, poi 1,6 secondi; al massimo due insieme | Diventa più difficile stanza dopo stanza | Sempre una sola |
 | Avviso di 0,8 secondi | Il tempo di vedere e saltare | 1 secondo, più facile |
 | Punti di ripresa che ricaricano la batteria | Nessuno resta bloccato senza poteri | Ripartire sempre dall'inizio della stanza |
+| Una scossa costa 10 secondi, non 15 | Nel percorso ogni errore costa uguale | 15, come nel resto del gioco |
+| Trappole elettriche sempre visibili | Con il tempo così stretto una nascosta sarebbe solo sfortuna | Nasconderne una nella terza stanza |
 | Il raggio dal muro colpisce anche chi è invisibile | Non mira nessuno: esce dal muro | Farlo ignorare, come quello dei robot |
 
 ## 4. Suoni e musica

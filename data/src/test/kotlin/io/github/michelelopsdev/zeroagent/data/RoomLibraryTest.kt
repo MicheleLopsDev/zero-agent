@@ -49,8 +49,8 @@ class RoomLibraryTest {
     }
 
     @Test
-    fun `le trappole arrivano nel secondo livello, quelle nascoste nel terzo e mai più di una per stanza`() {
-        val traps = levels.map { plans -> plans.flatMap { RoomMap(it).electricTraps } }
+    fun `fuori dal percorso finale le trappole arrivano nel secondo livello, quelle nascoste nel terzo e mai più di una per stanza`() {
+        val traps = levels.map { plans -> plans.map(::RoomMap).filter { !it.isRun }.flatMap { it.electricTraps } }
         assertEquals(listOf(0, 5, 5, 6), traps.map { level -> level.count { !it.isHidden } })
         assertEquals(listOf(0, 0, 2, 3), traps.map { level -> level.count { it.isHidden } })
         for (plan in levels.flatten()) assertTrue(RoomMap(plan).electricTraps.count { it.isHidden } <= 1, plan.id)

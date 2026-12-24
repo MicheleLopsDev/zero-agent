@@ -14,6 +14,7 @@ import io.github.michelelopsdev.zeroagent.core.TrapKind
 import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.core.finalRoom
 import io.github.michelelopsdev.zeroagent.core.isAgentCaught
+import io.github.michelelopsdev.zeroagent.core.isAgentShocked
 import io.github.michelelopsdev.zeroagent.core.isReachableBy
 import io.github.michelelopsdev.zeroagent.core.step
 import java.util.PriorityQueue
@@ -32,6 +33,8 @@ class FinalRunTest {
         for ((kind, rooms) in levels) {
             val run = rooms.drop(rooms.finalRoom)
             assertEquals(3, run.size)
+            assertEquals(listOf(1, 2, 2), run.map { it.electricTraps.size })
+            assertTrue(run.none { map -> map.electricTraps.any { it.isHidden } })
             assertEquals(listOf(0, 0, 1), run.map { map -> map.spots.count { it.kind == Cell.CONSOLE } })
             for (map in run) {
                 assertTrue(map.checkpoints.any { it.isReachableBy(map.agentAt(Side.LEFT, kind)) }, map.plan.id)
@@ -89,6 +92,7 @@ class FinalRunTest {
             if (room.isAgentCaught) continue
             for (move in MOVES + powers) {
                 val next = perform(room, move, hasEnergy = move in powers).first
+                if (next.isAgentShocked) continue
                 if (found.putIfAbsent(next.agent.key, next) == null) toVisit += next
             }
         }
@@ -99,7 +103,7 @@ class FinalRunTest {
     private fun perform(start: Room, move: Move, hasEnergy: Boolean): Pair<Room, Int> {
         var room = start.step(GameInput())
         for (step in 0 until MAX_STEPS) {
-            if ((step >= move.steps && room.agent.isStill) || room.isAgentCaught || room.agent.x > RoomPlan.COLUMNS - 1f) return room to step + 1
+            if ((step >= move.steps && room.agent.isStill) || room.isAgentCaught || room.isAgentShocked || room.agent.x > RoomPlan.COLUMNS - 1f) return room to step + 1
             room = room.step(move.inputAt(step), hasEnergy)
         }
         error("La mossa $move non finisce mai")
@@ -119,7 +123,7 @@ class FinalRunTest {
             for (move in MOVES + powerMoves(kind) + WAIT + SEARCH) {
                 val game = Game(rooms, state).apply { perform(move) }
                 val isDone = game.state.roomIndex != roomIndex || game.state.phase == Phase.WON
-                if (game.state.phase != Phase.PLAYING && !isDone) continue
+                if (game.state.phase != Phase.PLAYING && !isDone || game.state.room.stunSeconds > 0f) continue
                 val left = if (isDone) 0 else stepsToEnd.near(game.state.room.agent) ?: continue
                 val searched = game.state.searchSeconds.values.sum() * Game.STEPS_PER_SECOND
                 toTry += steps + move.steps + 1.3f * left - 1.2f * searched to game
@@ -132,7 +136,7 @@ class FinalRunTest {
         val roomIndex = state.roomIndex
         step(GameInput())
         for (step in 0 until MAX_STEPS) {
-            if ((step >= move.steps && state.room.agent.isStill) || state.phase != Phase.PLAYING || state.roomIndex != roomIndex) return
+            if ((step >= move.steps && state.room.agent.isStill) || state.phase != Phase.PLAYING || state.room.stunSeconds > 0f || state.roomIndex != roomIndex) return
             step(move.inputAt(step))
         }
     }
@@ -143,6 +147,7 @@ class FinalRunTest {
         val rooms = explore(start, powers, stopAt = { false })
         for ((key, room) in rooms) if (!room.isAtEnd) for (move in MOVES + powers) {
             val (next, steps) = perform(room, move, hasEnergy = true)
+            if (next.isAgentShocked) continue
             previous.getOrPut(next.agent.key) { mutableMapOf() }.merge(key, steps, ::minOf)
         }
         val best = rooms.filterValues { it.isAtEnd }.mapValues { 0 }.toMutableMap()
