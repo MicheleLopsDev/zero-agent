@@ -2,7 +2,9 @@
 /doc/temp/
 
 # La storia del gioco: non si pubblica, per non anticipare niente
-/private/
+/private/*
+# Solo nel ramo storia: i file che il gioco legge.
+!/private/story/
 
 # Gradle e build
 .gradle/
