@@ -15,20 +15,29 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.application
+import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
 import java.awt.Dimension
 import java.io.File
 import kotlinx.coroutines.runBlocking
 
-fun main() = application {
-    val data = remember { PreferenceDataStoreFactory.create { settingsFile() } }
+fun main() {
+    val data = PreferenceDataStoreFactory.create { settingsFile() }
+    val windowStore = WindowStore(data)
+    // Prima di aprire la finestra: nel suo thread la lettura resterebbe bloccata per sempre.
+    val state = runBlocking { windowStore.load() }
+    application { GameWindow(data, windowStore, state) }
+}
+
+@Composable
+private fun ApplicationScope.GameWindow(data: DataStore<Preferences>, windowStore: WindowStore, state: WindowState) {
     val model = remember { GameViewModel(data, InputDevice.KEYBOARD, ::DesktopAudioPlayer) }
-    val windowStore = remember { WindowStore(data) }
-    val state = remember { runBlocking { windowStore.load() } }
     Window(
         onCloseRequest = {
             runBlocking {
