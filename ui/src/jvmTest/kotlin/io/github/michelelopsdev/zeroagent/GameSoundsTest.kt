@@ -110,13 +110,24 @@ class GameSoundsTest {
 
     @Test
     fun `la musica segue la schermata e il tempo`() {
-        assertEquals(Music.TITLE, musicFor(Phase.PLAYING, 500, isIntroVisible = true, isPaused = true))
-        assertNull(musicFor(Phase.PLAYING, 500, isIntroVisible = false, isPaused = true))
-        assertNull(musicFor(Phase.WON, 500, isIntroVisible = false, isPaused = false))
-        assertEquals(Music.CREDITS, musicFor(Phase.PLAYING, 500, isIntroVisible = true, isPaused = true, story = PageMusic.CREDITS))
-        assertEquals(Music.ROOMS, musicFor(Phase.PLAYING, 500, isIntroVisible = false, isPaused = false))
-        assertEquals(Music.HURRY, musicFor(Phase.PLAYING, 119, isIntroVisible = false, isPaused = false))
-        assertEquals(Music.ELEVATOR, musicFor(Phase.IN_ELEVATOR, 119, isIntroVisible = false, isPaused = false))
+        fun music(phase: Phase, seconds: Int = 500, isIntro: Boolean = false, isPaused: Boolean = false, story: PageMusic? = null) =
+            musicFor(AgentKind.ZERO, level = 1, phase, seconds, isIntro, isPaused, story)
+        assertEquals(Music.TITLE, music(Phase.PLAYING, isIntro = true, isPaused = true))
+        assertNull(music(Phase.PLAYING, isPaused = true))
+        assertNull(music(Phase.WON))
+        assertEquals(Music.CREDITS, music(Phase.PLAYING, isIntro = true, isPaused = true, story = PageMusic.CREDITS))
+        assertEquals(Music.ELEVATOR, music(Phase.IN_ELEVATOR, seconds = 119))
+    }
+
+    @Test
+    fun `ogni agente ha il suo tema, diverso in ogni livello e quando il tempo stringe`() {
+        for (agentKind in AgentKind.entries) {
+            fun music(level: Int, seconds: Int) = musicFor(agentKind, level, Phase.PLAYING, seconds, isIntroVisible = false, isPaused = false)
+            for (level in 1..4) {
+                assertEquals("${agentKind}_$level", music(level, seconds = 120)?.name)
+                assertEquals("${agentKind}_HURRY", music(level, seconds = 119)?.name)
+            }
+        }
     }
 
     @Test

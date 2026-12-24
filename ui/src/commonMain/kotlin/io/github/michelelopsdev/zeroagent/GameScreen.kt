@@ -129,7 +129,7 @@ fun GameScreen(model: GameViewModel) {
         model.audio.sleep()
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.audio.wake() }
-    val music = musicFor(hud.phase, hud.secondsLeft, model.isIntroVisible, model.isPaused, model.reader?.music)
+    val music = musicFor(hud.agentKind, hud.level, hud.phase, hud.secondsLeft, model.isIntroVisible, model.isPaused, model.reader?.music)
     val talks = remember(loop, model.story) { TalkPlayer(model.story) }
     LaunchedEffect(music) { model.audio.playMusic(music) }
     // Si salva entrando e uscendo da una stanza, dopo una cattura e a fine partita.

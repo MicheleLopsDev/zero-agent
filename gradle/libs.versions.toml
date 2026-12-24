@@ -18,6 +18,8 @@ kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 # Legge i gamepad sul PC, con SDL dentro. Su Android non serve.
 jamepad = "2.30.0.0"
+# Decodifica le musiche Ogg Vorbis sul PC. Android lo sa già fare.
+jorbis = "0.0.17"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
@@ -26,6 +28,7 @@ androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-p
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 compose-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
 jamepad = { module = "com.badlogicgames.jamepad:jamepad", version.ref = "jamepad" }
+jorbis = { module = "org.jcraft:jorbis", version.ref = "jorbis" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }

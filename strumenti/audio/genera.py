@@ -1,9 +1,11 @@
 """Crea da zero tutti i suoni e le musiche di Zero Agent (docs/26-suoni-e-musica.md).
 
-Uso: python3 strumenti/audio/genera.py      Serve solo numpy. I file finiscono tra le risorse di :ui.
+Uso: python3 strumenti/audio/genera.py      Servono numpy e ffmpeg. I file finiscono tra le risorse di :ui.
 Ogni volta che si lancia dà gli stessi file: anche il rumore è sempre lo stesso.
 """
 import re
+import subprocess
+import tempfile
 import wave
 from pathlib import Path
 
@@ -98,6 +100,15 @@ def balalaika(note, seconds):
         return pluck(pitch(note), seconds + 0.2, 0.25, range(1, 12), 0.8)
     strokes = round(seconds * 13)
     return sequence(*((n * seconds / strokes, (0.55 + 0.45 * n / strokes) * pluck(pitch(note), 0.2, 0.12, range(1, 12), 0.8)) for n in range(strokes)))
+
+
+def horn(note, seconds):
+    """Una tromba con la sordina, da film noir: entra piano e vibra dopo un attimo."""
+    t = time(seconds + 0.08)
+    vibrato = 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.minimum(1, t / 0.5)
+    turns = np.cumsum(pitch(note) * (1 + vibrato)) / RATE
+    sound = sum(np.sin(2 * np.pi * n * turns) * weight for n, weight in enumerate((0.6, 0.8, 0.5, 0.35, 0.15, 0.08), start=1))
+    return 0.7 * sound * np.minimum(1, t / 0.05) * np.minimum(1, (t[-1] - t) / 0.08) * np.exp(-t / 2.5)
 
 
 def beep(note, seconds, decay=0.12):
@@ -270,92 +281,141 @@ def elevator():
     return track
 
 
-def rooms():
-    track = Track(tempo=84, bars=16)
-    seconds = len(track.sound) / RATE
-    t = np.arange(len(track.sound)) / RATE
-    # Il ronzio dei macchinari: le frequenze fanno giri interi, così il brano si chiude senza scatti.
-    for frequency, volume in ((73.4, 0.07), (110, 0.05), (146.8, 0.05), (220.2, 0.03), (440.5, 0.012)):
-        turns = round(frequency * seconds)
-        track.sound += volume * np.sin(2 * np.pi * turns * t / seconds) * (1 + 0.5 * np.sin(2 * np.pi * 3 * t / seconds))
-    track.melody(bass, [
-        "D2:1.5 D2:1 F2:0.5 E2:1", "D2:1.5 -:2.5", "D2:1.5 D2:1 F2:0.5 G#2:1", "A2:1.5 -:2.5",
-        "D2:1.5 D2:1 F2:0.5 E2:1", "D2:1.5 -:2.5", "Bb2:1.5 Bb2:1 A2:0.5 G2:1", "A2:1.5 -:2.5",
-    ] * 2, 0.50)
-    track.melody(vibraphone, [
-        "-:4", "-:2 A4:0.5 G#4:1.5", "-:4", "-:4", "-:4", "-:2 F5:0.5 E5:1.5", "-:4", "-:1 C#5:1 E4:2",
-        "-:4", "-:2 D5:0.5 C#5:1.5", "-:4", "-:4", "-:4", "-:1.5 A5:0.5 G#5:0.5 E5:1.5", "-:4", "-:4",
-    ], 0.28)
-    track.rhythm(hat(), (1, 3), 0.09)
-    for bar in range(3, track.bars, 4):
-        # Una telescrivente lontana.
-        for beat in (0, 0.25, 0.5, 1, 1.25, 1.75, 2, 2.25):
-            track.add(bar * 4 + beat, wood(1900), 0.03)
-    track.echo(2.4, 0.45)
-    return track
+# I due temi, tutti e due in re minore e in tre quarti: 16 battute, la prima è l'attacco.
+# "Oci ciornie": la melodia è della "Valse Hommage" op. 21 di Florian Hermann (1822-1892), pubblicata nel 1879.
+RUSSIAN = [
+    "-:1 G#4:1 A4:1", "Bb4:1.5 A4:0.5 A4:1", "-:1 G#4:1 A4:1", "Bb4:1.5 A4:0.5 A4:1",
+    "-:1 A4:1 D5:1", "D5:1.5 C#5:0.5 D5:1", "-:1 E5:1 F5:1", "E5:1.5 D5:0.5 D5:1",
+    "-:1 F5:1 G5:1", "F5:1.5 E5:0.5 E5:1", "-:1 E5:1 F5:1", "E5:1.5 D5:0.5 D5:1",
+    "-:1 G#4:1 A4:1", "Bb4:1.5 A4:0.5 A4:1", "-:1 E4:1 A4:1", "G4:1.5 F#4:0.5 F4:1",
+]
+RUSSIAN_HARMONY = "Dm A7 A7 Dm Dm A7 A7 Dm Dm Gm Gm Dm Dm A7 A7 Dm".split()
+
+# "Wayfaring Stranger": canto popolare americano di autore ignoto, già stampato nel 1882.
+AMERICAN = [
+    "-:1.5 D4:0.5 D4:0.5 A4:0.5", "A4:1.5 G4:0.5 A4:0.5 G4:0.5", "F4:0.5 D4:1 D4:0.5 D4:0.5 A4:0.5", "G4:1.5 F4:0.5 D4:0.5 C4:0.5",
+    "D4:1.5 A4:0.5 A4:0.5 C5:0.5", "D5:1.5 A4:0.5 C5:0.5 D5:0.5", "A4:0.5 G4:1 A4:0.5 A4:0.5 C5:0.5", "D5:1.5 A4:0.5 C5:0.5 C5:0.5",
+    "A4:1.5 D4:0.5 D4:0.5 A4:0.5", "A4:1.5 G4:0.5 A4:0.5 G4:0.5", "F4:0.5 D4:1 D4:0.5 D4:0.5 A4:0.5", "G4:1.5 F4:0.5 D4:0.5 C4:0.5",
+    "D4:3", "-:3", "-:3", "-:3",
+]
+AMERICAN_HARMONY = "Dm7 Dm7 Dm7 Gm7 Dm7 Bb7+ Gm7 Bb7+ Dm7 Dm7 Dm7 Gm7 Dm7 Bb7+ Em7- A7".split()
+
+# Per ogni accordo: fondamentale, terza e quinta del basso, poi le note dell'accompagnamento.
+CHORDS = {
+    "Dm": ("D2", "F2", "A2", "F3 A3 D4"), "A7": ("A2", "C#3", "E3", "G3 C#4 E4"), "Gm": ("G2", "Bb2", "D3", "G3 Bb3 D4"),
+    "Dm7": ("D2", "F2", "A2", "F3 C4 E4"), "Gm7": ("G2", "Bb2", "D3", "F3 Bb3 D4"), "Bb7+": ("Bb2", "D3", "F3", "F3 A3 D4"),
+    "Em7-": ("E2", "G2", "Bb2", "G3 Bb3 D4"),
+}
+
+# Come cresce la tensione: il basso si muove di più, poi si aggiungono i tamburi.
+CALM = {"bass": ((0, 3),), "hat": (), "brush": (1, 2), "kick": ()}
+ALERT = {"bass": ((0, 1.5), (2, 1.5)), "hat": (0, 1, 2), "brush": (1, 2), "kick": ()}
+TENSE = {"bass": ((0, 1), (1, 1), (2, 1)), "hat": (0, 0.5, 1, 1.5, 2, 2.5), "brush": (1, 2), "kick": (0,)}
+DANGER = {"bass": ((0, 0.5), (0, 0.5), (2, 0.5), (0, 0.5), (1, 0.5), (2, 0.5)), "hat": (0, 0.5, 1, 1.5, 2, 2.5), "brush": (1, 2), "kick": (0, 1.5)}
+HURRY = DANGER | {"kick": (0, 1, 2)}
 
 
-def hurry():
-    track = Track(tempo=140, bars=16)
-    pattern = "D2:0.5 D2:0.5 D3:0.5 D2:0.5 F2:0.5 D2:0.5 E2:0.5 C#2:0.5"
-    higher = "F2:0.5 F2:0.5 F3:0.5 F2:0.5 G#2:0.5 F2:0.5 G2:0.5 E2:0.5"
-    turn = "A2:0.5 A2:0.5 A3:0.5 A2:0.5 C#3:0.5 A2:0.5 Bb2:0.5 G2:0.5"
-    track.melody(bass, ([pattern] * 4 + [higher] * 2 + [turn] * 2) * 2, 0.50)
-    track.melody(guitar, [
-        "-:4", "-:2 A4:0.5 G#4:1.5", "-:4", "-:2 F5:0.5 E5:1.5", "G#4:2 C5:2", "B4:1 C5:3", "C#5:2 E5:2", "Bb4:1 A4:3",
-        "D5:0.5 A4:0.5 -:3", "-:2 A4:0.5 G#4:1.5", "D5:0.5 A4:0.5 -:3", "-:2 F5:0.5 E5:1.5", "G#4:2 C5:2", "D5:1 C5:3", "C#5:1 E5:1 G5:2", "F5:1 E5:3",
-    ], 0.30)
-    track.rhythm(kick(), (0, 1, 2, 3), 0.45)
-    track.rhythm(brush(), (1, 3), 0.22)
-    track.rhythm(hat(), np.arange(0, 4, 0.5), 0.10)
-    track.echo(1.2, 0.25)
+def transpose(text, semitones):
+    """Alza tutte le note di una battuta o di un accordo."""
+    names = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
+
+    def higher(match):
+        midi = round(12 * np.log2(pitch(match[0]) / 440)) + 69 + semitones
+        return f"{names[midi % 12]}{midi // 12 - 1}"
+
+    return re.sub(r"[A-G][#b]?\d", higher, text)
+
+
+def accompany(track, harmony, feel, first_bar=0, up=0):
+    """Basso, accordi e tamburi; [feel] è uno dei gradi di tensione qui sopra."""
+    for bar, name in enumerate(harmony, start=first_bar):
+        *roots, voicing = (transpose(note, up) for note in CHORDS[name])
+        beat = bar * 3
+        for tone, length in feel["bass"]:
+            track.add(beat, bass(roots[tone], length * track.beat), 0.48)
+            beat += length
+        for beat in (1, 2):
+            for note in voicing.split():
+                track.add(bar * 3 + beat, nylon(note, 0.5 * track.beat), 0.12)
+        for sound, beats, volume in ((hat(), feel["hat"], 0.07), (brush(), feel["brush"], 0.11), (kick(), feel["kick"], 0.38)):
+            for beat in beats:
+                track.add(bar * 3 + beat, sound, volume)
+
+
+def variation(theme, harmony, tempo, feel, lead, answer, up=0):
+    """Il tema intero, poi un altro giro in cui [answer] ne ricorda solo qualche frase: si ascolta a lungo e deve lasciare spazio."""
+    track = Track(tempo, bars=32, beats=3)
+    theme = [transpose(bar, up) for bar in theme]
+    track.melody(lead, theme, 0.36)
+    track.melody(answer, [bar if index % 8 in (0, 1, 2) else "-:3" for index, bar in enumerate(theme)], 0.26, first_bar=16)
+    accompany(track, harmony * 2, feel, up=up)
+    track.echo(1.6, 0.30)
     return track
 
 
 def credits():
-    """"Oci ciornie": la melodia è di Florian Hermann (1822-1892), "Valse Hommage" op. 21, 1879. L'arrangiamento è nostro."""
-    track = Track(tempo=126, bars=32, beats=3)
-    verse = [
-        "Bb4:1.5 A4:0.5 A4:1", "-:1 G#4:1 A4:1", "Bb4:1.5 A4:0.5 A4:1", "-:1 A4:1 D5:1",
-        "D5:1.5 C#5:0.5 D5:1", "-:1 E5:1 F5:1", "E5:1.5 D5:0.5 D5:1", "-:1 F5:1 G5:1",
-        "F5:1.5 E5:0.5 E5:1", "-:1 E5:1 F5:1", "E5:1.5 D5:0.5 D5:1", "-:1 G#4:1 A4:1",
-        "Bb4:1.5 A4:0.5 A4:1", "-:1 E4:1 A4:1", "G4:1.5 F#4:0.5 F4:1",
-    ]
-    pickup = ["-:1 G#4:1 A4:1"]
-    # Prima la chitarra da sola, poi la balalaica con la chitarra che risponde sotto.
-    track.melody(guitar, pickup + verse, 0.42)
-    track.melody(balalaika, pickup + verse, 0.42, first_bar=16)
-    track.melody(guitar, [
-        "C#4:3", "E4:3", "D4:3", "A3:3", "G3:3", "C#4:3", "D4:3", "F4:3", "D4:3", "Bb3:3", "A3:3", "D4:3", "C#4:3", "E4:3", "D4:3",
-    ], 0.20, first_bar=17)
-    minor, dominant, fourth = "F3 A3 D4", "G3 C#4 E4", "G3 Bb3 D4"
-    harmony = [minor] + [dominant] * 2 + [minor] * 2 + [dominant] * 2 + [minor] * 2 + [fourth] * 2 + [minor] * 2 + [dominant] * 2 + [minor]
-    track.chords(nylon, harmony * 2, (1, 2), 0.17)
-    roots = {minor: ("D2:3", "A2:3"), dominant: ("A2:3", "E2:3"), fourth: ("G2:3", "D3:3")}
-    track.melody(bass, [roots[chord][index % 2] for index, chord in enumerate(harmony * 2)], 0.50)
-    for bar in range(16, 32):
-        track.add(bar * 3 + 1, brush(), 0.12)
-        track.add(bar * 3 + 2, brush(), 0.12)
+    """I due temi si alternano, prima interi e poi mezzo per uno."""
+    track = Track(tempo=122, bars=48, beats=3)
+    track.melody(balalaika, RUSSIAN, 0.40)
+    track.melody(horn, AMERICAN, 0.34, first_bar=16)
+    track.melody(balalaika, RUSSIAN[:8], 0.40, first_bar=32)
+    track.melody(horn, AMERICAN[8:], 0.34, first_bar=40)
+    # Mentre suona uno, lo strumento dell'altro gli risponde piano.
+    track.melody(vibraphone, ["-:3", "E4:3", "G4:3", "F4:3", "D4:3", "E4:3", "G4:3", "F4:3"], 0.16, first_bar=32)
+    track.melody(guitar, ["D4:3", "F4:3", "D4:3", "Bb3:3", "A3:3", "D4:3", "Bb3:3", "C#4:3"], 0.20, first_bar=40)
+    accompany(track, RUSSIAN_HARMONY + AMERICAN_HARMONY + RUSSIAN_HARMONY[:8] + AMERICAN_HARMONY[8:], ALERT)
     track.echo(1.4, 0.28)
     return track
 
 
+def songs():
+    """Nome, volume massimo e brano. La musica resta sotto agli effetti: contano di più."""
+    def russian(*options, **more):
+        return variation(RUSSIAN, RUSSIAN_HARMONY, *options, **more)
+
+    def american(*options, **more):
+        return variation(AMERICAN, AMERICAN_HARMONY, *options, **more)
+
+    return (
+        ("title", 0.60, title()),
+        ("elevator", 0.50, elevator()),
+        ("zero_1", 0.42, russian(100, CALM, guitar, vibraphone)),
+        ("zero_2", 0.42, russian(110, ALERT, balalaika, guitar)),
+        ("zero_3", 0.45, russian(122, TENSE, guitar, balalaika, up=2)),
+        ("zero_4", 0.45, russian(134, DANGER, balalaika, horn, up=3)),
+        ("zero_hurry", 0.50, russian(172, HURRY, balalaika, balalaika, up=3)),
+        ("x_1", 0.42, american(92, CALM, vibraphone, nylon)),
+        ("x_2", 0.42, american(102, ALERT, horn, vibraphone)),
+        ("x_3", 0.45, american(114, TENSE, vibraphone, horn, up=2)),
+        ("x_4", 0.45, american(126, DANGER, horn, guitar, up=3)),
+        ("x_hurry", 0.50, american(164, HURRY, horn, horn, up=3)),
+        ("credits", 0.55, credits()),
+    )
+
+
 # ---------- File ----------
 
-def save(name, sound, peak):
-    sound = sound / np.abs(sound).max() * peak
-    with wave.open(str(OUTPUT / f"{name}.wav"), "wb") as file:
+def save(folder, name, sound, peak):
+    path = folder / f"{name}.wav"
+    with wave.open(str(path), "wb") as file:
         file.setparams((1, 2, RATE, 0, "NONE", None))
-        file.writeframes((sound * 32767).astype("<i2").tobytes())
+        file.writeframes((sound / np.abs(sound).max() * peak * 32767).astype("<i2").tobytes())
+    return path
+
+
+def compress(path):
+    """Le musiche in Ogg Vorbis pesano otto volte meno. Gli effetti restano WAV, pronti da suonare."""
+    options = ["-c:a", "libvorbis", "-q:a", "3", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact"]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, *options, OUTPUT / f"{path.stem}.ogg"], check=True)
 
 
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for name, (peak, sound) in effects().items():
-        save(name, sound, peak)
-    # La musica resta sotto agli effetti: contano di più.
-    for track, peak in ((title, 0.60), (elevator, 0.50), (rooms, 0.45), (hurry, 0.55), (credits, 0.55)):
-        save(f"music_{track.__name__}", track().sound, peak)
+        save(OUTPUT, name, sound, peak)
+    with tempfile.TemporaryDirectory() as folder:
+        for name, peak, track in songs():
+            compress(save(Path(folder), f"music_{name}", track.sound, peak))
 
 
 if __name__ == "__main__":
