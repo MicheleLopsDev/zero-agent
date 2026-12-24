@@ -23,7 +23,7 @@
 Una piastra sul pavimento, lunga una o due caselle, con archi elettrici bassi che la percorrono **senza mai fermarsi**.
 
 - **Si supera saltando.** Gli archi arrivano a mezza casella da terra e un salto normale copre circa 4 caselle: basta per tutti e due gli agenti, senza usare la batteria. Doppia capriola e scatto in aria danno più margine.
-- **Niente la spegne:** né la pistola EMP, né il terminale che ferma i robot, né i bonus.
+- **Niente la spegne:** né la pistola EMP, né il terminale che ferma i robot. Che cosa fanno i bonus è [ancora da decidere](#10-da-decidere).
 - **Non ha bisogno di avvisi:** è sempre visibile e ronza quando si è vicini.
 - I robot e il rivale ci passano sopra senza danni. Quindi una trappola sulla via di fuga si salta correndo.
 
@@ -59,7 +59,7 @@ Una piastra sul pavimento, lunga una o due caselle, con archi elettrici bassi ch
 | B. Come una cattura | 1 minuto e si riparte dall'ingresso | Regola unica, ma dura: nel livello 4 si hanno solo 7 minuti |
 | C. Batteria scarica | Si perde tutta la carica, nessun tempo | Originale, ma chi ha già la batteria vuota non rischia nulla |
 
-Con la A la regola si ricorda in una riga: **la scossa costa 15 secondi, il contatto con un robot costa un minuto.** Lo Scudo, se c'è, assorbe la scossa e si consuma; la trappola resta accesa. I secondi al sicuro bastano per scendere dalla piastra.
+Con la A la regola si ricorda in una riga: **la scossa costa 15 secondi, il contatto con un robot costa un minuto.** I secondi al sicuro bastano per scendere dalla piastra.
 
 Il robot con il raggio del [livello 3](23-stanze-del-livello-3.md#2-il-robot-con-il-raggio) non cambia: costa sempre 1 minuto.
 
@@ -140,5 +140,6 @@ La partita salvata cambia formato: quella in corso si perde una volta, i livelli
 | Domanda | Consigliato | Alternative |
 | --- | --- | --- |
 | Quanto costa una scossa? | 15 secondi, restando sul posto | Come una cattura, oppure batteria scarica |
+| Che effetto hanno i bonus sulle trappole? | Solo lo Scudo: assorbe una scossa e si consuma, la trappola resta accesa | Nessun effetto, oppure un bonus nuovo apposta |
 | Quando scarica il robot elettrificato? | Quando ti avvicini | A ritmo fisso, come il robot con il raggio |
 | Da quale livello? | Trappole dal 2, robot dal 4 | Tutti e due dal 3 |
