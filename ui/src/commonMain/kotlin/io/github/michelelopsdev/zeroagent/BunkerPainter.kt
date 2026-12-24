@@ -24,6 +24,10 @@ fun DrawScope.drawBunker(map: RoomMap, openSides: Set<Side>, viewport: RoomViewp
         when (map.plan.cellAt(column, row)) {
             Cell.WALL -> drawRock(column, row, viewport)
             Cell.PLATFORM -> drawPlatform(map, column, row, viewport)
+            Cell.GLASS -> drawGlass(column, row, viewport)
+            Cell.CHECKPOINT -> drawCheckpoint(column, row, viewport)
+            Cell.BEAM_TO_LEFT, Cell.BEAM_TO_RIGHT -> drawEmitter(column, row, map, viewport)
+            Cell.CABIN -> drawLevers(column, row, viewport)
             Cell.DOOR -> drawDoor(column, row, isOpen = sideOf(column) in openSides, viewport)
             else -> Unit
         }

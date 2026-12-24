@@ -155,4 +155,12 @@
     <string name="press_to_continue">Press %1$s to continue</string>
     <string name="story_disclaimer">A work of fiction inspired by historical events. This document never existed. The game has no connection with any government or agency.</string>
     <string name="language">en</string>
+
+    <!-- Percorso finale -->
+    <string name="room_corridoio_blindato">Armored corridor</string>
+    <string name="room_pozzo_dei_cavi">Cable shaft</string>
+    <string name="notice_run_started">Reach the last terminal before time runs out!</string>
+    <string name="run_lost_text">You can try the final route again, as many times as you like.</string>
+    <string name="tap_to_retry">Tap to try again</string>
+    <string name="press_to_retry">Press %1$s to try again</string>
 </resources>

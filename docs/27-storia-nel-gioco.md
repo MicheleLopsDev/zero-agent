@@ -16,6 +16,7 @@
 | --- | --- |
 | Prima partita al livello 1 | L'[introduzione](06-ambientazione-e-missione.md#4-le-quattro-schermate-iniziali) |
 | Livello vinto | Un capitolo, prima della schermata con i punti |
+| Tempo scaduto nel [percorso finale](29-percorso-finale.md) | Un capitolo diverso, prima di ritentare |
 | Schermata iniziale, *Dossier* | Tutti i capitoli già scoperti |
 
 Mentre si legge il tempo di gioco è fermo.
@@ -38,7 +39,7 @@ I tre tipi di pagina hanno etichette diverse, così [vero e inventato](16-fatti-
 
 | File | Contenuto |
 | --- | --- |
-| `en.json`, `it.json`, `es.json`, `fr.json`, `de.json` | Una lista di capitoli: l'introduzione, poi uno per livello |
+| `en.json`, `it.json`, `es.json`, `fr.json`, `de.json` | Una lista di capitoli: l'introduzione, uno per livello, quello del percorso finale perso |
 | `nome.webp` | Le immagini, 1280x720 |
 
 I campi di una pagina:

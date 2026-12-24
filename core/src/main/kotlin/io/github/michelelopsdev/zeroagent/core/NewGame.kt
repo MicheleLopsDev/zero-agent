@@ -5,8 +5,9 @@ import kotlin.random.Random
 /** Una partita appena iniziata: posizione delle stanze, contenuto dei mobili e cifrario dipendono da [random]. */
 internal fun newGame(rooms: List<RoomMap>, random: Random, agentKind: AgentKind, level: Int, extraSeconds: Int): GameState {
     val rules = Tuning.LEVELS[level - 1]
-    val furniture = fillFurniture(rooms, random, rules.supplies)
-    val places = placeRooms(rooms.size, random)
+    val map = rooms.take(rooms.finalRoom + 1)
+    val furniture = fillFurniture(map, random, rules.supplies)
+    val places = placeRooms(map.size, random).let { if (map.last().isRun) it.withLastOnTheRight() else it }
     return GameState(
         places,
         Elevator(places.maxOf { it.floor }.toFloat()),
@@ -19,6 +20,7 @@ internal fun newGame(rooms: List<RoomMap>, random: Random, agentKind: AgentKind,
         stepsLeft = (rules.gameSeconds + extraSeconds) * Game.STEPS_PER_SECOND,
         energy = rules.startEnergy,
         extraSeconds = extraSeconds,
+        runSeed = random.nextInt(),
     )
 }
 

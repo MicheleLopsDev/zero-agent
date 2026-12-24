@@ -5,6 +5,7 @@ import io.github.michelelopsdev.zeroagent.core.Game
 import io.github.michelelopsdev.zeroagent.core.GameInput
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
+import io.github.michelelopsdev.zeroagent.core.finalRoom
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -12,7 +13,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class GameJsonTest {
-    private val levels = RoomLibrary.load().map { it.map(::RoomMap) }
+    private val levels = RoomLibrary.load(AgentKind.ZERO).map { it.map(::RoomMap) }
     private val rooms = levels.first()
     private val json = GameJson(levels.flatten())
 
@@ -22,7 +23,7 @@ class GameJsonTest {
             val random = Random(seed)
             val game = Game(rooms, seed, kind, level = index + 1)
             repeat(30) {
-                if (game.state.phase == Phase.IN_ELEVATOR) game.chooseRoom(random.nextInt(rooms.size - 1))
+                if (game.state.phase == Phase.IN_ELEVATOR) game.chooseRoom(random.nextInt(rooms.finalRoom))
                 game.play(random)
                 val text = json.write(game.state)
                 val copy = Game(rooms, checkNotNull(json.read(text)))

@@ -4,7 +4,7 @@ import kotlin.random.Random
 
 /**
  * Una partita. Avanza a passi fissi: stesse stanze, stesso seed e stessi comandi danno sempre la stessa partita.
- * Si passa da una stanza all'altra con l'ascensore. L'ultima stanza della lista si apre con il cifrario risolto.
+ * Si passa da una stanza all'altra con l'ascensore. L'ultima si apre con il cifrario risolto; nel percorso finale la seguono altre stanze.
  */
 class Game(private val rooms: List<RoomMap>, state: GameState) {
     var state: GameState = state
@@ -26,12 +26,18 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
     /** La stanza toccata sulla mappa: la cabina ci va e, arrivata, la porta si apre. */
     fun chooseRoom(roomIndex: Int) {
         if (state.phase != Phase.IN_ELEVATOR) return
-        val isLocked = roomIndex == rooms.lastIndex && !state.cipher.isSolved
+        val isLocked = roomIndex == rooms.finalRoom && !state.cipher.isSolved
         state = if (isLocked) {
             state.withNotice(Notice.DOOR_LOCKED)
         } else {
             state.copy(elevator = state.elevator.copy(destination = roomIndex))
         }
+    }
+
+    /** Dopo il tempo scaduto nel percorso finale: si riparte dal suo inizio, con le trappole in un altro ordine. */
+    fun retryRun() {
+        val run = state.finalRun
+        if (state.isRunLost && run != null) state = state.startRun(rooms, run.seed + 1)
     }
 
     /** Uno scatto dell'anello su cui si lavora, in senso orario (1) o antiorario (-1). */
@@ -54,16 +60,17 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
     }
 
     private fun play(current: GameState, input: GameInput): GameState {
-        if (current.stepsLeft <= 0) return current.copy(phase = Phase.TIME_OVER, stepsLeft = 0)
+        if (current.secondsLeft <= 0) return current.withStepsLeft(0).copy(phase = Phase.TIME_OVER)
         val room = current.room.step(input, hasEnergy = current.energy > 0)
         val before = current.room.agent
         val hasUsedAirMove = room.agent.hasUsedAirMove && !before.hasUsedAirMove
         val hasUsedInvisibility = room.agent.invisibleSeconds > before.invisibleSeconds
         val energy = if (hasUsedAirMove || hasUsedInvisibility) current.energy - 1 else current.energy
         val moved = current.copy(room = room, energy = energy, searching = null, isSearchFinished = current.isSearchFinished && input.search)
-            .lockedByRival(current.room.rival).usePower(input).recharged().expectRival()
+            .lockedByRival(current.room.rival).usePower(input).recharged().expectRival().stepRun()
         return when {
             moved.room.isAgentCaught -> moved.savedByBonus() ?: capture(moved)
+            moved.room.agent.isOutside && moved.finalRun != null -> moved.enterNextRunRoom(rooms)
             moved.room.agent.isOutside -> moved.copy(phase = Phase.IN_ELEVATOR, notice = null, scannedRoom = null)
             input.search && input.horizontal == 0 && !moved.isSearchFinished -> search(moved)
             else -> moved
@@ -73,11 +80,11 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
     private fun GameState.tick(isClockRunning: Boolean): GameState {
         val seconds = (noticeSeconds - STEP_SECONDS).coerceAtLeast(0f)
         val ticked = copy(noticeSeconds = seconds, notice = notice.takeIf { seconds > 0f })
-        return if (isClockRunning) ticked.copy(stepsLeft = stepsLeft - 1) else ticked
+        return if (isClockRunning) ticked.withStepsLeft((finalRun?.stepsLeft ?: stepsLeft) - 1) else ticked
     }
 
     /** Entrando, montacarichi e robot tornano al punto di partenza; le ricerche già fatte restano. */
-    private fun enter(roomIndex: Int, current: GameState): GameState = current.copy(
+    private fun enter(roomIndex: Int, current: GameState): GameState = if (rooms[roomIndex].isRun) current.startRun(rooms, current.runSeed) else current.copy(
         phase = Phase.PLAYING,
         roomIndex = roomIndex,
         room = rooms[roomIndex].enteredFrom(current.places[roomIndex].entrance, current.agentKind, Tuning.LEVELS[current.level - 1].robotPace),
@@ -90,14 +97,17 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
         get() = x < DOOR_DEPTH || x > RoomPlan.COLUMNS - DOOR_DEPTH
 
     private fun capture(current: GameState): GameState =
-        current.withTimeChange(Notice.CAUGHT, -Tuning.CAPTURE_PENALTY_SECONDS)
+        current.withTimeChange(Notice.CAUGHT, if (current.finalRun == null) -Tuning.CAPTURE_PENALTY_SECONDS else -Tuning.RUN_PENALTY_SECONDS)
             .copy(phase = Phase.CAUGHT, captures = current.captures + 1, pauseSeconds = Tuning.CAPTURE_PAUSE_SECONDS)
 
     private fun waitAfterCapture(current: GameState): GameState {
         val seconds = current.pauseSeconds - STEP_SECONDS
         if (seconds > 0f) return current.copy(pauseSeconds = seconds)
-        if (current.stepsLeft == 0) return current.copy(phase = Phase.TIME_OVER)
-        return enter(current.roomIndex, current)
+        return when {
+            current.secondsLeft == 0 -> current.copy(phase = Phase.TIME_OVER)
+            current.finalRun != null -> current.returnToCheckpoint()
+            else -> enter(current.roomIndex, current)
+        }
     }
 
     private fun search(current: GameState): GameState {

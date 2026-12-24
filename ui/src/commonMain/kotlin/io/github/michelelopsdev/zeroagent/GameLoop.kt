@@ -46,6 +46,7 @@ class GameLoop(private val game: Game, private val onChange: (before: GameState,
 
     fun chooseRoom(roomIndex: Int) = change { game.chooseRoom(roomIndex) }
     fun turnRing(direction: Int) = change { game.turnRing(direction) }
+    fun retryRun() = change { game.retryRun() }
     fun alignRing() = change { game.alignRing() }
 
     private inline fun change(action: () -> Unit) {

@@ -1,5 +1,6 @@
 package io.github.michelelopsdev.zeroagent
 
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Game
 import io.github.michelelopsdev.zeroagent.core.GameInput
 import io.github.michelelopsdev.zeroagent.core.GameState
@@ -7,6 +8,8 @@ import io.github.michelelopsdev.zeroagent.core.Notice
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RobotMode
 import io.github.michelelopsdev.zeroagent.core.RoomMap
+import io.github.michelelopsdev.zeroagent.core.Trap
+import io.github.michelelopsdev.zeroagent.core.TrapKind
 import io.github.michelelopsdev.zeroagent.data.RoomLibrary
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -14,7 +17,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class GameSoundsTest {
-    private val rooms = RoomLibrary.load().first().map(::RoomMap)
+    private val rooms = RoomLibrary.load(AgentKind.ZERO).first().map(::RoomMap)
 
     /** Appena entrati nella prima stanza. */
     private val playing = Game(rooms, seed = 1).run {
@@ -46,6 +49,20 @@ class GameSoundsTest {
     fun `ogni avviso ha il suo suono, tranne due che ne hanno già un altro`() {
         val silent = Notice.entries.filter { changes(playing, playing.copy(notice = it, noticeSeconds = 2f)).isEmpty() }
         assertEquals(listOf(Notice.HINT_USED, Notice.CAUGHT), silent)
+    }
+
+    @Test
+    fun `ogni trappola si sente quando avvisa e quando scatta`() {
+        val map = RoomLibrary.load(AgentKind.ZERO).last().map(::RoomMap).first { it.isRun }
+        val quiet = playing.copy(room = playing.room.copy(map = map, robots = emptyList(), lifts = emptyList()))
+        fun with(kind: TrapKind, seconds: Float) =
+            quiet.copy(room = quiet.room.copy(traps = listOf(Trap(map.traps.indexOfFirst { it.kind == kind }, seconds))))
+        val expected = mapOf(
+            TrapKind.ROBOT to listOf(Sound.LEVER, Sound.ROBOT_ALERT),
+            TrapKind.TRAPDOOR to listOf(Sound.LEVER, Sound.TRAPDOOR),
+            TrapKind.BEAM to listOf(Sound.BEAM_CHARGE, Sound.BEAM),
+        )
+        for ((kind, sounds) in expected) assertEquals(sounds, changes(quiet, with(kind, 0f)) + changes(with(kind, 0f), with(kind, 1f)))
     }
 
     @Test

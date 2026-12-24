@@ -88,7 +88,7 @@ Se si toglie la musica, su Android il gioco non interrompe quella che si sta asc
 
 ## 8. Esito
 
-**Fatto il 24 dicembre 2026:** 33 effetti e 4 brani, su Android e PC. I raggi si sentono solo se il robot è circa allo stesso piano dell'agente: sparano di continuo e gli altri sarebbero un disturbo.
+**Fatto il 24 dicembre 2026:** 35 effetti e 4 brani, su Android e PC. I raggi si sentono solo se il robot è circa allo stesso piano dell'agente: sparano di continuo e gli altri sarebbero un disturbo.
 
 | Controllo | Risultato |
 | --- | --- |

@@ -14,7 +14,7 @@ enum class Notice {
     SHIELD_FOUND, GRAPPLE_FOUND, JAMMER_FOUND, HANDS_FULL, SHIELD_USED, GRAPPLE_USED, JAMMER_USED, JAMMER_USELESS,
     SCANNER_FOUND, SCANNER_USED, LURE_FOUND, LURE_USED, LURE_USELESS, PASS_KEY_FOUND, PASS_KEY_USELESS,
     DECODER_FOUND, LIFT_REMOTE_FOUND,
-    TERMINAL_UNLOCKED, ROOM_DONE, TERMINAL_LOCKED, RIVAL_NEAR, RIVAL_COMING, DOOR_LOCKED, HINT_USED, CAUGHT,
+    TERMINAL_UNLOCKED, ROOM_DONE, TERMINAL_LOCKED, RIVAL_NEAR, RIVAL_COMING, RUN_STARTED, DOOR_LOCKED, HINT_USED, CAUGHT,
 }
 
 @Serializable
@@ -74,9 +74,20 @@ data class GameState(
     val pauseSeconds: Float = 0f,
     /** I secondi dati all'inizio come aiuto. */
     val extraSeconds: Int = 0,
+    /** Decide l'ordine delle trappole del percorso finale. */
+    val runSeed: Int = 0,
+    /** Il percorso finale, da quando ci si entra. */
+    val finalRun: FinalRun? = null,
 ) {
+    /** Nel percorso finale conta il suo cronometro. */
     val secondsLeft: Int
-        get() = (stepsLeft + Game.STEPS_PER_SECOND - 1) / Game.STEPS_PER_SECOND
+        get() = secondsIn(finalRun?.stepsLeft ?: stepsLeft)
+
+    private fun secondsIn(steps: Int) = (steps + Game.STEPS_PER_SECOND - 1) / Game.STEPS_PER_SECOND
+
+    /** Vero se il tempo è finito nel percorso finale: si può ritentare quello, senza rifare il livello. */
+    val isRunLost: Boolean
+        get() = phase == Phase.TIME_OVER && finalRun != null
 
     val agentKind: AgentKind
         get() = room.agent.kind
@@ -96,9 +107,9 @@ data class GameState(
     val readyBonus: Bonus?
         get() = bonus?.takeIf { isBonusReady && !it.isAutomatic }
 
-    /** I secondi avuti come aiuto non danno punti. */
+    /** I secondi avuti come aiuto non danno punti. Quelli avanzati nel percorso finale sì. */
     val score: Int
-        get() = fragmentsFound * Tuning.POINTS_PER_FRAGMENT + if (phase == Phase.WON) (secondsLeft - extraSeconds).coerceAtLeast(0) else 0
+        get() = fragmentsFound * Tuning.POINTS_PER_FRAGMENT + if (phase == Phase.WON) (secondsIn(stepsLeft) - extraSeconds).coerceAtLeast(0) + secondsIn(finalRun?.stepsLeft ?: 0) else 0
 
     /** Quanto manca, da 0 a 1, alla fine della ricerca in corso. */
     val searchProgress: Float
@@ -117,6 +128,7 @@ data class GameState(
     internal fun secondsNeeded(id: SpotId): Float = when {
         id in openedSpots -> Tuning.SWAP_SECONDS
         id.spot.kind == Cell.FURNITURE -> Tuning.SEARCH_SECONDS
+        finalRun != null -> Tuning.RUN_CONSOLE_SECONDS
         else -> {
             val seconds = if (id in lockedTerminals) Tuning.LOCKED_TERMINAL_SECONDS else Tuning.TERMINAL_SECONDS
             if (Upgrade.DECODER in upgrades) seconds * Tuning.DECODER_TIME_FACTOR else seconds
@@ -130,9 +142,14 @@ data class GameState(
     internal fun withNotice(notice: Notice, seconds: Float = Tuning.NOTICE_SECONDS) =
         copy(notice = notice, noticeSeconds = seconds, timeChange = 0)
 
+    /** Cambia il cronometro in uso: quello del percorso finale o quello del livello. */
+    internal fun withStepsLeft(steps: Int): GameState =
+        if (finalRun != null) copy(finalRun = finalRun.copy(stepsLeft = steps)) else copy(stepsLeft = steps)
+
     internal fun withTimeChange(notice: Notice, seconds: Int): GameState {
-        val steps = (stepsLeft + seconds * Game.STEPS_PER_SECOND).coerceAtLeast(0)
-        return withNotice(notice).copy(stepsLeft = steps, timeChange = (steps - stepsLeft) / Game.STEPS_PER_SECOND)
+        val before = finalRun?.stepsLeft ?: stepsLeft
+        val steps = (before + seconds * Game.STEPS_PER_SECOND).coerceAtLeast(0)
+        return withNotice(notice).withStepsLeft(steps).copy(timeChange = (steps - before) / Game.STEPS_PER_SECOND)
     }
 }
 

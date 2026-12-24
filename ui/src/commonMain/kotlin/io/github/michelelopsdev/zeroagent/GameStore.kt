@@ -13,7 +13,7 @@ import io.github.michelelopsdev.zeroagent.data.GameJson
 import kotlinx.coroutines.flow.first
 
 // Il numero si aumenta quando le partite salvate prima non valgono più: per esempio se cambia la pianta di una stanza.
-private val gameKey = stringPreferencesKey("game_3")
+private val gameKey = stringPreferencesKey("game_4")
 private val levelsDoneKey = intPreferencesKey("levels_done")
 private val lossesKey = intPreferencesKey("losses")
 
@@ -35,9 +35,11 @@ class GameStore(private val data: DataStore<Preferences>, rooms: List<RoomMap>) 
     /** Una partita finita non si riprende. La vittoria si scrive insieme: non si può perdere né contare due volte. */
     suspend fun save(state: GameState) {
         data.edit { saved ->
+            // Il percorso finale perso si può ritentare: la partita resta.
+            val isOver = state.phase.isOver && !state.isRunLost
             // Una sconfitta si conta una volta sola, quando c'è ancora la partita da togliere.
-            if (state.phase == Phase.TIME_OVER && gameKey in saved) saved[lossesKey] = (saved[lossesKey] ?: 0) + 1
-            if (state.phase.isOver) saved -= gameKey else saved[gameKey] = json.write(state)
+            if (isOver && state.phase == Phase.TIME_OVER && gameKey in saved) saved[lossesKey] = (saved[lossesKey] ?: 0) + 1
+            if (isOver) saved -= gameKey else saved[gameKey] = json.write(state)
             if (state.phase == Phase.WON) {
                 val recordKey = recordKey(state.agentKind, state.level)
                 saved -= lossesKey

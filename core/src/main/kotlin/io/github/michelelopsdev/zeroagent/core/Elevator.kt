@@ -18,6 +18,13 @@ internal fun placeRooms(count: Int, random: Random): List<RoomPlace> {
     return (0 until floors).flatMap { floor -> Side.entries.map { RoomPlace(floor, it) } }.shuffled(random).take(count)
 }
 
+/** Nel percorso finale si entra sempre da sinistra: la sua stanza sta a destra del pozzo, scambiata se serve con quella di fronte. */
+internal fun List<RoomPlace>.withLastOnTheRight(): List<RoomPlace> {
+    val last = last()
+    if (last.side == Side.RIGHT) return this
+    return map { if (it.floor == last.floor) it.copy(side = it.entrance) else it }
+}
+
 /** La cabina: [floor] ha i decimali mentre viaggia, [destination] è la stanza scelta sulla mappa. */
 @Serializable
 data class Elevator(val floor: Float, val destination: Int? = null) {

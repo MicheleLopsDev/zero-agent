@@ -35,12 +35,12 @@ import io.github.michelelopsdev.zeroagent.core.SpotId
 import io.github.michelelopsdev.zeroagent.core.Tuning
 import kotlin.math.floor
 
-private const val AGENT_SCALE = 1 / 92f
+internal const val AGENT_SCALE = 1 / 92f
 private const val ROBOT_SCALE = 1 / 150f
 private const val EMPTY_ALPHA = 0.35f
 private const val INVISIBLE_ALPHA = 0.4f
 private const val BLINK_NANOS = 100_000_000L
-private const val SEARCH_POSE_NANOS = 250_000_000L
+internal const val SEARCH_POSE_NANOS = 250_000_000L
 const val RUN_POSES_PER_CELL = 2.4f
 private const val GUN_LENGTH = 0.65f
 private const val GUN_RISE = 0.25f
@@ -57,6 +57,7 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, icons: Map<Content, P
     // Entrando in una stanza non c'è una posizione precedente da cui partire.
     val before = if (previous.room.map === state.room.map && previous.phase == state.phase) previous.room else state.room
 
+    if (state.finalRun != null) drawRun(state, before, loop.blend, previous.finalRun ?: state.finalRun!!, sprites.of(state.agentKind.rival), viewport, frameNanos)
     state.room.map.spots.forEachIndexed { index, spot -> drawSpot(spot, index, state, sprites, icons, viewport) }
     state.room.lifts.forEachIndexed { index, lift ->
         drawLift(lift.shaft.column, lerp(before.lifts[index].y, lift.y, loop.blend), viewport)
@@ -144,7 +145,7 @@ private fun DrawScope.drawLure(lure: Lure, icon: Painter, viewport: RoomViewport
     translate(center.x - cell * 0.45f, center.y - cell * 0.45f) { with(icon) { draw(Size(cell * 0.9f, cell * 0.9f)) } }
 }
 
-private fun isBlinkOn(frameNanos: Long) = frameNanos / BLINK_NANOS % 2 == 0L
+internal fun isBlinkOn(frameNanos: Long) = frameNanos / BLINK_NANOS % 2 == 0L
 
 /** Il rivale e la porta di servizio da cui passa, che lampeggia finché si apre. */
 private fun DrawScope.drawRival(rival: Rival, x: Float, sprites: AgentSprites, viewport: RoomViewport, frameNanos: Long) {
@@ -163,7 +164,7 @@ private fun DrawScope.drawRival(rival: Rival, x: Float, sprites: AgentSprites, v
     drawSprite(image, x, rival.terminal.floor, AGENT_SCALE, viewport, isFlipped = rival.facing < 0)
 }
 
-private fun AgentSprites.runAt(x: Float) = run[floor(x * RUN_POSES_PER_CELL).toInt().mod(run.size)]
+internal fun AgentSprites.runAt(x: Float) = run[floor(x * RUN_POSES_PER_CELL).toInt().mod(run.size)]
 
 private fun DrawScope.drawSpot(spot: Spot, index: Int, state: GameState, sprites: Sprites, icons: Map<Content, Painter>, viewport: RoomViewport) {
     val image = if (spot.kind == Cell.FURNITURE) sprites.furniture[index % sprites.furniture.size] else sprites.terminal
@@ -273,7 +274,7 @@ private fun Agent.rollDegrees(): Float? {
     return if (hasJumped && progress in 0.15f..0.85f) (progress - 0.15f) / 0.7f * 360f else null
 }
 
-private fun DrawScope.drawSprite(
+internal fun DrawScope.drawSprite(
     image: ImageBitmap,
     x: Float,
     floor: Float,

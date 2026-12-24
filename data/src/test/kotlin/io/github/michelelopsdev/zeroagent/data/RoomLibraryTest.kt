@@ -1,5 +1,6 @@
 package io.github.michelelopsdev.zeroagent.data
 
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.Game
 import io.github.michelelopsdev.zeroagent.core.GameInput
@@ -18,18 +19,19 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class RoomLibraryTest {
-    private val levels = RoomLibrary.load()
+    private val levels = RoomLibrary.load(AgentKind.ZERO)
 
     @Test
-    fun `ci sono 22 stanze e una sala finale per livello, tutte con identificativi diversi`() {
-        assertEquals(listOf(7, 6, 6, 7), levels.map { it.size })
-        assertEquals(26, levels.flatten().distinctBy { it.id }.size)
+    fun `ci sono 22 stanze, 3 sale finali e le 3 stanze del percorso finale, tutte con identificativi diversi`() {
+        assertEquals(listOf(6, 5, 5, 6), levels.map { it.searchRooms.size })
+        assertEquals(listOf(7, 6, 6, 9), levels.map { it.size })
+        assertEquals(28, levels.flatten().distinctBy { it.id }.size)
     }
 
     @Test
     fun `ogni stanza ha 5 mobili, e ogni livello 12 terminali come i frammenti del cifrario`() {
         for (level in levels) {
-            val rooms = level.dropLast(1)
+            val rooms = level.searchRooms
             for (room in rooms) assertEquals(5, room.count(Cell.FURNITURE), room.id)
             assertEquals(Tuning.FRAGMENTS, rooms.sumOf { it.count(Cell.TERMINAL) })
         }
@@ -37,11 +39,11 @@ class RoomLibraryTest {
 
     @Test
     fun `le sentinelle arrivano nel secondo livello e i raggi nel terzo, uno per stanza`() {
-        fun robots(cell: Cell) = levels.map { rooms -> rooms.dropLast(1).sumOf { it.count(cell) } }
+        fun robots(cell: Cell) = levels.map { rooms -> rooms.searchRooms.sumOf { it.count(cell) } }
         assertEquals(listOf(15, 10, 10, 12), robots(Cell.ROBOT))
         assertEquals(listOf(0, 5, 5, 6), robots(Cell.SENTINEL))
         assertEquals(listOf(0, 0, 5, 6), robots(Cell.BEAMER))
-        for (room in levels[2] + levels[3]) assertEquals(1, room.count(Cell.BEAMER), room.id)
+        for (room in levels[2] + levels[3].searchRooms) assertEquals(1, room.count(Cell.BEAMER), room.id)
     }
 
     @Test
@@ -54,7 +56,7 @@ class RoomLibraryTest {
 
     @Test
     fun `ogni robot ha almeno 7 caselle da percorrere`() {
-        for (map in levels.flatten().map(::RoomMap)) for (patrol in map.patrols) assertTrue(patrol.to - patrol.from >= 6f, "${map.plan.id}: $patrol")
+        for (map in levels.flatten().map(::RoomMap).filter { !it.isRun }) for (patrol in map.patrols) assertTrue(patrol.to - patrol.from >= 6f, "${map.plan.id}: $patrol")
     }
 
     @Test
@@ -75,6 +77,10 @@ class RoomLibraryTest {
             assertTrue(room.robots.none { it.mode == RobotMode.CHASE }, "${map.plan.id}, da $entrance: inseguito")
         }
     }
+
+    /** Le stanze con mobili e terminali: tutte tranne quelle finali. */
+    private val List<RoomPlan>.searchRooms: List<RoomPlan>
+        get() = filter { it.count(Cell.CONSOLE) == 0 && it.count(Cell.CABIN) == 0 }
 
     private fun RoomPlan.count(cell: Cell): Int =
         (0 until RoomPlan.ROWS).sumOf { row -> (0 until RoomPlan.COLUMNS).count { cellAt(it, row) == cell } }

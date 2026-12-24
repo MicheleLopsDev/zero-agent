@@ -153,4 +153,12 @@
     <string name="press_to_continue">Premi %1$s per continuare</string>
     <string name="story_disclaimer">Opera di fantasia ispirata a fatti storici. Questo documento non è mai esistito. Il gioco non è collegato ad alcun governo o agenzia.</string>
     <string name="language">it</string>
+
+    <!-- Percorso finale -->
+    <string name="room_corridoio_blindato">Corridoio blindato</string>
+    <string name="room_pozzo_dei_cavi">Pozzo dei cavi</string>
+    <string name="notice_run_started">Raggiungi l’ultimo terminale prima che il tempo finisca!</string>
+    <string name="run_lost_text">Puoi ritentare il percorso finale tutte le volte che vuoi.</string>
+    <string name="tap_to_retry">Tocca per ritentare</string>
+    <string name="press_to_retry">Premi %1$s per ritentare</string>
 </resources>

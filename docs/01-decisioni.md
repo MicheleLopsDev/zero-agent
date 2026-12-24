@@ -6,6 +6,7 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-24 | **Il livello 4 si chiude con un percorso contro il rivale**, che accende robot e trappole. Tempo più basso, 10 secondi per errore, nessun bonus, una strada diversa per ogni agente; se il tempo scade si ritenta solo il percorso ([29](29-percorso-finale.md)) | Scelta del maintainer. Piante, 2 minuti e tempi delle trappole sono proposte |
 | 2026-12-23 | **Un solo bonus in mano alla volta** ([14](14-abilita-e-strumenti.md#3-come-si-trovano-i-bonus)) | Proposta approvata dal maintainer |
 | 2026-12-23 | **Una spia accesa** indica uno dei due mobili con il tempo, in ogni stanza ([18](18-bilanciamento.md#3-cosa-cè-nei-mobili)) | Proposta approvata dal maintainer: senza un indizio cercare a caso costa quanto rende |
 | 2026-12-23 | **Un bonus per le cadute**, comune ai due agenti ([14](14-abilita-e-strumenti.md#43-rampino)) | Scelta del maintainer. Rampino automatico, usabile una volta, è la proposta |
