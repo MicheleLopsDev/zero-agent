@@ -17,5 +17,6 @@ Per conoscere tutta la storia servono due partite, una per agente. **Deciso dal 
 
 - **Si vede subito, ma grigia.** Toccandola, o con destra e sinistra sulla tastiera, si legge solo come sbloccarla. La sua scheda non si apre.
 - **Si sblocca** quando si finiscono tutti e quattro i livelli con Zero, percorso finale compreso. Se il tempo scade nel percorso finale non basta: si può ritentare.
+- **Ogni agente ha il suo invito.** Con X bloccata si legge che cosa si scopre finendo il gioco con Zero; scegliendo X, finché non si è finito il gioco con lei, che cosa si scopre con lei. **Testi del maintainer.**
 - **Parte dal suo livello 1.** Ogni agente apre i propri livelli e ha i propri record.
 - **Nella versione di prova** è grigia allo stesso modo, ma si può giocare: una scritta lo spiega.

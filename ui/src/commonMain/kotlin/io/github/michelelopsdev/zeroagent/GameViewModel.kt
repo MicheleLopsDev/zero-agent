@@ -66,7 +66,7 @@ class GameViewModel(
 
     /** X si sblocca finendo tutto il gioco con Zero. */
     val isXLocked: Boolean
-        get() = levelsDoneWith(AgentKind.ZERO) < levels.size
+        get() = !hasFinishedWith(AgentKind.ZERO)
 
     /** Vero dopo aver provato a scegliere X quando è bloccata. */
     var isLockHintVisible by mutableStateOf(false)
@@ -139,6 +139,8 @@ class GameViewModel(
     }
 
     private fun levelsDoneWith(kind: AgentKind) = levelsDone[kind] ?: 0
+
+    fun hasFinishedWith(kind: AgentKind) = levelsDoneWith(kind) == levels.size
 
     /** Il primo livello ancora da finire. */
     private fun nextLevel(kind: AgentKind) = (levelsDoneWith(kind) + 1).coerceAtMost(levels.size)
@@ -244,7 +246,7 @@ class GameViewModel(
     fun readLostEnding() = read(story.chapters.drop(levels.size + 1))
 
     /** Tutto quello che si è già scoperto; finito il gioco, anche l'altro finale. */
-    fun readDossier() = read(if (isTrial || levelsDoneWith(agentKind) == levels.size) story.chapters else story.chapters.take(levelsDoneWith(agentKind) + 1))
+    fun readDossier() = read(if (isTrial || hasFinishedWith(agentKind)) story.chapters else story.chapters.take(levelsDoneWith(agentKind) + 1))
 
     fun readNext() {
         reader?.next()

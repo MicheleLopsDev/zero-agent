@@ -69,8 +69,9 @@
     <string name="rival_zero">L'Agent Zero</string>
     <string name="agent_zero">Agent Zero</string>
     <string name="agent_x">Agente X</string>
-    <string name="agent_x_locked">Terminez le jeu avec Zero, les quatre niveaux, pour jouer avec l’Agente X</string>
-    <string name="agent_x_trial">Verrouillée dans le vrai jeu : jouable ici car c’est la version d’essai</string>
+    <string name="agent_x_locked">Terminez le jeu avec Zero pour découvrir tous les secrets de Langley et l’histoire de la super espion du Kremlin. Vous débloquerez ainsi l’Agente X.</string>
+    <string name="agent_x_trial">Ici, vous pouvez déjà la jouer : c’est la version d’essai.</string>
+    <string name="agent_x_goal">Terminez le jeu avec X pour découvrir tous les secrets du Kremlin et l’histoire du super espionne de Langley.</string>
     <string name="new_game">Nouvelle partie</string>
     <string name="button_hide">CACHE</string>
     <string name="notice_keep_still">Pour disparaître, reste immobile au sol</string>

@@ -53,6 +53,7 @@ import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.agent_x
+import io.github.michelelopsdev.zeroagent.resources.agent_x_goal
 import io.github.michelelopsdev.zeroagent.resources.agent_x_locked
 import io.github.michelelopsdev.zeroagent.resources.agent_x_trial
 import io.github.michelelopsdev.zeroagent.resources.agent_zero
@@ -447,11 +448,14 @@ private fun AgentChoice(model: GameViewModel) {
             Option(stringResource(name), onClick = { model.chooseAgent(kind) }, isSelected = kind == model.agentKind, color = color)
         }
     }
-    if (model.isLockHintVisible) {
+    val isX = model.agentKind == AgentKind.X
+    val hints = when {
         // X si può scegliere anche bloccata solo nella versione di prova.
-        val hint = if (model.agentKind == AgentKind.X) Res.string.agent_x_trial else Res.string.agent_x_locked
-        GameText(stringResource(hint), maxLines = 2)
+        model.isLockHintVisible -> listOfNotNull(Res.string.agent_x_locked, Res.string.agent_x_trial.takeIf { isX })
+        isX && !model.hasFinishedWith(AgentKind.X) -> listOf(Res.string.agent_x_goal)
+        else -> emptyList()
     }
+    for (hint in hints) GameText(stringResource(hint), maxLines = 3)
 }
 
 @Composable

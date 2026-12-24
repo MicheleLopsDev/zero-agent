@@ -71,8 +71,9 @@
     <string name="rival_zero">Agent Zero</string>
     <string name="agent_zero">Agent Zero</string>
     <string name="agent_x">Agent X</string>
-    <string name="agent_x_locked">Finish the game with Zero, all four levels, to play as Agent X</string>
-    <string name="agent_x_trial">Locked in the real game: you can play her here because this is the test version</string>
+    <string name="agent_x_locked">Finish the game with Zero to discover all the secrets of Langley and the story of the Kremlin’s super spy. That unlocks Agent X.</string>
+    <string name="agent_x_trial">You can play her here already: this is the test version.</string>
+    <string name="agent_x_goal">Finish the game with X to discover all the secrets of the Kremlin and the story of Langley’s super spy.</string>
     <string name="new_game">New game</string>
     <string name="button_hide">HIDE</string>
     <string name="notice_keep_still">To vanish, stand still on the ground</string>
