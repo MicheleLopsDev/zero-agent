@@ -15,6 +15,8 @@ data class Story(
     /** Le battute del percorso finale: [Talk.number] è la stanza, da 1. */
     val runTalks: List<Talk> = emptyList(),
     val notes: List<NoteText> = emptyList(),
+    /** Le parti dei crediti che anticiperebbero la storia: fatti veri, fonti, foto. */
+    val credits: List<CreditSection> = emptyList(),
 ) {
     fun cardOf(agent: AgentKind): AgentCard? = cards.find { it.agent == agent }
 
@@ -42,8 +44,8 @@ data class StoryPage(
     val text: String,
     val image: String,
     val agent: AgentKind? = null,
-    /** Cosa mostra davvero una foto, con autore e provenienza. */
-    val credit: String? = null,
+    /** Una riga scritta a mano dall'agente X in fondo al foglio. */
+    val note: String? = null,
     /** Che cosa accadde davvero: si apre solo a richiesta. */
     val facts: StoryPage? = null,
     /** I fumetti di una vignetta, nell'ordine in cui compaiono. */
@@ -74,3 +76,6 @@ data class CardRow(val label: String, val text: String)
 /** La riga personale del biglietto che [agent] trova in un livello, e la firma. */
 @Serializable
 data class NoteText(val agent: AgentKind, val level: Int, val text: String, val signature: String = "")
+
+@Serializable
+data class CreditSection(val title: String, val text: String)

@@ -10,6 +10,7 @@
 | --- | --- |
 | X grigia all'inizio: prima si gioca con Zero | Si sblocca finendo il gioco con lui |
 | L'ultima riga della pausa sembrava tagliata | Testi più compatti; se continuano sotto, lo dicono le frecce ▼▼▼ |
+| Una voce *Crediti*, con che cosa è vero, le fonti e una musica russa | Fonti e avvisi escono dai dossier e stanno solo lì |
 
 ## 1. X si sblocca finendo il gioco con Zero
 
@@ -20,3 +21,7 @@ Per conoscere tutta la storia servono due partite, una per agente. **Deciso dal 
 - **Ogni agente ha il suo invito.** Con X bloccata si legge che cosa si scopre finendo il gioco con Zero; scegliendo X, finché non si è finito il gioco con lei, che cosa si scopre con lei. **Testi del maintainer.**
 - **Parte dal suo livello 1.** Ogni agente apre i propri livelli e ha i propri record.
 - **Nella versione di prova** è grigia allo stesso modo, ma si può giocare: una scritta lo spiega.
+
+## 2. I crediti
+
+Sono nella schermata iniziale: chi ha fatto il gioco, che cosa è vero e che cosa è inventato, musiche, caratteri, librerie. **Deciso dal maintainer.** I dossier tengono i fatti veri, ma fonti, provenienza delle foto e avviso di fantasia si leggono solo nei crediti. Come funzionano: [La storia nel gioco](27-storia-nel-gioco.md#6-i-crediti).

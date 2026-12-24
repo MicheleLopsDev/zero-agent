@@ -41,6 +41,18 @@ class GamepadTest {
     }
 
     @Test
+    fun `i crediti si aprono solo dalla schermata iniziale`() {
+        press(PadButton.Y)
+        assertTrue(model.areCreditsOpen)
+        press(PadButton.B)
+        assertFalse(model.areCreditsOpen)
+        assertTrue(model.isIntroVisible)
+        press(PadButton.A)
+        model.openCredits()
+        assertFalse(model.areCreditsOpen)
+    }
+
+    @Test
     fun `un tasto tenuto premuto resta premuto finché non si lascia`() {
         press(PadButton.A)
         model.keys.read()

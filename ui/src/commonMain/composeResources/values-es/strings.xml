@@ -168,4 +168,15 @@
     <string name="note">Nota</string>
     <string name="note_lamp">%1$s: te he encendido una luz más.</string>
     <string name="note_traps">%1$s: hay trampas ocultas. Las he marcado.</string>
+
+    <!-- Crediti -->
+    <string name="credits">Créditos</string>
+    <string name="credits_game">EL JUEGO</string>
+    <string name="credits_game_text">Zero Agent es un juego original, gratuito y de código abierto, de MicheleLopsDev.\nEl código, los dibujos, la música y los sonidos se han hecho con ayuda de la IA. El icono se generó con Gemini, de Google.\nInspirado en las mecánicas de los juegos de habitaciones de los años 80.\n\nCódigo, dibujos y sonidos: licencia GPL-3.0-or-later.\ngithub.com/MicheleLopsDev/zero-agent</string>
+    <string name="credits_truth">VERDADERO E INVENTADO</string>
+    <string name="credits_truth_text">Esta es una obra de ficción, sin vínculo con ningún gobierno ni agencia. Los agentes, los búnkeres, los robots y los planes secretos son inventados.\n\nEl trasfondo histórico es real: el 17 de abril de 1961 unos 1.400 exiliados cubanos de la Brigada 2506, entrenados por la CIA, desembarcaron en la bahía de Cochinos.\nFuente: JFK Library.</string>
+    <string name="credits_sounds">MÚSICA Y SONIDOS</string>
+    <string name="credits_sounds_text">Música y efectos originales, creados para este juego por un programa que forma parte del proyecto.\n\nEn los créditos suena «Ochi chornye»: melodía de Florian Hermann, «Valse Hommage» op. 21, 1879, dominio público. Arreglo hecho para este juego.</string>
+    <string name="credits_libraries">TIPOGRAFÍAS Y SOFTWARE</string>
+    <string name="credits_libraries_text">Letra manuscrita: Caveat, de The Caveat Project Authors, y Kalam, de Indian Type Foundry. SIL Open Font License 1.1.\n\nKotlin, Compose Multiplatform, Jetpack y Jamepad: Apache License 2.0. SDL: licencia zlib.\n\nLista completa y textos de las licencias: CREDITI.md, en el proyecto.</string>
 </resources>

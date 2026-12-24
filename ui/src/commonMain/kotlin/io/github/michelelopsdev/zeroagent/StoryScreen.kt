@@ -25,12 +25,15 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -39,6 +42,7 @@ import io.github.michelelopsdev.zeroagent.data.PageKind
 import io.github.michelelopsdev.zeroagent.data.StoryLibrary
 import io.github.michelelopsdev.zeroagent.data.StoryPage
 import io.github.michelelopsdev.zeroagent.resources.Res
+import io.github.michelelopsdev.zeroagent.resources.hand_x
 import io.github.michelelopsdev.zeroagent.resources.key_enter
 import io.github.michelelopsdev.zeroagent.resources.press_to_continue
 import io.github.michelelopsdev.zeroagent.resources.story_facts
@@ -47,6 +51,7 @@ import io.github.michelelopsdev.zeroagent.resources.story_skip
 import io.github.michelelopsdev.zeroagent.resources.tap_to_continue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.stringResource
 
@@ -95,11 +100,8 @@ internal fun rememberStoryImage(name: String): ImageBitmap? {
 @Composable
 private fun PageImage(page: StoryPage, modifier: Modifier) {
     val image = rememberStoryImage(page.image)
-    Column(modifier, Arrangement.spacedBy(6.dp)) {
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).border(2.dp, BunkerColors.Steel)) {
-            image?.let { Image(it, contentDescription = page.title, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-        }
-        page.credit?.let { GameText(it, color = BunkerColors.Label, size = 10.sp, align = TextAlign.Start, maxLines = 4) }
+    Box(modifier.aspectRatio(16f / 9f).border(2.dp, BunkerColors.Steel)) {
+        image?.let { Image(it, contentDescription = page.title, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
     }
 }
 
@@ -114,7 +116,14 @@ private fun PageText(page: StoryPage, isUncovered: Boolean, modifier: Modifier) 
         if (page.kind == PageKind.HISTORY) GameText(stringResource(Res.string.story_history), color = BunkerColors.Light, size = 11.sp, align = TextAlign.Start)
         GameText(page.title, color = if (isDocument) Ink else BunkerColors.Light, size = 18.sp, align = TextAlign.Start, maxLines = 3)
         BasicText(storyText(page.text, isUncovered, color), style = gameTextStyle(color, 14.sp, TextAlign.Start))
+        page.note?.let { HandwrittenNote(it) }
     }
+}
+
+@Composable
+private fun HandwrittenNote(text: String) {
+    val ink = TextStyle(BunkerColors.Steel, fontSize = 20.sp, lineHeight = 23.sp, fontFamily = FontFamily(Font(Res.font.hand_x)))
+    BasicText(text, Modifier.padding(top = 4.dp).rotate(-1f), style = ink)
 }
 
 /** Una riga cancellata è una striscia dello stesso colore del testo; scoperta, diventa rossa. */

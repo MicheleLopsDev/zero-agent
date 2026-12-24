@@ -170,4 +170,15 @@
     <string name="note">Note</string>
     <string name="note_lamp">%1$s: I left one more light on for you.</string>
     <string name="note_traps">%1$s: there are hidden traps. I marked them.</string>
+
+    <!-- Crediti -->
+    <string name="credits">Credits</string>
+    <string name="credits_game">THE GAME</string>
+    <string name="credits_game_text">Zero Agent is an original game, free and open source, by MicheleLopsDev.\nCode, drawings, music and sounds were made with the help of AI. The icon was generated with Google Gemini.\nInspired by the mechanics of the room-based games of the 1980s.\n\nCode, drawings and sounds: GPL-3.0-or-later license.\ngithub.com/MicheleLopsDev/zero-agent</string>
+    <string name="credits_truth">TRUE AND INVENTED</string>
+    <string name="credits_truth_text">This is a work of fiction, with no connection to any government or agency. Agents, bunkers, robots and secret plans are invented.\n\nThe historical background is real: on 17 April 1961 some 1,400 Cuban exiles of Brigade 2506, trained by the CIA, landed at the Bay of Pigs.\nSource: JFK Library.</string>
+    <string name="credits_sounds">MUSIC AND SOUNDS</string>
+    <string name="credits_sounds_text">Original music and sound effects, made for this game by a program that is part of the project.\n\nThese credits play “Ochi chyornye”: melody by Florian Hermann, “Valse Hommage” op. 21, 1879, public domain. Arrangement made for this game.</string>
+    <string name="credits_libraries">FONTS AND SOFTWARE</string>
+    <string name="credits_libraries_text">Handwriting: Caveat, by The Caveat Project Authors, and Kalam, by Indian Type Foundry. SIL Open Font License 1.1.\n\nKotlin, Compose Multiplatform, Jetpack and Jamepad: Apache License 2.0. SDL: zlib license.\n\nFull list and license texts: CREDITI.md, in the project.</string>
 </resources>
