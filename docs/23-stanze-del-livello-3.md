@@ -247,7 +247,7 @@ Gli stessi controlli automatici del [livello 2](22-stanze-del-livello-2.md#7-cos
 2. un salto al momento giusto evita tutta la scarica, anche sotto un soffitto alto 3 caselle;
 3. l'Esca ferma un inseguimento e non finisce mai nel vuoto.
 
-**Sul telefono del maintainer**, il 24 dicembre 2026: tutte le 5 stanze si vedono bene, *Centralino* e *Hangar* completate; raggio, cattura, salto e lancio dell'Esca funzionano; 0,08% dei fotogrammi in ritardo su 19.076, nessun errore. Nei corridoi bassi il raggio non si riusciva a saltare: ora è più basso e più breve.
+**Sul telefono del maintainer**, il 24 dicembre 2026: tutte le 5 stanze si vedono bene, *Centralino* e *Hangar* completate; raggio, cattura, salto e lancio dell'Esca funzionano; 0,08% dei fotogrammi in ritardo su 19.076, nessun errore. Nei corridoi bassi il raggio non si riusciva a saltare: ora è più basso e più breve. Riprovato: si salta e si vede bene, e non colpisce chi è invisibile. Che l'Esca attiri i robot lo dicono solo i test.
 
 **Non controllato:** cifrario e sala finale, il livello con il secondo agente, se è divertente e se 8 minuti bastano.
 
@@ -255,5 +255,5 @@ Gli stessi controlli automatici del [livello 2](22-stanze-del-livello-2.md#7-cos
 
 - Il raggio si capisce al primo incontro? Un secondo di avviso è abbastanza?
 - Con quattro robot per stanza c'è ancora spazio per ragionare?
-- L'Esca si lancia dove ci si aspetta?
+- L'Esca si lancia dove ci si aspetta, e i robot la raggiungono?
 - Nel *Caveau* si trova la strada per il settore centrale?
