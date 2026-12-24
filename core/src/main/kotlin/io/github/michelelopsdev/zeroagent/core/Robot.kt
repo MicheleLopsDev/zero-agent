@@ -127,8 +127,8 @@ data class Robot(
         const val HALF_WIDTH = 0.4f
         const val HEIGHT = 0.9f
 
-        /** L'altezza del raggio dal pavimento: abbastanza bassa da saltarlo. */
-        const val BEAM_HEIGHT = 0.7f
-        private const val BEAM_HALF = 0.1f
+        /** L'altezza del raggio dal pavimento: così bassa da poterlo saltare anche sotto un soffitto alto 3 caselle. */
+        const val BEAM_HEIGHT = 0.3f
+        private const val BEAM_HALF = 0.08f
     }
 }

@@ -119,7 +119,7 @@ object Tuning {
     const val BEAM_REACH = 6f
     const val BEAM_PAUSE_SECONDS = 3f
     const val BEAM_CHARGE_SECONDS = 1f
-    const val BEAM_SECONDS = 0.4f
+    const val BEAM_SECONDS = 0.15f // si deve poter saltare anche nei corridoi bassi
 }
 
 /** Quante cose di ogni tipo ci sono nei mobili di un livello, oltre al tempo, a un rampino e ai due potenziamenti. */

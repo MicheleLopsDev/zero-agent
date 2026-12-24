@@ -34,12 +34,16 @@ class BeamTest {
     }
 
     @Test
-    fun `chi salta al momento giusto evita tutta la scarica`() {
-        val ready = firing.copy(agent = inFront, robots = listOf(firing.beamer.copy(mode = RobotMode.WARNING, seconds = Tuning.BEAM_CHARGE_SECONDS - 0.13f)))
-        val jump = generateSequence(ready) { it.step(GameInput(jump = true)) }.take(Game.STEPS_PER_SECOND * 6 / 10).toList()
-        assertTrue(jump.any { it.beamer.beam != null })
-        assertTrue(jump.none { it.isAgentCaught })
-        assertEquals(RobotMode.PATROL, jump.last().beamer.mode)
+    fun `saltando al momento giusto si evita tutta la scarica, anche con il soffitto basso`() {
+        val corridor = room(13 to "=".repeat(30))
+        for (map in listOf(room.map, corridor.map)) {
+            val charging = firing.copy(map = map, agent = inFront, robots = listOf(firing.beamer.copy(mode = RobotMode.WARNING, seconds = 0f)))
+            val goodMoments = (0..Game.STEPS_PER_SECOND).count { wait ->
+                val steps = generateSequence(charging.after(wait)) { it.step(GameInput(jump = true)) }.takeWhile { it.beamer.mode != RobotMode.PATROL }
+                steps.none { it.isAgentCaught }
+            }
+            assertTrue(goodMoments >= 7, "Solo $goodMoments istanti buoni per saltare")
+        }
     }
 
     @Test

@@ -33,11 +33,11 @@ Nella pianta è `L`. Gli altri simboli sono quelli delle [stanze dell'MVP](13-st
 | Domanda | Regola |
 | --- | --- |
 | Come si riconosce | Ha un'antenna con una sfera, e nessun cono di luce |
-| Che cosa fa | Cammina per 3 secondi, si ferma e carica per 1 secondo, spara per 0,4 secondi e riparte. **Sempre con gli stessi tempi** |
+| Che cosa fa | Cammina per 3 secondi, si ferma e carica per 1 secondo, spara per 0,15 secondi e riparte. **Sempre con gli stessi tempi** |
 | Come avvisa | Mentre carica la sfera lampeggia in rosso e una linea sottile mostra dove colpirà |
 | Fin dove arriva | 6 caselle davanti a sé, mai oltre la sua piattaforma |
 | Insegue? | No, non guarda nessuno |
-| Come si evita | Alle spalle, da lontano, da un altro piano o **saltando** al momento giusto: la scarica passa a 0,7 caselle dal pavimento |
+| Come si evita | Alle spalle, da lontano, da un altro piano o **saltando** al momento giusto: la scarica passa a 0,3 caselle dal pavimento, quindi si evita anche nei corridoi bassi |
 | Come si spegne | Con la pistola EMP, lo Scudo o un terminale, come gli altri robot |
 | Quanto costa | Come il contatto: 1 minuto |
 
@@ -244,10 +244,12 @@ Durante le prove la schermata iniziale lascia scegliere **qualsiasi livello**, s
 Gli stessi controlli automatici del [livello 2](22-stanze-del-livello-2.md#7-cosa-è-stato-controllato), su tutte le stanze e con i due agenti: tutto si raggiunge anche con il solo salto normale, non si resta mai bloccati, e chi sta fermo all'ingresso per un minuto non viene catturato, nemmeno dal raggio. In più:
 
 1. il raggio prende chi gli sta davanti e non chi è dietro, lontano o in salto;
-2. un salto al momento giusto evita tutta la scarica;
+2. un salto al momento giusto evita tutta la scarica, anche sotto un soffitto alto 3 caselle;
 3. l'Esca ferma un inseguimento e non finisce mai nel vuoto.
 
-**Non controllato:** se il livello è divertente e se 8 minuti bastano.
+**Sul telefono del maintainer**, il 24 dicembre 2026: tutte le 5 stanze si vedono bene, *Centralino* e *Hangar* completate; raggio, cattura, salto e lancio dell'Esca funzionano; 0,08% dei fotogrammi in ritardo su 19.076, nessun errore. Nei corridoi bassi il raggio non si riusciva a saltare: ora è più basso e più breve.
+
+**Non controllato:** cifrario e sala finale, il livello con il secondo agente, se è divertente e se 8 minuti bastano.
 
 ## 9. Da provare
 
