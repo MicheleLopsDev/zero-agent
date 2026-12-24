@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -126,7 +127,8 @@ fun GameScreen(model: GameViewModel) {
         model.audio.sleep()
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.audio.wake() }
-    val music = musicFor(hud.phase, hud.secondsLeft, model.isIntroVisible, model.isPaused)
+    val music = musicFor(hud.phase, hud.secondsLeft, model.isIntroVisible, model.isPaused, model.reader?.music)
+    val talks = remember(loop, model.story) { TalkPlayer(model.story) }
     LaunchedEffect(music) { model.audio.playMusic(music) }
     // Si salva entrando e uscendo da una stanza, dopo una cattura e a fine partita.
     LaunchedEffect(loop, hud.phase) {
@@ -135,11 +137,14 @@ fun GameScreen(model: GameViewModel) {
         if (hud.isRunLost) model.readLostEnding()
         model.saveGame()
     }
-    LaunchedEffect(loop, model.isPaused, hasTouch) {
+    LaunchedEffect(loop, talks, model.isPaused, hasTouch) {
         controls.release()
         loop.forgetTime()
+        var last: Long? = null
         while (!model.isPaused) withFrameNanos { nanos ->
             loop.advanceTo(nanos, if (hasTouch) controls::read else model.keys::read)
+            talks.advance(loop.current, seconds = (nanos - (last ?: nanos)) / 1e9f)
+            last = nanos
             hud = loop.current.toHud()
             elevatorFloor = loop.current.elevator.floor
             frame = nanos
@@ -159,6 +164,7 @@ fun GameScreen(model: GameViewModel) {
             ElevatorLayer(model, hud, viewport, readFrame = { frame }) { elevatorFloor }
         } else {
             RoomCanvas(loop, model.sprites, loop.current.room.map, hud.openSides, viewport) { frame }
+            talks.line?.let { TalkBubble(it, loop, viewport) { frame } }
         }
         val place = when {
             isInElevator && model.isCipherOpen -> Res.string.cipher
@@ -180,6 +186,11 @@ fun GameScreen(model: GameViewModel) {
         val reader = model.reader
         if (reader != null) {
             StoryScreen(reader, model.device, onNext = model::readNext, onSkip = model::closeStory)
+            return@BoxWithConstraints
+        }
+        val card = model.story.cardOf(model.agentKind)
+        if (model.isCardOpen && card != null) {
+            CardScreen(card, model.device, onClose = model::closeCard)
             return@BoxWithConstraints
         }
         Messages(model, hud)
@@ -349,14 +360,21 @@ private fun Messages(model: GameViewModel, hud: HudState) {
     when {
         model.isIntroVisible -> MessageScreen(
             stringResource(Res.string.app_name),
-            stringResource(Res.string.intro) + "\n\n" + stringResource(helpText(model.agentKind, device)),
+            listOfNotNull(
+                model.story.goalOf(model.agentKind, model.level)?.goal,
+                stringResource(Res.string.intro),
+                stringResource(helpText(model.agentKind, device)),
+            ).joinToString("\n\n"),
             if (hasTouch) stringResource(Res.string.tap_to_start) else stringResource(Res.string.press_to_start, confirmKey),
             options = {
                 agentChoice()
+                if (model.hasStory) Option(stringResource(Res.string.story_dossier), model::readDossier)
                 if (model.levelsOpen > 1) LevelChoice(model)
                 model.record?.let { GameText(stringResource(Res.string.record, it), color = BunkerColors.Light) }
-                if (model.hasStory) Option(stringResource(Res.string.story_dossier), model::readDossier)
                 if (model.canKeepGame) Option(stringResource(Res.string.keep_game) + device.keyLabel("Esc", "B"), model::keepGame)
+            },
+            side = model.story.cardOf(model.agentKind)?.takeIf { model.canChooseAgent || it.agent == AgentKind.ZERO }?.let { card ->
+                { modifier -> CardPortrait(card, device, model::openCard, modifier) }
             },
             onTap = model::confirm,
         )
@@ -365,7 +383,10 @@ private fun Messages(model: GameViewModel, hud: HudState) {
             val text = if (hud.agentKind == AgentKind.ZERO && hud.level == 1) Res.string.won_text else Res.string.won_text_x
             val next = if (hasTouch) stringResource(Res.string.tap_to_next, hud.level + 1) else stringResource(Res.string.press_to_next, confirmKey, hud.level + 1)
             MessageScreen(
-                stringResource(Res.string.won_title, hud.level), stringResource(text, hud.score) + "\n\n" + recordText(model.record, hud.score), if (model.hasNextLevel) next else restart,
+                stringResource(Res.string.won_title, hud.level), listOfNotNull(
+                    model.story.goalOf(hud.agentKind, hud.level)?.result, stringResource(text, hud.score), recordText(model.record, hud.score),
+                ).joinToString("\n\n"),
+                if (model.hasNextLevel) next else restart,
                 titleColor = BunkerColors.Light, options = agentChoice, onTap = model::confirm,
             )
         }
@@ -388,6 +409,7 @@ private fun Messages(model: GameViewModel, hud: HudState) {
         model.isPaused && !model.areControlsUnlocked -> MessageScreen(
             stringResource(Res.string.pause),
             listOfNotNull(
+                model.story.goalOf(hud.agentKind, hud.level)?.goal,
                 stringResource(Res.string.pause_text),
                 if (hasTouch) null else stringResource(helpText(hud.agentKind, device)),
                 stringResource(
@@ -422,7 +444,7 @@ private fun AgentChoice(chosen: AgentKind, onChoose: (AgentKind) -> Unit) {
 
 @Composable
 private fun LevelChoice(model: GameViewModel) {
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         for (level in 1..model.levelsOpen) {
             Option(stringResource(Res.string.level, level), onClick = { model.level = level }, isSelected = level == model.level)
         }

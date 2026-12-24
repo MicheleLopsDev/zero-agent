@@ -6,7 +6,7 @@
 
 ## In breve
 
-- La versione è la **1.0.0-rc4**, cioè la quarta candidata.
+- La versione è la **1.0.0-rc5**, cioè la quinta candidata.
 - Ce ne sono due: la **definitiva**, da pubblicare, e quella di **prova**, con tutto aperto per poter giudicare.
 - Si installano una accanto all'altra e hanno salvataggi separati.
 - Manca la **chiave di firma definitiva**, che deve creare il maintainer.

@@ -116,10 +116,13 @@ Le scelte sulla trama non sono qui, per non anticipare nulla.
 | Scelta | Perché | Alternativa |
 | --- | --- | --- |
 | Testi e immagini della storia in una [cartella locale](27-storia-nel-gioco.md#3-la-cartella), fuori dal repository | **Deciso dal maintainer:** privati fino all'uscita, poi pubblicati insieme al gioco | |
-| Introduzione solo alla prima partita; poi si rilegge dal *Dossier* | Chi riprova non deve saltarla ogni volta | Mostrarla sempre |
+| Introduzione solo la prima volta che si gioca con ognuno dei due agenti; poi si rilegge dal *Dossier* | Chi riprova non deve saltarla ogni volta | Mostrarla sempre |
 | Un tocco scopre le righe cancellate, il successivo va avanti | Si usa un solo gesto | Scoprirle da sole, con il tempo |
 | Pagina divisa in due: immagine a sinistra, testo a destra | Si legge bene anche sugli schermi piccoli | Immagine a tutto schermo con il testo sopra |
-| Avviso *opera di fantasia* sui documenti immaginari, non all'avvio | Compare dove serve, senza una schermata in più | Una schermata all'avvio |
+| Avviso *opera di fantasia* una volta sola, nella prima pagina dell'introduzione | **Deciso dal maintainer** | |
+| Vignette a tutto schermo, un fumetto per tocco e al massimo due insieme | I volti si vedono bene anche sul telefono | Più vignette nella stessa schermata, più piccole |
+| Fumetti nelle stanze senza fermare il gioco, ognuno una volta sola per livello | Non spezzano il ritmo | Fermare il gioco finché non si leggono |
+| Ritratto e scheda dell'agente nella schermata iniziale | **Deciso dal maintainer** | |
 | Foto d'epoca in due colori, blu e crema | Si accordano con il bunker | Bianco e nero |
 
 ## 6. Schermo e comandi
@@ -142,7 +145,7 @@ Come si crea e che cosa manca: [documento 30](30-uscita.md).
 | L'agente X si sblocca finendo i quattro livelli una volta, e può giocarli subito tutti | I livelli già aperti restano aperti | Farle ricominciare dal primo livello |
 | Due versioni separate: definitiva e di prova | Si giudica tutto senza dover prima finire il gioco | Una sola, con un codice segreto |
 | Si installano una accanto all'altra, con salvataggi separati | Provare non rovina la partita vera | |
-| Numero di versione 1.0.0-rc4 | È una candidata; la 1.0.0 sarà quella pubblicata | |
+| Numero di versione 1.0.0-rc5 | È una candidata; la 1.0.0 sarà quella pubblicata | |
 | I file della storia escono insieme al gioco, in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica) | **Deciso dal maintainer** | |
 
 ## 8. Domande ancora senza risposta

@@ -4,6 +4,7 @@ import io.github.michelelopsdev.zeroagent.core.Agent
 import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Notice
 import io.github.michelelopsdev.zeroagent.core.Phase
+import io.github.michelelopsdev.zeroagent.data.PageMusic
 import io.github.michelelopsdev.zeroagent.core.Robot
 import io.github.michelelopsdev.zeroagent.core.RobotKind
 import io.github.michelelopsdev.zeroagent.core.RobotMode
@@ -26,7 +27,10 @@ private val TIME_WARNINGS = listOf(5 * 60, 60)
 private const val LAST_SECONDS = 10
 
 /** La musica giusta per il momento, o null se ci vuole silenzio. */
-fun musicFor(phase: Phase, secondsLeft: Int, isIntroVisible: Boolean, isPaused: Boolean): Music? = when {
+fun musicFor(phase: Phase, secondsLeft: Int, isIntroVisible: Boolean, isPaused: Boolean, story: PageMusic? = null): Music? = when {
+    story == PageMusic.SILENCE -> null
+    story == PageMusic.CALM -> Music.TITLE
+    story == PageMusic.TENSE -> Music.HURRY
     isIntroVisible -> Music.TITLE
     isPaused || phase.isOver -> null
     phase == Phase.IN_ELEVATOR -> Music.ELEVATOR

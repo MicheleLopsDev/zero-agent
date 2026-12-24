@@ -20,6 +20,7 @@ internal fun GameState.expectRival(): GameState {
         else -> copy(
             room = room.copy(rival = Rival(terminal, doorX = room.map.serviceDoorFor(terminal))),
             rivalSeconds = rivalSeconds + (roomIndex to Tuning.RIVAL_NEXT_SECONDS),
+            rivalVisits = rivalVisits + 1,
         ).withNotice(Notice.RIVAL_COMING)
     }
 }

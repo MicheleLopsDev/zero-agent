@@ -42,6 +42,8 @@ class GamepadTest {
 
     @Test
     fun `un tasto tenuto premuto resta premuto finché non si lascia`() {
+        press(PadButton.A)
+        model.keys.read()
         gamepad.update(setOf(PadButton.RIGHT, PadButton.X))
         gamepad.update(setOf(PadButton.RIGHT, PadButton.X))
         assertEquals(GameInput(horizontal = 1, search = true), model.keys.read())

@@ -66,6 +66,8 @@ data class GameState(
     val lockedTerminals: Set<SpotId> = emptySet(),
     /** Quanto manca, stanza per stanza, all'arrivo del rivale. Scorre solo mentre si è lì. */
     val rivalSeconds: Map<Int, Float> = emptyMap(),
+    /** Quante volte il rivale è comparso in questo livello. */
+    val rivalVisits: Int = 0,
     val searching: Spot? = null,
     /** Finita una ricerca bisogna lasciare SEARCH prima di cominciarne un'altra. */
     val isSearchFinished: Boolean = false,

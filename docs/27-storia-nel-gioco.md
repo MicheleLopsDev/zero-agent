@@ -14,16 +14,19 @@
 
 | Momento | Cosa compare |
 | --- | --- |
-| Prima partita al livello 1 | L'[introduzione](06-ambientazione-e-missione.md#4-le-quattro-schermate-iniziali) |
+| Prima partita con ognuno dei due agenti | La sua [introduzione](06-ambientazione-e-missione.md#4-le-quattro-schermate-iniziali) |
 | Livello vinto | Un capitolo, prima della schermata con i punti |
 | Tempo scaduto nel [percorso finale](29-percorso-finale.md) | Un capitolo diverso, prima di ritentare |
 | Schermata iniziale, *Dossier* | Tutti i capitoli già scoperti |
+| Schermata iniziale, ritratto | La scheda dell'agente scelto; con la tastiera I, con il gamepad X |
+| Schermata iniziale, pausa, livello vinto | L'obiettivo del livello o il suo risultato |
+| Nelle stanze, quando compare il rivale | Un [fumetto](#2-una-pagina) sopra la testa di chi parla |
 
-Mentre si legge il tempo di gioco è fermo.
+Mentre si legge il tempo di gioco è fermo. I fumetti nelle stanze invece non fermano niente: durano quanto serve per leggerli, compaiono una volta sola per livello e spariscono se si esce.
 
 ## 2. Una pagina
 
-L'immagine è a sinistra, il testo a destra; se non ci sta, scorre.
+L'immagine è a sinistra, il testo a destra; se non ci sta, scorre. Le vignette, `COMIC`, sono a tutto schermo e a ogni tocco compare un fumetto.
 
 | Comando | Telefono | Tastiera | Gamepad |
 | --- | --- | --- | --- |
@@ -31,7 +34,7 @@ L'immagine è a sinistra, il testo a destra; se non ci sta, scorre.
 | Aprire *I fatti*, la storia vera, quando c'è | Pulsante | F | Y |
 | Saltare tutto | Pulsante, o Indietro | Esc | B |
 
-I tre tipi di pagina hanno etichette diverse, così [vero e inventato](16-fatti-e-immagini.md#1-vero-e-inventato-sempre-separati) non si confondono: `SCENE` nessuna, `DOCUMENT` *Documento immaginario* con l'avviso che è un'opera di fantasia, `HISTORY` *Storia*.
+Solo le pagine con la storia vera, `HISTORY`, hanno un'etichetta, *Storia*: così [vero e inventato](16-fatti-e-immagini.md#1-vero-e-inventato-sempre-separati) non si confondono. L'avviso che è un'opera di fantasia compare una volta sola, nella prima pagina dell'introduzione.
 
 ## 3. La cartella
 
@@ -39,19 +42,24 @@ I tre tipi di pagina hanno etichette diverse, così [vero e inventato](16-fatti-
 
 | File | Contenuto |
 | --- | --- |
-| `en.json`, `it.json`, `es.json`, `fr.json`, `de.json` | Una lista di capitoli: l'introduzione, uno per livello, quello del percorso finale perso |
-| `nome.webp` | Le immagini, 1280x720 |
+| `en.json`, `it.json`, `es.json`, `fr.json`, `de.json` | Capitoli (l'introduzione, uno per livello, quello del percorso finale perso), schede, obiettivi e battute |
+| `nome.webp` | Le immagini: 1280x720, quelle delle schede 900x1200 |
+
+Ogni file contiene `chapters` (i capitoli), `cards` (le schede), `goals` (gli obiettivi), `meetings` (le battute nelle stanze) e `runTalks` (quelle del percorso finale). La struttura esatta è in `Story.kt`.
 
 I campi di una pagina:
 
 | Campo | Cosa contiene |
 | --- | --- |
-| `kind` | `SCENE`, `DOCUMENT` o `HISTORY` |
+| `kind` | `SCENE`, `DOCUMENT`, `HISTORY` o `COMIC` |
 | `title`, `text` | Il testo; ciò che sta tra `[[` e `]]` nasce cancellato |
 | `image` | Nome dell'immagine, senza estensione |
 | `agent` | `ZERO` o `X`, se la pagina è solo per uno dei due |
 | `credit` | Per le foto: cosa mostrano, autore, archivio |
 | `facts` | La pagina con la storia vera |
+| `lines` | I fumetti di una vignetta: chi parla e che cosa dice |
+| `effect` | Il movimento di una vignetta: `SHAKE` trema, `FLASH` lampeggia, `ZOOM` si avvicina |
+| `music` | `SILENCE`, `CALM` o `TENSE` |
 
 Se una lingua manca si usa l'inglese. Un test controlla che tutte le lingue abbiano le stesse pagine e che nessuna immagine manchi.
 
@@ -59,9 +67,11 @@ Se una lingua manca si usa l'inglese. Un test controlla che tutte le lingue abbi
 
 | File | Cosa fa |
 | --- | --- |
-| `StoryLibrary` in `:data` | Legge capitoli e immagini |
+| `Story`, `StoryLibrary` in `:data` | Che cosa contiene la storia e come si legge |
 | `StoryReader` in `:ui` | A che pagina si è, righe scoperte, *I fatti* |
-| `StoryScreen` in `:ui` | Disegna la pagina |
+| `StoryScreen`, `ComicScreen` in `:ui` | Disegnano la pagina o la vignetta |
+| `TalkPlayer`, `TalkBubble` in `:ui` | I fumetti nelle stanze: quando e dove |
+| `CardScreen` in `:ui` | Il ritratto e la scheda |
 
 ## 5. Come si pubblica
 

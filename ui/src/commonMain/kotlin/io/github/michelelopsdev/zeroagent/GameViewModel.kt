@@ -1,5 +1,6 @@
 package io.github.michelelopsdev.zeroagent
 
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -18,6 +19,7 @@ import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.data.RoomLibrary
+import io.github.michelelopsdev.zeroagent.data.Story
 import io.github.michelelopsdev.zeroagent.data.StoryLibrary
 import io.github.michelelopsdev.zeroagent.data.StoryPage
 import kotlin.random.Random
@@ -86,14 +88,23 @@ class GameViewModel(
     var controlSettings by mutableStateOf(ControlSettings())
 
     /** La lingua dei testi sullo schermo, da usare anche per la storia. */
-    var language = "en"
+    var language by mutableStateOf("en")
+
+    /** Cambia solo con la lingua. */
+    val story: Story by derivedStateOf { StoryLibrary.load(language) }
+    private var introsRead: Set<AgentKind> = emptySet()
+
+    /** Vero mentre si legge la scheda dell'agente scelto. */
+    var isCardOpen by mutableStateOf(false)
+        private set
 
     /** La storia che si sta leggendo, sopra a tutto il resto. */
     var reader: StoryReader? by mutableStateOf(null)
         private set
 
     /** Falso se il gioco è stato compilato senza la storia. */
-    val hasStory = story().isNotEmpty()
+    val hasStory: Boolean
+        get() = story.chapters.isNotEmpty()
 
     /** Vuoti solo nei primi istanti, mentre si legge l'introduzione. */
     var sprites: Sprites? by mutableStateOf(null)
@@ -103,6 +114,7 @@ class GameViewModel(
         viewModelScope.launch { sprites = withContext(Dispatchers.Default) { Sprites.load() } }
         viewModelScope.launch { controlSettings = controlStore.load() }
         viewModelScope.launch {
+            introsRead = gameStore.loadIntrosRead()
             levelsDone = gameStore.loadLevelsDone()
             level = nextLevel
             gameStore.load()?.let(::resume)
@@ -172,7 +184,6 @@ class GameViewModel(
     fun retryWithMoreTime() = startNewGame(Tuning.HELP_SECONDS)
 
     private fun startNewGame(extraSeconds: Int = 0) {
-        val isFirstGame = isIntroVisible && level == 1 && levelsDone == 0
         if (!isIntroVisible && hasNextLevel) level = loop.current.level + 1
         loop = newLoop(extraSeconds)
         selectedRoom = 0
@@ -180,10 +191,17 @@ class GameViewModel(
         isIntroVisible = false
         isPaused = false
         // Si legge in ascensore, dove il tempo è fermo.
-        if (isFirstGame) read(story().take(1))
+        readIntro()
     }
 
-    private fun story(): List<List<StoryPage>> = StoryLibrary.load(language)
+    /** Ogni agente ha la sua introduzione: si legge la prima volta che si gioca con lui. */
+    private fun readIntro() {
+        val agent = agentKind
+        if (!hasStory || agent in introsRead) return
+        introsRead += agent
+        viewModelScope.launch { gameStore.saveIntroRead(agent) }
+        read(story.chapters.take(1))
+    }
 
     private fun read(chapters: List<List<StoryPage>>) {
         val pages = chapters.flatten().filter { it.agent == null || it.agent == agentKind }
@@ -191,13 +209,13 @@ class GameViewModel(
     }
 
     /** Il capitolo che si scopre finendo un livello. */
-    fun readChapter(level: Int) = read(story().drop(level).take(1))
+    fun readChapter(level: Int) = read(story.chapters.drop(level).take(1))
 
     /** Come va a finire se il tempo scade nel percorso finale: è l'ultimo capitolo. */
-    fun readLostEnding() = read(story().drop(levels.size + 1))
+    fun readLostEnding() = read(story.chapters.drop(levels.size + 1))
 
     /** Tutto quello che si è già scoperto; finito il gioco, anche l'altro finale. */
-    fun readDossier() = read(if (isTrial || levelsDone == levels.size) story() else story().take(levelsDone + 1))
+    fun readDossier() = read(if (isTrial || levelsDone == levels.size) story.chapters else story.chapters.take(levelsDone + 1))
 
     fun readNext() {
         reader?.next()
@@ -206,6 +224,14 @@ class GameViewModel(
 
     fun closeStory() {
         reader = null
+    }
+
+    fun openCard() {
+        isCardOpen = isIntroVisible && story.cardOf(agentKind) != null
+    }
+
+    fun closeCard() {
+        isCardOpen = false
     }
 
     /** Dalla pausa o dopo il percorso finale perso: si torna alla schermata iniziale, dove si può cambiare agente. */
@@ -240,6 +266,7 @@ class GameViewModel(
     fun goBack() {
         when {
             reader != null -> closeStory()
+            isCardOpen -> closeCard()
             isCipherOpen -> closeCipher()
             else -> pause()
         }
@@ -258,6 +285,7 @@ class GameViewModel(
         val isNewPress = keys.onKey(key, isDown)
         if (!isNewPress) return
         if (reader != null) return onStoryKey(key)
+        if (isCardOpen) return if (key in CONFIRM_KEYS + Key.I + Key.Escape) closeCard() else Unit
         val isChoosing = isIntroVisible || (loop.current.phase.isOver && !loop.current.isRunLost)
         when {
             key == Key.M -> audio.switchMusic()
@@ -265,6 +293,7 @@ class GameViewModel(
             isChoosing && canChooseAgent && key in KeyControls.LEFT + KeyControls.RIGHT -> agentKind = agentKind.rival
             isIntroVisible && key in KeyControls.UP -> level = (level - 1).coerceAtLeast(1)
             isIntroVisible && key in KeyControls.DOWN -> level = (level + 1).coerceAtMost(levelsOpen)
+            key == Key.I && isIntroVisible -> openCard()
             key == Key.T && canAskForTime && !isIntroVisible -> retryWithMoreTime()
             key == Key.Escape && canKeepGame -> keepGame()
             key == Key.R && (isPaused || loop.current.isRunLost) && !isIntroVisible -> askNewGame()

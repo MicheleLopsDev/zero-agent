@@ -1,5 +1,7 @@
 package io.github.michelelopsdev.zeroagent
 
+import io.github.michelelopsdev.zeroagent.core.AgentKind
+import io.github.michelelopsdev.zeroagent.data.Line
 import io.github.michelelopsdev.zeroagent.data.PageKind
 import io.github.michelelopsdev.zeroagent.data.StoryPage
 import kotlin.test.Test
@@ -40,5 +42,18 @@ class StoryReaderTest {
         assertFalse(reader.canOpenFacts)
         reader.next()
         assertEquals(covered, reader.page)
+    }
+
+    @Test
+    fun `a comic shows its bubbles one at a time`() {
+        val comic = StoryPage(PageKind.COMIC, "", "", "vignetta", lines = listOf(Line(AgentKind.ZERO, "Uno"), Line(AgentKind.X, "Due")))
+        val reader = StoryReader(listOf(comic, comic.copy(image = "altra")))
+        assertEquals(1, reader.linesShown)
+        reader.next()
+        assertEquals(2, reader.linesShown)
+        assertEquals(comic, reader.page)
+        reader.next()
+        assertEquals("altra", reader.page?.image)
+        assertEquals(1, reader.linesShown)
     }
 }

@@ -54,7 +54,11 @@ class Gamepad(private val model: GameViewModel) {
         PadButton.A -> if (model.isInRoom) Key.Spacebar else Key.Enter
         // Nella stanza non fa niente: una pausa per sbaglio darebbe fastidio.
         PadButton.B -> Key.Escape.takeIf { !model.isInRoom }
-        PadButton.X -> if (model.isCipherOpen) Key.H else Key.E
+        PadButton.X -> when {
+            model.isIntroVisible -> Key.I
+            model.isCipherOpen -> Key.H
+            else -> Key.E
+        }
         PadButton.Y -> when {
             model.reader != null -> Key.F
             model.isInRoom -> Key.Q
