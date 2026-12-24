@@ -19,6 +19,7 @@
 | Stanze, senza la finale | 5 | 5 |
 | Terminali per stanza | 2, 2, 2, 3, 3 | 2, 2, 2, 3, 3 |
 | Robot | 10 di ronda e 5 sentinelle | 10 di ronda, 5 sentinelle e 5 con il raggio |
+| [Trappole elettriche](28-elettricita.md) | 5 | 5, più 2 nascoste |
 | Tempo iniziale | 9 minuti | 8 minuti |
 | Tacche di batteria all'inizio | 4 | 3 |
 | Velocità dei robot in ronda | 2,5 caselle al secondo | 2,7 |

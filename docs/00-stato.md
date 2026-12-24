@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-24 | Trappole elettriche, anche nascoste, dal livello 2 e robot elettrificati nel livello 4. I robot si illuminano prima di sparare | [Elettricità](28-elettricita.md) |
 | 2026-12-24 | Percorso finale del livello 4: tre stanze diverse per ogni agente, trappole accese dal rivale, cronometro a parte. Da provare | [Il percorso finale](29-percorso-finale.md) |
 | 2026-12-24 | Schermate della storia: introduzione, capitoli e dossier da rileggere. I testi non sono nel repository | [La storia nel gioco](27-storia-nel-gioco.md) |
 | 2026-12-24 | Suoni e musica originali, su Android e PC. Da ascoltare sul telefono | [Suoni e musica](26-suoni-e-musica.md) |
@@ -55,7 +56,6 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 ## In corso
 
 - Revisione con il maintainer delle [scelte prese in autonomia](25-decisioni-da-rivedere.md).
-- [Robot elettrificati e trappole elettriche](28-elettricita.md): analisi scritta, poi il codice.
 
 ## Prossimi passi
 

@@ -65,6 +65,16 @@ Regole e piante: [documento 29](29-percorso-finale.md).
 | Trappole elettriche sempre visibili | Con il tempo così stretto una nascosta sarebbe solo sfortuna | Nasconderne una nella terza stanza |
 | Il raggio dal muro colpisce anche chi è invisibile | Non mira nessuno: esce dal muro | Farlo ignorare, come quello dei robot |
 
+### Elettricità
+
+| Scelta | Perché | Alternativa |
+| --- | --- | --- |
+| [Trappole](28-elettricita.md) dal livello 2, nascoste dal 3, robot elettrificati solo nel 4 | Una novità alla volta | Tutto dal livello 3 |
+| Le nascoste hanno una scintilla al secondo e restano visibili dopo la scossa | Si possono scoprire, non sono una punizione a caso | Nessun indizio, solo lo Scanner |
+| Il robot elettrificato scarica a 2,5 caselle, poi resta scarico 2 secondi | C'è un trucco da imparare | Scarica più lunga o più frequente |
+| Il terminale ferma i robot elettrificati, non le trappole | Le trappole non si spengono mai | |
+| La scossa colpisce anche X invisibile sopra una piastra | L'invisibilità protegge solo dai robot | |
+
 ## 4. Suoni e musica
 
 Si giudicano ascoltando: ogni volume è un numero in `strumenti/audio/genera.py` ([come funziona](26-suoni-e-musica.md)).
