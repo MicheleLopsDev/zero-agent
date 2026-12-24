@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import io.github.michelelopsdev.zeroagent.core.Cell
+import io.github.michelelopsdev.zeroagent.core.Lift
 import io.github.michelelopsdev.zeroagent.core.LiftShaft
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.RoomPlan
@@ -50,7 +51,7 @@ private fun DrawScope.drawBackWall(viewport: RoomViewport) {
 
 private fun DrawScope.drawShaft(shaft: LiftShaft, viewport: RoomViewport) {
     val width = viewport.cell * 0.06f
-    for (side in listOf(0.15f, 1.85f)) {
+    for (side in listOf(0.15f, Lift.WIDTH - 0.15f)) {
         val x = viewport.x(shaft.column + side)
         drawLine(BunkerColors.Steel, Offset(x, viewport.y(shaft.stops.first().toFloat())), Offset(x, viewport.y(shaft.stops.last() + 1f)), width)
     }
@@ -105,10 +106,10 @@ private fun DrawScope.drawDoor(column: Int, row: Int, isOpen: Boolean, viewport:
 fun DrawScope.drawLift(column: Int, row: Float, viewport: RoomViewport) {
     val cell = viewport.cell.toFloat()
     val topLeft = Offset(viewport.x(column.toFloat()), viewport.y(row))
-    val size = Size(cell * 2, cell * 0.7f)
+    val size = Size(cell * Lift.WIDTH, cell * 0.7f)
     drawRect(BunkerColors.Amber, topLeft, size)
     clipRect(topLeft.x, topLeft.y, topLeft.x + size.width, topLeft.y + size.height) {
-        for (index in 0..3) drawPath(slantedStripe(topLeft + Offset(cell * (index * 0.55f), 0f), cell * 0.5f, size.height), BunkerColors.Rock)
+        for (index in 0..5) drawPath(slantedStripe(topLeft + Offset(cell * (index * 0.55f), 0f), cell * 0.5f, size.height), BunkerColors.Rock)
     }
     drawRoundRect(BunkerColors.Outline, topLeft, size, CornerRadius(cell * 0.05f), Stroke(cell * 0.06f))
 }

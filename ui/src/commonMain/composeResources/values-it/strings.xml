@@ -61,9 +61,9 @@
     <string name="map_terminals">Terminali %1$d/%2$d</string>
     <string name="map_bonuses">Bonus %1$d</string>
     <string name="map_done">Completata</string>
-    <string name="help_more">La doppia capriola usa una tacca di batteria. Un colpo EMP le usa tutte: più erano, più a lungo il robot resta spento. La batteria si ricarica da sola, più in fretta per ogni batteria che trovi.\nAppeso a un bordo: su per salire, giù per lasciarti cadere.\nDopo un po' il rivale viene a richiudere i terminali: se resti davanti, rinuncia.\nCon il disturbo radio in mano, tieni premuto %1$s per tornare alla pistola EMP.</string>
+    <string name="help_more">La doppia capriola usa mezza tacca di batteria. Un colpo EMP le usa tutte: più erano, più a lungo il robot resta spento. La batteria si ricarica da sola, più in fretta per ogni batteria che trovi.\nAppeso a un bordo: su per salire, giù per lasciarti cadere.\nDopo un po' il rivale viene a richiudere i terminali: se resti davanti, rinuncia.\nCon il disturbo radio in mano, tieni premuto %1$s per tornare alla pistola EMP.</string>
     <string name="notice_decoder_found">Decodificatore: ora i terminali si sbloccano in metà tempo</string>
-    <string name="notice_lift_remote_found">Telecomando: con CERCA il montacarichi viene al tuo piano</string>
+    <string name="notice_lift_remote_found">Telecomando: con CERCA il montacarichi arriva anche da lontano</string>
     <string name="action_unlock">SBLOCCA</string>
     <string name="action_transmit">TRASMETTI</string>
     <string name="rival_x">L'Agente X</string>
@@ -77,7 +77,7 @@
     <string name="won_text_x">Missione compiuta. Punti: %1$d</string>
     <string name="help_touch_x">Scorri il pollice a sinistra dello schermo per correre, in su e in giù sul montacarichi. Tieni premuto CERCA davanti a mobili e terminali. Tieni premuto SALTA mentre corri per scattare in aria. SPARISCI ti rende invisibile finché resti ferma.</string>
     <string name="help_keys_x">Frecce o WASD per correre e usare i montacarichi, Spazio per saltare: tienilo premuto mentre corri per scattare in aria. E tenuto premuto cerca nei mobili e sblocca i terminali. Q ti rende invisibile finché resti ferma. Esc è la pausa, F11 lo schermo intero.</string>
-    <string name="help_more_x">Lo scatto usa una tacca di batteria. La batteria si ricarica da sola, più in fretta per ogni batteria che trovi. Resti invisibile ai robot finché stai ferma, ma la batteria si consuma.\nDopo un po' il rivale viene a richiudere i terminali: se resti davanti, rinuncia.\nCon il disturbo radio in mano, tieni premuto %1$s per tornare all'invisibilità.</string>
+    <string name="help_more_x">Lo scatto usa mezza tacca di batteria. La batteria si ricarica da sola, più in fretta per ogni batteria che trovi. Resti invisibile ai robot finché stai ferma, ma la batteria si consuma.\nDopo un po' il rivale viene a richiudere i terminali: se resti davanti, rinuncia.\nCon il disturbo radio in mano, tieni premuto %1$s per tornare all'invisibilità.</string>
     <string name="cipher">Cifrario</string>
     <string name="cipher_back">Indietro</string>
     <string name="cipher_hint">Aiuto: -%1$d s</string>

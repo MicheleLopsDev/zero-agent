@@ -46,25 +46,35 @@ class AgentXTest {
     }
 
     @Test
-    fun `lo scatto costa una tacca`() {
+    fun `lo scatto costa mezza tacca`() {
         val game = Game(List(2) { room(16 to "..M..T").map }, seed = 1, AgentKind.X)
         game.chooseRoom(0)
         while (game.state.phase != Phase.PLAYING) game.step(GameInput())
         val away = GameInput(horizontal = game.state.room.agent.facing, jump = true)
         repeat(60) { game.step(away) }
         assertEquals(Tuning.START_ENERGY - 1, game.state.energy)
+        assertTrue(game.state.recharge in 0.5f..0.6f)
         assertEquals(AgentKind.X, game.state.agentKind)
     }
 
     @Test
-    fun `da invisibile i robot la attraversano senza prenderla e smettono di inseguirla`() {
+    fun `da invisibile i robot la attraversano senza prenderla e dopo averla cercata tornano in ronda`() {
         val withRobot = room(16 to "..............R").withX(19f)
         val hidden = state(withRobot.after(45)).usePower(power).room
         assertEquals(RobotMode.CHASE, hidden.robots.single().mode)
-        val steps = generateSequence(hidden) { it.step(GameInput()) }.take(290).toList()
+        val steps = generateSequence(hidden) { it.step(GameInput()) }.take(420).toList()
         assertTrue(steps.none { it.isAgentCaught })
         assertTrue(steps.any { it.robots.single().box.overlaps(it.agent.box) })
         assertEquals(RobotMode.PATROL, steps.last().robots.single().mode)
+    }
+
+    @Test
+    fun `con una tacca sola si aspetta che il robot passi oltre e si scappa dall'altra parte`() {
+        val hidden = state(room(16 to "..............R").withX(19f).after(45)).copy(energy = 1).usePower(power).room
+        val passed = generateSequence(hidden) { it.step(GameInput(), hasEnergy = false) }.first { it.robots.single().x > it.agent.x + 1.5f }
+        assertTrue(passed.agent.isInvisible)
+        val away = generateSequence(passed) { it.step(GameInput(horizontal = -1)) }.take(90).toList()
+        assertTrue(away.none { it.isAgentCaught || it.robots.single().mode == RobotMode.WARNING })
     }
 
     @Test

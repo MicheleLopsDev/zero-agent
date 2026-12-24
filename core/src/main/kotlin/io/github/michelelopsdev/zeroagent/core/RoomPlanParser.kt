@@ -1,6 +1,6 @@
 package io.github.michelelopsdev.zeroagent.core
 
-private const val LIFT_WIDTH = 2
+private const val LIFT_WIDTH = 3
 
 /** Trasforma le righe di testo in caselle. Si ferma al primo errore. */
 internal class RoomPlanParser(private val roomId: String, private val rows: List<String>) {

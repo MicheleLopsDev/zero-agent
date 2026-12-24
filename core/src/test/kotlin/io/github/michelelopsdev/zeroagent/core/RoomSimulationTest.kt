@@ -68,7 +68,7 @@ class RoomSimulationTest {
 
     @Test
     fun `il montacarichi porta l'agente alla fermata successiva`() {
-        val room = room(9 to "...ee", 16 to "...EE").copy(agent = Agent(x = 5f, y = 16f))
+        val room = room(9 to "...eee", 16 to "...EEE").copy(agent = Agent(x = 5f, y = 16f))
         val riding = room.step(GameInput(vertical = -1))
         assertTrue(riding.currentLift!!.isMoving)
         val arrived = riding.after(120)

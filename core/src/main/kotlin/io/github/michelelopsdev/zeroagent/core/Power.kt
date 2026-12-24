@@ -28,6 +28,12 @@ internal fun GameState.recharged(): GameState {
     return if (next < 1f) copy(recharge = next) else copy(energy = energy + 1, recharge = 0f)
 }
 
+/** Doppia capriola e scatto usano una parte di tacca: si prende prima dalla ricarica in corso. */
+internal fun GameState.spentOnAirMove(): GameState = when {
+    recharge >= Tuning.AIR_MOVE_ENERGY -> copy(recharge = recharge - Tuning.AIR_MOVE_ENERGY)
+    else -> copy(energy = energy - 1, recharge = recharge + 1 - Tuning.AIR_MOVE_ENERGY)
+}
+
 /** La pistola EMP di Zero, che svuota la batteria: più era carica, più il robot resta spento. O l'invisibilità di X, che funziona solo da ferma e si spegne premendo di nuovo. */
 private fun GameState.usePersonalPower(input: GameInput): GameState {
     val agent = room.agent

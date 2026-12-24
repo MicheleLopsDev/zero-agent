@@ -8,6 +8,8 @@ import io.github.michelelopsdev.zeroagent.core.Room
 import io.github.michelelopsdev.zeroagent.core.RoomMap
 import io.github.michelelopsdev.zeroagent.core.RoomPlan
 import io.github.michelelopsdev.zeroagent.core.Side
+import io.github.michelelopsdev.zeroagent.core.callLift
+import io.github.michelelopsdev.zeroagent.core.callableLift
 import io.github.michelelopsdev.zeroagent.core.isAgentCaught
 import io.github.michelelopsdev.zeroagent.core.isAgentShocked
 import io.github.michelelopsdev.zeroagent.core.isReachableBy
@@ -35,20 +37,22 @@ class RoomSolvabilityTest {
     @Test
     fun `con l'Agente X e lo scatto non si resta mai bloccati`() = checkRooms(AgentKind.X, MOVES + DASHES + RIDES)
 
-    private fun checkRooms(kind: AgentKind, allMoves: List<Move>) {
-        for (map in RoomLibrary.load(kind).flatten().map(::RoomMap).filter { !it.isRun }) {
-            for (entrance in Side.entries) {
-                val start = Position(Room(map, setOf(entrance), map.agentAt(entrance, kind), robots = emptyList()))
-                val moves = explore(start) { room -> allMoves.mapNotNull { perform(room, it) } }
-                val missing = map.spots.filter { spot -> moves.keys.none { spot.isReachableBy(it.room.agent) } }
-                assertEquals(emptyList(), missing, "${map.plan.id}, da $entrance: punti mai raggiunti")
-
-                val reversed = moves.flatMap { (from, next) -> next.map { it to from } }.groupBy({ it.first }, { it.second })
-                val safe = reachable(from = moves.keys.filter { it.isOutside }, reversed)
-                val stuck = (moves.keys - safe).map { it.room.agent.x to it.room.agent.y }
-                assertEquals(emptyList(), stuck, "${map.plan.id}, da $entrance: posizioni senza uscita")
-            }
+    /** Le stanze non dipendono una dall'altra: si controllano insieme, o servirebbero molti minuti. */
+    private fun checkRooms(kind: AgentKind, allMoves: List<Move>) =
+        RoomLibrary.load(kind).flatten().map(::RoomMap).filter { !it.isRun }.parallelStream().forEach { map ->
+            for (entrance in Side.entries) checkRoom(map, entrance, kind, allMoves)
         }
+
+    private fun checkRoom(map: RoomMap, entrance: Side, kind: AgentKind, allMoves: List<Move>) {
+        val start = Position(Room(map, setOf(entrance), map.agentAt(entrance, kind), robots = emptyList()))
+        val moves = explore(start) { room -> allMoves.mapNotNull { perform(room, it) } }
+        val missing = map.spots.filter { spot -> moves.keys.none { spot.isReachableBy(it.room.agent) } }
+        assertEquals(emptyList(), missing, "${map.plan.id}, da $entrance: punti mai raggiunti")
+
+        val reversed = moves.flatMap { (from, next) -> next.map { it to from } }.groupBy({ it.first }, { it.second })
+        val safe = reachable(from = moves.keys.filter { it.isOutside }, reversed)
+        val stuck = (moves.keys - safe).map { it.room.agent.x to it.room.agent.y }
+        assertEquals(emptyList(), stuck, "${map.plan.id}, da $entrance: posizioni senza uscita")
     }
 
     /** Tutte le posizioni possibili, ognuna con quelle che si raggiungono con una mossa. */
@@ -58,7 +62,7 @@ class RoomSolvabilityTest {
         val toVisit = ArrayDeque(known.keys)
         while (toVisit.isNotEmpty()) {
             val position = toVisit.removeFirst()
-            val next = if (position.isOutside) emptyList() else performAll(position.room) + listOfNotNull(afterTerminal(position.room))
+            val next = if (position.isOutside) emptyList() else performAll(position.room) + listOfNotNull(afterTerminal(position.room), afterCall(position.room))
             moves[position] = next.distinct().map { found -> known.getOrPut(found) { found.also(toVisit::add) } }
         }
         return moves
@@ -68,6 +72,13 @@ class RoomSolvabilityTest {
     private fun afterTerminal(room: Room): Position? {
         val isAtTerminal = room.map.spots.any { it.kind == Cell.TERMINAL && it.isReachableBy(room.agent) }
         return if (isAtTerminal) Position(room.copy(lifts = room.map.shafts.map { Lift(it) })) else null
+    }
+
+    /** Dal bordo del pozzo si chiama il montacarichi, anche senza telecomando. Null se l'agente sporge e gli sbarra la strada. */
+    private fun afterCall(room: Room): Position? {
+        val lift = room.callableLift(isRemote = false) ?: return null
+        return generateSequence(room.callLift(lift)) { it.step(GameInput()) }.take(MAX_STEPS)
+            .firstOrNull { next -> next.lifts.none { it.isMoving } }?.let(::Position)
     }
 
     private fun reachable(from: List<Position>, moves: Map<Position, List<Position>>): Set<Position> {

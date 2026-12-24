@@ -68,7 +68,7 @@ private fun DrawScope.drawWallBeam(spot: TrapSpot, trap: Trap, viewport: RoomVie
 }
 
 private fun DrawScope.drawWakeUp(robot: Robot, viewport: RoomViewport) {
-    val center = Offset(viewport.x(robot.x), viewport.y(robot.patrol.y - 1.35f))
+    val center = Offset(viewport.x(robot.x), viewport.y(robot.floor.y - 1.35f))
     drawCircle(BunkerColors.Alarm, viewport.cell * 0.4f, center, alpha = 0.35f)
     drawCircle(BunkerColors.Alarm, viewport.cell * 0.16f, center)
 }

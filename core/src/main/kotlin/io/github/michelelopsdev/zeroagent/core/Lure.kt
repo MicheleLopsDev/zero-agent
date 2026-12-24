@@ -17,9 +17,9 @@ data class Lure(
     val flight: Float
         get() = (1f - (seconds - Tuning.LURE_SECONDS) / Tuning.LURE_FLIGHT_SECONDS).coerceAtMost(1f)
 
-    /** La sentono solo i robot della piattaforma su cui è caduta. */
+    /** La sentono solo i robot che possono raggiungerla. */
     fun attracts(robot: Robot): Boolean =
-        flight == 1f && !robot.isOff && abs(robot.patrol.y - y) < 0.5f && x in robot.patrol.from - 0.5f..robot.patrol.to + 0.5f
+        flight == 1f && !robot.isOff && abs(robot.floor.y - y) < 0.5f && x in robot.floor
 
     internal fun step(): Lure? = copy(seconds = seconds - Game.STEP_SECONDS).takeIf { it.seconds > 0f }
 }

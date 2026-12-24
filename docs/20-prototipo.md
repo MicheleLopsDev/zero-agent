@@ -58,7 +58,7 @@ Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **A
 | **EMP** | Sparare davanti a sé. Svuota la batteria anche se va a vuoto |
 | **RADIO**, **SCAN**, **LURE** o **KEY**, al posto di EMP con il Disturbo radio, lo Scanner, l'Esca o il Passe-partout in mano | Un tocco lo usa; tenuto premuto mezzo secondo si torna alla pistola |
 | **SPARISCI**, al posto di EMP con l'Agente X | Il suo potere, spiegato nella schermata iniziale |
-| **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console. Per un'altra ricerca bisogna lasciarlo e premerlo di nuovo. Con il Telecomando, dove non c'è niente da cercare, chiama il montacarichi |
+| **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console. Per un'altra ricerca bisogna lasciarlo e premerlo di nuovo. Dove non c'è niente da cercare chiama il montacarichi: dal bordo del suo pozzo, o da tutto il piano con il Telecomando |
 | Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
 | Nota e altoparlante, in alto a destra nella schermata iniziale e in pausa | Accendere e spegnere la [musica e gli effetti](26-suoni-e-musica.md) |
 | Lucchetto, in alto a sinistra | Scegliere tocco o joystick e spostare i tasti |
@@ -73,7 +73,7 @@ Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **A
 
 **Spostare i tasti.** Toccando il lucchetto, in alto a sinistra, si apre, il gioco si ferma e compaiono i tasti. Si trascinano dove si vuole, senza poter uscire dallo schermo. *Posizioni iniziali* li rimette a posto. Un altro tocco sul lucchetto li blocca e lascia il gioco in pausa, per riprendere con calma. Le scelte restano salvate anche chiudendo l'app.
 
-I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di luce del robot diventa rosso quando vede l'agente: per ora è solo un avviso.
+I terminali riportano anche i montacarichi alla posizione iniziale. Il cono di luce del robot diventa rosso quando vede l'agente: poi insegue, e se lo perde [lo cerca](31-robot-e-pedane.md).
 
 ## 3. Cosa manca
 
@@ -102,6 +102,7 @@ La [storia](27-storia-nel-gioco.md) c'è, ma i suoi testi non sono nel repositor
 | `:core` | `Climbing`, `Shot`, `Power` | Bordi, pistola EMP, tasto POWER con Scudo, Rampino, Disturbo radio, Scanner ed Esca |
 | `:core` | `Terminals` | Lo sblocco dei terminali e il Passe-partout |
 | `:core` | `Lure` | Il lancio dell'Esca e quali robot attira |
+| `:core` | `RobotFloor` | Dove può camminare un robot, pedane comprese |
 | `:core` | `LiftMovement` | I montacarichi in viaggio, con o senza l'agente sopra, e chiamati da lontano |
 | `:core` | `Dash` | Il movimento in aria dell'Agente X |
 | `:core` | `Cipher`, `NewGame` | Il cifrario e l'inizio di una partita |
@@ -130,7 +131,7 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **206 test verdi**, lint senza segnalazioni.
+- **218 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con ognuno senza usare la batteria, con Zero e la doppia capriola, con X e i suoi movimenti in aria. **I robot non sono considerati.**
 - Una partita salvata e riletta è identica e continua allo stesso modo: provato con entrambi gli agenti in 300 momenti casuali.
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.

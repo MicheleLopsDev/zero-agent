@@ -139,9 +139,9 @@ data class GameState(
         }
     }
 
-    /** Il montacarichi che SEARCH chiamerebbe adesso: solo con il telecomando e dove non c'è niente da cercare. */
+    /** Il montacarichi che SEARCH chiamerebbe adesso: dal bordo del suo pozzo o, con il telecomando, da ogni punto del piano. Mai dove c'è qualcosa da cercare. */
     val callableLift: Lift?
-        get() = if (Upgrade.LIFT_REMOTE in upgrades && phase == Phase.PLAYING && reachableSpot == null) room.callableLift else null
+        get() = if (phase == Phase.PLAYING && reachableSpot == null) room.callableLift(isRemote = Upgrade.LIFT_REMOTE in upgrades) else null
 
     internal fun withNotice(notice: Notice, seconds: Float = Tuning.NOTICE_SECONDS) =
         copy(notice = notice, noticeSeconds = seconds, timeChange = 0)

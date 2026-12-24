@@ -10,7 +10,7 @@ class UpgradeTest {
     private val wait = GameInput()
 
     /** Due montacarichi: quello di sinistra parte in alto, quello di destra è già in basso. Il mobile è in fondo a destra. */
-    private val map = room(12 to "=====EE=============ee====", 16 to "....................T...M.", 17 to "=====ee=============EE====").map
+    private val map = room(12 to "=====EEE============eee===", 16 to "....................T...M.", 17 to "=====eee============EEE===").map
     private val terminal = SpotId(0, map.spots.first { it.kind == Cell.TERMINAL })
 
     private fun gameAt(x: Float, vararg upgrades: Upgrade): Game {
@@ -50,8 +50,15 @@ class UpgradeTest {
     }
 
     @Test
+    fun `dal bordo del pozzo il montacarichi si chiama anche senza telecomando`() {
+        val game = gameAt(x = 9.5f)
+        repeat(120) { game.step(search) }
+        assertEquals(17f, game.state.room.lifts.first().y)
+    }
+
+    @Test
     fun `senza telecomando, o davanti a un mobile, il montacarichi non si muove`() {
-        for (game in listOf(gameAt(x = 12f), gameAt(x = 25.5f, Upgrade.LIFT_REMOTE))) {
+        for (game in listOf(gameAt(x = 13f), gameAt(x = 25.5f, Upgrade.LIFT_REMOTE))) {
             repeat(30) { game.step(search) }
             game.step(wait)
             assertEquals(12f, game.state.room.lifts.first().y)

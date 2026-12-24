@@ -1,10 +1,11 @@
 package io.github.michelelopsdev.zeroagent.core
 
-/** Montacarichi a posto e robot fermi. Con tutti i terminali sbloccati insieme la stanza è finita. */
+/** Montacarichi a posto, con chi c'è sopra, e robot fermi. Con tutti i terminali sbloccati insieme la stanza è finita. */
 internal fun unlockTerminal(current: GameState, id: SpotId): GameState {
+    val lifts = current.room.map.liftsAtStart()
     val room = current.room.copy(
-        lifts = current.room.map.liftsAtStart(),
-        robots = current.room.robots.map { it.calmed() },
+        lifts = lifts,
+        robots = current.room.lifts.zip(lifts).fold(current.room.robots) { robots, (before, after) -> robots.carriedBy(before, after) }.map { it.calmed() },
         robotStopSeconds = Tuning.ROBOT_STOP_SECONDS,
     )
     val unlocked = current.copy(

@@ -61,9 +61,9 @@
     <string name="map_terminals">Terminaux %1$d/%2$d</string>
     <string name="map_bonuses">Bonus %1$d</string>
     <string name="map_done">Terminée</string>
-    <string name="help_more">La double galipette utilise une charge de batterie. Un tir EMP les utilise toutes : plus il y en avait, plus le robot reste éteint. La batterie se recharge seule, plus vite pour chaque batterie trouvée.\nAccroché à un rebord : haut pour monter, bas pour lâcher.\nAprès un moment, ton rival vient refermer les terminaux : reste devant, il renonce.\nAvec le brouilleur radio en main, maintiens %1$s pour revenir au pistolet EMP.</string>
+    <string name="help_more">La double galipette utilise une demi-charge de batterie. Un tir EMP les utilise toutes : plus il y en avait, plus le robot reste éteint. La batterie se recharge seule, plus vite pour chaque batterie trouvée.\nAccroché à un rebord : haut pour monter, bas pour lâcher.\nAprès un moment, ton rival vient refermer les terminaux : reste devant, il renonce.\nAvec le brouilleur radio en main, maintiens %1$s pour revenir au pistolet EMP.</string>
     <string name="notice_decoder_found">Décodeur : les terminaux se déverrouillent deux fois plus vite</string>
-    <string name="notice_lift_remote_found">Télécommande : FOUILLE appelle le monte-charge à ton étage</string>
+    <string name="notice_lift_remote_found">Télécommande : FOUILLE appelle le monte-charge même de loin</string>
     <string name="action_unlock">DÉVERROUILLER</string>
     <string name="action_transmit">TRANSMETTRE</string>
     <string name="rival_x">L'Agente X</string>
@@ -77,7 +77,7 @@
     <string name="won_text_x">Mission accomplie. Score : %1$d</string>
     <string name="help_touch_x">Fais glisser ton pouce à gauche de l'écran pour courir, vers le haut et le bas sur le monte-charge. Maintiens FOUILLE devant les meubles et les terminaux. Maintiens SAUT en courant pour t'élancer dans les airs. CACHE te rend invisible tant que tu restes immobile.</string>
     <string name="help_keys_x">Flèches ou WASD pour courir et utiliser les monte-charges, Espace pour sauter : maintiens-la en courant pour t'élancer dans les airs. Maintiens E pour fouiller et déverrouiller les terminaux. Q te rend invisible tant que tu restes immobile. Échap met en pause, F11 passe en plein écran.</string>
-    <string name="help_more_x">L'élan utilise une charge de batterie. La batterie se recharge seule, plus vite pour chaque batterie trouvée. Tu restes invisible aux robots tant que tu es immobile, mais la batterie se vide.\nAprès un moment, ton rival vient refermer les terminaux : reste devant, il renonce.\nAvec le brouilleur radio en main, maintiens %1$s pour revenir à l'invisibilité.</string>
+    <string name="help_more_x">L'élan utilise une demi-charge de batterie. La batterie se recharge seule, plus vite pour chaque batterie trouvée. Tu restes invisible aux robots tant que tu es immobile, mais la batterie se vide.\nAprès un moment, ton rival vient refermer les terminaux : reste devant, il renonce.\nAvec le brouilleur radio en main, maintiens %1$s pour revenir à l'invisibilité.</string>
     <string name="cipher">Chiffreur</string>
     <string name="cipher_back">Retour</string>
     <string name="cipher_hint">Indice : -%1$d s</string>

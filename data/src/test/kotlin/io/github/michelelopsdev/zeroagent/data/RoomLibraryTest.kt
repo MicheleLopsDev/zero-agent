@@ -4,6 +4,7 @@ import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Cell
 import io.github.michelelopsdev.zeroagent.core.Game
 import io.github.michelelopsdev.zeroagent.core.GameInput
+import io.github.michelelopsdev.zeroagent.core.Lift
 import io.github.michelelopsdev.zeroagent.core.RobotMode
 import io.github.michelelopsdev.zeroagent.core.Room
 import io.github.michelelopsdev.zeroagent.core.RoomMap
@@ -66,6 +67,18 @@ class RoomLibraryTest {
         }
     }
 
+    /** Il terminale riporta le pedane al loro posto: chi lo usa non deve stare sopra una di loro. */
+    @Test
+    fun `le pedane hanno colonne loro e nessun terminale accanto`() {
+        for (map in levels.flatten().map(::RoomMap)) {
+            val columns = map.shafts.flatMap { shaft -> List(Lift.WIDTH.toInt()) { shaft.column + it } }
+            assertEquals(columns.distinct(), columns, map.plan.id)
+            for (terminal in map.spots.filter { it.kind == Cell.TERMINAL }) {
+                assertTrue((-1..1).none { map.plan.cellAt(terminal.column + it, terminal.row + 1).isLift }, "${map.plan.id}: $terminal")
+            }
+        }
+    }
+
     @Test
     fun `solo la sala finale ha la console, e nient'altro da cercare`() {
         for (level in levels) {
@@ -75,8 +88,8 @@ class RoomLibraryTest {
     }
 
     @Test
-    fun `ogni robot ha almeno 7 caselle da percorrere`() {
-        for (map in levels.flatten().map(::RoomMap).filter { !it.isRun }) for (patrol in map.patrols) assertTrue(patrol.to - patrol.from >= 6f, "${map.plan.id}: $patrol")
+    fun `ogni robot ha almeno 6 caselle da percorrere`() {
+        for (map in levels.flatten().map(::RoomMap).filter { !it.isRun }) for (patrol in map.patrols) assertTrue(patrol.to - patrol.from >= 5f, "${map.plan.id}: $patrol")
     }
 
     @Test

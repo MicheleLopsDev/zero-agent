@@ -269,11 +269,15 @@ class GameTest {
     }
 
     @Test
-    fun `la doppia capriola usa una tacca, il salto normale no, e senza batteria non si fa`() {
+    fun `la doppia capriola usa mezza tacca, come lo scatto di X, il salto normale no, e senza batteria non si fa`() {
         val game = Game(rooms, seed = 1)
         game.enter(0)
         game.jumpTwice()
         assertEquals(Tuning.START_ENERGY - 1, game.state.energy)
+        assertTrue(game.state.recharge in 0.5f..0.6f)
+        assertTrue(game.jumpTwice())
+        assertEquals(Tuning.START_ENERGY - 1, game.state.energy)
+        assertTrue(game.state.recharge < 0.3f)
         game.step(GameInput(jump = true))
         game.repeat(90, wait)
         assertEquals(Tuning.START_ENERGY - 1, game.state.energy)

@@ -104,6 +104,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 28 | [Elettricità](docs/28-elettricita.md) | Robot elettrificati e trappole elettriche |
 | 29 | [Percorso finale](docs/29-percorso-finale.md) | Come si chiude il livello 4 |
 | 30 | [Uscita](docs/30-uscita.md) | Versione definitiva e di prova, chiave di firma, che cosa manca |
+| 31 | [Robot, pedane e batteria](docs/31-robot-e-pedane.md) | Le correzioni dopo la prima prova |
 | | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 
 ## Compilare

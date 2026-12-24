@@ -32,7 +32,7 @@ Sempre disponibili, senza energia né tempi di attesa.
 | Corsa | Spostarsi e scappare dai robot | `<` o `>` tenuto premuto | 6 caselle al secondo; un robot in pattuglia ne fa 2,5 | Nessuna corsa lenta: una sola velocità |
 | Salto con capriola | Superare vuoti e robot | `JUMP` | 2 caselle in alto, 3 di vuoto, circa 0,7 secondi | La direzione si può correggere poco in volo |
 | Bordo quasi preso | Salvare un salto quasi giusto | Automatico | Entro mezza casella dai piedi | Già nel prototipo. Vale per tutti e due gli agenti |
-| **Doppia capriola, solo Zero** | Salire più in alto | Un secondo tocco su `JUMP`, in volo | 1 casella in più: 3,2 invece di 2,2 | Una sola per salto; usa 1 tacca di batteria |
+| **Doppia capriola, solo Zero** | Salire più in alto | Un secondo tocco su `JUMP`, in volo | 1 casella in più: 3,2 invece di 2,2 | Una sola per salto; usa mezza tacca di batteria |
 | **Aggrapparsi, solo Zero** | Salire di un piano senza montacarichi, sfuggire a un robot | Automatico: saltando verso un bordo. **Su** per salire, **giù** per lasciarsi cadere, `JUMP` per saltare via | Dopo la doppia capriola arriva a un bordo alto 4 caselle, cioè un piano; 0,8 secondi per salire | Non si può cercare né sparare |
 | Caduta | Scendere in fretta | Si cammina oltre il bordo | Nessun danno, da qualsiasi altezza | Nel vuoto si perde 1 minuto |
 | Ricerca | Aprire un mobile | `SEARCH` tenuto premuto | 3 secondi | Fermi ed esposti; se ci si interrompe, il progresso resta |
@@ -45,7 +45,7 @@ Sempre disponibili, senza energia né tempi di attesa.
 
 **Anche i bordi dei vuoti si afferrano:** cadendo, spingendo verso il bordo, Zero può salvarsi.
 
-**Restare sospesi.** Nessun limite di durata: il tempo della partita corre già. Da sospeso Zero non è visto e i robot, che restano sul loro piano, non lo toccano. Dopo essersi lasciato cadere non si riaggancia allo stesso bordo finché non tocca terra.
+**Restare sospesi.** Nessun limite di durata: il tempo della partita corre già. Da sospeso Zero non è visto e i robot del piano sotto non lo toccano. Dopo essersi lasciato cadere non si riaggancia allo stesso bordo finché non tocca terra.
 
 **Che cosa cambia nelle 6 stanze di adesso.** Conti fatti sulle piante. Con il codice, un test prova tutti i movimenti in ogni stanza: i bordi si afferrano davvero e non si resta mai bloccati. Un altro controlla che tutto si raggiunga anche con il solo salto normale.
 
@@ -92,7 +92,7 @@ La batteria alimenta **solo i poteri personali**, doppia capriola compresa; i bo
 | **Decodificatore** | I terminali si sbloccano più in fretta, anche quelli richiusi dal rivale | Metà del tempo: 1 secondo invece di 2, 2 invece di 4 |
 | **Telecomando** | I montacarichi si chiamano da lontano: `SEARCH`, dove non c'è niente da cercare, fa arrivare al proprio piano il più vicino che ci si ferma | Una pressione, una chiamata |
 
-Il telecomando funziona anche davanti a un mobile già vuoto. Non sposta il montacarichi verso altri piani: per quello ci si sale. Se l'agente è sotto, il montacarichi aspetta come sempre.
+Dal bordo del pozzo la pedana [si chiama sempre](31-robot-e-pedane.md#chiamare-una-pedana), anche senza telecomando. Il telecomando funziona da qualsiasi punto del piano, anche davanti a un mobile già vuoto e con un robot sulla pedana. Non sposta il montacarichi verso altri piani: per quello ci si sale. Se l'agente è sotto, il montacarichi aspetta come sempre.
 
 Trovando un bonus o un potenziamento, una frase dice a cosa serve. Fermare il tempo con un'immagine la prima volta è un'idea per dopo.
 

@@ -12,15 +12,15 @@ class RoomPlanTest {
         #..............................#
         #..............................#
         #........M............M........#
-        #.......=======ee=======.......#
+        #.......=======eee======.......#
         #..............................#
         #..............................#
         #..M.....R..................M..#
-        #==============ee==============#
+        #==============eee=============#
         #..............................#
         #..............................#
         #.......M.............R........#
-        #.....=========EE=========.....#
+        #.....=========EEE========.....#
         #..............................#
         D.==........................==.D
         D.==................T.......==.D
@@ -74,14 +74,14 @@ class RoomPlanTest {
     }
 
     @Test
-    fun `un montacarichi non largo due caselle è rifiutato`() {
+    fun `un montacarichi non largo tre caselle è rifiutato`() {
         assertProblem(
-            "Stanza prova, riga 14, colonna 16: larghezza del montacarichi 1 invece di 2",
-            replaceRow(13) { it.replace("EE", "E=") },
+            "Stanza prova, riga 14, colonna 16: larghezza del montacarichi 2 invece di 3",
+            replaceRow(13) { it.replace("EEE", "EE=") },
         )
         assertProblem(
-            "Stanza prova, riga 14, colonna 16: larghezza del montacarichi 3 invece di 2",
-            replaceRow(13) { it.replace("EE=", "EEE") },
+            "Stanza prova, riga 14, colonna 16: larghezza del montacarichi 4 invece di 3",
+            replaceRow(13) { it.replace("EEE=", "EEEE") },
         )
     }
 
@@ -89,11 +89,11 @@ class RoomPlanTest {
     fun `un montacarichi ha una sola posizione di partenza`() {
         assertProblem(
             "Stanza prova, riga 6, colonna 16: il montacarichi ha 0 posizioni di partenza invece di 1",
-            replaceRow(13) { it.replace("EE", "ee") },
+            replaceRow(13) { it.replace("EEE", "eee") },
         )
         assertProblem(
             "Stanza prova, riga 6, colonna 16: il montacarichi ha 2 posizioni di partenza invece di 1",
-            replaceRow(9) { it.replace("ee", "EE") },
+            replaceRow(9) { it.replace("eee", "EEE") },
         )
     }
 

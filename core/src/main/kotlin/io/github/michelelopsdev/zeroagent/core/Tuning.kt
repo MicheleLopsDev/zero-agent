@@ -63,7 +63,8 @@ object Tuning {
     const val DASH_SECONDS = 0.35f
     const val INVISIBLE_SECONDS = 5f // per ogni tacca
 
-    // Batteria, in tacche, e pistola EMP
+    // Batteria, in tacche, e pistola EMP. La doppia capriola di Zero e lo scatto di X costano uguale
+    const val AIR_MOVE_ENERGY = 0.5f
     const val MAX_ENERGY = 6
     const val START_ENERGY = 4
     const val BATTERY_ENERGY = 2
@@ -136,7 +137,10 @@ object Tuning {
     // Inseguimento: più veloce della ronda, più lento dell'agente
     const val ROBOT_CHASE_SPEED = 4.5f
     const val ROBOT_WARNING_SECONDS = 0.5f
-    const val ROBOT_MEMORY_SECONDS = 1.5f
+
+    // Perso di vista l'agente, un robot lo cerca avanti e indietro, fino a questa distanza
+    const val ROBOT_SEARCH_REACH = 3f
+    const val ROBOT_SEARCH_SECONDS = 5f
     const val ROBOT_CALM_SECONDS = 2f
 
     // Il robot con il raggio: cammina, carica e spara

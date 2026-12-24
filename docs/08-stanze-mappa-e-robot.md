@@ -114,7 +114,7 @@ Robot cingolati con cono visivo, rosso nel documento base e giallo ambra nella [
 
 | Comportamento | Cosa fa | Quando |
 | --- | --- | --- |
-| Ronda | Va avanti e indietro sulla sua piattaforma | Già nel prototipo |
+| Ronda | Va avanti e indietro su [tutto il pavimento](31-robot-e-pedane.md#3-il-pavimento-dei-robot), pedane comprese | Già nel prototipo |
 | **Inseguimento** | Se vede l'agente lo insegue, più veloce che in ronda | Già nel prototipo |
 | [Sentinella](22-stanze-del-livello-2.md#2-la-sentinella) | Sta ferma e si gira a intervalli | Livello 2, già nel prototipo |
 | [Raggio](23-stanze-del-livello-3.md#2-il-robot-con-il-raggio) | Cammina, si ferma ed emette una scarica, a intervalli regolari. Non insegue | Livello 3, già nel prototipo |
@@ -127,11 +127,11 @@ Regole **già nel prototipo**, con valori da provare giocando:
 
 | Domanda | Regola |
 | --- | --- |
-| Quando ti vede | Se sei davanti a lui, entro 5 caselle, sul suo tratto di piattaforma. Da sospesi non si è visti |
+| Quando ti vede | Se sei davanti a lui, entro 5 caselle, sul pavimento che può raggiungere, pedane ferme comprese. Da sospesi non si è visti |
 | Come avvisa | Si ferma mezzo secondo e la luce diventa rossa. Poi parte |
 | Quanto corre | 4,5 caselle al secondo: più della ronda, 2,5, meno dell'agente, 6 |
-| Dove arriva | Fino alla fine della sua piattaforma, mai oltre |
-| Quando smette | Dopo 1,5 secondi senza vederti. Poi torna in ronda da dove si trova |
+| Dove arriva | Fino alla fine del pavimento, pedane allineate comprese. Non cade mai |
+| Quando smette | Arriva dove ti ha visto, ti [cerca lì intorno](31-robot-e-pedane.md#2-quando-un-robot-ti-perde-di-vista) per 5 secondi, poi torna in ronda |
 | Quanto costa | **Essere visti non costa tempo.** Costa solo il contatto, 1 minuto come sempre |
 
 **Nessuna doppia punizione.** L'allarme che toglie 30 secondi scatta aprendo certi mobili e non fa partire i robot. Entrando in una stanza, anche dopo una cattura, i robot sono tutti in ronda e non inseguono per 2 secondi.

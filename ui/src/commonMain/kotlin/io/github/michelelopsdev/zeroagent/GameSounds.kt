@@ -133,7 +133,7 @@ private fun playTraps(before: Room, now: Room, play: (Sound) -> Unit) {
 }
 
 private fun robotSound(robot: Robot, agent: Agent): Sound? {
-    val isFarBeam = robot.patrol.kind == RobotKind.BEAMER && abs(robot.patrol.y - agent.y) > BEAM_HEARING
+    val isFarBeam = robot.patrol.kind == RobotKind.BEAMER && abs(robot.floor.y - agent.y) > BEAM_HEARING
     return when (robot.mode) {
         RobotMode.WARNING -> when (robot.patrol.kind) {
             RobotKind.BEAMER -> Sound.BEAM_CHARGE
@@ -141,7 +141,7 @@ private fun robotSound(robot: Robot, agent: Agent): Sound? {
             else -> Sound.ROBOT_ALERT
         }
         RobotMode.FIRING -> if (robot.patrol.kind == RobotKind.SPARKER) Sound.SPARK else Sound.BEAM
-        RobotMode.PATROL, RobotMode.CHASE -> null
+        RobotMode.PATROL, RobotMode.CHASE, RobotMode.SEARCH -> null
     }.takeUnless { isFarBeam }
 }
 

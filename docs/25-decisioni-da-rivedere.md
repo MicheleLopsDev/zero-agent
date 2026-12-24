@@ -79,7 +79,19 @@ Regole e piante: [documento 29](29-percorso-finale.md).
 | La scossa colpisce anche X invisibile sopra una piastra | L'invisibilità protegge solo dai robot | |
 | Il robot si carica a 3 caselle ma colpisce a 2,5 | Chi lo sfiora fa in tempo ad allontanarsi | Stessa distanza, più severo |
 | Tempi dei livelli invariati dopo le trappole | Nella [stima](28-elettricita.md#8-che-cosa-è-stato-controllato) chi segue la spia perde al massimo un punto su cento | Meno trappole, se risulta troppo difficile |
-| **Nessun robot vede chi è sul montacarichi** accanto | È un posto sicuro, uguale per tutti i robot, e il cono di luce finisce al bordo | Farli vedere anche lì: più difficile aspettare il momento giusto |
+
+### Robot e pedane
+
+Le regole sono del maintainer, questi dettagli dell'assistente: [documento 31](31-robot-e-pedane.md).
+
+| Scelta | Perché | Alternativa |
+| --- | --- | --- |
+| **Dal bordo del pozzo la pedana si chiama con CERCA**, senza Telecomando | Con le pedane larghe, senza questa regola si restava bloccati in 17 stanze | Pedane larghe 2, o piante da rifare |
+| Doppia capriola e scatto a mezza tacca | Costavano già uguale, una tacca: così restano pari e Zero salta più spesso | Mezza solo a Zero |
+| Pedane larghe 3 caselle | Una in più: c'è posto per andare avanti e indietro | 4, ma toglie molto pavimento |
+| Ricerca di 5 secondi, fino a 3 caselle, per tutti e due gli agenti | Una tacca di invisibilità dura altrettanto | Più breve con Zero |
+| I robot si fermano a 3 caselle dalle porte dell'ascensore | Nessuna cattura appena entrati | 2 caselle |
+| Una sentinella portata su un altro piano fa la ronda | Il suo posto non c'è più | Resta ferma dove scende |
 
 ## 4. Suoni e musica
 
@@ -129,7 +141,7 @@ Come si crea e che cosa manca: [documento 30](30-uscita.md).
 | L'agente X si sblocca finendo i quattro livelli una volta, e può giocarli subito tutti | I livelli già aperti restano aperti | Farle ricominciare dal primo livello |
 | Due versioni separate: definitiva e di prova | Si giudica tutto senza dover prima finire il gioco | Una sola, con un codice segreto |
 | Si installano una accanto all'altra, con salvataggi separati | Provare non rovina la partita vera | |
-| Numero di versione 1.0.0-rc1 | È una candidata; la 1.0.0 sarà quella pubblicata | |
+| Numero di versione 1.0.0-rc2 | È una candidata; la 1.0.0 sarà quella pubblicata | |
 | I file della storia escono insieme al gioco, in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica) | **Deciso dal maintainer** | |
 
 ## 8. Domande ancora senza risposta

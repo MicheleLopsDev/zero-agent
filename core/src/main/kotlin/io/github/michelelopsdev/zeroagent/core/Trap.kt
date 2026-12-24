@@ -68,8 +68,8 @@ internal fun Room.trapsAhead(isSearching: Boolean): List<Int> = map.traps.indice
 
 /** Un robot sospeso sopra una botola aperta non avrebbe senso: né uno sveglio che ci può passare, né uno spento che ci sta sopra. */
 private fun Room.isRobotOnTrapdoor(trapdoor: TrapSpot): Boolean = trapdoor.kind == TrapKind.TRAPDOOR && robots.any {
-    val isThere = if (it.isOff) it.box.right > trapdoor.from && it.box.left < trapdoor.to else trapdoor.from in it.patrol.from..it.patrol.to
-    it.patrol.y == trapdoor.y && isThere
+    val isThere = if (it.isOff) it.box.right > trapdoor.from && it.box.left < trapdoor.to else trapdoor.from in it.floor.from..it.floor.to
+    it.floor.y == trapdoor.y && isThere
 }
 
 /** Un piano è alto 4 caselle: anche in salto si resta sul proprio. */

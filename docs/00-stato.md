@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-24 | Correzioni dopo la prima prova: robot su tutto il pavimento e sulle pedane, che sono più larghe; ricerca dopo averti perso; mezza tacca per capriola e scatto | [Robot, pedane e batteria](31-robot-e-pedane.md) |
 | 2026-12-24 | Versione candidata 1.0.0-rc1: quella definitiva, con i livelli da sbloccare, separata da quella di prova. Non pubblicata | [Uscita](30-uscita.md) |
 | 2026-12-24 | Trappole elettriche, anche nascoste, dal livello 2 e robot elettrificati nel livello 4. I robot si illuminano prima di sparare | [Elettricità](28-elettricita.md) |
 | 2026-12-24 | Percorso finale del livello 4: tre stanze diverse per ogni agente, trappole accese dal rivale, cronometro a parte. Da provare | [Il percorso finale](29-percorso-finale.md) |

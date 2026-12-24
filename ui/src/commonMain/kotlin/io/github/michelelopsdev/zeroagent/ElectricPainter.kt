@@ -41,7 +41,7 @@ fun DrawScope.drawChargeGlow(robot: Robot, x: Float, viewport: RoomViewport) {
     val isSparker = robot.patrol.kind == RobotKind.SPARKER
     val color = if (isSparker) BunkerColors.Electric else BunkerColors.Alarm
     val charge = robot.seconds / if (isSparker) Tuning.SPARK_CHARGE_SECONDS else Tuning.BEAM_CHARGE_SECONDS
-    val center = Offset(viewport.x(x), viewport.y(robot.patrol.y - 0.6f))
+    val center = Offset(viewport.x(x), viewport.y(robot.floor.y - 0.6f))
     val radius = viewport.cell * (0.9f + 0.6f * charge)
     drawCircle(Brush.radialGradient(listOf(color.copy(alpha = 0.35f + 0.6f * charge), Color.Transparent), center, radius), radius, center)
 }
@@ -50,14 +50,14 @@ fun DrawScope.drawChargeGlow(robot: Robot, x: Float, viewport: RoomViewport) {
 fun DrawScope.drawCoils(robot: Robot, x: Float, hasLight: Boolean, isStopped: Boolean, viewport: RoomViewport, frameNanos: Long) {
     val cell = viewport.cell.toFloat()
     val isCharged = hasLight && !isStopped && (robot.mode != RobotMode.PATROL || robot.seconds == 0f)
-    val tops = listOf(-0.32f, 0.32f).map { Offset(viewport.x(x + it), viewport.y(robot.patrol.y - 1.3f)) }
+    val tops = listOf(-0.32f, 0.32f).map { Offset(viewport.x(x + it), viewport.y(robot.floor.y - 1.3f)) }
     for (top in tops) {
         drawLine(BunkerColors.Platform, top + Offset(0f, cell * 0.45f), top, cell * 0.1f)
         drawCircle(if (isCharged) BunkerColors.Electric else BunkerColors.Platform, cell * 0.13f, top)
     }
     if (isCharged) drawArc(tops.first(), tops.last(), cell * 0.25f, cell * 0.04f, frameNanos)
     if (robot.beam == null || isStopped) return
-    val from = Offset(viewport.x(x + robot.facing * Robot.HALF_WIDTH), viewport.y(robot.patrol.y - Robot.BEAM_HEIGHT))
+    val from = Offset(viewport.x(x + robot.facing * Robot.HALF_WIDTH), viewport.y(robot.floor.y - Robot.BEAM_HEIGHT))
     drawArc(from, Offset(viewport.x(robot.beamEnd), from.y), cell * 0.5f, cell * 0.1f, frameNanos)
 }
 

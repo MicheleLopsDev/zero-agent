@@ -26,23 +26,26 @@ class RobotChaseTest {
     }
 
     @Test
-    fun `dopo un secondo e mezzo senza vederlo torna in ronda da dove si trova`() {
+    fun `se lo perde lo cerca avanti e indietro lì intorno per 5 secondi, poi torna in ronda`() {
         val chasing = room.withAgentAt(robotX + 4f).after(45)
         assertEquals(RobotMode.CHASE, chasing.robot.mode)
-        val lost = chasing.withAgentAt(2f)
-        assertEquals(RobotMode.CHASE, lost.after(80).robot.mode)
-        assertEquals(RobotMode.PATROL, lost.after(95).robot.mode)
+        val steps = generateSequence(chasing.withAgentAt(2f)) { it.step(GameInput()) }.take(420).map { it.robot }.toList()
+        val searching = steps.filter { it.mode == RobotMode.SEARCH }
+        assertEquals(5f, searching.size * Game.STEP_SECONDS, 0.1f)
+        assertTrue(searching.all { it.x in chasing.robot.lastSeenX - 3.1f..chasing.robot.lastSeenX + 3.1f })
+        assertEquals(setOf(-1, 1), searching.map { it.facing }.toSet())
+        assertEquals(RobotMode.PATROL, steps.last().mode)
     }
 
     @Test
-    fun `non lascia mai la sua piattaforma`() {
+    fun `non cade mai dalla sua piattaforma`() {
         val platform = room(12 to "..R", 13 to "======")
         val chasing = generateSequence(platform.copy(agent = Agent(x = 6.5f, y = 13f))) { now ->
             // L'agente corre oltre il bordo e cade.
             now.step(GameInput(horizontal = 1))
         }.take(300).toList()
         assertTrue(chasing.any { it.robot.mode == RobotMode.CHASE })
-        assertTrue(chasing.all { it.robot.x in it.robot.patrol.from..it.robot.patrol.to && it.robot.patrol.y == 13f })
+        assertTrue(chasing.all { it.robot.x in it.robot.floor.from..it.robot.floor.to && it.robot.floor.y == 13f })
     }
 
     @Test

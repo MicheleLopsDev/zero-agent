@@ -65,8 +65,12 @@ class Game(private val rooms: List<RoomMap>, state: GameState) {
         val before = current.room.agent
         val hasUsedAirMove = room.agent.hasUsedAirMove && !before.hasUsedAirMove
         val hasUsedInvisibility = room.agent.invisibleSeconds > before.invisibleSeconds
-        val energy = if (hasUsedAirMove || hasUsedInvisibility) current.energy - 1 else current.energy
-        val moved = current.copy(room = room, energy = energy, searching = null, isSearchFinished = current.isSearchFinished && input.search)
+        val spent = when {
+            hasUsedAirMove -> current.spentOnAirMove()
+            hasUsedInvisibility -> current.copy(energy = current.energy - 1)
+            else -> current
+        }
+        val moved = spent.copy(room = room, searching = null, isSearchFinished = current.isSearchFinished && input.search)
             .lockedByRival(current.room.rival).usePower(input).recharged().expectRival().stepRun()
         return when {
             moved.room.isAgentCaught -> moved.savedByBonus() ?: capture(moved)

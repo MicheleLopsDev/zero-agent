@@ -34,8 +34,10 @@ private fun Room.moveOthers(): Room = copy(
     rival = rival?.step(isTerminalGuarded = rival.terminal.isReachableBy(agent)),
 )
 
-private fun Room.moveRobot(robot: Robot): Robot =
-    if (lure?.attracts(robot) == true) robot.goTo(lure.x, robotPace) else robot.step(agent, isCalm = calmSeconds > 0f, robotPace)
+private fun Room.moveRobot(placed: Robot): Robot {
+    val robot = placed.copy(floor = floorUnder(placed))
+    return if (lure?.attracts(robot) == true) robot.goTo(lure.x, robotPace) else robot.step(agent, isCalm = calmSeconds > 0f, robotPace)
+}
 
 val Room.isAgentCaught: Boolean
     get() = hasAgentFallen || isHitByTrap || catchingRobots.isNotEmpty()

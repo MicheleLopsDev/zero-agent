@@ -50,7 +50,7 @@ class LureTest {
         val landed = lure.copy(seconds = Tuning.LURE_SECONDS)
         assertTrue(landed.attracts(robot))
         assertFalse(landed.attracts(robot.turnedOff(3f)))
-        assertFalse(landed.attracts(robot.copy(patrol = robot.patrol.copy(y = 9f))))
+        assertFalse(landed.attracts(robot.copy(floor = robot.floor.copy(y = 9f))))
     }
 
     @Test

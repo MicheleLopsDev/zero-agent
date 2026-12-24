@@ -63,8 +63,9 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, icons: Map<Content, P
     state.room.lifts.forEachIndexed { index, lift ->
         drawLift(lift.shaft.column, lerp(before.lifts[index].y, lift.y, loop.blend), viewport)
     }
-    state.room.robots.forEachIndexed { index, robot ->
-        val x = lerp(before.robots[index].x, robot.x, loop.blend)
+    state.room.robots.forEachIndexed { index, now ->
+        val x = lerp(before.robots[index].x, now.x, loop.blend)
+        val robot = now.copy(floor = now.floor.copy(y = lerp(before.robots[index].floor.y, now.floor.y, loop.blend)))
         val hasLight = hasLight(state.room.robotStopSeconds, STOP_WARNING_SECONDS, frameNanos) &&
             hasLight(robot.offSeconds, EMP_WARNING_SECONDS, frameNanos)
         val isBeamer = robot.patrol.kind == RobotKind.BEAMER
@@ -75,7 +76,7 @@ fun DrawScope.drawActors(loop: GameLoop, sprites: Sprites, icons: Map<Content, P
         // Chi va verso un'esca non guarda nient'altro.
         if (hasLight && !isBeamer && !isSparker && state.room.lure?.attracts(robot) != true) drawSight(robot, x, isAlarmed = robot.mode != RobotMode.PATROL, viewport)
         val image = if (robot.patrol.kind == RobotKind.SENTINEL) sprites.sentinel else sprites.robot
-        drawSprite(image, x, robot.patrol.y, ROBOT_SCALE, viewport, isFlipped = robot.facing > 0)
+        drawSprite(image, x, robot.floor.y, ROBOT_SCALE, viewport, isFlipped = robot.facing > 0)
         if (isBeamer) drawBeamer(robot, x, hasLight, isStopped, viewport, frameNanos)
         if (isSparker) drawCoils(robot, x, hasLight, isStopped, viewport, frameNanos)
     }
@@ -122,7 +123,7 @@ private fun DrawScope.drawShot(shot: Shot, viewport: RoomViewport) {
 /** L'antenna che distingue il robot con il raggio. Mentre carica si accende e una linea sottile mostra dove colpirà. */
 private fun DrawScope.drawBeamer(robot: Robot, x: Float, hasLight: Boolean, isStopped: Boolean, viewport: RoomViewport, frameNanos: Long) {
     val cell = viewport.cell.toFloat()
-    val top = Offset(viewport.x(x), viewport.y(robot.patrol.y - 1.45f))
+    val top = Offset(viewport.x(x), viewport.y(robot.floor.y - 1.45f))
     val isCharging = robot.mode == RobotMode.WARNING && hasLight && !isStopped
     val beam = robot.beam.takeIf { !isStopped }
     val isLit = beam != null || (isCharging && isBlinkOn(frameNanos))
@@ -130,7 +131,7 @@ private fun DrawScope.drawBeamer(robot: Robot, x: Float, hasLight: Boolean, isSt
     drawCircle(if (isLit) BunkerColors.Alarm else BunkerColors.Platform, cell * 0.16f, top)
     if (isLit) drawCircle(BunkerColors.Alarm, cell * 0.36f, top, alpha = 0.35f)
 
-    val from = Offset(viewport.x(x + robot.facing * Robot.HALF_WIDTH), viewport.y(robot.patrol.y - Robot.BEAM_HEIGHT))
+    val from = Offset(viewport.x(x + robot.facing * Robot.HALF_WIDTH), viewport.y(robot.floor.y - Robot.BEAM_HEIGHT))
     val to = Offset(viewport.x(robot.beamEnd), from.y)
     if (isCharging) drawLine(BunkerColors.Alarm, from, to, cell * 0.04f, alpha = 0.6f)
     if (beam != null) {
@@ -216,13 +217,13 @@ private fun DrawScope.drawMark(spot: Spot, viewport: RoomViewport) {
 }
 
 private fun DrawScope.drawSight(robot: Robot, x: Float, isAlarmed: Boolean, viewport: RoomViewport) {
-    val eye = Offset(viewport.x(x + robot.facing * 0.2f), viewport.y(robot.patrol.y - 0.95f))
+    val eye = Offset(viewport.x(x + robot.facing * 0.2f), viewport.y(robot.floor.y - 0.95f))
     val end = viewport.x(x + robot.facing * Tuning.ROBOT_SIGHT)
-        .coerceIn(viewport.x(robot.patrol.from - 0.5f), viewport.x(robot.patrol.to + 0.5f))
+        .coerceIn(viewport.x(robot.floor.from - 0.5f), viewport.x(robot.floor.to + 0.5f))
     val cone = Path().apply {
         moveTo(eye.x, eye.y)
-        lineTo(end, viewport.y(robot.patrol.y - 1.2f))
-        lineTo(end, viewport.y(robot.patrol.y))
+        lineTo(end, viewport.y(robot.floor.y - 1.2f))
+        lineTo(end, viewport.y(robot.floor.y))
         close()
     }
     val color = if (isAlarmed) BunkerColors.Alarm else BunkerColors.Light
