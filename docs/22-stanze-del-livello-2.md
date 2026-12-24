@@ -20,6 +20,7 @@
 | Terminali per stanza | 2 | 2 nelle prime tre, 3 in *Officina* e *Magazzino* |
 | Frammenti | 12 | 12 |
 | Robot | 15 di ronda | 10 di ronda e 5 sentinelle |
+| [Trappole elettriche](28-elettricita.md) | 0 | 5, una per stanza |
 | Tempo iniziale | 9 minuti | 9 minuti |
 | Mobili con il tempo | 12 | 10 |
 | Rivale | Mai nella prima stanza | Anche nella prima stanza |

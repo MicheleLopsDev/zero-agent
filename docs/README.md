@@ -31,7 +31,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 25. [Decisioni da rivedere](25-decisioni-da-rivedere.md): scelte prese in autonomia, da confermare.
 26. [Suoni e musica](26-suoni-e-musica.md): brani, effetti, da dove vengono e come si suonano.
 27. [La storia nel gioco](27-storia-nel-gioco.md): quando si legge, come è fatta una pagina e perché i testi non sono qui.
-28. [Robot elettrificati e trappole elettriche](28-elettricita.md): analisi di due pericoli nuovi, prima del codice.
+28. [Robot elettrificati e trappole elettriche](28-elettricita.md): regole, posizioni, scossa e bilanciamento.
 29. [Il percorso finale](29-percorso-finale.md): come si chiude il livello 4, con le piante dei due agenti.
 
 ## Da dove vengono i contenuti

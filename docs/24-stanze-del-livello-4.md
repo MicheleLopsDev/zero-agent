@@ -8,7 +8,7 @@
 
 - Sei stanze nuove con **30 mobili** e **12 terminali**, più il [percorso finale](29-percorso-finale.md). Con queste le **22 stanze** previste ci sono tutte.
 - Le piante sono **originali**: non ricalcano stanze di Impossible Mission.
-- **Nessun robot nuovo:** in ogni stanza ci sono insieme ronda, sentinella e raggio.
+- **Un robot nuovo**, quello [elettrificato](28-elettricita.md#3-il-robot-elettrificato), in quattro stanze. In ogni stanza ci sono anche ronda, sentinella e raggio.
 - Un bonus nuovo, il Passe-partout.
 - Le stesse stanze valgono per Zero e per il secondo agente.
 
@@ -18,7 +18,8 @@
 | --- | --- | --- |
 | Stanze, senza la finale | 5 | 6 |
 | Terminali per stanza | 2, 2, 2, 3, 3 | 2 |
-| Robot | 10 di ronda, 5 sentinelle e 5 con il raggio | 12 di ronda, 6 sentinelle e 6 con il raggio |
+| Robot | 10 di ronda, 5 sentinelle e 5 con il raggio | 8 di ronda, 4 [elettrificati](28-elettricita.md#3-il-robot-elettrificato), 6 sentinelle e 6 con il raggio |
+| [Trappole elettriche](28-elettricita.md) | 5, più 2 nascoste | 6, più 3 nascoste |
 | Tempo iniziale | 8 minuti | 7 minuti ([perché](18-bilanciamento.md#10-le-misure-sulle-stanze-vere)) |
 | Tacche di batteria all'inizio | 3 | 3 |
 | Velocità dei robot in ronda | 2,7 caselle al secondo | 2,8 |
@@ -82,7 +83,7 @@ D...........M.......==....S....#
 
 ### 2. Caldaie
 
-**Difficoltà:** media · **Mobili:** 5 · **Terminali:** 2 · **Robot di ronda:** 2 · **Sentinelle:** 1 · **Raggi:** 1
+**Difficoltà:** media · **Mobili:** 5 · **Terminali:** 2 · **Robot di ronda:** 1 · **Elettrificati:** 1 · **Sentinelle:** 1 · **Raggi:** 1
 
 In fondo il pavimento è a pezzi: si scende solo dove serve. In alto una sentinella e un robot con il raggio dividono la stessa passerella.
 
@@ -109,7 +110,7 @@ D..==........M...zR........==..#
 
 ### 3. Mensa
 
-**Difficoltà:** media · **Mobili:** 5 · **Terminali:** 2 · **Robot di ronda:** 2 · **Sentinelle:** 1 · **Raggi:** 1
+**Difficoltà:** media · **Mobili:** 5 · **Terminali:** 2 · **Robot di ronda:** 1 · **Elettrificati:** 1 · **Sentinelle:** 1 · **Raggi:** 1
 
 Piani spezzati e sfalsati. A sinistra si entra a metà altezza, a destra dall'alto.
 
@@ -136,7 +137,7 @@ D..=....T.......=...........=M.#
 
 ### 4. Poligono
 
-**Difficoltà:** difficile · **Mobili:** 5 · **Terminali:** 2 · **Robot di ronda:** 2 · **Sentinelle:** 1 · **Raggi:** 1
+**Difficoltà:** difficile · **Mobili:** 5 · **Terminali:** 2 · **Robot di ronda:** 1 · **Elettrificati:** 1 · **Sentinelle:** 1 · **Raggi:** 1
 
 Corsie lunghe, fatte apposta per il raggio: quella di mezzo si attraversa in due tempi.
 
@@ -163,7 +164,7 @@ D.............R.z...M.....==...#
 
 ### 5. Pozzo di ventilazione
 
-**Difficoltà:** difficile · **Mobili:** 5 · **Terminali:** 2 · **Robot di ronda:** 2 · **Sentinelle:** 1 · **Raggi:** 1
+**Difficoltà:** difficile · **Mobili:** 5 · **Terminali:** 2 · **Robot di ronda:** 1 · **Elettrificati:** 1 · **Sentinelle:** 1 · **Raggi:** 1
 
 Un grande vuoto al centro, con un'isola e due blocchi per saltare da una parte all'altra. In fondo non si passa.
 

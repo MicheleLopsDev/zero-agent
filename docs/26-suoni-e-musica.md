@@ -45,7 +45,7 @@ Quattro brani originali, che si ripetono senza stacco.
 | Movimento | Passo, salto, doppia capriola, scatto di X, atterraggio, presa di un bordo, montacarichi, porta, ascensore |
 | Ricerca | Ticchettio mentre si cerca, trovato, niente, allarme |
 | Terminali | Sbloccato, stanza completata, richiuso dal rivale |
-| Pericoli | Robot che avvisa, raggio che si carica, raggio, rivale in arrivo, cattura, caduta |
+| Pericoli | Robot che avvisa, raggio che si carica, raggio, ronzio e scarica elettrica, scossa, rivale in arrivo, cattura, caduta |
 | Poteri | Pistola EMP, invisibilità, bonus usato, azione impossibile |
 | Tempo | Avviso a 5 minuti e a 1 minuto, come previsto dal [bilanciamento](18-bilanciamento.md#2-tempi-e-penalità), e un battito negli ultimi 10 secondi |
 | Cifrario | Scatto dell'anello, anello a posto, cifrario risolto |
