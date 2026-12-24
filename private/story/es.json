@@ -6,8 +6,7 @@
         "title": "ABRIL DE 1961",
         "text": "Moscú, el Kremlin.\n\nLos servicios soviéticos interceptan los preparativos de una invasión inminente contra Cuba.",
         "image": "intro_map",
-        "agent": "ZERO",
-        "credit": "Obra de ficción inspirada en hechos históricos, sin vínculo con ningún gobierno ni agencia. Solo las páginas «Historia» cuentan hechos reales."
+        "agent": "ZERO"
       },
       {
         "kind": "SCENE",
@@ -40,8 +39,15 @@
       {
         "kind": "SCENE",
         "title": "LANGLEY",
-        "text": "Langley, abril de 1961.\n\nEsta noche alguien ha entrado en el archivo que hay bajo el edificio. Busca los planes del desembarco en Cuba.\n\nSigue ahí abajo.",
+        "text": "Langley, abril de 1961.\n\nEsta noche alguien ha entrado en el archivo que hay bajo el edificio. Busca los planes del desembarco en Cuba.\n\nPero ahí abajo hay algo más. Los secretos de Moscú.",
         "image": "x_archive",
+        "agent": "X"
+      },
+      {
+        "kind": "SCENE",
+        "title": "EL FONDO MOSCÚ",
+        "text": "Durante dos años Vera Sokolova, médica en Moscú, envió a Langley documentos soviéticos: microfilmes ocultos entre las radiografías.\n\nElla volvió. Las radiografías siguen llegando: allí alguien aún se juega la vida para enviarlas.\n\nTodo acaba en un estante del archivo. Lo llaman Fondo Moscú.",
+        "image": "x_moscow",
         "agent": "X"
       },
       {
@@ -54,7 +60,7 @@
       {
         "kind": "SCENE",
         "title": "LA MISIÓN",
-        "text": "La Agente X recibe tres órdenes.\n\n1. Destruir los planes antes de que salgan del edificio.\n2. No dejar copias: con un solo fragmento se pueden reconstruir.\n3. Al final, destruir el laboratorio, robots incluidos.\n\nNi un solo rastro.",
+        "text": "La Agente X recibe tres órdenes.\n\n1. Recuperar el Fondo Moscú, hoja por hoja.\n2. No dejárselo al intruso: con esos papeles Moscú puede llegar hasta quienes los enviaron.\n3. Al final, destruir la guarida: archivo, laboratorio y robots.\n\nNi un solo rastro.",
         "image": "x_mission",
         "agent": "X"
       },
@@ -72,13 +78,27 @@
         "title": "PLAN MERIDIANA\nHoja 1 de 4: LA ORDEN",
         "text": "Al final de la carpeta del desembarco hay una hoja de más, sin firma.\n\n«Si el desembarco fracasa, el objetivo sigue en pie. Existe un segundo plan, que se preparará en silencio. [[Ninguna oficina deberá conocerlo entero.]]\n\nSiguen tres hojas, guardadas [[en este mismo edificio]].»",
         "image": "order",
+        "agent": "ZERO",
         "facts": {
           "kind": "HISTORY",
           "title": "Del desembarco a Mongoose",
           "text": "El 17 de abril de 1961 unos 1.400 exiliados cubanos, entrenados por la CIA, desembarcaron en la bahía de Cochinos. En tres días fueron derrotados.\n\nEl 30 de noviembre el presidente Kennedy autorizó un nuevo proyecto secreto para derrocar al gobierno cubano: la operación Mongoose.",
-          "image": "photo_langley",
-          "credit": "La sede de la CIA en construcción en Langley, 3 de noviembre de 1959. National Park Service, Archivos Nacionales de EE. UU., NAID 563882616. Fuentes: JFK Library; FRUS 1961-1963, X, 278."
+          "image": "photo_langley"
         }
+      },
+      {
+        "kind": "DOCUMENT",
+        "title": "FONDO MOSCÚ\nHoja 1 de 4: LA RAMPA",
+        "text": "«24 de octubre de 1960. El nuevo misil se incendió en la rampa, antes del lanzamiento. [[El mariscal Nedelin estaba justo al lado.]]\n\nA los periódicos se les dirá: [[accidente aéreo]]. Las familias no deben hacer preguntas.»",
+        "image": "mosca1",
+        "agent": "X",
+        "facts": {
+          "kind": "HISTORY",
+          "title": "El misil oculto",
+          "text": "El 24 de octubre de 1960, en Baikonur, un misil R-16 se incendió en la rampa. El balance oficial fue de 90 muertos, entre ellos el mariscal Nedelin, jefe de las fuerzas de misiles. Los periódicos hablaron de un accidente aéreo: en la URSS la verdad no se supo hasta 1989.\n\nEn septiembre de 1961 los servicios estadounidenses calcularon que Moscú solo tenía entre 10 y 25 rampas capaces de alcanzar Estados Unidos.",
+          "image": "photo_estimate"
+        },
+        "note": "Leí «accidente aéreo» y pensé en Nat. Una hora entera, hasta saber que no era el suyo."
       },
       {
         "kind": "COMIC",
@@ -205,13 +225,27 @@
         "title": "PLAN MERIDIANA\nHoja 2 de 4: EL PRETEXTO",
         "text": "«Nadie aceptará una intervención sin un motivo.\n\nSi no hay motivo, habrá que construirlo: [[un incidente sin testigos, una noticia escrita antes de los hechos]].»",
         "image": "pretext",
+        "agent": "ZERO",
         "facts": {
           "kind": "HISTORY",
           "title": "Northwoods",
           "text": "El 13 de marzo de 1962 los jefes militares estadounidenses propusieron al secretario de Defensa una serie de falsos pretextos para justificar una intervención en Cuba. El nombre en clave era Northwoods.\n\nEl plan nunca se ejecutó: tres días después, en la Casa Blanca, no se aprobó el uso de fuerzas estadounidenses. Los documentos se hicieron públicos a partir de 1997.",
-          "image": "photo_northwoods",
-          "credit": "Índice original del expediente Northwoods, 1962. Joint Chiefs of Staff, Archivos Nacionales de EE. UU., NAID 305036. Fuentes: FRUS 1961-1963, X, 314."
+          "image": "photo_northwoods"
         }
+      },
+      {
+        "kind": "DOCUMENT",
+        "title": "FONDO MOSCÚ\nHoja 2 de 4: EL NOMBRE",
+        "text": "«Nombre de la operación: Anádir, como el río del norte. Las tropas recibirán [[esquís y botas de fieltro]].\n\nNadie debe preguntar adónde van. Destino: [[Cuba]].»",
+        "image": "mosca2",
+        "agent": "X",
+        "facts": {
+          "kind": "HISTORY",
+          "title": "Operación Anádir",
+          "text": "El 24 de mayo de 1962 el ministro de Defensa soviético propuso a Jruschov enviar a Cuba unos 44.000 militares y 40 rampas para misiles nucleares. El documento, en una sola copia, daba el nombre en clave: Anádir.\n\nEra el nombre de un río del extremo norte. Para hacer creer en unas maniobras en el frío, muchas unidades recibieron esquís, botas de fieltro y chaquetones forrados.",
+          "image": "photo_barracks"
+        },
+        "note": "Esquís en el Caribe. Nat se reiría una semana. Yo no: quien se disfraza tan bien no bromea."
       },
       {
         "kind": "COMIC",
@@ -349,13 +383,27 @@
         "title": "PLAN MERIDIANA\nHoja 3 de 4: LA VOZ",
         "text": "«Una radio emitirá como si estuviera en la isla. [[No lo estará.]]\n\nAntes de la fecha fijada, todos deberán haberla escuchado al menos una vez.»",
         "image": "voice",
+        "agent": "ZERO",
         "facts": {
           "kind": "HISTORY",
           "title": "Las radios fantasma",
           "text": "En mayo de 1960 la CIA puso en antena Radio Swan desde una isla del Caribe, presentándola como una emisora comercial normal.\n\nEn mayo de 1962 el programa de Mongoose preveía una «Voz de Cuba»: fingiría emitir desde el interior del país, pero estaría frente a la costa.",
-          "image": "photo_swan",
-          "credit": "Breve historia de Radio Swan, anexo al informe Taylor, 1961. Kennedy Library, Archivos Nacionales de EE. UU., NAID 193240. Fuentes: FRUS 1961-1963, X, 338."
+          "image": "photo_swan"
         }
+      },
+      {
+        "kind": "DOCUMENT",
+        "title": "FONDO MOSCÚ\nHoja 3 de 4: EL SOBRE",
+        "text": "«El capitán abrirá el sobre en alta mar, ante un oficial de seguridad. Antes, nadie conoce el rumbo.\n\nA quien pregunte se le dirá: maquinaria agrícola. [[De día los soldados se quedan en la bodega.]]»",
+        "image": "mosca3",
+        "agent": "X",
+        "facts": {
+          "kind": "HISTORY",
+          "title": "Rumbo desconocido",
+          "text": "En el verano de 1962 los capitanes soviéticos zarparon sin conocer el destino: estaba en un sobre que debían abrir en un punto del Atlántico, ante un oficial del KGB.\n\nLos soldados viajaban bajo cubierta, a más de 49 grados, y subían solo de noche, unos minutos. En cubierta se veían tractores y cosechadoras. Los primeros misiles llegaron a Mariel el 8 de septiembre, en el barco Omsk.",
+          "image": "photo_crates"
+        },
+        "note": "Yo también abrí un sobre, una noche. Lo leí dos veces. Luego lo cerré y me fui."
       },
       {
         "kind": "COMIC",
@@ -504,13 +552,27 @@
         "title": "PLAN MERIDIANA\nHoja 4 de 4: LA FECHA",
         "text": "«Todo está listo. Falta una sola línea, y una sola persona la conoce.\n\nFecha de ejecución: [[14]] de octubre de 1962.»",
         "image": "date",
+        "agent": "ZERO",
         "facts": {
           "kind": "HISTORY",
           "title": "Octubre de 1962",
           "text": "El programa de Mongoose del 20 de febrero de 1962 apuntaba a una revuelta en Cuba en las dos primeras semanas de octubre. Eran objetivos, no órdenes, y la revuelta no se produjo.\n\nMientras tanto, los barcos soviéticos cruzaban el Atlántico.",
-          "image": "photo_kasimov",
-          "credit": "El mercante soviético Kasimov con aviones en cajas, rumbo a Cuba, 28 de septiembre de 1962. US Air Force, Archivos Nacionales de EE. UU., NAID 404793162. Fuentes: FRUS 1961-1963, X-XII, 279."
+          "image": "photo_kasimov"
         }
+      },
+      {
+        "kind": "DOCUMENT",
+        "title": "FONDO MOSCÚ\nHoja 4 de 4: LA CARGA",
+        "text": "«Puerto de Mariel, 4 de octubre de 1962. El barco Indigirka descargó de noche.\n\nContenido: [[90 ojivas nucleares]]. Los estadounidenses [[no lo saben]].»",
+        "image": "mosca4",
+        "agent": "X",
+        "facts": {
+          "kind": "HISTORY",
+          "title": "Noventa ojivas",
+          "text": "El 4 de octubre de 1962 el barco Indigirka llegó a Mariel con 90 ojivas nucleares: 36 para los misiles R-12, 36 para misiles de crucero, 12 para los cohetes Luna y 6 bombas.\n\nDurante la crisis los servicios estadounidenses no detectaron ninguna. Que en Cuba había también armas nucleares contra un desembarco no se supo hasta enero de 1992, en una conferencia en La Habana.",
+          "image": "photo_warheads"
+        },
+        "note": "Nat tiene el plan del desembarco. Yo sé qué encontraría quien desembarcara. Separados, nuestros secretos hacen una guerra."
       },
       {
         "kind": "COMIC",
@@ -1039,7 +1101,7 @@
         "lines": [
           {
             "agent": "ZERO",
-            "text": "Yo debía llevarme el plan. Tú, destruirlo."
+            "text": "Yo debía robar un secreto. Tú, enterrar otro."
           },
           {
             "agent": "X",
@@ -1081,7 +1143,7 @@
       {
         "kind": "SCENE",
         "title": "LA CUENTA ATRÁS",
-        "text": "Vera ha iniciado la destrucción del laboratorio, como le ordenaron. Las luces se vuelven rojas y todos los robots se detienen a la vez.\n\nLo que las órdenes no decían es que las puertas se cerrarían con ella dentro.\n\nEl plan se queda sobre la mesa, para arder con todo lo demás.",
+        "text": "Vera ha iniciado la destrucción de la guarida, como le ordenaron. Las luces se vuelven rojas y todos los robots se detienen a la vez.\n\nLo que las órdenes no decían es que las puertas se cerrarían con ella dentro.\n\nSobre la mesa quedan el plan de él y las cuatro hojas de ella. Arden juntos.",
         "image": "countdown",
         "agent": "X"
       },
@@ -1184,8 +1246,7 @@
         "kind": "HISTORY",
         "title": "14 de octubre de 1962",
         "text": "El día elegido por el Plan Meridiana no desembarca nadie.\n\nPero esa mañana, y esta parte es verdad, un avión espía estadounidense fotografía misiles soviéticos cerca de San Cristóbal, en Cuba. Dos días después empieza la crisis de los misiles.\n\nEl 27 de octubre Kennedy escribe a Jruschov: si los misiles se retiran bajo supervisión de las Naciones Unidas, Estados Unidos dará garantías contra una invasión de Cuba.",
-        "image": "photo_cristobal",
-        "credit": "Base de lanzamiento n.º 1 de San Cristóbal, 14 de octubre de 1962. US Department of Defense, Archivos Nacionales de EE. UU., NAID 193926."
+        "image": "photo_cristobal"
       },
       {
         "kind": "SCENE",
@@ -1233,7 +1294,7 @@
       {
         "kind": "SCENE",
         "title": "DOS ENEMIGOS",
-        "text": "Los dos se han salvado.\n\nEn Langley archivan el caso. Él la buscará, y ella lo sabe.\n\nEn el bolsillo aún lleva la línea arrancada y una bala sin usar. Nunca le dirá por qué.",
+        "text": "Los dos se han salvado.\n\nEn Langley leen las hojas de Moscú cuando el desembarco ya ha empezado. Él la buscará, y ella lo sabe.\n\nEn el bolsillo aún lleva la línea arrancada y una bala sin usar. Nunca le dirá por qué.",
         "image": "enemies",
         "agent": "X"
       },
@@ -1241,8 +1302,7 @@
         "kind": "HISTORY",
         "title": "No ocurrió así",
         "text": "En octubre de 1962 nadie invadió Cuba. La crisis de los misiles terminó sin un desembarco.\n\nPero los planes existían de verdad: el 16 de noviembre los jefes militares escribieron al presidente Kennedy que podían lanzar un ataque aéreo en 12 horas y una invasión en 7 días desde la orden.",
-        "image": "photo_cristobal",
-        "credit": "Base de lanzamiento n.º 1 de San Cristóbal, 14 de octubre de 1962. US Department of Defense, Archivos Nacionales de EE. UU., NAID 193926."
+        "image": "photo_cristobal"
       }
     ]
   ],
@@ -1293,7 +1353,7 @@
       "rows": [
         {
           "label": "Misión",
-          "text": "Destruir los planes secretos contra Cuba, todo rastro y el laboratorio con los robots enloquecidos."
+          "text": "Recuperar los documentos secretos de Moscú y luego destruir la guarida con el laboratorio y los robots enloquecidos."
         },
         {
           "label": "En clave",
@@ -1317,7 +1377,7 @@
         },
         {
           "label": "Cree",
-          "text": "Un plan destruido es una guerra menos."
+          "text": "Quien lee las cartas del otro no necesita disparar."
         },
         {
           "label": "Motivo personal",
@@ -1354,26 +1414,26 @@
     {
       "agent": "X",
       "level": 1,
-      "goal": "Destruye los planes del desembarco",
-      "result": "Planes destruidos. Pero una hoja ya ha desaparecido."
+      "goal": "Recupera la hoja 1 del Fondo Moscú",
+      "result": "Hoja 1 recuperada. Faltan tres."
     },
     {
       "agent": "X",
       "level": 2,
-      "goal": "Destruye la hoja 2 del Plan Meridiana",
-      "result": "Hoja 2 destruida. Quedan dos."
+      "goal": "Recupera la hoja 2 del Fondo Moscú",
+      "result": "Hoja 2 recuperada. Moscú trama algo."
     },
     {
       "agent": "X",
       "level": 3,
-      "goal": "Destruye la hoja 3 del Plan Meridiana",
-      "result": "Hoja 3 destruida. Queda una."
+      "goal": "Recupera la hoja 3 del Fondo Moscú",
+      "result": "Hoja 3 recuperada. Falta una."
     },
     {
       "agent": "X",
       "level": 4,
-      "goal": "Destruye la última hoja y luego el laboratorio con los robots",
-      "result": "Laboratorio destruido. Ni rastro."
+      "goal": "Recupera la última hoja y luego destruye la guarida con los robots",
+      "result": "La guarida está destruida. Ni rastro."
     }
   ],
   "meetings": [
@@ -1846,6 +1906,16 @@
       "level": 4,
       "signature": "N.",
       "text": "Sigue viva, Vera. No hemos terminado de discutir."
+    }
+  ],
+  "credits": [
+    {
+      "title": "LOS HECHOS REALES DE LOS DOSIERES",
+      "text": "Solo las páginas con la etiqueta «Historia» cuentan hechos reales. Nathan, Vera, el Plan Meridiana, el Fondo Moscú, las hojas, las órdenes y el búnker son inventados.\n\nDel desembarco a Mongoose\nFuentes: JFK Library; FRUS 1961-1963, X, 278.\n\nEl misil oculto\nFuentes: FRUS 1961-1963, VIII, 45; RussianSpaceWeb.\n\nNorthwoods\nFuentes: FRUS 1961-1963, X, 314.\n\nOperación Anádir\nFuentes: Wilson Center, 113038; CIA, Studies in Intelligence 46-1.\n\nLas radios fantasma\nFuentes: FRUS 1961-1963, X, 338.\n\nRumbo desconocido\nFuentes: CIA, Studies in Intelligence 46-1.\n\nOctubre de 1962\nFuentes: FRUS 1961-1963, X-XII, 279.\n\nNoventa ojivas\nFuentes: National Security Archive, 449.\n\n14 de octubre de 1962\nFuentes: Avalon Project, Yale: Kennedy, 27/10/1962; NARA 193926.\n\nNo ocurrió así\nFuentes: FRUS 1961-1963, XI, 186."
+    },
+    {
+      "title": "LAS FOTOS DE ÉPOCA",
+      "text": "Todas de los Archivos Nacionales de Estados Unidos, sin restricciones de uso; recortadas y pasadas a dos colores.\n\nLa presencia de imágenes del Departamento de Defensa de Estados Unidos no implica ni constituye su respaldo.\n\nLa sede de la CIA en construcción en Langley, 3 de noviembre de 1959. National Park Service, Archivos Nacionales de EE. UU., NAID 563882616.\n\nLa estimación secreta estadounidense sobre los misiles soviéticos, 21 de septiembre de 1961. NIE 11-8/1-61, CIA, Archivos Nacionales de EE. UU., NAID 7327165.\n\nÍndice original del expediente Northwoods, 1962. Joint Chiefs of Staff, Archivos Nacionales de EE. UU., NAID 305036.\n\nTiendas y barracones en la base de misiles n.º 3 de San Cristóbal, Cuba, 27 de octubre de 1962. US Department of Defense, Archivos Nacionales de EE. UU., NAID 193931.\n\nBreve historia de Radio Swan, anexo al informe Taylor, 1961. Kennedy Library, Archivos Nacionales de EE. UU., NAID 193240.\n\nLas cajas en la cubierta del mercante soviético Kasimov, rumbo a Cuba, 28 de septiembre de 1962. Dentro había aviones. US Air Force, Archivos Nacionales de EE. UU., NAID 404793162.\n\nEl mercante soviético Kasimov con aviones en cajas, rumbo a Cuba, 28 de septiembre de 1962. US Air Force, Archivos Nacionales de EE. UU., NAID 404793162.\n\nDepósito para ojivas nucleares en construcción en San Cristóbal, Cuba, octubre de 1962. US Department of Defense, Archivos Nacionales de EE. UU., NAID 193930.\n\nBase de lanzamiento n.º 1 de San Cristóbal, 14 de octubre de 1962. US Department of Defense, Archivos Nacionales de EE. UU., NAID 193926."
     }
   ]
 }
