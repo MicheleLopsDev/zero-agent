@@ -6,7 +6,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -30,18 +33,17 @@ import io.github.michelelopsdev.zeroagent.data.Line
 
 private val TAIL = 9.dp
 
-/** Dove punta la coda di un fumetto. */
-enum class TailSide { TOP_START, TOP_END, BOTTOM }
+/** Quanto può avvicinarsi la punta al bordo del fumetto, senza uscire dagli angoli arrotondati. */
+private const val TIP_MARGIN = 0.12f
 
-/** Un fumetto, con il bordo del colore di chi parla. */
+/** Un fumetto, con il bordo del colore di chi parla. La punta sta in alto o in basso, dove dice [tipX] in base alla larghezza. */
 @Composable
-fun Bubble(line: Line, tail: TailSide, modifier: Modifier = Modifier, size: TextUnit = 14.sp) {
-    val shape = remember(tail) { BubbleShape(tail) }
-    val isAtTop = tail != TailSide.BOTTOM
+fun Bubble(line: Line, isTipAtTop: Boolean, modifier: Modifier = Modifier, size: TextUnit = 14.sp, tipX: (width: Float) -> Float) {
+    val shape = BubbleShape(isTipAtTop, tipX)
     GameText(
         line.text,
         modifier.background(BunkerColors.Speech, shape).border(2.dp, line.agent.color, shape)
-            .padding(top = if (isAtTop) TAIL else 0.dp, bottom = if (isAtTop) 0.dp else TAIL).padding(horizontal = 12.dp, vertical = 7.dp),
+            .padding(top = if (isTipAtTop) TAIL else 0.dp, bottom = if (isTipAtTop) 0.dp else TAIL).padding(horizontal = 12.dp, vertical = 7.dp),
         color = BunkerColors.Outline, size = size, maxLines = Int.MAX_VALUE,
     )
 }
@@ -50,22 +52,17 @@ private val AgentKind.color: Color
     get() = if (this == AgentKind.ZERO) BunkerColors.Alarm else BunkerColors.Platform
 
 /** Un rettangolo arrotondato con una punta. */
-private class BubbleShape(private val tail: TailSide) : Shape {
+private class BubbleShape(private val isTipAtTop: Boolean, private val tipX: (width: Float) -> Float) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         val height = with(density) { TAIL.toPx() }
-        val isAtTop = tail != TailSide.BOTTOM
-        val top = if (isAtTop) height else 0f
+        val top = if (isTipAtTop) height else 0f
         val box = RoundRect(0f, top, size.width, top + size.height - height, CornerRadius(height * 1.2f))
-        val tip = when (tail) {
-            TailSide.TOP_START -> size.width * 0.7f
-            TailSide.TOP_END -> size.width * 0.3f
-            TailSide.BOTTOM -> size.width / 2
-        }
+        val tip = tipX(size.width).coerceIn(size.width * TIP_MARGIN, size.width * (1 - TIP_MARGIN))
         // La punta entra un poco nel fumetto, così le due forme si fondono.
-        val base = if (isAtTop) height + 1f else size.height - height - 1f
+        val base = if (isTipAtTop) height + 1f else size.height - height - 1f
         val triangle = Path().apply {
             moveTo(tip - height, base)
-            lineTo(tip, if (isAtTop) 0f else size.height)
+            lineTo(tip, if (isTipAtTop) 0f else size.height)
             lineTo(tip + height, base)
             close()
         }
@@ -78,8 +75,10 @@ private class BubbleShape(private val tail: TailSide) : Shape {
 fun TalkBubble(line: Line, loop: GameLoop, viewport: RoomViewport, readFrame: () -> Long) {
     // Il rivale può uscire prima di aver finito: il fumetto resta dov'era.
     val lastPlace = remember(line) { arrayOf(Offset.Zero) }
+    // Cambia solo vicino ai bordi della stanza, dove il fumetto si ferma e la testa no.
+    var tip by remember(line) { mutableFloatStateOf(0.5f) }
     Bubble(
-        line, TailSide.BOTTOM,
+        line, isTipAtTop = false,
         Modifier.layout { measurable, constraints ->
             val bubble = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
             layout(constraints.maxWidth, constraints.maxHeight) {
@@ -89,10 +88,12 @@ fun TalkBubble(line: Line, loop: GameLoop, viewport: RoomViewport, readFrame: ()
                 val x = viewport.x(head.x) - bubble.width / 2f
                 val y = viewport.y(head.y) - bubble.height
                 val right = (viewport.left + viewport.width - bubble.width).coerceAtLeast(viewport.left)
-                bubble.place(x.toInt().coerceIn(viewport.left, right), y.toInt().coerceAtLeast(viewport.top))
+                val left = x.toInt().coerceIn(viewport.left, right)
+                tip = (viewport.x(head.x) - left) / bubble.width
+                bubble.place(left, y.toInt().coerceAtLeast(viewport.top))
             }
         }.widthIn(max = 260.dp),
-    )
+    ) { width -> width * tip }
 }
 
 private const val HEAD_HEIGHT = 2.3f

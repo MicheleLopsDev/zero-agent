@@ -33,7 +33,6 @@
     <string name="buttons_help">Drag the buttons where you like, then tap the lock.</string>
     <string name="buttons_reset">Initial positions</string>
     <string name="won_title">LEVEL %1$d COMPLETE</string>
-    <string name="won_text">The plans have reached Havana. Score: %1$d</string>
     <string name="lost_title">TIME IS UP</string>
     <string name="lost_text">Fragments found: %1$d of 12</string>
     <string name="tap_to_restart">Tap to play again</string>
@@ -76,7 +75,7 @@
     <string name="new_game">New game</string>
     <string name="button_hide">HIDE</string>
     <string name="notice_keep_still">To vanish, stand still on the ground</string>
-    <string name="won_text_x">Mission accomplished. Score: %1$d</string>
+    <string name="won_text">Mission accomplished. Score: %1$d</string>
     <string name="help_touch_x">Slide your thumb on the left of the screen to run, up and down on a lift. Hold SEARCH at furniture and terminals. Hold JUMP while running to dash through the air. HIDE makes you invisible while you stand still.</string>
     <string name="help_keys_x">Arrow keys or WASD to run and ride the lifts, Space to jump: hold it while running to dash through the air. Hold E to search furniture and unlock terminals. Q makes you invisible while you stand still. Esc pauses, F11 is full screen.</string>
     <string name="help_more_x">Dashing uses half a battery charge. The battery recharges by itself, faster for every battery you find. You stay invisible to robots as long as you stand still, but the battery drains.\nAfter a while your rival comes to lock the terminals: stand in front of one and they give up.\nWhile holding the radio jammer, hold %1$s to switch back to invisibility.</string>

@@ -56,7 +56,8 @@ fun CardScreen(card: AgentCard, device: InputDevice, onClose: () -> Unit) {
         Portrait(card, Modifier.fillMaxHeight())
         Column(Modifier.weight(1f)) {
             GameText(card.name, Modifier.padding(bottom = 10.dp), color = BunkerColors.Light, size = 24.sp, align = TextAlign.Start)
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(9.dp)) {
+            val scroll = rememberScrollState()
+            Column(Modifier.weight(1f).verticalScroll(scroll), Arrangement.spacedBy(7.dp)) {
                 for (row in card.rows) {
                     Row(verticalAlignment = Alignment.Top) {
                         GameText(row.label, Modifier.width(LABEL_WIDTH).padding(top = 2.dp, end = 8.dp), color = BunkerColors.Amber, size = 11.sp, align = TextAlign.Start, maxLines = 2)
@@ -64,7 +65,8 @@ fun CardScreen(card: AgentCard, device: InputDevice, onClose: () -> Unit) {
                     }
                 }
             }
-            GameText(continueText(device), Modifier.padding(top = 8.dp), color = BunkerColors.Light, size = 12.sp)
+            // Le frecce compaiono solo se sotto c'è altro testo.
+            GameText(continueText(device) + if (scroll.canScrollForward) "   ▼▼▼" else "", Modifier.padding(top = 8.dp), color = BunkerColors.Light, size = 12.sp)
         }
     }
 }

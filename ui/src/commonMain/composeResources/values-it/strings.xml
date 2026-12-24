@@ -31,7 +31,6 @@
     <string name="buttons_help">Trascina i tasti dove vuoi, poi tocca il lucchetto.</string>
     <string name="buttons_reset">Posizioni iniziali</string>
     <string name="won_title">LIVELLO %1$d COMPLETATO</string>
-    <string name="won_text">I piani sono arrivati a L'Avana. Punti: %1$d</string>
     <string name="lost_title">TEMPO SCADUTO</string>
     <string name="lost_text">Frammenti trovati: %1$d su 12</string>
     <string name="tap_to_restart">Tocca per giocare ancora</string>
@@ -74,7 +73,7 @@
     <string name="new_game">Nuova partita</string>
     <string name="button_hide">SPARISCI</string>
     <string name="notice_keep_still">Per sparire resta a terra, senza muoverti</string>
-    <string name="won_text_x">Missione compiuta. Punti: %1$d</string>
+    <string name="won_text">Missione compiuta. Punti: %1$d</string>
     <string name="help_touch_x">Scorri il pollice a sinistra dello schermo per correre, in su e in giù sul montacarichi. Tieni premuto CERCA davanti a mobili e terminali. Tieni premuto SALTA mentre corri per scattare in aria. SPARISCI ti rende invisibile finché resti ferma.</string>
     <string name="help_keys_x">Frecce o WASD per correre e usare i montacarichi, Spazio per saltare: tienilo premuto mentre corri per scattare in aria. E tenuto premuto cerca nei mobili e sblocca i terminali. Q ti rende invisibile finché resti ferma. Esc è la pausa, F11 lo schermo intero.</string>
     <string name="help_more_x">Lo scatto usa mezza tacca di batteria. La batteria si ricarica da sola, più in fretta per ogni batteria che trovi. Resti invisibile ai robot finché stai ferma, ma la batteria si consuma.\nDopo un po' il rivale viene a richiudere i terminali: se resti davanti, rinuncia.\nCon il disturbo radio in mano, tieni premuto %1$s per tornare all'invisibilità.</string>

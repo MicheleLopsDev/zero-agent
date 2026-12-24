@@ -101,7 +101,6 @@ import io.github.michelelopsdev.zeroagent.resources.tap_to_restart
 import io.github.michelelopsdev.zeroagent.resources.tap_to_resume
 import io.github.michelelopsdev.zeroagent.resources.tap_to_start
 import io.github.michelelopsdev.zeroagent.resources.won_text
-import io.github.michelelopsdev.zeroagent.resources.won_text_x
 import io.github.michelelopsdev.zeroagent.resources.won_title
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -386,12 +385,10 @@ private fun Messages(model: GameViewModel, hud: HudState) {
             onTap = model::confirm,
         )
         hud.phase == Phase.WON -> {
-            // Lo sbarco vero riguarda solo il primo livello, giocato da Zero.
-            val text = if (hud.agentKind == AgentKind.ZERO && hud.level == 1) Res.string.won_text else Res.string.won_text_x
             val next = if (hasTouch) stringResource(Res.string.tap_to_next, hud.level + 1) else stringResource(Res.string.press_to_next, confirmKey, hud.level + 1)
             MessageScreen(
                 stringResource(Res.string.won_title, hud.level), listOfNotNull(
-                    model.story.goalOf(hud.agentKind, hud.level)?.result, stringResource(text, hud.score), recordText(model.record, hud.score),
+                    model.story.goalOf(hud.agentKind, hud.level)?.result, stringResource(Res.string.won_text, hud.score), recordText(model.record, hud.score),
                 ).joinToString("\n\n"),
                 if (model.hasNextLevel) next else restart,
                 titleColor = BunkerColors.Light, options = agentChoice, onTap = model::confirm,

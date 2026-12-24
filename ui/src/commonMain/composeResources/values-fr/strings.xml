@@ -31,7 +31,6 @@
     <string name="buttons_help">Fais glisser les boutons où tu veux, puis touche le cadenas.</string>
     <string name="buttons_reset">Positions initiales</string>
     <string name="won_title">NIVEAU %1$d TERMINÉ</string>
-    <string name="won_text">Les plans sont arrivés à La Havane. Score : %1$d</string>
     <string name="lost_title">TEMPS ÉCOULÉ</string>
     <string name="lost_text">Fragments trouvés : %1$d sur 12</string>
     <string name="tap_to_restart">Touche pour rejouer</string>
@@ -74,7 +73,7 @@
     <string name="new_game">Nouvelle partie</string>
     <string name="button_hide">CACHE</string>
     <string name="notice_keep_still">Pour disparaître, reste immobile au sol</string>
-    <string name="won_text_x">Mission accomplie. Score : %1$d</string>
+    <string name="won_text">Mission accomplie. Score : %1$d</string>
     <string name="help_touch_x">Fais glisser ton pouce à gauche de l'écran pour courir, vers le haut et le bas sur le monte-charge. Maintiens FOUILLE devant les meubles et les terminaux. Maintiens SAUT en courant pour t'élancer dans les airs. CACHE te rend invisible tant que tu restes immobile.</string>
     <string name="help_keys_x">Flèches ou WASD pour courir et utiliser les monte-charges, Espace pour sauter : maintiens-la en courant pour t'élancer dans les airs. Maintiens E pour fouiller et déverrouiller les terminaux. Q te rend invisible tant que tu restes immobile. Échap met en pause, F11 passe en plein écran.</string>
     <string name="help_more_x">L'élan utilise une demi-charge de batterie. La batterie se recharge seule, plus vite pour chaque batterie trouvée. Tu restes invisible aux robots tant que tu es immobile, mais la batterie se vide.\nAprès un moment, ton rival vient refermer les terminaux : reste devant, il renonce.\nAvec le brouilleur radio en main, maintiens %1$s pour revenir à l'invisibilité.</string>

@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.michelelopsdev.zeroagent.core.AgentKind
@@ -39,6 +40,8 @@ import org.jetbrains.compose.resources.stringResource
 private const val VISIBLE_LINES = 2
 /** Larghezza e altezza dei disegni: i fumetti restano sopra al disegno, vicino a chi parla. */
 private const val IMAGE_RATIO = 16f / 9f
+/** Più o meno dov'è chi parla, dal suo lato del disegno. */
+private const val SPEAKER_PLACE = 0.27f
 private const val EFFECT_MILLIS = 700
 private const val ZOOM_MILLIS = 6_000
 
@@ -47,6 +50,7 @@ private const val ZOOM_MILLIS = 6_000
 fun ComicScreen(page: StoryPage, linesShown: Int, device: InputDevice, onNext: () -> Unit, onSkip: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().background(BunkerColors.Background).clickable(onClick = onNext)) {
         ComicImage(page)
+        val linesWidth = with(LocalDensity.current) { minOf(maxWidth, maxHeight * IMAGE_RATIO).toPx() }
         Column(
             Modifier.align(Alignment.BottomCenter).widthIn(max = maxHeight * IMAGE_RATIO).fillMaxWidth().padding(14.dp),
             Arrangement.spacedBy(6.dp),
@@ -54,9 +58,9 @@ fun ComicScreen(page: StoryPage, linesShown: Int, device: InputDevice, onNext: (
             for (line in page.lines.take(linesShown).takeLast(VISIBLE_LINES)) {
                 val isZero = line.agent == AgentKind.ZERO
                 Bubble(
-                    line, if (isZero) TailSide.TOP_START else TailSide.TOP_END,
+                    line, isTipAtTop = true,
                     Modifier.align(if (isZero) Alignment.Start else Alignment.End).widthIn(max = this@BoxWithConstraints.maxWidth * 0.55f), size = 17.sp,
-                )
+                ) { width -> if (isZero) linesWidth * SPEAKER_PLACE else width - linesWidth * SPEAKER_PLACE }
             }
         }
         Box(Modifier.windowInsetsPadding(WindowInsets.displayCutout).padding(12.dp)) {
