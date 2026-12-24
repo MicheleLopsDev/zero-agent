@@ -53,7 +53,6 @@ import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.resources.Res
 import io.github.michelelopsdev.zeroagent.resources.agent_x
-import io.github.michelelopsdev.zeroagent.resources.agent_x_locked
 import io.github.michelelopsdev.zeroagent.resources.agent_zero
 import io.github.michelelopsdev.zeroagent.resources.app_name
 import io.github.michelelopsdev.zeroagent.resources.buttons_lock
@@ -360,9 +359,7 @@ private fun Messages(model: GameViewModel, hud: HudState) {
     val hasTouch = device == InputDevice.TOUCH
     val confirmKey = if (device == InputDevice.GAMEPAD) "A" else stringResource(Res.string.key_enter)
     val restart = if (hasTouch) stringResource(Res.string.tap_to_restart) else stringResource(Res.string.press_to_restart, confirmKey)
-    val agentChoice = @Composable {
-        if (model.canChooseAgent) AgentChoice(model.agentKind, onChoose = { model.agentKind = it }) else GameText(stringResource(Res.string.agent_x_locked), color = BunkerColors.Label)
-    }
+    val agentChoice = @Composable { AgentChoice(model.agentKind, onChoose = { model.agentKind = it }) }
     when {
         model.isIntroVisible -> MessageScreen(
             stringResource(Res.string.app_name),
@@ -379,7 +376,7 @@ private fun Messages(model: GameViewModel, hud: HudState) {
                 model.record?.let { GameText(stringResource(Res.string.record, it), color = BunkerColors.Light) }
                 if (model.canKeepGame) Option(stringResource(Res.string.keep_game) + device.keyLabel("Esc", "B"), model::keepGame)
             },
-            side = model.story.cardOf(model.agentKind)?.takeIf { model.canChooseAgent || it.agent == AgentKind.ZERO }?.let { card ->
+            side = model.story.cardOf(model.agentKind)?.let { card ->
                 { modifier -> CardPortrait(card, device, model::openCard, modifier) }
             },
             onTap = model::confirm,

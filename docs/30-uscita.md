@@ -6,7 +6,7 @@
 
 ## In breve
 
-- La versione è la **1.0.0-rc5**, cioè la quinta candidata.
+- La versione è la **1.0.0-rc6**, cioè la sesta candidata.
 - Ce ne sono due: la **definitiva**, da pubblicare, e quella di **prova**, con tutto aperto per poter giudicare.
 - Si installano una accanto all'altra e hanno salvataggi separati.
 - Manca la **chiave di firma definitiva**, che deve creare il maintainer.
@@ -16,7 +16,7 @@
 | | Definitiva | Di prova |
 | --- | --- | --- |
 | Livelli | Il primo; ogni livello finito apre il successivo | Tutti aperti |
-| Agente X | Si sblocca finendo i quattro livelli una volta | Subito |
+| Agente X | Subito | Subito |
 | Dossier | Solo i capitoli già scoperti | Tutti |
 | Nome su Android | Zero Agent | Zero Agent (prova) |
 | Salvataggi su PC | `.zero-agent` | `.zero-agent-prova` |

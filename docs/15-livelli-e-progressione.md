@@ -24,15 +24,15 @@ L'**MVP è il livello 1**. Il [livello 2](22-stanze-del-livello-2.md), il [livel
 
 | | Livello 1 | Livello 2 | Livello 3 | Livello 4 |
 | --- | --- | --- | --- | --- |
-| Agente | Zero | A scelta | Quello scelto | Quello scelto |
+| Agente | A scelta | A scelta | A scelta | A scelta |
 | Stanze nuove | 6, già disegnate | 5 | 5 | 6 |
 | Bonus nuovo | Scudo, Rampino, Disturbo radio | Scanner | Esca | Passe-partout |
 | Si chiude con | Cifrario e sala trasmissioni | Cifrario e sala finale | Cifrario e sala finale | Conclusione della storia |
 
 - **Il ciclo è sempre lo stesso:** ascensore, stanze, 12 frammenti, cifrario, stanza finale. Cambiano stanze, robot e numeri.
 - **Le stanze sono fisse per livello**; la loro posizione nel bunker e i contenuti cambiano a ogni tentativo. Non c'è più l'estrazione di 12 stanze su 22.
-- **La scelta dell'agente si fa una volta sola**, alla fine del livello 1, e la schermata dice chiaramente la differenza: Zero *normale*, l'altro *esperto*.
-- **Finita l'avventura** si può rigiocare un livello qualsiasi, per il record, o ripartire dal livello 2 con l'altro agente.
+- **L'agente si sceglie dall'inizio** e si può cambiare a ogni nuova partita. Zero è *normale*, l'altra *esperta*. **Deciso il 24 dicembre 2026**; supera lo sblocco a gioco finito.
+- **I livelli finiti valgono per tutti e due**, e si possono rigiocare per il record, che è separato.
 
 Durata totale: circa 80 minuti senza errori, da 2 a 3 ore con i tentativi falliti. È una stima.
 
@@ -40,14 +40,13 @@ Durata totale: circa 80 minuti senza errori, da 2 a 3 ore con i tentativi fallit
 
 | | Zero | Secondo agente |
 | --- | --- | --- |
-| Carattere | Affronta: spegne i robot, scappa, si arrampica | Evita: non affronta i robot |
+| Carattere | Affronta: spegne i robot, scappa, arriva più in alto | Evita: non affronta i robot |
 | Difficoltà | Normale | Esperto |
 | Tempo a disposizione | Uguale | Uguale |
 
 - **Non sono equilibrati, ed è voluto.** Evitare e aspettare costa tempo.
-- **Stesse stanze per entrambi**, con due percorsi dove serve. Il livello 1 è solo di Zero, quindi le stanze già disegnate non cambiano.
+- **Stesse stanze per entrambi**, con due percorsi dove serve.
 - **Il controllo automatico si fa due volte**, una per agente: nessuno dei due può fare tutto ciò che fa l'altro. Le 6 stanze del livello 1 si completano già con tutti e due, anche a batteria scarica.
-- **In prova, provvisorio:** durante le prove il secondo agente si può scegliere già all'avvio del [prototipo](20-prototipo.md#il-secondo-agente-in-prova), nelle stanze del livello 1.
 - Le abilità di Zero sono in [Abilità e poteri](14-abilita-e-strumenti.md). Quelle del secondo agente si scoprono giocando.
 
 ## 3. Come cresce la difficoltà
@@ -56,8 +55,8 @@ Durata totale: circa 80 minuti senza errori, da 2 a 3 ore con i tentativi fallit
 
 | | Livello 1 | Livello 2 | Livello 3 | Livello 4 |
 | --- | --- | --- | --- | --- |
-| Tempo iniziale, il resto si trova [nei mobili](18-bilanciamento.md#3-cosa-cè-nei-mobili) | 9 min | 9 min | 8 min | 7 min |
-| Durata massima | 25 min | 25 min | 24 min | 23 min |
+| Tempo iniziale, il resto si trova [nei mobili](18-bilanciamento.md#3-cosa-cè-nei-mobili) | 6 min | 6 min e mezzo | 6 min e mezzo | 6 min e mezzo |
+| Con tutti i bonus di tempo | 15 min | 14 min | 14 min | 15 min e mezzo |
 | Ronda dei robot, caselle al secondo | 2,5 | 2,5 | 2,7 | 2,8 |
 | Inseguimento, caselle al secondo | 4,5 | 4,5 | 4,8 | 5 |
 | Comportamenti nuovi | [Ronda e inseguimento](08-stanze-mappa-e-robot.md#6-robot) | Sentinella | Raggio | Tutti insieme |

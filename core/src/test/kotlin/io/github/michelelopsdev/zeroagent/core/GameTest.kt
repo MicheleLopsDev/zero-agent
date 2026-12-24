@@ -76,7 +76,7 @@ class GameTest {
 
     @Test
     fun `gli oggetti trovati cambiano il tempo`() {
-        assertEquals(75, Game(rooms, 1).openFirstSpotWith(Content.EXTRA_TIME).timeChange)
+        assertEquals(Tuning.EXTRA_TIME_SECONDS, Game(rooms, 1).openFirstSpotWith(Content.EXTRA_TIME).timeChange)
         assertEquals(-30, Game(rooms, 1).openFirstSpotWith(Content.ALARM).timeChange)
         assertEquals(0, Game(rooms, 1).openFirstSpotWith(null).timeChange)
     }
@@ -354,9 +354,8 @@ class GameTest {
     }
 
     @Test
-    fun `nel terzo livello ci sono meno tempo, meno batteria, robot più veloci e le esche`() {
+    fun `nel terzo livello ci sono meno batteria, robot più veloci e le esche`() {
         val level3 = Game(rooms.drop(1), seed = 1, level = 3)
-        assertEquals(8 * 60, level3.state.secondsLeft)
         assertEquals(3, level3.state.energy)
         assertEquals(2, level3.state.contents.values.count { it == Content.LURE })
         level3.enter(0)

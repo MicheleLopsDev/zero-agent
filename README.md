@@ -24,7 +24,7 @@ Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo 
 - **Ogni partita è diversa:** le piante delle stanze sono fisse, il percorso e i contenuti cambiano.
 - **Tre tasti:** salta, cerca, potere. La pistola a impulsi va a batteria; gli altri poteri si trovano e si usano una volta sola.
 - **Un cifrario da ruotare:** i frammenti sono anelli di quattro dischi, da girare finché le linee combaciano.
-- **Quattro livelli:** dopo il primo scegli con quale agente continuare. Si muovono e giocano in modo diverso.
+- **Quattro livelli:** dall'inizio scegli con quale agente giocare. Si muovono e giocano in modo diverso.
 - **Una rivale:** l'Agente X, che corre a richiudere i terminali che sblocchi.
 - **Storia vera alle spalle:** testi e immagini d'epoca. Il resto si scopre giocando.
 
@@ -105,6 +105,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 29 | [Percorso finale](docs/29-percorso-finale.md) | Come si chiude il livello 4 |
 | 30 | [Uscita](docs/30-uscita.md) | Versione definitiva e di prova, chiave di firma, che cosa manca |
 | 31 | [Robot, pedane e batteria](docs/31-robot-e-pedane.md) | Le correzioni dopo la prima prova |
+| 32 | [Correzioni dopo la rc5](docs/32-correzioni-dopo-la-rc5.md) | Aggrapparsi con tutti e due gli agenti, X dall'inizio, tempi più stretti |
 | | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 
 ## Compilare

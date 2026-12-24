@@ -37,7 +37,7 @@ class AgentXTest {
 
     @Test
     fun `un muro ferma lo scatto`() {
-        val walled = room(14 to ".........#", 15 to ".........#", 16 to ".........#").withX(7f)
+        val walled = room(*Array(16) { it + 1 to ".........#" }).withX(7f)
         val steps = jump(walled, hold = 60)
         assertTrue(steps.any { it.agent.isDashing })
         assertTrue(steps.all { it.agent.x < 10f })
@@ -45,11 +45,20 @@ class AgentXTest {
     }
 
     @Test
-    fun `X non si aggrappa ai bordi e non fa la doppia capriola`() {
+    fun `X non fa la doppia capriola e non arriva a un bordo alto un piano`() {
         val platform = room(13 to "..........=====").withX(9.5f)
         val steps = generateSequence(platform.step(jumpRight).after(12)) { it.step(jumpRight) }.take(60).toList()
         assertTrue(steps.none { it.agent.isHanging })
         assertTrue(steps.minOf { it.agent.y } > 14.6f)
+    }
+
+    @Test
+    fun `X si aggrappa a un bordo più basso, senza scattare, e ci sale`() {
+        val low = room(14 to "..........=====").withX(9.5f)
+        val hanging = generateSequence(low) { it.step(jumpRight) }.take(120).first { it.agent.isHanging }
+        val waiting = hanging.after(60, jumpRight)
+        assertTrue(waiting.agent.isHanging && !waiting.agent.isDashing)
+        assertEquals(14f, waiting.after(1, GameInput(vertical = -1)).after(60).agent.y)
     }
 
     @Test

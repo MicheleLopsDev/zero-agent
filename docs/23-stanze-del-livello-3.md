@@ -20,7 +20,7 @@
 | Terminali per stanza | 2, 2, 2, 3, 3 | 2, 2, 2, 3, 3 |
 | Robot | 10 di ronda e 5 sentinelle | 10 di ronda, 5 sentinelle e 5 con il raggio |
 | [Trappole elettriche](28-elettricita.md) | 5 | 5, più 2 nascoste |
-| Tempo iniziale | 9 minuti | 8 minuti |
+| Tempo iniziale | 6 minuti e mezzo | 6 minuti e mezzo |
 | Tacche di batteria all'inizio | 4 | 3 |
 | Velocità dei robot in ronda | 2,5 caselle al secondo | 2,7 |
 | Velocità dei robot che inseguono | 4,5 caselle al secondo | 4,8 |
@@ -250,7 +250,7 @@ Gli stessi controlli automatici del [livello 2](22-stanze-del-livello-2.md#7-cos
 
 **Sul telefono del maintainer**, il 24 dicembre 2026: tutte le 5 stanze si vedono bene, *Centralino* e *Hangar* completate; raggio, cattura, salto e lancio dell'Esca funzionano; 0,08% dei fotogrammi in ritardo su 19.076, nessun errore. Nei corridoi bassi il raggio non si riusciva a saltare: ora è più basso e più breve. Riprovato: si salta e si vede bene, e non colpisce chi è invisibile. Che l'Esca attiri i robot lo dicono solo i test.
 
-**Non controllato:** cifrario e sala finale, il livello con il secondo agente, se è divertente e se 8 minuti bastano.
+**Non controllato:** cifrario e sala finale, il livello con il secondo agente, se è divertente e se il tempo basta.
 
 ## 9. Da provare
 

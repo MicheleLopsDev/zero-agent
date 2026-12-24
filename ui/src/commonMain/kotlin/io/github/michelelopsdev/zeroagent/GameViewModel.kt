@@ -65,10 +65,6 @@ class GameViewModel(
     val levelsOpen: Int
         get() = if (isTrial) levels.size else nextLevel
 
-    /** Il secondo agente si sblocca finendo il gioco una volta. */
-    val canChooseAgent: Boolean
-        get() = isTrial || levelsDone == levels.size
-
     /** Vero a livello vinto, se ce n'è un altro. */
     val hasNextLevel: Boolean
         get() = loop.current.phase == Phase.WON && loop.current.level < levels.size
@@ -317,7 +313,7 @@ class GameViewModel(
         when {
             key == Key.M -> audio.switchMusic()
             key == Key.N -> audio.switchSounds()
-            isChoosing && canChooseAgent && key in KeyControls.LEFT + KeyControls.RIGHT -> agentKind = agentKind.rival
+            isChoosing && key in KeyControls.LEFT + KeyControls.RIGHT -> agentKind = agentKind.rival
             isIntroVisible && key in KeyControls.UP -> level = (level - 1).coerceAtLeast(1)
             isIntroVisible && key in KeyControls.DOWN -> level = (level + 1).coerceAtMost(levelsOpen)
             key == Key.I && isIntroVisible -> openCard()

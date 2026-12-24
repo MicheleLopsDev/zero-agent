@@ -37,6 +37,15 @@ class RoomSimulationTest {
     }
 
     @Test
+    fun `chi cammina su un vuoto stretto cade, chi lo salta passa`() {
+        val edge = room(13 to "=====.=====").copy(agent = Agent(x = 4f, y = 13f))
+        val walking = generateSequence(edge) { it.step(GameInput(horizontal = 1)) }.take(120)
+        assertTrue(walking.any { it.agent.y > 16f } && walking.none { it.agent.isHanging })
+        val jumping = generateSequence(edge) { it.step(GameInput(horizontal = 1, jump = true)) }.take(50)
+        assertTrue(jumping.none { it.agent.y > 13f } && jumping.last().agent.x > 8f)
+    }
+
+    @Test
     fun `si salta anche un attimo dopo aver lasciato il bordo`() {
         val room = room(6 to "====.").copy(agent = Agent(x = 4.5f, y = 6f))
         val offLedge = generateSequence(room) { it.step(GameInput(horizontal = 1)) }.first { !it.agent.onGround }
@@ -46,7 +55,7 @@ class RoomSimulationTest {
 
     @Test
     fun `il bordo salva un salto quasi giusto`() {
-        val room = room(14 to "....====").copy(agent = Agent(x = 4.6f, y = 14.3f, velocityX = 6f, velocityY = 3f, onGround = false))
+        val room = room(14 to "....====").copy(agent = Agent(x = 4.6f, y = 14.3f, velocityX = 6f, velocityY = 3f, onGround = false, secondsSinceGround = Agent.NEVER))
         val saved = room.after(12, GameInput(horizontal = 1))
         assertEquals(14f, saved.agent.y)
         assertTrue(saved.agent.onGround)

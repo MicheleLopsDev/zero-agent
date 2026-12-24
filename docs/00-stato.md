@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-24 | Versione candidata 1.0.0-rc6: anche X si aggrappa e si sceglie dall'inizio, chi cammina nel vuoto cade, tempi più stretti. Non pubblicata | [Correzioni dopo la rc5](32-correzioni-dopo-la-rc5.md) |
 | 2026-12-24 | Correzioni dopo la prima prova: robot su tutto il pavimento e sulle pedane, che sono più larghe; ricerca dopo averti perso; mezza tacca per capriola e scatto | [Robot, pedane e batteria](31-robot-e-pedane.md) |
 | 2026-12-24 | Versione candidata 1.0.0-rc1: quella definitiva, con i livelli da sbloccare, separata da quella di prova. Non pubblicata | [Uscita](30-uscita.md) |
 | 2026-12-24 | Trappole elettriche, anche nascoste, dal livello 2 e robot elettrificati nel livello 4. I robot si illuminano prima di sparare | [Elettricità](28-elettricita.md) |
@@ -30,7 +31,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 | 2026-12-23 | La batteria si ricarica da sola; la doppia capriola la usa | [Abilità e poteri](14-abilita-e-strumenti.md#2-energia) |
 | 2026-12-23 | Sui montacarichi in movimento si cammina e si salta | [Prototipo](20-prototipo.md#2-comandi) |
 | 2026-12-23 | Cifrario da ruotare in ascensore, che apre la sala trasmissioni; partita salvata da sola e ripresa dal punto esatto | [Prototipo](20-prototipo.md) |
-| 2026-12-23 | Secondo agente giocabile, in prova nelle 6 stanze del livello 1 | [Prototipo](20-prototipo.md#il-secondo-agente-in-prova) |
+| 2026-12-23 | Secondo agente giocabile, in prova nelle 6 stanze del livello 1 | [Prototipo](20-prototipo.md#il-secondo-agente) |
 | 2026-12-23 | Due terminali per stanza che danno i frammenti, Agente X a tempo, bonus nei mobili con spia e mappa, Scudo, Rampino, Disturbo radio | [Prototipo](20-prototipo.md) |
 | 2026-12-23 | Pistola EMP con batteria, robot che inseguono, doppia capriola e arrampicata sui bordi | [Prototipo](20-prototipo.md) |
 | 2026-12-23 | Versione PC: gioco comune in `:ui`, finestra e tastiera in `:desktop`, zip pronto da scompattare. Provata su Linux e su Windows | [Versione PC](21-versione-pc-e-itch.md) |

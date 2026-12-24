@@ -10,19 +10,19 @@
 
 Qui le regole con i numeri del livello 1. Vincendolo si passa al **[livello 2](22-stanze-del-livello-2.md)**: 5 stanze nuove, robot sentinella e Scanner. Poi al **[livello 3](23-stanze-del-livello-3.md)**: altre 5, robot con il raggio ed Esca. L'ultimo è il **[livello 4](24-stanze-del-livello-4.md)**: 6 stanze e il Passe-partout. Durante le prove i livelli sono tutti aperti da subito.
 
-1. Si parte in **ascensore**, con **9 minuti** e la mappa del bunker. Si tocca una stanza per andarci. In ascensore il cronometro è fermo.
+1. Si parte in **ascensore**, con **6 minuti** e la mappa del bunker. Si tocca una stanza per andarci. In ascensore il cronometro è fermo.
 2. Le 7 stanze sono ai due lati del pozzo, su 4 piani, **in posti diversi a ogni partita**. Si entra e si esce dalla porta verso l'ascensore.
 3. Ogni stanza ha **2 terminali**. Quando sono sbloccati tutti e due insieme la stanza è completata e dà **un frammento per terminale**, che non si perdono più. La spia è rossa se il terminale è chiuso, bianca se è sbloccato.
 4. Un terminale rimette anche a posto i montacarichi e ferma i robot per 20 secondi.
 5. **L'Agente X** arriva dopo 90 secondi passati in una stanza, con un avviso 10 secondi prima, e richiude l'ultimo terminale sbloccato. Mai nella prima stanza, né in quelle completate ([regole](08-stanze-mappa-e-robot.md#8-lagente-rivale-nelle-stanze)).
-6. **Nei mobili ci sono bonus.** In ogni stanza due danno 75 secondi, e uno di questi ha una **spia accesa**. Gli altri: batterie, mappa, Scudo, Rampino, Disturbo radio, 3 allarmi e due **potenziamenti** che durano fino alla fine: terminali sbloccati in metà tempo e montacarichi chiamati da lontano ([elenco](18-bilanciamento.md#3-cosa-cè-nei-mobili)).
+6. **Nei mobili ci sono bonus.** In ogni stanza due danno 45 secondi, e uno di questi ha una **spia accesa**. Gli altri: batterie, mappa, Scudo, Rampino, Disturbo radio, 3 allarmi e due **potenziamenti** che durano fino alla fine: terminali sbloccati in metà tempo e montacarichi chiamati da lontano ([elenco](18-bilanciamento.md#3-cosa-cè-nei-mobili)).
 7. **Un biglietto scritto a mano per livello**, nel primo mobile aperto dalla seconda stanza in poi, con un consiglio vero su un'altra stanza: una spia accesa in più sul tempo oppure le trappole nascoste, che da quel momento si vedono. Mentre si legge il gioco è in pausa, e dalla pausa si rilegge.
 8. Toccare un robot o cadere nel vuoto costa un minuto e riporta all'ingresso della stanza. Ciò che si è fatto resta.
 9. In ascensore si risolve il [**cifrario**](17-cifrario.md): ogni frammento è un anello da ruotare finché le linee continuano. Con i 12 anelli a posto si apre la sala finale: lì si usa la console e si vince il livello. Nel livello 4 c'è invece il [percorso finale](29-percorso-finale.md). Si perde solo a tempo scaduto; dopo tre sconfitte di fila si può ripartire con 5 minuti in più.
 
 10. **I robot inseguono chi vedono**, restando sul loro piano: luce rossa, mezzo secondo di avviso, poi partono ([regole](08-stanze-mappa-e-robot.md#quando-un-robot-ti-vede)).
 11. **La pistola EMP** spegne il primo robot davanti, fino a 8 caselle. Un colpo **svuota la batteria**: il robot resta spento 2,5 secondi per ogni tacca che c'era, quindi 10 con le 4 iniziali. Si parte con 4 tacche di batteria su 6. **La batteria si ricarica da sola**, una tacca ogni 20 secondi, e più in fretta per ognuna delle 6 batterie trovate nei mobili ([regole](14-abilita-e-strumenti.md#2-energia)).
-12. **Doppia capriola e bordi:** con due tocchi su SALTA si arriva a un bordo alto un piano, ci si resta appesi e si sale. Usa una tacca ([movimenti](14-abilita-e-strumenti.md#1-movimenti)).
+12. **Doppia capriola e bordi:** con due tocchi su SALTA si arriva a un bordo alto un piano, ci si resta appesi e si sale. Usa mezza tacca ([movimenti](14-abilita-e-strumenti.md#1-movimenti)).
 
 ![L'agente in cabina con il pad e la mappa dell'ascensore: le stanze ai due lati del pozzo, con i terminali sbloccati e i bonus rimasti in ognuna](immagini/ascensore.png)
 
@@ -40,12 +40,12 @@ Qui le regole con i numeri del livello 1. Vincendolo si passa al **[livello 2](2
 
 **La partita si salva da sola** e, riaprendo il gioco, riprende dalla pausa nel punto esatto in cui era.
 
-### Il secondo agente, in prova
+### Il secondo agente
 
-Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **Agente X**. Nella versione definitiva l'Agente X si sblocca dopo aver finito i quattro livelli; in quella [di prova](30-uscita.md#1-le-due-versioni) c'è da subito. Per cambiare agente a metà partita: pausa, poi *Nuova partita*.
+Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **Agente X**. Si può cominciare dall'uno o dall'altra. Per cambiare agente a metà partita: pausa, poi *Nuova partita*.
 
 - Stanze, tempo, batteria e bonus sono gli stessi. A richiudere i terminali viene l'altro agente.
-- X non ha pistola, doppia capriola né arrampicata. Cosa sa fare lo dice la schermata iniziale.
+- X non ha pistola né doppia capriola: si aggrappa ai bordi, ma arriva solo a quelli più bassi di un piano. Cosa sa fare lo dice la schermata iniziale.
 
 ## 2. Comandi
 
@@ -55,7 +55,7 @@ Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **A
 | Lo stesso, in su o in giù, sul montacarichi | Salire e scendere. Mentre il montacarichi si muove si può camminare, saltare e scendere al volo: lui arriva comunque alla fermata |
 | In su o in giù, appesi a un bordo | Arrampicarsi o lasciarsi cadere |
 | **SALTA** | Saltare. L'altezza è sempre la stessa, anche tenendo premuto |
-| **SALTA** di nuovo, in aria | Doppia capriola, una casella più in alto, con una tacca di batteria. Appesi a un bordo, stacca dalla parete |
+| **SALTA** di nuovo, in aria | Doppia capriola, una casella più in alto, con mezza tacca di batteria. Appesi a un bordo, stacca dalla parete |
 | **EMP** | Sparare davanti a sé. Svuota la batteria anche se va a vuoto |
 | **RADIO**, **SCAN**, **LURE** o **KEY**, al posto di EMP con il Disturbo radio, lo Scanner, l'Esca o il Passe-partout in mano | Un tocco lo usa; tenuto premuto mezzo secondo si torna alla pistola |
 | **SPARISCI**, al posto di EMP con l'Agente X | Il suo potere, spiegato nella schermata iniziale |
@@ -134,7 +134,7 @@ Per provare un salto più alto o un robot più lento si cambia un numero in `cor
 
 ## 6. Verifiche
 
-- **230 test verdi**, lint senza segnalazioni.
+- **233 test verdi**, lint senza segnalazioni.
 - Un test usa la fisica vera e controlla che, entrando da ognuno dei due lati di ogni stanza e potendo uscire solo da lì, si raggiungano tutti i mobili e i terminali, senza punti in cui restare bloccati. Ha trovato due stanze in cui era possibile: ora hanno un [terminale in più](13-stanze-dell-mvp.md). Il controllo è ripetuto per i due agenti: con ognuno senza usare la batteria, con Zero e la doppia capriola, con X e i suoi movimenti in aria. **I robot non sono considerati.**
 - Una partita salvata e riletta è identica e continua allo stesso modo: provato con entrambi gli agenti in 300 momenti casuali.
 - Restare fermi all'ingresso per un minuto non porta mai a una cattura, in nessuna stanza.
@@ -171,7 +171,7 @@ I tre tasti non coprono la stanza su nessuno schermo. Il joystick, per chi lo sc
 - **Inseguimento**: si fa in tempo a scappare o a sparare? La ricarica è giusta, lenta o troppo generosa?
 - **Bordi**: ci si aggrappa quando si vuole, o anche quando non si vorrebbe?
 - **Robot**: troppo facili, troppo difficili, troppo veloci?
-- **Tempo**: 9 minuti più quelli nei mobili bastano? La spia aiuta a decidere dove cercare?
+- **Tempo**: 6 minuti più quelli nei mobili bastano? La spia aiuta a decidere dove cercare?
 - **Bonus**: tenerne uno solo è una scelta interessante o una seccatura?
 - **Agente X**: si sente diverso da Zero? È più difficile, ma non frustrante?
 - **Cifrario**: si capisce senza spiegazioni? È troppo facile?

@@ -7,11 +7,12 @@ import kotlin.math.floor
 private const val WALL_GAP = 0.05f
 
 /**
- * Il bordo che si può afferrare adesso: si sta scendendo, spingendo verso la piattaforma, con le mani alla sua altezza.
+ * Il bordo che si può afferrare adesso: dopo un salto o uno scatto si sta scendendo, spingendo verso la piattaforma, con le mani alla sua altezza.
+ * Chi cammina nel vuoto invece cade.
  * Se il bordo è ancora più vicino ai piedi l'agente ci sale direttamente: vedi `grabLedge`.
  */
 internal fun Agent.hangIfPossible(input: GameInput, room: Room): Agent {
-    if (kind != AgentKind.ZERO || onGround || velocityY < 0f || input.horizontal == 0) return this
+    if (!hasJumped || velocityY < 0f || input.horizontal == 0) return this
     val side = input.horizontal
     val column = floor(x + side * HALF_REACH).toInt()
     val row = ceil(y - Tuning.HANG_HEIGHT).toInt()

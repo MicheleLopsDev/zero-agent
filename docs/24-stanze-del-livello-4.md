@@ -20,7 +20,7 @@
 | Terminali per stanza | 2, 2, 2, 3, 3 | 2 |
 | Robot | 10 di ronda, 5 sentinelle e 5 con il raggio | 8 di ronda, 4 [elettrificati](28-elettricita.md#3-il-robot-elettrificato), 6 sentinelle e 6 con il raggio |
 | [Trappole elettriche](28-elettricita.md) | 5, più 2 nascoste | 6, più 3 nascoste |
-| Tempo iniziale | 8 minuti | 7 minuti ([perché](18-bilanciamento.md#10-le-misure-sulle-stanze-vere)) |
+| Tempo iniziale | 6 minuti e mezzo | 6 minuti e mezzo ([perché](32-correzioni-dopo-la-rc5.md#5-il-tempo)) |
 | Tacche di batteria all'inizio | 3 | 3 |
 | Velocità dei robot in ronda | 2,7 caselle al secondo | 2,8 |
 | Velocità dei robot che inseguono | 4,8 caselle al secondo | 5 |
@@ -230,7 +230,7 @@ Gli stessi controlli automatici degli [altri livelli](22-stanze-del-livello-2.md
 
 **Sul telefono:** ancora da provare.
 
-**Non controllato:** se il livello è divertente e se 7 minuti bastano.
+**Non controllato:** se il livello è divertente e se il tempo basta.
 
 ## 7. Da provare
 

@@ -70,8 +70,9 @@ private fun Agent.moveSideways(room: Room): Agent {
     return grabLedge(room, nextX) ?: this
 }
 
-/** Salva un salto quasi giusto: se il bordo è appena sopra i piedi, l'agente ci sale. */
+/** Salva un salto quasi giusto: se il bordo è appena sopra i piedi, l'agente ci sale. Chi cammina nel vuoto invece cade. */
 private fun Agent.grabLedge(room: Room, nextX: Float): Agent? {
+    if (!hasJumped) return null
     val feet = Box(nextX - Agent.HALF_WIDTH, y - Tuning.LEDGE_GRAB, nextX + Agent.HALF_WIDTH, y)
     val ledge = room.topOfObstacle(feet) ?: return null
     val isReachable = ledge >= y - Tuning.LEDGE_GRAB && !room.isBlocked(Agent.boxAt(nextX, ledge))

@@ -6,6 +6,9 @@ Ogni scelta con data e motivo, le più recenti in cima. Una scelta superata rest
 
 | Data | Scelta | Motivo |
 | --- | --- | --- |
+| 2026-12-24 | **Anche X si aggrappa ai bordi**, e ci si può salvare dal piano più basso. Mai in automatico: serve un salto o uno scatto arrivato vicino al bordo ([32](32-correzioni-dopo-la-rc5.md#2-aggrapparsi)) | Scelta del maintainer. Supera la regola per cui lo faceva solo Zero |
+| 2026-12-24 | **X si gioca dall'inizio**, livello 1 compreso ([32](32-correzioni-dopo-la-rc5.md#4-x-dallinizio)) | Scelta del maintainer. Supera lo sblocco dopo aver finito il gioco |
+| 2026-12-24 | **Livello 1 più difficile, con meno tempo** ([32](32-correzioni-dopo-la-rc5.md#5-il-tempo)) | Scelta del maintainer dopo la prova. I valori, e quelli degli altri livelli, sono proposte |
 | 2026-12-24 | **Il livello 4 si chiude con un percorso contro il rivale**, che accende robot e trappole. Tempo più basso, 10 secondi per errore, nessun bonus, una strada diversa per ogni agente; se il tempo scade si ritenta solo il percorso ([29](29-percorso-finale.md)) | Scelta del maintainer. Piante, 2 minuti e tempi delle trappole sono proposte |
 | 2026-12-23 | **Un solo bonus in mano alla volta** ([14](14-abilita-e-strumenti.md#3-come-si-trovano-i-bonus)) | Proposta approvata dal maintainer |
 | 2026-12-23 | **Una spia accesa** indica uno dei due mobili con il tempo, in ogni stanza ([18](18-bilanciamento.md#3-cosa-cè-nei-mobili)) | Proposta approvata dal maintainer: senza un indizio cercare a caso costa quanto rende |

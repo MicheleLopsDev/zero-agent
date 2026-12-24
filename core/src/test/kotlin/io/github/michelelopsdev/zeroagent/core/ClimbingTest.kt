@@ -58,6 +58,19 @@ class ClimbingTest {
     }
 
     @Test
+    fun `anche il bordo di un vuoto in fondo alla stanza si afferra, ma solo saltando`() {
+        for (kind in AgentKind.entries) {
+            val falls = List(20) { room(17 to "=====....======").copy(agent = Agent(x = 4f + it * 0.1f, y = 17f, kind = kind)) }
+            assertTrue(falls.none { it.hangsAfter(right) }, "$kind cammina")
+            assertTrue(falls.any { it.hangsAfter(GameInput(horizontal = 1, jump = true)) }, "$kind salta")
+        }
+    }
+
+    /** Se si aggrappa facendo [first] una volta sola e poi continuando verso destra. */
+    private fun Room.hangsAfter(first: GameInput): Boolean =
+        generateSequence(step(first)) { it.step(right) }.take(100).any { it.agent.isHanging }
+
+    @Test
     fun `un robot non vede chi è sospeso`() {
         val agent = room(16 to "....R").agent.copy(x = 6f)
         val robot = room(16 to "....R").robots.single()

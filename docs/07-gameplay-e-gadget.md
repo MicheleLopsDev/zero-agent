@@ -88,7 +88,7 @@ I movimenti sono ancora una proposta:
 | Movimento | Proposta |
 | --- | --- |
 | Capriola | È il salto dell'agente, senza un pulsante in più |
-| Aggrapparsi al bordo | **Deciso:** solo Zero, saltando; può restare sospeso e arrampicarsi |
+| Aggrapparsi al bordo | **Deciso:** tutti e due gli agenti, saltando; si può restare sospeso e arrampicarsi |
 | Accovacciata, discesa nei condotti | Dopo l'MVP |
 | Rampino / stabilizzatore di caduta | È un [bonus](14-abilita-e-strumenti.md#4-i-poteri) che salva da una caduta nel vuoto. Non serve a spostarsi, quindi le stanze non cambiano |
 

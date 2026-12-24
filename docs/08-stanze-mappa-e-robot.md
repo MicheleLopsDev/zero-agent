@@ -40,7 +40,7 @@ Il confronto da cui nasce la scelta:
 - **Nel livello si visitano tutte le sue stanze**: posizione e contenuti cambiano a ogni tentativo. È superata l'estrazione di 12 stanze per partita.
 - **Nessuna stanza è impossibile senza uno strumento da trovare.**
 - **Stesse stanze per i due agenti** (deciso). Dove serve ci sono due strade: bordi da scalare per Zero e un passaggio diverso per l'altro. Disegnarle doppie costerebbe quasi il doppio.
-- **Il livello 1 non cambia**, perché si gioca solo con Zero.
+- **Il livello 1 si gioca con tutti e due**, nelle stesse stanze.
 
 Le piante ci sono tutte, una sala finale per ogni livello.
 
@@ -148,7 +148,7 @@ Percorso e contenuti nascono da un numero, il *seed*: dallo stesso seed nasce se
 4. le stanze del livello diano in tutto i 12 frammenti del cifrario, e i mobili **almeno i bonus di tempo garantiti**;
 5. la stanza finale si apra solo a cifrario completo.
 
-Con le piante fisse, i punti 2 e 3 si controllano una volta sola, in un test, partendo da ciascuno dei due ingressi e senza usare strumenti. **Dal livello 2 il controllo si ripete per ognuno dei due agenti**: ciascuno sa fare cose che l'altro non sa fare. Il punto 1 è una semplice visita della griglia, eseguita a ogni nuova partita. Un test automatico prova anche molti seed diversi; se un controllo fallisce durante il gioco, si passa al seed successivo.
+Con le piante fisse, i punti 2 e 3 si controllano una volta sola, in un test, partendo da ciascuno dei due ingressi e senza usare strumenti. **Il controllo si ripete per ognuno dei due agenti**: ciascuno sa fare cose che l'altro non sa fare. Il punto 1 è una semplice visita della griglia, eseguita a ogni nuova partita. Un test automatico prova anche molti seed diversi; se un controllo fallisce durante il gioco, si passa al seed successivo.
 
 ## 8. L'agente rivale nelle stanze
 

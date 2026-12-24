@@ -232,8 +232,8 @@ private fun DrawScope.drawSight(robot: Robot, x: Float, isAlarmed: Boolean, view
 }
 
 private fun DrawScope.drawAgent(agent: Agent, state: GameState, stillSeconds: Float, sprites: Sprites, viewport: RoomViewport, frameNanos: Long) {
-    agent.ledge?.let { return drawHangingAgent(agent, it, sprites, viewport) }
     val poses = sprites.of(agent.kind)
+    agent.ledge?.let { return drawHangingAgent(agent, it, poses, viewport) }
     val isNervous = state.secondsLeft < NERVOUS_SECONDS
     val rotation = if (agent.kind != AgentKind.ZERO || agent.onGround || state.room.shot != null) null else agent.rollDegrees()
     val image = when {
@@ -264,11 +264,11 @@ private fun DrawScope.drawDashTrail(agent: Agent, viewport: RoomViewport) {
 }
 
 /** Sospeso al bordo; mentre si arrampica prima sale, poi si sposta sopra la piattaforma. */
-private fun DrawScope.drawHangingAgent(agent: Agent, ledge: Ledge, sprites: Sprites, viewport: RoomViewport) {
+private fun DrawScope.drawHangingAgent(agent: Agent, ledge: Ledge, poses: AgentSprites, viewport: RoomViewport) {
     val progress = agent.climbSeconds / Tuning.CLIMB_SECONDS
     val x = lerp(agent.x, ledge.column + 0.5f, ((progress - CLIMB_TURN) / (1 - CLIMB_TURN)).coerceAtLeast(0f))
     val y = lerp(agent.y, ledge.row.toFloat(), (progress / CLIMB_TURN).coerceAtMost(1f))
-    val image = if (progress < CLIMB_TURN) sprites.hang else sprites.climb
+    val image = if (progress < CLIMB_TURN) poses.hang else poses.climb
     drawSprite(image, x, y, AGENT_SCALE, viewport, isFlipped = ledge.side < 0)
 }
 
@@ -276,7 +276,6 @@ private const val CLIMB_TURN = 0.6f
 
 /** Il giro della capriola, nella parte centrale di un salto. Null se l'agente è disteso o sta solo cadendo. */
 private fun Agent.rollDegrees(): Float? {
-    val hasJumped = secondsSinceGround >= Agent.NEVER
     val progress = (secondsSinceGround - Agent.NEVER) / Tuning.JUMP_SECONDS
     return if (hasJumped && progress in 0.15f..0.85f) (progress - 0.15f) / 0.7f * 360f else null
 }

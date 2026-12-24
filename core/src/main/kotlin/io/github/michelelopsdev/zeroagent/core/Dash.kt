@@ -11,7 +11,7 @@ private val Agent.canDash: Boolean
     get() {
         val secondsSinceJump = secondsSinceGround - Agent.NEVER
         val isHeldSinceJump = secondsSinceJump >= 0f && jumpHeldSeconds >= maxOf(Tuning.DASH_HOLD_SECONDS, secondsSinceJump)
-        return !onGround && velocityY >= 0f && isHeldSinceJump
+        return !onGround && !isHanging && velocityY >= 0f && isHeldSinceJump
     }
 
 /** Resta alla stessa altezza; alla fine, o contro un muro, ricomincia a cadere. */

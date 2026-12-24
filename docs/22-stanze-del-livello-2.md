@@ -21,7 +21,7 @@
 | Frammenti | 12 | 12 |
 | Robot | 15 di ronda | 10 di ronda e 5 sentinelle |
 | [Trappole elettriche](28-elettricita.md) | 0 | 5, una per stanza |
-| Tempo iniziale | 9 minuti | 9 minuti |
+| Tempo iniziale | 6 minuti | 6 minuti e mezzo |
 | Mobili con il tempo | 12 | 10 |
 | Rivale | Mai nella prima stanza | Anche nella prima stanza |
 
@@ -243,7 +243,7 @@ Con gli stessi test delle prime stanze, partendo da tutti e due gli ingressi:
 4. chi resta fermo all'ingresso per un minuto non viene mai catturato;
 5. ogni robot ha almeno 7 caselle di piattaforma, e il rivale ha spazio per correre fino a ogni terminale.
 
-**Non controllato:** se le stanze sono divertenti, se 9 minuti bastano e se le sentinelle lasciano abbastanza spazio.
+**Non controllato:** se le stanze sono divertenti, se il tempo basta e se le sentinelle lasciano abbastanza spazio.
 
 ## 8. Da provare
 

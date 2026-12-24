@@ -8,12 +8,11 @@
 
 Quelle che contano di più, da giudicare giocando la [versione di prova](30-uscita.md#1-le-due-versioni):
 
-1. **Livello 4 a 7 minuti** invece di 8, perché era più facile del livello 3.
+1. **Tempi più stretti in tutti i livelli:** 6 minuti nel primo, 6 e mezzo negli altri, 45 secondi per bonus.
 2. **5 minuti in più dopo tre sconfitte di fila**, facoltativi.
 3. **Agente con il pad in ascensore**, solo dove lo schermo è abbastanza largo.
 4. **Piante e nomi delle stanze** dei livelli 2, 3 e 4.
-5. **Agente X dopo aver finito il gioco una volta**, con tutti i livelli già aperti.
-6. **Percorso finale in 2 minuti.**
+5. **Percorso finale in 2 minuti.**
 
 Quello che invece deve **fare** il maintainer prima dell'uscita, come la chiave di firma, è nel [documento 30](30-uscita.md#4-prima-di-pubblicare).
 
@@ -21,10 +20,11 @@ Quello che invece deve **fare** il maintainer prima dell'uscita, come la chiave 
 
 | Scelta | Perché | Alternativa |
 | --- | --- | --- |
-| Livello 4: 7 minuti all'inizio, non 8 | Nella simulazione, con 8 minuti il giocatore medio vinceva quanto o più che nel livello 3 | Tornare a 8, o rendere i robot più veloci |
+| Livello 1: 6 minuti e bonus da 45 secondi, non 9 e 75 | Il maintainer l'ha trovato davvero troppo facile. [Misure](32-correzioni-dopo-la-rc5.md#5-il-tempo) | 5 minuti, più teso |
+| Livelli 2, 3 e 4: 6 minuti e mezzo, stessi bonus | Con i tempi di prima sarebbero diventati più facili del primo | Lasciarli a 9, 8 e 7 |
+| Agente X con lo stesso tempo di Zero | Impiega quanto lui e non ha la pistola EMP | Meno tempo solo per lei |
 | 5 minuti in più dopo 3 sconfitte di fila; il conto si azzera vincendo | Il giocatore alla prima partita vince molto poco dal livello 2 in poi | Cattura da 60 a 45 secondi, per tutti |
 | I 5 minuti di aiuto non danno punti per il record | Altrimenti perdere tre volte converrebbe | Contarli, o non salvare il record |
-| Tempo dei livelli 1, 2 e 3 invariato | Le misure non chiedono di cambiarlo | |
 | Spostati 6 mobili e un terminale nei livelli 3 e 4 | Erano quasi sempre sotto gli occhi di un robot | |
 | Lasciati 5 mobili difficili nel livello 1 | Si aprono, ma servono due passaggi | Spostarli, o rallentare quei robot |
 
@@ -46,7 +46,7 @@ Numeri e metodo: [Bilanciamento](18-bilanciamento.md#10-le-misure-sulle-stanze-v
 | --- | --- |
 | Piante, nomi delle stanze e righe inventate del cifrario | [Livello 3](23-stanze-del-livello-3.md), [Livello 4](24-stanze-del-livello-4.md) |
 | Raggio: 3 secondi di cammino, 1 di carica, 0,15 di sparo, 6 caselle, si salta | Fa perdere tempo ma si può leggere e prevedere |
-| Livello 3: 8 minuti, 3 tacche, robot più veloci del 7% | [Difficoltà](15-livelli-e-progressione.md#3-come-cresce-la-difficoltà) |
+| Livello 3: 3 tacche, robot più veloci del 7% | [Difficoltà](15-livelli-e-progressione.md#3-come-cresce-la-difficoltà) |
 | Livello 4: 3 tacche, robot più veloci dell'11% | [Difficoltà](15-livelli-e-progressione.md#3-come-cresce-la-difficoltà) |
 | L'Esca non cade mai nel vuoto | Perderla così sarebbe solo una beffa |
 | Il Passe-partout usato nel posto sbagliato resta in mano | Stesso motivo |
@@ -143,15 +143,16 @@ Come si crea e che cosa manca: [documento 30](30-uscita.md).
 
 | Scelta | Perché | Alternativa |
 | --- | --- | --- |
-| L'agente X si sblocca finendo i quattro livelli una volta, e può giocarli subito tutti | I livelli già aperti restano aperti | Farle ricominciare dal primo livello |
+| L'agente X si sceglie dall'inizio, livello 1 compreso | **Deciso dal maintainer** | |
+| I livelli finiti valgono per tutti e due gli agenti | Chi cambia agente non ricomincia da capo | Un percorso separato per ognuno |
 | Due versioni separate: definitiva e di prova | Si giudica tutto senza dover prima finire il gioco | Una sola, con un codice segreto |
 | Si installano una accanto all'altra, con salvataggi separati | Provare non rovina la partita vera | |
-| Numero di versione 1.0.0-rc5 | È una candidata; la 1.0.0 sarà quella pubblicata | |
+| Numero di versione 1.0.0-rc6 | È una candidata; la 1.0.0 sarà quella pubblicata | |
 | I file della storia escono insieme al gioco, in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica) | **Deciso dal maintainer** | |
 
 ## 8. Domande ancora senza risposta
 
-1. I 9 minuti iniziali del livello 1 vanno bene?
+1. I 6 minuti iniziali del livello 1 vanno bene?
 2. Con X, lo scatto parte ancora per sbaglio? Ora serve tenere SALTA per almeno 0,2 secondi: prima, sotto i soffitti bassi, bastava un tocco.
 3. Il cifrario è troppo facile nei primi livelli, o troppo difficile negli ultimi?
 4. Suoni e musiche: quali danno fastidio, quali non si sentono?

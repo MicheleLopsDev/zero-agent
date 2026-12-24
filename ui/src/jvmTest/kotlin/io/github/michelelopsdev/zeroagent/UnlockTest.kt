@@ -8,8 +8,6 @@ import io.github.michelelopsdev.zeroagent.core.AgentKind
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.runBlocking
@@ -30,30 +28,22 @@ class UnlockTest {
     }
 
     @Test
-    fun `all'inizio c'è solo il primo livello, con Zero`() {
+    fun `all'inizio c'è solo il primo livello, con l'agente che si vuole`() {
         val model = modelAfter(levelsDone = 0)
         assertEquals(1, model.levelsOpen)
-        assertFalse(model.canChooseAgent)
-        model.onKey(Key.DirectionRight, isDown = true)
         assertEquals(AgentKind.ZERO, model.agentKind)
+        model.onKey(Key.DirectionRight, isDown = true)
+        assertEquals(AgentKind.X, model.agentKind)
     }
 
     @Test
-    fun `ogni livello finito apre il successivo, il secondo agente solo alla fine`() {
-        val halfway = modelAfter(levelsDone = 2)
-        assertEquals(3, halfway.levelsOpen)
-        assertFalse(halfway.canChooseAgent)
-
-        val finished = modelAfter(levelsDone = 4)
-        assertEquals(4, finished.levelsOpen)
-        finished.onKey(Key.DirectionRight, isDown = true)
-        assertEquals(AgentKind.X, finished.agentKind)
+    fun `ogni livello finito apre il successivo`() {
+        assertEquals(3, modelAfter(levelsDone = 2).levelsOpen)
+        assertEquals(4, modelAfter(levelsDone = 4).levelsOpen)
     }
 
     @Test
-    fun `nella versione di prova è tutto aperto`() {
-        val model = modelAfter(levelsDone = 0, isTrial = true)
-        assertEquals(4, model.levelsOpen)
-        assertTrue(model.canChooseAgent)
+    fun `nella versione di prova i livelli sono tutti aperti`() {
+        assertEquals(4, modelAfter(levelsDone = 0, isTrial = true).levelsOpen)
     }
 }

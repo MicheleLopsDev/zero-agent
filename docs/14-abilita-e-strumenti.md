@@ -10,12 +10,12 @@
 - **Tre tasti:** `JUMP` salta, `SEARCH` cerca e aziona, `POWER` usa un potere.
 - I poteri sono di due tipi: quello **personale**, sempre disponibile finché c'è batteria, e i **bonus**, uguali per i due agenti, da trovare e usare una volta sola.
 - **Nessuna stanza richiede un bonus.** Fa guadagnare tempo o sicurezza.
-- Questo documento descrive Zero. Dal livello 2 si può scegliere un [secondo agente](15-livelli-e-progressione.md#2-i-due-agenti), con doti diverse.
+- Questo documento descrive Zero. Dall'inizio si può scegliere anche un [secondo agente](15-livelli-e-progressione.md#2-i-due-agenti), con doti diverse.
 
 | Cosa | Stato |
 | --- | --- |
 | Zero ha una **pistola EMP** e una **doppia capriola** che lo porta più in alto | Deciso |
-| Saltando si aggrappa ai bordi, può restare sospeso e arrampicarsi. Solo lui può farlo | Deciso |
+| Saltando ci si aggrappa ai bordi, si può restare sospesi e arrampicarsi. Vale per tutti e due gli agenti | Deciso |
 | Tre tasti: salto, cerca/aziona, potere | Deciso |
 | Esistono bonus comuni ai due agenti, usati con il terzo tasto | Deciso |
 | Se ne tiene uno solo alla volta | Deciso |
@@ -33,7 +33,7 @@ Sempre disponibili, senza energia né tempi di attesa.
 | Salto con capriola | Superare vuoti e robot | `JUMP` | 2 caselle in alto, 3 di vuoto, circa 0,7 secondi | La direzione si può correggere poco in volo |
 | Bordo quasi preso | Salvare un salto quasi giusto | Automatico | Entro mezza casella dai piedi | Già nel prototipo. Vale per tutti e due gli agenti |
 | **Doppia capriola, solo Zero** | Salire più in alto | Un secondo tocco su `JUMP`, in volo | 1 casella in più: 3,2 invece di 2,2 | Una sola per salto; usa mezza tacca di batteria |
-| **Aggrapparsi, solo Zero** | Salire di un piano senza montacarichi, sfuggire a un robot | Automatico: saltando verso un bordo. **Su** per salire, **giù** per lasciarsi cadere, `JUMP` per saltare via | Dopo la doppia capriola arriva a un bordo alto 4 caselle, cioè un piano; 0,8 secondi per salire | Non si può cercare né sparare |
+| **Aggrapparsi, tutti e due** | Salire di un piano senza montacarichi, sfuggire a un robot | Automatico: saltando verso un bordo. **Su** per salire, **giù** per lasciarsi cadere, `JUMP` per saltare via | Dopo la doppia capriola arriva a un bordo alto 4 caselle, cioè un piano; 0,8 secondi per salire | Non si può cercare né sparare |
 | Caduta | Scendere in fretta | Si cammina oltre il bordo | Nessun danno, da qualsiasi altezza | Nel vuoto si perde 1 minuto |
 | Ricerca | Aprire un mobile | `SEARCH` tenuto premuto | 3 secondi | Fermi ed esposti; se ci si interrompe, il progresso resta |
 | Uso di un terminale | Montacarichi a posto, più un contenuto la prima volta | `SEARCH` | 2 secondi | Come la ricerca |
@@ -43,9 +43,9 @@ Sempre disponibili, senza energia né tempi di attesa.
 
 **Quando si preme.** Il secondo tocco aggiunge sempre la stessa altezza, in qualsiasi momento della salita. Alla fine di una caduta il tocco vale invece per saltare di nuovo appena atterrati.
 
-**Anche i bordi dei vuoti si afferrano:** cadendo, spingendo verso il bordo, Zero può salvarsi.
+**Anche i bordi dei vuoti si afferrano,** compreso il piano più basso, ma non è mai automatico: serve un salto, o uno scatto, arrivato vicino al bordo, e bisogna tenere la direzione verso di esso. Chi cammina nel vuoto cade.
 
-**Restare sospesi.** Nessun limite di durata: il tempo della partita corre già. Da sospeso Zero non è visto e i robot del piano sotto non lo toccano. Dopo essersi lasciato cadere non si riaggancia allo stesso bordo finché non tocca terra.
+**Restare sospesi.** Nessun limite di durata: il tempo della partita corre già. Da sospesi non si è visti e i robot del piano sotto non arrivano a toccare. Dopo essersi lasciati cadere non ci si riaggancia finché non si tocca terra. Mentre si risale i robot sul bordo possono prendere.
 
 **Che cosa cambia nelle 6 stanze di adesso.** Conti fatti sulle piante. Con il codice, un test prova tutti i movimenti in ogni stanza: i bordi si afferrano davvero e non si resta mai bloccati. Un altro controlla che tutto si raggiunga anche con il solo salto normale.
 

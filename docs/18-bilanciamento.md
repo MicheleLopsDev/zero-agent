@@ -74,11 +74,9 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 
 | Regola | Valore |
 | --- | --- |
-| Tempo all'inizio | 9 minuti nei livelli 1 e 2, 8 nel livello 3, 7 nel livello 4 |
-| **Durata massima, livello 1** | 25 minuti, contando il tempo già giocato e quello rimasto |
-| Tempo trovato in un mobile | 75 secondi. Mai oltre la durata massima |
+| Tempo all'inizio | 6 minuti nel livello 1, 6 e mezzo negli altri ([perché](32-correzioni-dopo-la-rc5.md#5-il-tempo)) |
+| Tempo trovato in un mobile | 45 secondi |
 | Allarme, scattato aprendo un mobile | 30 secondi in meno |
-| Durata dei livelli 2-4 | 20 minuti, massimo [da 25 a 23](15-livelli-e-progressione.md#3-come-cresce-la-difficoltà) |
 | Cattura o caduta nel vuoto | 1 minuto |
 | Suggerimento del cifrario | 1 minuto |
 | Ricerca in un mobile | 3 secondi |
@@ -104,7 +102,7 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 
 | Contenuto | Quanti | Effetto |
 | --- | --- | --- |
-| **Tempo** | 12, **sempre 2 per stanza** | 75 secondi in più |
+| **Tempo** | 12, **sempre 2 per stanza** | 45 secondi in più |
 | Batteria | 6, al massimo 2 per stanza | 2 tacche, e ricarica più veloce |
 | Mappa | 2, ma ne basta una: trovata la prima, l'altra sparisce | Mostra in ascensore e nelle stanze i mobili che contengono ancora un bonus |
 | [Bonus](14-abilita-e-strumenti.md#4-i-poteri) da usare con `POWER` | 5: 2 Scudi, 2 Disturbi radio, 1 Rampino | Uno alla volta, una volta sola. Il Rampino solo in una stanza con un vuoto |
@@ -112,6 +110,8 @@ Questi calcoli sono precedenti al tempo variabile e all'ascensore a cronometro f
 | [Potenziamento](14-abilita-e-strumenti.md#potenziamenti) | 2: Decodificatore e Telecomando | Vale fino alla fine del livello |
 
 ### Quanto tempo dare all'inizio
+
+*Superato il 24 dicembre 2026: nella prova il livello 1 è risultato troppo facile. I valori di oggi sono nel [documento 32](32-correzioni-dopo-la-rc5.md#5-il-tempo).*
 
 Ho simulato 20.000 partite per ogni caso, con i tre giocatori immaginari del punto 1, due terminali per stanza, il rivale e il cifrario. **Sono ipotesi, non misure.**
 
@@ -122,13 +122,13 @@ Ho simulato 20.000 partite per ogni caso, con i tre giocatori immaginari del pun
 | **Avvio 9 minuti, bonus da 75 s** | **26%** | **25%** | **99%** |
 | Avvio 8 minuti, bonus da 75 s | 10% | 16% | 99% |
 
-**Nel prototipo: 9 minuti all'inizio e 2 bonus da 75 secondi garantiti in ogni stanza.** Trovandoli tutti si hanno 24 minuti; una partita vinta ne dura circa 16. Senza cercare, chi è medio perde tre volte su quattro.
+**Nel primo prototipo: 9 minuti all'inizio e 2 bonus da 75 secondi garantiti in ogni stanza.** Trovandoli tutti si hanno 24 minuti; una partita vinta ne dura circa 16. Senza cercare, chi è medio perde tre volte su quattro.
 
 Che cosa se ne ricava:
 
 1. **Cercare alla cieca non conviene mai molto.** Aprire un mobile costa al giocatore medio circa 25 secondi, tra strada, ricerca e catture. Se non si sa dov'è il tempo, cercare ne consuma quanto ne dà.
 2. **Serve quindi un indizio.** Deciso: in ogni stanza **uno dei due mobili con il tempo ha una spia accesa**, sempre visibile. L'altro si trova con la mappa, con lo Scanner o per intuito.
-3. **La garanzia è nella distribuzione**: 2 bonus di tempo in ogni stanza, per qualunque *seed*. Un test controlla che il totale non scenda mai sotto i 15 minuti.
+3. **La garanzia è nella distribuzione**: 2 bonus di tempo in ogni stanza, per qualunque *seed*. Un test controlla che ci siano sempre.
 4. **I bonus non sono nel conto.** Due Scudi usati bene evitano due catture, circa 3 minuti: il Rampino evita un minuto. Aiutano, ma non sostituiscono la ricerca del tempo.
 5. **Un esperto vince comunque**, anche con i soli terminali: per lui la sfida sono il punteggio e i livelli successivi.
 6. **La prima partita si perde quasi sempre**, più di prima. Vale l'aiuto dopo tre sconfitte del [punto 6](#6-aiuti-per-chi-è-in-difficoltà); se nelle prove scoraggia, si parte da 12 minuti.
@@ -209,7 +209,7 @@ Sei mobili e un terminale erano sorvegliati quasi sempre: sono stati **spostati 
 
 ### Quante partite si vincono
 
-Con Zero, per tre modi di giocare. Il tempo iniziale è quello attuale: 9, 9, 8 e 7 minuti.
+Con Zero, per tre modi di giocare, con i tempi di allora: 9, 9, 8 e 7 minuti e bonus da 75 secondi. Quelli attuali sono nel [documento 32](32-correzioni-dopo-la-rc5.md#5-il-tempo).
 
 | Giocatore medio | Livello 1 | Livello 2 | Livello 3 | Livello 4 |
 | --- | --- | --- | --- | --- |

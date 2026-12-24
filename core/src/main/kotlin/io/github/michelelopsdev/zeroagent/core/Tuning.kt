@@ -6,7 +6,7 @@ package io.github.michelelopsdev.zeroagent.core
  */
 object Tuning {
     // Partita
-    const val GAME_SECONDS = 9 * 60
+    const val GAME_SECONDS = 6 * 60
     const val CAPTURE_PENALTY_SECONDS = 60
     const val CAPTURE_PAUSE_SECONDS = 1f
     const val NOTICE_SECONDS = 2f
@@ -19,21 +19,21 @@ object Tuning {
 
     // Cosa c'è nei mobili. Il tempo è garantito in ogni stanza: senza trovarne un po' è difficile finire
     const val EXTRA_TIMES_PER_ROOM = 2
-    const val EXTRA_TIME_SECONDS = 75
+    const val EXTRA_TIME_SECONDS = 45
     const val BATTERIES_PER_ROOM = 2
     const val ALARM_SECONDS = 30
 
     // Cosa cambia da un livello all'altro
     val LEVELS = listOf(
         LevelRules(Supplies(batteries = 6, maps = 2, shields = 2, jammers = 2, alarms = 3)),
-        LevelRules(Supplies(batteries = 4, maps = 1, shields = 1, jammers = 1, scanners = 2, alarms = 3)),
+        LevelRules(Supplies(batteries = 4, maps = 1, shields = 1, jammers = 1, scanners = 2, alarms = 3), gameSeconds = 6 * 60 + 30),
         LevelRules(
             Supplies(batteries = 4, maps = 1, shields = 1, jammers = 1, scanners = 1, lures = 2, alarms = 2),
-            gameSeconds = 8 * 60, startEnergy = 3, robotPace = 1.07f, ringPositions = 12, linesPerRing = 5,
+            gameSeconds = 6 * 60 + 30, startEnergy = 3, robotPace = 1.07f, ringPositions = 12, linesPerRing = 5,
         ),
         LevelRules(
             Supplies(batteries = 5, maps = 1, shields = 2, jammers = 1, scanners = 1, lures = 1, passKeys = 2, alarms = 2),
-            gameSeconds = 7 * 60, startEnergy = 3, robotPace = 1.11f, ringPositions = 12, linesPerRing = 5,
+            gameSeconds = 6 * 60 + 30, startEnergy = 3, robotPace = 1.11f, ringPositions = 12, linesPerRing = 5,
         ),
     )
 

@@ -48,6 +48,10 @@ data class Agent(
     val isHanging: Boolean
         get() = ledge != null
 
+    /** In aria per un salto, e non per essere caduto da un bordo. */
+    val hasJumped: Boolean
+        get() = secondsSinceGround >= NEVER
+
     val isDashing: Boolean
         get() = dashSeconds > 0f
 
