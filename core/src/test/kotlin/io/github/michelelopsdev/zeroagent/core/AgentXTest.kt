@@ -29,6 +29,13 @@ class AgentXTest {
     }
 
     @Test
+    fun `sotto un soffitto basso un tocco breve non fa scattare, tenere premuto sì`() {
+        val low = room(13 to "=".repeat(30)).withX(5f)
+        assertTrue(jump(low, hold = 10).none { it.agent.isDashing })
+        assertTrue(jump(low, hold = 60).any { it.agent.isDashing })
+    }
+
+    @Test
     fun `un muro ferma lo scatto`() {
         val walled = room(14 to ".........#", 15 to ".........#", 16 to ".........#").withX(7f)
         val steps = jump(walled, hold = 60)

@@ -27,6 +27,8 @@ data class Agent(
     val secondsSinceGround: Float = 0f,
     val secondsSinceJumpPress: Float = NEVER,
     val jumpHeld: Boolean = false,
+    /** Da quanto si tiene premuto JUMP. */
+    val jumpHeldSeconds: Float = 0f,
     /** La doppia capriola di Zero o lo scatto di X: una volta sola per salto. */
     val hasUsedAirMove: Boolean = false,
     /** Quanto manca alla fine dello scatto. */

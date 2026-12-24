@@ -141,13 +141,13 @@ Come si crea e che cosa manca: [documento 30](30-uscita.md).
 | L'agente X si sblocca finendo i quattro livelli una volta, e può giocarli subito tutti | I livelli già aperti restano aperti | Farle ricominciare dal primo livello |
 | Due versioni separate: definitiva e di prova | Si giudica tutto senza dover prima finire il gioco | Una sola, con un codice segreto |
 | Si installano una accanto all'altra, con salvataggi separati | Provare non rovina la partita vera | |
-| Numero di versione 1.0.0-rc2 | È una candidata; la 1.0.0 sarà quella pubblicata | |
+| Numero di versione 1.0.0-rc3 | È una candidata; la 1.0.0 sarà quella pubblicata | |
 | I file della storia escono insieme al gioco, in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica) | **Deciso dal maintainer** | |
 
 ## 8. Domande ancora senza risposta
 
 1. I 9 minuti iniziali del livello 1 vanno bene?
-2. Con X, lo scatto in aria parte a volte per sbaglio?
+2. Con X, lo scatto parte ancora per sbaglio? Ora serve tenere SALTA per almeno 0,2 secondi: prima, sotto i soffitti bassi, bastava un tocco.
 3. Il cifrario è troppo facile nei primi livelli, o troppo difficile negli ultimi?
 4. Suoni e musiche: quali danno fastidio, quali non si sentono?
 5. Nel percorso finale 2 minuti sono pochi o troppi?

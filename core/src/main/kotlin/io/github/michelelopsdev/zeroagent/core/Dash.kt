@@ -1,12 +1,18 @@
 package io.github.michelelopsdev.zeroagent.core
 
-/** L'Agente X scatta se in cima al salto si tiene ancora premuto JUMP, insieme a una direzione. */
+/** L'Agente X scatta se dal salto non ha più lasciato JUMP e tiene una direzione: in cima, o appena dopo se un soffitto basso ha accorciato la salita. */
 internal fun Agent.dashIfPossible(input: GameInput, hasEnergy: Boolean, before: Agent): Agent {
-    val isAtTop = !onGround && before.velocityY < 0f && velocityY >= 0f
-    val wantsToDash = input.jump && input.horizontal != 0
-    if (kind != AgentKind.X || !hasEnergy || hasUsedAirMove || !isAtTop || !wantsToDash) return this
+    val startsNow = canDash && !before.canDash
+    if (kind != AgentKind.X || !hasEnergy || hasUsedAirMove || !startsNow || input.horizontal == 0) return this
     return copy(facing = input.horizontal, dashSeconds = Tuning.DASH_SECONDS, hasUsedAirMove = true, velocityY = 0f)
 }
+
+private val Agent.canDash: Boolean
+    get() {
+        val secondsSinceJump = secondsSinceGround - Agent.NEVER
+        val isHeldSinceJump = secondsSinceJump >= 0f && jumpHeldSeconds >= maxOf(Tuning.DASH_HOLD_SECONDS, secondsSinceJump)
+        return !onGround && velocityY >= 0f && isHeldSinceJump
+    }
 
 /** Resta alla stessa altezza; alla fine, o contro un muro, ricomincia a cadere. */
 internal fun Agent.dash(room: Room): Agent {

@@ -23,6 +23,7 @@ private fun Agent.withTimers(input: GameInput): Agent = copy(
     secondsSinceGround = if (onGround) 0f else secondsSinceGround + Game.STEP_SECONDS,
     secondsSinceJumpPress = if (input.jump && !jumpHeld) 0f else secondsSinceJumpPress + Game.STEP_SECONDS,
     jumpHeld = input.jump,
+    jumpHeldSeconds = if (input.jump) jumpHeldSeconds + Game.STEP_SECONDS else 0f,
 )
 
 private fun Agent.run(input: GameInput): Agent {

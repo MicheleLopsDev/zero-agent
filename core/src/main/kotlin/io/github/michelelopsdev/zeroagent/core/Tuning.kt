@@ -61,6 +61,7 @@ object Tuning {
     // Lo scatto in aria dell'Agente X, in cima al salto, e l'invisibilità
     const val DASH_DISTANCE = 3f
     const val DASH_SECONDS = 0.35f
+    const val DASH_HOLD_SECONDS = 0.2f // un tocco breve non fa mai partire lo scatto
     const val INVISIBLE_SECONDS = 5f // per ogni tacca
 
     // Batteria, in tacche, e pistola EMP. La doppia capriola di Zero e lo scatto di X costano uguale
