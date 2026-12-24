@@ -166,6 +166,7 @@ fun MessageScreen(
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(10.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) { options() }
         GameText(action, color = BunkerColors.Light, size = 16.sp, maxLines = 2)
     }

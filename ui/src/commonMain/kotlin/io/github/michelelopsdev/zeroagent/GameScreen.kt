@@ -76,12 +76,14 @@ import io.github.michelelopsdev.zeroagent.resources.lost_text
 import io.github.michelelopsdev.zeroagent.resources.lost_title
 import io.github.michelelopsdev.zeroagent.resources.more_time
 import io.github.michelelopsdev.zeroagent.resources.new_game
+import io.github.michelelopsdev.zeroagent.resources.new_record
 import io.github.michelelopsdev.zeroagent.resources.pause
 import io.github.michelelopsdev.zeroagent.resources.pause_text
 import io.github.michelelopsdev.zeroagent.resources.press_to_next
 import io.github.michelelopsdev.zeroagent.resources.press_to_restart
 import io.github.michelelopsdev.zeroagent.resources.press_to_resume
 import io.github.michelelopsdev.zeroagent.resources.press_to_start
+import io.github.michelelopsdev.zeroagent.resources.record
 import io.github.michelelopsdev.zeroagent.resources.tap_to_next
 import io.github.michelelopsdev.zeroagent.resources.tap_to_restart
 import io.github.michelelopsdev.zeroagent.resources.tap_to_resume
@@ -312,6 +314,7 @@ private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
             options = {
                 agentChoice()
                 if (model.levelsOpen > 1) LevelChoice(model)
+                model.record?.let { GameText(stringResource(Res.string.record, it), color = BunkerColors.Light) }
                 if (model.canKeepGame) Option(stringResource(Res.string.keep_game), model::keepGame)
             },
             onTap = model::confirm,
@@ -321,7 +324,7 @@ private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
             val text = if (hud.agentKind == AgentKind.ZERO && hud.level == 1) Res.string.won_text else Res.string.won_text_x
             val next = stringResource(if (hasTouch) Res.string.tap_to_next else Res.string.press_to_next, hud.level + 1)
             MessageScreen(
-                stringResource(Res.string.won_title, hud.level), stringResource(text, hud.score), if (model.hasNextLevel) next else restart,
+                stringResource(Res.string.won_title, hud.level), stringResource(text, hud.score) + "\n\n" + recordText(model.record, hud.score), if (model.hasNextLevel) next else restart,
                 titleColor = BunkerColors.Light, options = agentChoice, onTap = model::confirm,
             )
         }
@@ -352,6 +355,10 @@ private fun Messages(model: GameViewModel, hud: HudState, hasTouch: Boolean) {
         )
     }
 }
+
+@Composable
+private fun recordText(record: Int?, score: Int): String =
+    if (record == null || score >= record) stringResource(Res.string.new_record) else stringResource(Res.string.record, record)
 
 @Composable
 private fun AgentChoice(chosen: AgentKind, onChoose: (AgentKind) -> Unit) {

@@ -135,4 +135,6 @@
     <string name="disk_forces_text_4">Le compte n'y est pas</string>
     <string name="disk_unit_text_4">Cette ligne n'a jamais été écrite</string>
     <string name="more_time">Réessayer avec %1$d minutes de plus</string>
+    <string name="record">Record : %1$d</string>
+    <string name="new_record">Nouveau record !</string>
 </resources>

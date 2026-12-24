@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.GameState
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
@@ -16,7 +17,9 @@ private val gameKey = stringPreferencesKey("game_3")
 private val levelsDoneKey = intPreferencesKey("levels_done")
 private val lossesKey = intPreferencesKey("losses")
 
-/** Conserva la partita in corso, quanti livelli si sono finiti e quante volte di fila si è perso. */
+private fun recordKey(agentKind: AgentKind, level: Int) = intPreferencesKey("record_${agentKind}_$level")
+
+/** Conserva la partita in corso, i livelli finiti, i record e quante volte di fila si è perso. */
 class GameStore(private val data: DataStore<Preferences>, rooms: List<RoomMap>) {
     private val json = GameJson(rooms)
 
@@ -26,14 +29,21 @@ class GameStore(private val data: DataStore<Preferences>, rooms: List<RoomMap>) 
 
     suspend fun loadLosses(): Int = data.data.first()[lossesKey] ?: 0
 
+    /** Il miglior punteggio, o null se quel livello non è mai stato vinto con quell'agente. */
+    suspend fun loadRecord(agentKind: AgentKind, level: Int): Int? = data.data.first()[recordKey(agentKind, level)]
+
     /** Una partita finita non si riprende. La vittoria si scrive insieme: non si può perdere né contare due volte. */
     suspend fun save(state: GameState) {
         data.edit { saved ->
             // Una sconfitta si conta una volta sola, quando c'è ancora la partita da togliere.
             if (state.phase == Phase.TIME_OVER && gameKey in saved) saved[lossesKey] = (saved[lossesKey] ?: 0) + 1
-            if (state.phase == Phase.WON) saved -= lossesKey
             if (state.phase.isOver) saved -= gameKey else saved[gameKey] = json.write(state)
-            if (state.phase == Phase.WON) saved[levelsDoneKey] = maxOf(saved[levelsDoneKey] ?: 0, state.level)
+            if (state.phase == Phase.WON) {
+                val recordKey = recordKey(state.agentKind, state.level)
+                saved -= lossesKey
+                saved[levelsDoneKey] = maxOf(saved[levelsDoneKey] ?: 0, state.level)
+                saved[recordKey] = maxOf(saved[recordKey] ?: 0, state.score)
+            }
         }
     }
 }

@@ -360,7 +360,9 @@ class GameTest {
     }
 
     @Test
-    fun `il tempo in più si aggiunge a quello del livello`() {
-        assertEquals(Tuning.GAME_SECONDS + 300, Game(rooms, seed = 1, extraSeconds = 300).state.secondsLeft)
+    fun `il tempo in più si aggiunge a quello del livello, ma non dà punti`() {
+        val state = Game(rooms, seed = 1, extraSeconds = 300).state
+        assertEquals(Tuning.GAME_SECONDS + 300, state.secondsLeft)
+        assertEquals(Tuning.GAME_SECONDS, state.copy(phase = Phase.WON).score)
     }
 }

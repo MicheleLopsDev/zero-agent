@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-24 | Record per agente e per livello | [Prototipo](20-prototipo.md#1-la-partita) |
 | 2026-12-24 | Agente con il pad in ascensore e animazioni d'attesa, più nervose con poco tempo | [Grafica](09-grafica-interfaccia-e-audio.md#in-ascensore-e-in-attesa) |
 | 2026-12-24 | Bilanciamento misurato sulle stanze vere, livello 4 a 7 minuti, aiuto dopo tre sconfitte | [Bilanciamento](18-bilanciamento.md#10-le-misure-sulle-stanze-vere) |
 | 2026-12-24 | Livello 4 giocabile: 6 stanze e Passe-partout. Ci sono tutte le 22 stanze previste | [Stanze del livello 4](24-stanze-del-livello-4.md) |
@@ -54,7 +55,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 ## Prossimi passi
 
 1. Correzioni dopo la revisione.
-2. Record, gamepad e suoni.
+2. Gamepad e suoni.
 
 Le [scelte ancora aperte](01-decisioni.md#scelte-aperte) non bloccano questi passi.
 

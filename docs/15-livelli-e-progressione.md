@@ -97,7 +97,7 @@ Tre blocchi piccoli e separati, nello stesso DataStore ([Architettura](10-archit
 | --- | --- | --- |
 | **Livello in corso** | Tutto lo stato della partita, compresi stanza, robot e cifrario: si riprende dal punto esatto | **Fatto** |
 | **Progressi** | Livelli finiti | **Fatto** |
-| **Record e impostazioni** | Miglior punteggio per livello e agente, volume, comandi | Comandi fatti, il resto da fare |
+| **Record e impostazioni** | Miglior punteggio per livello e agente, volume, comandi | Record e comandi fatti, il volume da fare |
 
 - Si salva da solo entrando e uscendo da ogni stanza, dopo una cattura, quando l'app va in secondo piano e chiudendo la finestra del PC. Riaprendo il gioco si riparte dalla pausa. Una partita finita si cancella.
 - I dati mancanti hanno un valore predefinito: un salvataggio dell'MVP si legge anche dopo.

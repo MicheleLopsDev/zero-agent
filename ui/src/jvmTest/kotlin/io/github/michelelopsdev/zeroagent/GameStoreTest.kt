@@ -1,6 +1,7 @@
 package io.github.michelelopsdev.zeroagent
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.core.Game
 import io.github.michelelopsdev.zeroagent.core.Phase
 import io.github.michelelopsdev.zeroagent.core.RoomMap
@@ -46,5 +47,18 @@ class GameStoreTest {
         store.save(game)
         store.save(game.copy(phase = Phase.WON))
         assertEquals(0, store.loadLosses())
+    }
+
+    @Test
+    fun theBestScoreIsKeptForEachAgentAndLevel() = runBlocking {
+        val rooms = RoomLibrary.load().first().map(::RoomMap)
+        val file = File.createTempFile("zero", ".preferences_pb").also { it.delete() }
+        val store = GameStore(PreferenceDataStoreFactory.create { file }, rooms)
+        val won = Game(rooms, seed = 1).state.copy(phase = Phase.WON)
+        store.save(won)
+        store.save(won.copy(stepsLeft = won.stepsLeft / 2))
+        assertEquals(won.score, store.loadRecord(AgentKind.ZERO, level = 1))
+        assertNull(store.loadRecord(AgentKind.X, level = 1))
+        assertNull(store.loadRecord(AgentKind.ZERO, level = 2))
     }
 }

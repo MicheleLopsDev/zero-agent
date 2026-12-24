@@ -19,6 +19,7 @@ Le quattro che contano di più, da giudicare giocando:
 | --- | --- | --- |
 | Livello 4: 7 minuti all'inizio, non 8 | Nella simulazione, con 8 minuti il giocatore medio vinceva quanto o più che nel livello 3 | Tornare a 8, o rendere i robot più veloci |
 | 5 minuti in più dopo 3 sconfitte di fila; il conto si azzera vincendo | Il giocatore alla prima partita vince molto poco dal livello 2 in poi | Cattura da 60 a 45 secondi, per tutti |
+| I 5 minuti di aiuto non danno punti per il record | Altrimenti perdere tre volte converrebbe | Contarli, o non salvare il record |
 | Tempo dei livelli 1, 2 e 3 invariato | Le misure non chiedono di cambiarlo | |
 | Spostati 6 mobili e un terminale nei livelli 3 e 4 | Erano quasi sempre sotto gli occhi di un robot | |
 | Lasciati 5 mobili difficili nel livello 1 | Si aprono, ma servono due passaggi | Spostarli, o rallentare quei robot |

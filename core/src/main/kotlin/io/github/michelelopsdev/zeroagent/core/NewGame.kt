@@ -18,6 +18,7 @@ internal fun newGame(rooms: List<RoomMap>, random: Random, agentKind: AgentKind,
         level = level,
         stepsLeft = (rules.gameSeconds + extraSeconds) * Game.STEPS_PER_SECOND,
         energy = rules.startEnergy,
+        extraSeconds = extraSeconds,
     )
 }
 

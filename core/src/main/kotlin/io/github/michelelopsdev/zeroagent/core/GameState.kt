@@ -72,6 +72,8 @@ data class GameState(
     /** I secondi guadagnati o persi con l'ultimo avviso. */
     val timeChange: Int = 0,
     val pauseSeconds: Float = 0f,
+    /** I secondi dati all'inizio come aiuto. */
+    val extraSeconds: Int = 0,
 ) {
     val secondsLeft: Int
         get() = (stepsLeft + Game.STEPS_PER_SECOND - 1) / Game.STEPS_PER_SECOND
@@ -94,8 +96,9 @@ data class GameState(
     val readyBonus: Bonus?
         get() = bonus?.takeIf { isBonusReady && !it.isAutomatic }
 
+    /** I secondi avuti come aiuto non danno punti. */
     val score: Int
-        get() = fragmentsFound * Tuning.POINTS_PER_FRAGMENT + if (phase == Phase.WON) secondsLeft else 0
+        get() = fragmentsFound * Tuning.POINTS_PER_FRAGMENT + if (phase == Phase.WON) (secondsLeft - extraSeconds).coerceAtLeast(0) else 0
 
     /** Quanto manca, da 0 a 1, alla fine della ricerca in corso. */
     val searchProgress: Float

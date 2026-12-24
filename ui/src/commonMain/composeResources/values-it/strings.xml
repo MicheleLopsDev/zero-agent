@@ -135,4 +135,6 @@
     <string name="disk_forces_text_4">Il conto non torna</string>
     <string name="disk_unit_text_4">Questa riga non è mai stata scritta</string>
     <string name="more_time">Riprova con %1$d minuti in più</string>
+    <string name="record">Record: %1$d</string>
+    <string name="new_record">Nuovo record!</string>
 </resources>

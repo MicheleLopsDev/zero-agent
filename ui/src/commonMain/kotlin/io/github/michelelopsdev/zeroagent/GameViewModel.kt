@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.input.key.Key
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -35,6 +36,10 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
     var level by mutableIntStateOf(1)
     private var levelsDone by mutableIntStateOf(0)
     private var losses by mutableIntStateOf(0)
+
+    /** Il record della scelta fatta nella schermata iniziale o, durante la partita, quello da battere. */
+    var record: Int? by mutableStateOf(null)
+        private set
 
     /** Il primo livello ancora da finire. */
     private val nextLevel: Int
@@ -75,6 +80,13 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
             level = nextLevel
             gameStore.load()?.let(::resume)
         }
+        // Si rilegge ogni volta che cambia la scelta.
+        viewModelScope.launch { snapshotFlow { Triple(isIntroVisible, agentKind, level) }.collect { loadRecord() } }
+    }
+
+    private suspend fun loadRecord() {
+        val game = loop.current
+        record = if (isIntroVisible) gameStore.loadRecord(agentKind, level) else gameStore.loadRecord(game.agentKind, game.level)
     }
 
     /** Una partita salvata riprende dalla pausa. */
@@ -96,6 +108,7 @@ class GameViewModel(data: DataStore<Preferences>) : ViewModel() {
         if (loop.current.phase == Phase.WON) levelsDone = maxOf(levelsDone, loop.current.level)
         gameStore.save(loop.current)
         losses = gameStore.loadLosses()
+        loadRecord()
     }
 
     /** La stanza evidenziata in ascensore, quando si gioca con la tastiera. */

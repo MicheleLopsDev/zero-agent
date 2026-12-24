@@ -137,4 +137,6 @@
     <string name="disk_forces_text_4">The count does not add up</string>
     <string name="disk_unit_text_4">This line was never written</string>
     <string name="more_time">Retry with %1$d more minutes</string>
+    <string name="record">Best score: %1$d</string>
+    <string name="new_record">New best score!</string>
 </resources>

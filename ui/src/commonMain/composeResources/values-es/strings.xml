@@ -135,4 +135,6 @@
     <string name="disk_forces_text_4">La cuenta no cuadra</string>
     <string name="disk_unit_text_4">Esta línea nunca se escribió</string>
     <string name="more_time">Reintentar con %1$d minutos más</string>
+    <string name="record">Récord: %1$d</string>
+    <string name="new_record">¡Nuevo récord!</string>
 </resources>
