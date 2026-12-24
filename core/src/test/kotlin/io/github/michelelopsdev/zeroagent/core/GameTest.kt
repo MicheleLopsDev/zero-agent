@@ -180,8 +180,9 @@ class GameTest {
         game.repeat(20 * 60, wait)
         assertNull(game.state.room.rival)
         game.unlock(0)
-        game.step(wait)
-        assertEquals(Notice.RIVAL_COMING, game.state.notice)
+        assertEquals(Notice.TERMINAL_UNLOCKED, game.state.notice)
+        assertEquals(Tuning.RIVAL_AFTER_UNLOCK_SECONDS, game.state.secondsToRival, 0.1f)
+        game.stepUntil(wait) { it.notice == Notice.RIVAL_COMING }
         game.walkTo(game.state.room.map.spots.first())
         game.stepUntil(wait) { it.notice == Notice.TERMINAL_LOCKED }
         assertEquals(0f, game.state.room.robotStopSeconds)

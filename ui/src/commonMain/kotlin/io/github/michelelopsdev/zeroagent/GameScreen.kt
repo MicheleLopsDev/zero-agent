@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -39,6 +38,7 @@ import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -152,7 +152,7 @@ fun GameScreen(model: GameViewModel, hasTouch: Boolean) {
             isInElevator -> Unit
             hasTouch -> TouchLayer(model, controls, hud)
             // Gli avvisi compaiono nello stesso punto.
-            hud.notice == null -> SearchHint(hud.reachable, Modifier.align(Alignment.TopCenter).padding(top = viewport.topDp + 40.dp))
+            hud.notice == null -> SearchHint(hud.reachable, Modifier.align(hud.messagePlace).padding(vertical = viewport.topDp + 40.dp))
         }
         CornerIcons(model, viewport, hasTouch)
         Messages(model, hud, hasTouch)
@@ -259,10 +259,10 @@ private fun ControlLayer(settings: ControlSettings, content: @Composable BoxScop
 
 @Composable
 private fun Hud(place: String, hud: HudState, viewport: RoomViewport) {
-    Box(Modifier.offset { IntOffset(viewport.left, viewport.top) }) {
-        val width = with(LocalDensity.current) { viewport.width.toDp() }
-        StatusBar(hud, place, Modifier.width(width).padding(top = 4.dp))
-        hud.notice?.let { NoticeText(it, hud.timeChange, hud.agentKind.rival, Modifier.align(Alignment.TopCenter).padding(top = 40.dp)) }
+    val size = with(LocalDensity.current) { DpSize(viewport.width.toDp(), viewport.height.toDp()) }
+    Box(Modifier.offset { IntOffset(viewport.left, viewport.top) }.size(size)) {
+        StatusBar(hud, place, Modifier.padding(top = 4.dp))
+        hud.notice?.let { NoticeText(it, hud.timeChange, hud.agentKind.rival, Modifier.align(hud.messagePlace).padding(vertical = 40.dp)) }
     }
 }
 

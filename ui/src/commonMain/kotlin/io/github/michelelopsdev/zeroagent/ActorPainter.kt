@@ -170,18 +170,21 @@ private fun DrawScope.drawSpot(spot: Spot, index: Int, state: GameState, sprites
     val isEmpty = id in state.emptySpots
     drawSprite(image, spot.x, spot.floor, AGENT_SCALE, viewport, alpha = if (isEmpty) EMPTY_ALPHA else 1f)
     val cell = viewport.cell.toFloat()
+    val isReachable = spot == state.reachableSpot
     when {
         spot.kind == Cell.TERMINAL -> drawLamp(spot, if (id in state.unlockedTerminals) BunkerColors.Paper else BunkerColors.Alarm, viewport)
         isEmpty -> Unit
         state.visibleContent(id) != null -> icons[state.visibleContent(id)]?.let { icon ->
-            translate(viewport.x(spot.x) - cell * 0.42f, viewport.y(spot.floor - 2.6f)) { with(icon) { draw(Size(cell * 0.84f, cell * 0.84f)) } }
+            // Più in alto quando sotto c'è la barra della ricerca.
+            val rise = if (isReachable) 3.3f else 2.6f
+            translate(viewport.x(spot.x) - cell * 0.42f, viewport.y(spot.floor - rise)) { with(icon) { draw(Size(cell * 0.84f, cell * 0.84f)) } }
         }
         else -> {
             if (state.isMarkedOnMap(id)) drawMark(spot, viewport)
             if (id in state.lamps) drawLamp(spot, BunkerColors.Light, viewport)
         }
     }
-    if (spot != state.reachableSpot) return
+    if (!isReachable) return
 
     val topLeft = Offset(viewport.x(spot.x) - cell * 0.6f, viewport.y(spot.floor - 2.35f))
     val size = Size(cell * 1.2f, cell * 0.22f)

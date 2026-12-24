@@ -12,6 +12,7 @@ internal fun unlockTerminal(current: GameState, id: SpotId): GameState {
         searchSeconds = current.searchSeconds - id,
         unlockedTerminals = current.unlockedTerminals - id + id,
         lockedTerminals = current.lockedTerminals - id,
+        rivalSeconds = current.rivalSeconds + (current.roomIndex to maxOf(current.secondsToRival, Tuning.RIVAL_AFTER_UNLOCK_SECONDS)),
     )
     val terminals = room.map.spots.filter { it.kind == Cell.TERMINAL }.map { SpotId(current.roomIndex, it) }
     val isFinished = unlocked.unlockedTerminals.containsAll(terminals)

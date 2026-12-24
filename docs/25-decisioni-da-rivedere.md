@@ -31,6 +31,7 @@ Numeri e metodo: [Bilanciamento](18-bilanciamento.md#10-le-misure-sulle-stanze-v
 | --- | --- | --- |
 | L'agente è nella cabina, a sinistra, con il pad; la mappa grande è lo schermo del pad | È l'idea del maintainer, e le stanze restano grandi da toccare | Pad più piccolo tra le mani |
 | Sotto i 640 punti di larghezza si vede solo la mappa | Sugli schermi piccoli i nomi delle stanze non ci starebbero | Agente più piccolo |
+| Gli avvisi scendono in basso quando l'agente è sul piano più alto | Gli coprivano la testa | Avvisi più piccoli |
 | Fermo da 4 secondi: Zero batte il piede, X si sistema il vestito | Abbastanza da non disturbare chi sta solo pensando | Un altro tempo |
 | Sotto i 2 minuti: attesa dopo 1,5 secondi e gesti tre volte più rapidi, anche in ascensore | Più nervosi quando il tempo stringe | Una soglia diversa |
 
@@ -44,6 +45,7 @@ Numeri e metodo: [Bilanciamento](18-bilanciamento.md#10-le-misure-sulle-stanze-v
 | Livello 4: 3 tacche, robot più veloci dell'11% | [Difficoltà](15-livelli-e-progressione.md#3-come-cresce-la-difficoltà) |
 | L'Esca non cade mai nel vuoto | Perderla così sarebbe solo una beffa |
 | Il Passe-partout usato nel posto sbagliato resta in mano | Stesso motivo |
+| Il rivale aspetta almeno 5 secondi dopo uno sblocco | Prima poteva comparire nello stesso istante, e il Passe-partout sembrava sprecato |
 | Quanti bonus e allarmi in ogni livello | Tabelle nei documenti dei due livelli |
 | Cifrario con la stessa difficoltà in tutti i livelli | Provvisorio: [il cifrario](17-cifrario.md) prevede versioni più dure |
 | Schermata di vittoria generica dopo il livello 4 | Provvisoria |

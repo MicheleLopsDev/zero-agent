@@ -97,6 +97,9 @@ object Tuning {
     const val RIVAL_FIRST_SECONDS = 90f
     const val RIVAL_NEXT_SECONDS = 30f
     const val RIVAL_WARNING_SECONDS = 10f
+
+    /** Il rivale non arriva mai prima di così dopo uno sblocco, o il terminale sembrerebbe sprecato. */
+    const val RIVAL_AFTER_UNLOCK_SECONDS = 5f
     const val RIVAL_ARRIVAL_SECONDS = 2f
     const val RIVAL_LOCK_SECONDS = 2f
     const val RIVAL_PATIENCE_SECONDS = 5f

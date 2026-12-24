@@ -45,6 +45,9 @@ import io.github.michelelopsdev.zeroagent.resources.fragments
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
+/** Le righe della stanza coperte dagli avvisi quando sono in alto. */
+private const val HIGH_ROWS = 6f
+
 /** La parte della partita scritta sullo schermo. Cambia di rado, così Compose lavora poco durante il gioco. */
 data class HudState(
     val agentKind: AgentKind,
@@ -55,6 +58,7 @@ data class HudState(
     val fragmentsFound: Int,
     val notice: Notice?,
     val timeChange: Int,
+    val isAgentHigh: Boolean,
     val phase: Phase,
     val score: Int,
     /** Cosa si può usare da qui: un mobile, un terminale o la console. */
@@ -67,7 +71,10 @@ data class HudState(
     val cipher: Cipher,
     val canTurnRing: Boolean,
     val canAlignRing: Boolean,
-)
+) {
+    /** Gli avvisi stanno in alto, ma scendono quando coprirebbero l'agente. */
+    val messagePlace get() = if (isAgentHigh) Alignment.BottomCenter else Alignment.TopCenter
+}
 
 fun GameState.toHud() = HudState(
     agentKind = agentKind,
@@ -78,6 +85,7 @@ fun GameState.toHud() = HudState(
     fragmentsFound = fragmentsFound,
     notice = notice,
     timeChange = timeChange,
+    isAgentHigh = room.agent.y < HIGH_ROWS,
     phase = phase,
     score = score,
     reachable = reachableSpot?.kind,

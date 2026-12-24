@@ -164,7 +164,7 @@ Regole **già nel [prototipo](20-prototipo.md)**. Tempi e quantità sono una pro
 | --- | --- |
 | A cosa serve sbloccare un terminale | Rimette a posto i montacarichi e ferma i robot della stanza per 20 secondi. Da fermi non catturano; negli ultimi 3 secondi la loro luce lampeggia |
 | Quando si finisce la stanza | Quando tutti i terminali sono sbloccati **nello stesso momento**. Il pezzo è preso e non si perde più; il rivale se ne va e non torna |
-| Quando arriva il rivale | Dopo 90 secondi passati in quella stanza, contando tutte le visite. Mai nella prima stanza del livello 1 |
+| Quando arriva il rivale | Dopo 90 secondi passati in quella stanza, contando tutte le visite, e mai prima di 5 secondi da uno sblocco. Mai nella prima stanza del livello 1 |
 | Se nessun terminale è ancora sbloccato | Aspetta, e compare appena se ne sblocca uno |
 | Come si annuncia | Un avviso 10 secondi prima; poi una porta di servizio che lampeggia in rosso per 2 secondi |
 | Che cosa fa | Entra sullo stesso piano dell'ultimo terminale sbloccato, dal lato più lontano, corre a richiuderlo in 2 secondi ed esce da dove è venuto |
