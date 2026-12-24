@@ -99,6 +99,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 23 | [Stanze del livello 3](docs/23-stanze-del-livello-3.md) | Piante, robot con il raggio, Esca, difficoltà |
 | 24 | [Stanze del livello 4](docs/24-stanze-del-livello-4.md) | Piante dell'ultimo livello, Passe-partout |
 | 25 | [Decisioni da rivedere](docs/25-decisioni-da-rivedere.md) | Scelte prese in autonomia, da confermare con il maintainer |
+| 26 | [Suoni e musica](docs/26-suoni-e-musica.md) | Brani, effetti e come sono fatti |
 | | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 
 ## Compilare

@@ -29,6 +29,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 23. [Stanze del livello 3](23-stanze-del-livello-3.md): piante, robot con il raggio, Esca e difficoltà.
 24. [Stanze del livello 4](24-stanze-del-livello-4.md): piante e Passe-partout.
 25. [Decisioni da rivedere](25-decisioni-da-rivedere.md): scelte prese in autonomia, da confermare.
+26. [Suoni e musica](26-suoni-e-musica.md): brani, effetti, da dove vengono e come si suonano.
 
 ## Da dove vengono i contenuti
 
