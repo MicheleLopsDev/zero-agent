@@ -1,20 +1,14 @@
 package io.github.michelelopsdev.zeroagent
 
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.decodeToImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
@@ -64,13 +58,6 @@ private fun ApplicationScope.GameWindow(data: DataStore<Preferences>, windowStor
         ReadGamepad(model)
         ScaledToWindow { GameScreen(model) }
     }
-}
-
-/** Testi e icone crescono con la finestra, come se fosse sempre lo schermo di un telefono. */
-@Composable
-private fun ScaledToWindow(content: @Composable () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
-    val scale = minOf(constraints.maxWidth / 800f, constraints.maxHeight / 450f).coerceAtLeast(0.1f)
-    CompositionLocalProvider(LocalDensity provides Density(scale), content = content)
 }
 
 private fun icon() = BitmapPainter(checkNotNull(object {}.javaClass.getResource("/icon.png")).readBytes().decodeToImageBitmap())

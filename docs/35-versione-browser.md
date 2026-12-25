@@ -1,6 +1,6 @@
 # Versione browser per itch.io
 
-*Scritto il 25 dicembre 2026.* Il maintainer vuole il gioco anche nel browser, per giocarlo direttamente dalla pagina di itch.io. Questo documento dice se si può fare, che cosa cambia nel progetto e in quali passi. **Il codice del gioco non è ancora stato toccato.**
+*Scritto il 25 dicembre 2026.* Il maintainer vuole il gioco anche nel browser, per giocarlo direttamente dalla pagina di itch.io. Questo documento dice se si può fare, che cosa cambia nel progetto e in quali passi. I punti da 1 a 9 sono stati scritti prima del codice; [il punto 10](#10-che-cosa-cè-adesso) dice che cosa c'è adesso.
 
 ## Risposta breve
 
@@ -62,7 +62,7 @@ Nella prova si scarica tutto subito. **Consiglio** di aprire il menu appena sono
 | `:web`, nuovo | Pagina, avvio, tastiera, audio, gamepad, salvataggio, zip per itch.io |
 | `:app`, `:desktop` | Nessuna |
 
-- **Nessuna libreria nuova.** L'audio e il gamepad li offre il browser; il salvataggio usa DataStore, che dalla 1.3.0 [scrive anche nella memoria del browser](https://developer.android.com/jetpack/androidx/releases/datastore).
+- **Nessuna libreria nuova per audio e salvataggi.** L'audio e il gamepad li offre il browser; il salvataggio usa DataStore, che dalla 1.3.0 [scrive anche nella memoria del browser](https://developer.android.com/jetpack/androidx/releases/datastore).
 - **Le regole restano una sola volta.** I test esistenti continuano a girare su Java.
 - **Lo zip si crea su qualunque sistema**, anche con GitHub Actions, a differenza di quello per Windows.
 
@@ -108,3 +108,27 @@ Nella prova si scarica tutto subito. **Consiglio** di aprire il menu appena sono
 5. **Zip per itch.io** e prova in una bozza privata.
 
 Il passo 1 sposta le cartelle di `:core` e `:data`: conviene farlo in un momento in cui nessun altro sta cambiando quei due moduli.
+
+## 10. Che cosa c'è adesso
+
+*25 dicembre 2026, dopo il via del maintainer.* Fatti i passi 1 e 2 e quasi tutte le rifiniture; **manca la prova di fluidità su un PC vero**.
+
+| Modulo `:web` | Che cosa fa |
+| --- | --- |
+| `index.html` | Attesa, messaggio per i browser troppo vecchi, simbolo che invita a girare il telefono |
+| `Main` | Avvio, salvataggio, tastiera, passaggio tra tasti e tocco |
+| `WebAudioPlayer`, `WebAudio` | Musica ed effetti |
+| `PadReader` | Gamepad |
+
+- **Provare:** configurazione **gioca nel browser**, oppure `.\gradlew.bat :web:wasmJsBrowserProductionRun`. Aprire `index.html` con un doppio clic non basta: serve un piccolo server, che il comando avvia da solo.
+- **Creare lo zip:** configurazione **zip browser**, oppure `.\gradlew.bat :web:zipForPlayers`.
+- **Android e PC:** tutti i 236 test verdi, APK creato, versione PC compilata. Non riprovati a mano.
+- **Provato in Chromium** con lo zip dentro una pagina di un altro sito, come fa itch.io: menu, prima stanza, pausa con P, musica che riprende dal punto giusto, tutti gli effetti caricati.
+
+Differenze rispetto al piano:
+
+- **Una libreria in più**, `kotlinx-browser` di JetBrains, licenza Apache 2.0: Compose la usa già, qui serve per scaricare i file con i tipi di Kotlin.
+- **Le musiche si scaricano una alla volta**, quando servono, e così le immagini della storia. Il menu aspetta solo motore, gioco, testi e disegni.
+- **P mette in pausa** come Esc, su tutte le versioni: è scritto nelle istruzioni, nelle cinque lingue.
+- **F11 resta nelle istruzioni:** nel browser fa la stessa cosa.
+- **Uscendo dallo schermo intero il gioco non va in pausa da solo:** dentro la pagina di itch.io non può accorgersene.

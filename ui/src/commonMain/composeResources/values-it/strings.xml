@@ -19,7 +19,7 @@
     <string name="notice_shocked">Scossa! %1$d s</string>
     <string name="intro">Aprile 1961. Sblocca tutti i terminali di una stanza per avere i frammenti del cifrario, poi risolvilo in ascensore per aprire la sala finale. Il tempo non basta: cercane altro nei mobili, prima dove c'è una spia accesa.</string>
     <string name="help_touch">Scorri il pollice a sinistra dello schermo per correre, in su e in giù sul montacarichi. Tieni premuto CERCA davanti a mobili e terminali. Con due tocchi su SALTA ti appendi ai bordi. EMP spegne un robot.</string>
-    <string name="help_keys">Frecce o WASD per correre e usare i montacarichi, Spazio per saltare, due volte per appenderti ai bordi. E tenuto premuto cerca nei mobili e sblocca i terminali. Q spegne un robot. Esc è la pausa, F11 lo schermo intero.</string>
+    <string name="help_keys">Frecce o WASD per correre e usare i montacarichi, Spazio per saltare, due volte per appenderti ai bordi. E tenuto premuto cerca nei mobili e sblocca i terminali. Q spegne un robot. Esc o P è la pausa, F11 lo schermo intero.</string>
     <string name="pause">Pausa</string>
     <string name="pause_text">Il tempo è fermo.</string>
     <string name="tap_to_resume">Tocca per riprendere</string>
@@ -81,7 +81,7 @@
     <string name="notice_keep_still">Per sparire resta a terra, senza muoverti</string>
     <string name="won_text">Missione compiuta. Punti: %1$d</string>
     <string name="help_touch_x">Scorri il pollice a sinistra dello schermo per correre, in su e in giù sul montacarichi. Tieni premuto CERCA davanti a mobili e terminali. Tieni premuto SALTA mentre corri per scattare in aria. SPARISCI ti rende invisibile finché resti ferma.</string>
-    <string name="help_keys_x">Frecce o WASD per correre e usare i montacarichi, Spazio per saltare: tienilo premuto mentre corri per scattare in aria. E tenuto premuto cerca nei mobili e sblocca i terminali. Q ti rende invisibile finché resti ferma. Esc è la pausa, F11 lo schermo intero.</string>
+    <string name="help_keys_x">Frecce o WASD per correre e usare i montacarichi, Spazio per saltare: tienilo premuto mentre corri per scattare in aria. E tenuto premuto cerca nei mobili e sblocca i terminali. Q ti rende invisibile finché resti ferma. Esc o P è la pausa, F11 lo schermo intero.</string>
     <string name="help_more_x">Lo scatto usa mezza tacca di batteria. La batteria si ricarica da sola, più in fretta per ogni batteria che trovi. Resti invisibile ai robot finché stai ferma, ma la batteria si consuma.\nSe il salto o lo scatto arriva vicino a un bordo, tieni la direzione verso di esso per aggrapparti: su per salire, giù per lasciarti cadere.\nDopo un po' il rivale viene a richiudere i terminali: se resti davanti, rinuncia.\nCon il disturbo radio in mano, tieni premuto %1$s per tornare all'invisibilità.</string>
     <string name="cipher">Cifrario</string>
     <string name="cipher_back">Indietro</string>

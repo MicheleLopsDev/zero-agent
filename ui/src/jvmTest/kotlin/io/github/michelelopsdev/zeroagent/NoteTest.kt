@@ -49,7 +49,7 @@ class NoteTest {
         model.press(Key.Enter)
         assertFalse(model.isNoteOpen || model.isPaused)
 
-        model.press(Key.Escape)
+        model.press(Key.P)
         model.press(Key.I)
         assertTrue(model.isNoteOpen)
         model.press(Key.Escape)

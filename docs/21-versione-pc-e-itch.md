@@ -184,4 +184,4 @@ Fino ad allora, nel codice nuovo si evitano librerie solo Android dove non servo
 
 - **La finestra ricorda** misura, ingrandimento e schermo intero. Non la posizione, perché lo schermo potrebbe essere cambiato.
 
-**Mancano:** versioni Linux e browser.
+**Manca:** la versione Linux. Quella per il browser ha il suo documento: [35](35-versione-browser.md).

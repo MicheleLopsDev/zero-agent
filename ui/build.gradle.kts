@@ -1,4 +1,4 @@
-// Tutto il gioco che si vede, comune ad Android e PC.
+// Tutto il gioco che si vede, comune ad Android, PC e browser.
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.multiplatform.library)
@@ -9,6 +9,7 @@ plugins {
 kotlin {
     jvmToolchain(21)
     jvm()
+    wasmJs { browser() }
     android {
         namespace = "io.github.michelelopsdev.zeroagent.ui"
         compileSdk {
