@@ -33,3 +33,18 @@ tasks.register<Zip>("zipForPlayers") {
     archiveFileName = "zero-agent-browser-${libs.versions.app.version.get()}.zip"
     destinationDirectory = layout.buildDirectory.dir("zip")
 }
+
+// Lo zip da scaricare: su Windows si estrae e si gioca con un doppio clic, senza installare niente.
+tasks.register<Zip>("zipForWindows") {
+    group = "distribution"
+    val appVersion = libs.versions.app.version.get()
+    inputs.property("version", appVersion)
+    from("windows") { filesMatching("**/versione.txt") { expand("version" to appVersion) } }
+    from(tasks.named("wasmJsBrowserDistribution")) {
+        exclude("**/*.map")
+        into("gioco")
+    }
+    from(rootProject.files("LICENSE", "CREDITI.md"))
+    archiveFileName = "zero-agent-browser-windows-$appVersion.zip"
+    destinationDirectory = layout.buildDirectory.dir("zip")
+}

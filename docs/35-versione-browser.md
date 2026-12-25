@@ -124,6 +124,7 @@ Il passo 1 sposta le cartelle di `:core` e `:data`: conviene farlo in un momento
 
 - **Provare:** configurazione **gioca nel browser**, oppure `.\gradlew.bat :web:wasmJsBrowserProductionRun`. Aprire `index.html` con un doppio clic non basta: serve un piccolo server, che il comando avvia da solo. Il comando resta acceso finché si gioca: è normale che non finisca. Con Stop si spegne il server e la pagina non risponde più. Gli avvisi di webpack sul peso dei file sono spenti in `web/webpack.config.d/avvisi.js`: sono consigli per i siti, non errori.
 - **Creare lo zip:** configurazione **zip browser**, oppure `.\gradlew.bat :web:zipForPlayers`.
+- **Creare lo zip col doppio clic:** configurazione **zip browser Windows**, oppure `.\gradlew.bat :web:zipForWindows`. Aggiunge i file di `web/windows`: *Gioca nel browser.bat* avvia un piccolo server in PowerShell, già presente in Windows, che risponde solo a questo PC.
 - **Android e PC:** tutti i 236 test verdi, APK creato, versione PC compilata. Non riprovati a mano.
 - **Provato in Chromium** con lo zip dentro una pagina di un altro sito, come fa itch.io: menu, prima stanza, pausa con P, musica che riprende dal punto giusto, tutti gli effetti caricati.
 
