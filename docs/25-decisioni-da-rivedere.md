@@ -14,7 +14,7 @@ Quelle che contano di più, da giudicare giocando la [versione di prova](30-usci
 4. **Piante e nomi delle stanze** dei livelli 2, 3 e 4.
 5. **Percorso finale in 2 minuti.**
 
-Quello che invece deve **fare** il maintainer prima dell'uscita, come la chiave di firma, è nel [documento 30](30-uscita.md#4-prima-di-pubblicare).
+Quello che invece deve **fare** il maintainer dopo l'uscita è nel [documento 30](30-uscita.md#4-dopo-la-100).
 
 ## 1. Bilanciamento
 
@@ -151,7 +151,7 @@ Come si crea e che cosa manca: [documento 30](30-uscita.md).
 | La prima volta con un agente si apre *Come si gioca* | Le istruzioni non sono più nella schermata iniziale | Solo il pulsante |
 | Due versioni separate: definitiva e di prova | Le prove non toccano le partite vere | Una sola, con un codice segreto |
 | Si installano una accanto all'altra, con salvataggi separati | Provare non rovina la partita vera | |
-| Numero di versione 1.0.0-rc14 | È una candidata; la 1.0.0 sarà quella pubblicata | |
+| Numero di versione 1.0.0 | Dopo quattordici candidate, la versione definitiva chiesta dal maintainer | Deciso il 25 dicembre 2026 |
 | I file della storia escono insieme al gioco, in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica) | **Deciso dal maintainer** | |
 
 ## 8. Domande ancora senza risposta

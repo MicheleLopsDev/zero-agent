@@ -1,15 +1,15 @@
-# Versione candidata all'uscita
+# Uscita
 
-*Scritto il 24 dicembre 2026.* Come si creano le versioni del gioco e che cosa manca per pubblicarlo. Le candidate escono come pre-release [su GitHub](https://github.com/MicheleLopsDev/zero-agent/releases); su itch.io non è ancora uscito niente: decide il maintainer, dopo aver giocato.
+*Scritto il 24 dicembre 2026.* Come si creano e si pubblicano le versioni del gioco. Escono [su GitHub](https://github.com/MicheleLopsDev/zero-agent/releases); su itch.io i file li carica il maintainer.
 
 *Qui non ci sono anticipazioni sulla storia.*
 
 ## In breve
 
-- La versione è la **1.0.0-rc14**, cioè la quattordicesima candidata.
+- La versione è la **1.0.0**, la prima definitiva, dopo quattordici candidate.
 - Ce ne sono due: la **definitiva**, da pubblicare, e quella di **prova**, lo stesso gioco con nome e salvataggi suoi.
 - Si installano una accanto all'altra e hanno salvataggi separati.
-- Manca la **chiave di firma definitiva**, che deve creare il maintainer.
+- L'APK definitivo si firma con la **chiave del maintainer**, che resta sul suo PC.
 
 ## 1. Le due versioni
 
@@ -31,7 +31,7 @@ Le regole sono identiche: i due agenti si scelgono da subito, livelli e dossier 
 
 - **Con la storia:** prima di compilare serve la cartella [`private/story`](27-storia-nel-gioco.md#3-la-cartella). Senza, il gioco funziona ma non la racconta.
 - **gioca su PC** avvia la versione di prova.
-- Il numero di versione è in `gradle/libs.versions.toml`. A ogni versione Android pubblicata va aumentato anche `versionCode`, in `app/build.gradle.kts`: per le candidate è il loro numero.
+- Il numero di versione è in `gradle/libs.versions.toml`. A ogni versione Android pubblicata va aumentato anche `versionCode`, in `app/build.gradle.kts`: per la 1.0.0 è 15.
 
 ## 3. La chiave di firma
 
@@ -65,31 +65,28 @@ Git ignora già `*.jks` e `keystore.properties`: non possono finire nel reposito
 
 Per il Play Store la stessa chiave si può usare come [chiave di caricamento](12-pubblicazione-play-store.md). Su Windows il gioco [esce senza firma](21-versione-pc-e-itch.md#lavviso-di-windows).
 
-## 4. Prima di pubblicare
+## 4. Dopo la 1.0.0
 
 | Chi | Che cosa |
 | --- | --- |
-| Maintainer | Giocare la versione di prova e rivedere le [decisioni](25-decisioni-da-rivedere.md) |
-| Maintainer | Creare la chiave di firma |
+| Maintainer | Conservare due copie della chiave e della password fuori dal PC |
+| Maintainer | Caricare i file su itch.io |
 | Maintainer | Cercare l'icona con una ricerca per immagini ([perché](03-licenze-e-marchi.md)) |
-| Maintainer | Aprire l'account itch.io |
 | Maintainer | Provare un gamepad vero, se ce n'è uno |
-| Assistente, dopo il via | Versione `1.0.0`, pacchetti finali firmati, storia in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica) insieme al gioco |
 
-Chi riceve il gioco deve poter avere anche il sorgente, storia compresa: il giorno dell'uscita i due archivi si pubblicano insieme.
+Chi riceve il gioco deve poter avere anche il sorgente, storia compresa: è nel tag della release, sul ramo `storia`.
 
 ## 5. Le release su GitHub
 
-**Deciso dal maintainer il 25 dicembre 2026:** ogni versione si pubblica [nelle release](https://github.com/MicheleLopsDev/zero-agent/releases), con tre file.
+**Deciso dal maintainer il 25 dicembre 2026:** le versioni si pubblicano [nelle release](https://github.com/MicheleLopsDev/zero-agent/releases), con tre file. Ogni pubblicazione aspetta il suo via.
 
-| File | Per chi |
-| --- | --- |
-| `zero-agent-android-prova-<versione>.apk` | Android 8.0 o successivo |
-| `zero-agent-pc-prova-<versione>.zip` | Windows: si scompatta e si avvia `Zero Agent prova.exe` |
-| `zero-agent-browser-windows-<versione>.zip` | Browser, da un PC con Windows: si scompatta e si apre `Gioca nel browser.bat` |
+| File | Per chi | Si crea con |
+| --- | --- | --- |
+| `zero-agent-android-<versione>.apk` | Android 8.0 o successivo | `:app:assembleRelease`, con la chiave definitiva |
+| `zero-agent-pc-<versione>.zip` | Windows: si scompatta e si avvia `Zero Agent.exe` | `:desktop:zipForPlayers` |
+| `zero-agent-browser-windows-<versione>.zip` | Browser, da un PC con Windows: si scompatta e si apre `Gioca nel browser.bat` | `:web:zipForWindows` |
 
-- **Sono pre-release, con la versione di prova.** L'APK è firmato con la chiave di debug del PC del maintainer. Avendo un nome suo, non dà fastidio alla versione definitiva, che si installerà accanto.
-- **L'APK si crea sempre su quel PC:** con un'altra chiave Android rifiuterebbe l'aggiornamento.
-- **Il tag sta sul ramo `storia`**, da cui si compilano i tre file: così il sorgente della release è completo, come chiede la GPL.
-- **Note senza anticipazioni** sulla storia.
-- **Con la chiave definitiva** si passa alla versione definitiva e a una release normale.
+- **Il tag sta sul ramo `storia`**, da cui si compilano i file: così il sorgente della release è completo, come chiede la GPL.
+- **Note senza anticipazioni** sulla storia, con le impronte SHA-256 dei file.
+- **Le candidate** rc13 e rc14 sono pre-release con la versione di prova: hanno nome e salvataggi separati, quindi la definitiva si installa accanto e non le aggiorna.
+- **Per itch.io** lo zip del browser è un altro, `zero-agent-browser-<versione>.zip`, creato con `:web:zipForPlayers`: ha `index.html` in cima, come chiede il sito.
