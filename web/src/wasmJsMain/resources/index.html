@@ -6,6 +6,8 @@
     <title>Zero Agent</title>
     <style>
         html, body, #game { margin: 0; height: 100%; overflow: hidden; background: #060d1a; color: #ffc857; font: 20px sans-serif; }
+        /* Tutti i tocchi al gioco: niente zoom, scorrimento, selezione del testo o menu della pressione lunga. */
+        html { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
         #message, #rotate { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10%; }
         #message { animation: pulse 1.5s infinite alternate; }
         #message.error { animation: none; }
@@ -49,6 +51,11 @@
         showProgress(response.clone()).catch(() => {});
         return response;
     };
+
+    // Su iPhone lo zoom con due dita arriva anche come evento a parte.
+    for (const type of ["gesturestart", "gesturechange"]) {
+        addEventListener(type, event => event.preventDefault(), { passive: false });
+    }
 
     addEventListener("error", event => showError(event.error));
     addEventListener("unhandledrejection", event => showError(event.reason));
