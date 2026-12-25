@@ -20,15 +20,16 @@
 <div id="message">Zero Agent</div>
 <div id="rotate">&#8635;</div>
 <script>
-    // Il gioco toglie il messaggio quando è pronto. Se non parte, di solito il browser è troppo vecchio.
-    function showError() {
+    // Il gioco toglie il messaggio quando è pronto. Se non parte si mostra anche l'errore, per capire il motivo.
+    function showError(error) {
         const message = document.getElementById("message");
-        if (!message) return;
+        // Senza errore è un avviso del browser, per esempio sulle misure della pagina: il gioco continua.
+        if (!message || !error) return;
         message.className = "error";
-        message.textContent = "This browser cannot run Zero Agent. Update it, or play the Windows or Android version.";
+        message.textContent = `Zero Agent cannot start in this browser. Update it, or play the Windows or Android version. (${error})`;
     }
-    addEventListener("error", showError);
-    addEventListener("unhandledrejection", showError);
+    addEventListener("error", event => showError(event.error));
+    addEventListener("unhandledrejection", event => showError(event.reason));
 </script>
 <script src="web.js"></script>
 </body>
