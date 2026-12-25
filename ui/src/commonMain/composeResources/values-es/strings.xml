@@ -20,8 +20,6 @@
     <string name="intro">Abril de 1961. Desbloquea todos los terminales de una sala para conseguir fragmentos del cifrador y resuélvelo en el ascensor para abrir la sala final. El tiempo no alcanza: busca más en los muebles, primero donde hay una luz encendida.</string>
     <string name="help_touch">Desliza el pulgar a la izquierda de la pantalla para correr, arriba y abajo en el montacargas. Mantén BUSCAR ante muebles y terminales. Toca SALTAR dos veces para colgarte de los bordes. EMP apaga un robot.</string>
     <string name="help_keys">Flechas o WASD para correr y usar los montacargas, Espacio para saltar, dos veces para colgarte de los bordes. Mantén E para buscar en los muebles y desbloquear terminales. Q apaga un robot. Esc es la pausa, F11 la pantalla completa.</string>
-    <string name="tap_to_start">Toca para empezar</string>
-    <string name="press_to_start">Pulsa %1$s para empezar</string>
     <string name="pause">Pausa</string>
     <string name="pause_text">El tiempo está parado.</string>
     <string name="tap_to_resume">Toca para continuar</string>
@@ -69,10 +67,16 @@
     <string name="rival_zero">El Agente Zero</string>
     <string name="agent_zero">Agente Zero</string>
     <string name="agent_x">Agente X</string>
-    <string name="agent_x_locked">Termina el juego con Zero para descubrir todos los secretos de Langley, la historia del superespía del Kremlin y para desbloquear a X.</string>
-    <string name="agent_x_trial">Aquí ya puedes jugar con ella: es la versión de prueba.</string>
     <string name="agent_x_goal">Termina el juego con X para descubrir todos los secretos del Kremlin y la historia de la superespía de Langley.</string>
-    <string name="new_game">Nueva partida</string>
+    <string name="agent_zero_goal">Termina el juego con Zero para descubrir todos los secretos de Langley y la historia del superespía del Kremlin.</string>
+    <string name="play">Jugar</string>
+    <string name="help">Cómo se juega</string>
+    <string name="levels_done">Niveles: %1$d/%2$d</string>
+    <string name="locked_hint">Aún bloqueado: primero termina el nivel %1$d.</string>
+    <string name="dossier_locked">Se abre al terminar el nivel %1$d</string>
+    <string name="menu">Menú</string>
+    <string name="tap_to_menu">Toca para volver al menú</string>
+    <string name="press_to_menu">Pulsa %1$s para volver al menú</string>
     <string name="button_hide">OCULTA</string>
     <string name="notice_keep_still">Para desaparecer, quédate quieta en el suelo</string>
     <string name="won_text">Misión cumplida. Puntos: %1$d</string>
@@ -95,7 +99,7 @@
     <string name="disk_unit">UNIDAD</string>
     <string name="disk_unit_text">Brigada 2506</string>
     <string name="notice_hint_used">Pista: %1$d s</string>
-    <string name="keep_game">Volver a la partida en curso</string>
+    <string name="keep_game">Reanudar</string>
     <string name="room_sala_calcolatori">Sala de ordenadores</string>
     <string name="room_galleria_del_vento">Túnel de viento</string>
     <string name="room_torre_radio">Torre de radio</string>

@@ -17,7 +17,7 @@ dependencies {
     implementation(libs.jamepad)
 }
 
-// Con -Pprova si crea la versione di prova: tutto aperto da subito e salvataggi a parte.
+// Con -Pprova si crea la versione di prova: lo stesso gioco, con nome e salvataggi a parte.
 val isTrial = providers.gradleProperty("prova").isPresent
 
 compose.desktop.application {

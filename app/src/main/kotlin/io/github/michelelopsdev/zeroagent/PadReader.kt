@@ -12,6 +12,7 @@ private val BUTTONS = mapOf(
     KeyEvent.KEYCODE_BUTTON_X to PadButton.X,
     KeyEvent.KEYCODE_BUTTON_Y to PadButton.Y,
     KeyEvent.KEYCODE_BUTTON_START to PadButton.START,
+    KeyEvent.KEYCODE_BUTTON_SELECT to PadButton.VIEW,
     KeyEvent.KEYCODE_DPAD_UP to PadButton.UP,
     KeyEvent.KEYCODE_DPAD_DOWN to PadButton.DOWN,
     KeyEvent.KEYCODE_DPAD_LEFT to PadButton.LEFT,

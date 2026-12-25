@@ -16,7 +16,7 @@ enum class InputDevice {
 }
 
 /** I tasti di un gamepad, con i nomi di quelli Xbox. */
-enum class PadButton { A, B, X, Y, START, UP, DOWN, LEFT, RIGHT }
+enum class PadButton { A, B, X, Y, START, VIEW, UP, DOWN, LEFT, RIGHT }
 
 private const val STICK_THRESHOLD = 0.5f
 
@@ -45,12 +45,16 @@ class Gamepad(private val model: GameViewModel) {
         }
     }
 
+    private val isInMenu: Boolean
+        get() = model.isIntroVisible && model.page == null
+
     private fun keyFor(button: PadButton): Key? = when (button) {
         PadButton.UP -> Key.DirectionUp
         PadButton.DOWN -> Key.DirectionDown
         PadButton.LEFT -> Key.DirectionLeft
         PadButton.RIGHT -> Key.DirectionRight
-        PadButton.START -> Key.Escape
+        PadButton.START -> if (isInMenu) Key.H else Key.Escape
+        PadButton.VIEW -> Key.C.takeIf { isInMenu }
         PadButton.A -> if (model.isInRoom) Key.Spacebar else Key.Enter
         // Nella stanza non fa niente: una pausa per sbaglio darebbe fastidio.
         PadButton.B -> Key.Escape.takeIf { !model.isInRoom }
@@ -61,9 +65,9 @@ class Gamepad(private val model: GameViewModel) {
         }
         PadButton.Y -> when {
             model.reader != null -> Key.F
-            model.isIntroVisible -> Key.C
+            model.isIntroVisible -> Key.F
             model.isInRoom -> Key.Q
-            model.isPaused || model.loop.current.isRunLost -> Key.R
+            model.isPaused -> Key.R
             model.loop.current.phase == Phase.TIME_OVER -> Key.T
             else -> Key.C
         }

@@ -33,6 +33,7 @@ private fun ControllerState.pressed(): Set<PadButton> = stickDirections(leftStic
     PadButton.X.takeIf { x },
     PadButton.Y.takeIf { y },
     PadButton.START.takeIf { start },
+    PadButton.VIEW.takeIf { back },
     PadButton.UP.takeIf { dpadUp },
     PadButton.DOWN.takeIf { dpadDown },
     PadButton.LEFT.takeIf { dpadLeft },

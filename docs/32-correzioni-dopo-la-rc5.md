@@ -38,7 +38,7 @@ Da ferma il gomito si piegava in avanti e la mano finiva dietro la schiena. Ora 
 
 ## 4. X dall'inizio
 
-> **Superato:** dalla rc7 X si sblocca finendo il gioco con Zero, e ogni agente ha i suoi livelli ([33](33-correzioni-dopo-la-rc6.md)). Le misure qui sotto restano valide.
+> **Superato:** dalla rc7 ogni agente ha i suoi livelli ([33](33-correzioni-dopo-la-rc6.md)); X si sceglie ancora da subito ([34](34-schermata-iniziale.md)). Le misure qui sotto restano valide.
 
 La scelta tra Zero e X è nella schermata iniziale anche nella versione definitiva. I livelli invece si aprono ancora uno alla volta, e quelli finiti valgono per tutti e due gli agenti.
 

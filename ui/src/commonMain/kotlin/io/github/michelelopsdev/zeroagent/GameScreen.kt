@@ -3,11 +3,9 @@ package io.github.michelelopsdev.zeroagent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -53,12 +51,6 @@ import io.github.michelelopsdev.zeroagent.core.Side
 import io.github.michelelopsdev.zeroagent.core.Tuning
 import io.github.michelelopsdev.zeroagent.data.PageMusic
 import io.github.michelelopsdev.zeroagent.resources.Res
-import io.github.michelelopsdev.zeroagent.resources.agent_x
-import io.github.michelelopsdev.zeroagent.resources.agent_x_goal
-import io.github.michelelopsdev.zeroagent.resources.agent_x_locked
-import io.github.michelelopsdev.zeroagent.resources.agent_x_trial
-import io.github.michelelopsdev.zeroagent.resources.agent_zero
-import io.github.michelelopsdev.zeroagent.resources.app_name
 import io.github.michelelopsdev.zeroagent.resources.buttons_lock
 import io.github.michelelopsdev.zeroagent.resources.buttons_unlock
 import io.github.michelelopsdev.zeroagent.resources.cipher
@@ -78,15 +70,17 @@ import io.github.michelelopsdev.zeroagent.resources.help_touch_x
 import io.github.michelelopsdev.zeroagent.resources.ic_lock
 import io.github.michelelopsdev.zeroagent.resources.ic_lock_open
 import io.github.michelelopsdev.zeroagent.resources.ic_pause
+import io.github.michelelopsdev.zeroagent.resources.help
 import io.github.michelelopsdev.zeroagent.resources.intro
-import io.github.michelelopsdev.zeroagent.resources.keep_game
+import io.github.michelelopsdev.zeroagent.resources.menu
+import io.github.michelelopsdev.zeroagent.resources.press_to_menu
+import io.github.michelelopsdev.zeroagent.resources.tap_to_menu
 import io.github.michelelopsdev.zeroagent.resources.key_enter
 import io.github.michelelopsdev.zeroagent.resources.language
 import io.github.michelelopsdev.zeroagent.resources.level
 import io.github.michelelopsdev.zeroagent.resources.lost_text
 import io.github.michelelopsdev.zeroagent.resources.lost_title
 import io.github.michelelopsdev.zeroagent.resources.more_time
-import io.github.michelelopsdev.zeroagent.resources.new_game
 import io.github.michelelopsdev.zeroagent.resources.new_record
 import io.github.michelelopsdev.zeroagent.resources.note
 import io.github.michelelopsdev.zeroagent.resources.pause
@@ -94,16 +88,13 @@ import io.github.michelelopsdev.zeroagent.resources.pause_text
 import io.github.michelelopsdev.zeroagent.resources.press_to_next
 import io.github.michelelopsdev.zeroagent.resources.press_to_restart
 import io.github.michelelopsdev.zeroagent.resources.press_to_resume
-import io.github.michelelopsdev.zeroagent.resources.press_to_start
 import io.github.michelelopsdev.zeroagent.resources.record
 import io.github.michelelopsdev.zeroagent.resources.run_lost_text
 import io.github.michelelopsdev.zeroagent.resources.press_to_retry
 import io.github.michelelopsdev.zeroagent.resources.tap_to_retry
-import io.github.michelelopsdev.zeroagent.resources.story_dossier
 import io.github.michelelopsdev.zeroagent.resources.tap_to_next
 import io.github.michelelopsdev.zeroagent.resources.tap_to_restart
 import io.github.michelelopsdev.zeroagent.resources.tap_to_resume
-import io.github.michelelopsdev.zeroagent.resources.tap_to_start
 import io.github.michelelopsdev.zeroagent.resources.won_text
 import io.github.michelelopsdev.zeroagent.resources.won_title
 import org.jetbrains.compose.resources.DrawableResource
@@ -131,7 +122,7 @@ fun GameScreen(model: GameViewModel) {
         model.audio.sleep()
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.audio.wake() }
-    val pageMusic = if (model.areCreditsOpen) PageMusic.CREDITS else model.reader?.music
+    val pageMusic = if (model.page == MenuPage.CREDITS) PageMusic.CREDITS else model.reader?.music
     val music = musicFor(hud.agentKind, hud.level, hud.phase, hud.secondsLeft, model.isIntroVisible, model.isPaused, pageMusic)
     val talks = remember(loop, model.story) { TalkPlayer(model.story) }
     LaunchedEffect(music) { model.audio.playMusic(music) }
@@ -193,13 +184,9 @@ fun GameScreen(model: GameViewModel) {
             StoryScreen(reader, model.device, onNext = model::readNext, onSkip = model::closeStory)
             return@BoxWithConstraints
         }
-        val card = model.story.cardOf(model.agentKind)
-        if (model.isCardOpen && card != null) {
-            CardScreen(card, model.device, onClose = model::closeCard)
-            return@BoxWithConstraints
-        }
-        if (model.areCreditsOpen) {
-            CreditsScreen(model.story.credits, model.device, onClose = model::closeCredits)
+        val page = model.page
+        if (page != null) {
+            MenuPageScreen(model, page)
             return@BoxWithConstraints
         }
         val note = loop.current.note
@@ -208,7 +195,7 @@ fun GameScreen(model: GameViewModel) {
             NoteScreen(note.tip, room, model.story.noteOf(hud.agentKind, hud.level), writer = hud.agentKind.rival, model.device, onClose = model::closeNote)
             return@BoxWithConstraints
         }
-        Messages(model, hud)
+        if (model.isIntroVisible) MenuScreen(model) else Messages(model, hud)
         if (hasMessage) AudioSwitches(model.audio, model.device == InputDevice.KEYBOARD, Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.displayCutout).padding(8.dp).background(BunkerColors.Background))
     }
 }
@@ -368,52 +355,30 @@ private fun Messages(model: GameViewModel, hud: HudState) {
     val device = model.device
     val hasTouch = device == InputDevice.TOUCH
     val confirmKey = if (device == InputDevice.GAMEPAD) "A" else stringResource(Res.string.key_enter)
+    val toMenu = if (hasTouch) stringResource(Res.string.tap_to_menu) else stringResource(Res.string.press_to_menu, confirmKey)
+    val menuOption = @Composable { Option(stringResource(Res.string.menu) + device.keyLabel("Esc", "B"), model::openMenu) }
     val restart = if (hasTouch) stringResource(Res.string.tap_to_restart) else stringResource(Res.string.press_to_restart, confirmKey)
-    val agentChoice = @Composable { AgentChoice(model) }
     when {
-        model.isIntroVisible -> MessageScreen(
-            stringResource(Res.string.app_name),
-            listOfNotNull(
-                agentHint(model),
-                model.story.goalOf(model.agentKind, model.level)?.goal,
-                stringResource(Res.string.intro),
-                stringResource(helpText(model.agentKind, device)),
-            ).joinToString("\n\n"),
-            if (hasTouch) stringResource(Res.string.tap_to_start) else stringResource(Res.string.press_to_start, confirmKey),
-            options = {
-                agentChoice()
-                if (model.hasStory) Option(stringResource(Res.string.story_dossier), model::readDossier)
-                Option(stringResource(Res.string.credits) + device.keyLabel("C", "Y"), model::openCredits)
-                if (model.levelsOpen > 1) LevelChoice(model)
-                model.record?.let { GameText(stringResource(Res.string.record, it), color = BunkerColors.Light) }
-                if (model.canKeepGame) Option(stringResource(Res.string.keep_game) + device.keyLabel("Esc", "B"), model::keepGame)
-            },
-            side = model.story.cardOf(model.agentKind)?.let { card ->
-                { modifier -> CardPortrait(card, device, model::openCard, modifier) }
-            },
-            onTap = model::confirm,
-        )
         hud.phase == Phase.WON -> {
             val next = if (hasTouch) stringResource(Res.string.tap_to_next, hud.level + 1) else stringResource(Res.string.press_to_next, confirmKey, hud.level + 1)
             MessageScreen(
                 stringResource(Res.string.won_title, hud.level), listOfNotNull(
-                    agentHint(model),
                     model.story.goalOf(hud.agentKind, hud.level)?.result, stringResource(Res.string.won_text, hud.score), recordText(model.record, hud.score),
                 ).joinToString("\n\n"),
-                if (model.hasNextLevel) next else restart,
-                titleColor = BunkerColors.Light, options = agentChoice, onTap = model::confirm,
+                if (model.hasNextLevel) next else toMenu,
+                titleColor = BunkerColors.Light, options = { if (model.hasNextLevel) menuOption() }, onTap = model::confirm,
             )
         }
         hud.isRunLost -> MessageScreen(
             stringResource(Res.string.lost_title), stringResource(Res.string.run_lost_text),
             if (hasTouch) stringResource(Res.string.tap_to_retry) else stringResource(Res.string.press_to_retry, confirmKey),
-            options = { Option(stringResource(Res.string.new_game) + device.keyLabel("R", "Y"), model::askNewGame) },
+            options = menuOption,
             onTap = model::confirm,
         )
         hud.phase == Phase.TIME_OVER -> MessageScreen(
-            stringResource(Res.string.lost_title), listOfNotNull(agentHint(model), stringResource(Res.string.lost_text, hud.fragmentsFound)).joinToString("\n\n"), restart,
+            stringResource(Res.string.lost_title), stringResource(Res.string.lost_text, hud.fragmentsFound), restart,
             options = {
-                agentChoice()
+                menuOption()
                 if (model.canAskForTime) {
                     Option(stringResource(Res.string.more_time, Tuning.HELP_SECONDS / 60) + device.keyLabel("T", "Y"), model::retryWithMoreTime)
                 }
@@ -426,19 +391,12 @@ private fun Messages(model: GameViewModel, hud: HudState) {
                 model.story.goalOf(hud.agentKind, hud.level)?.goal,
                 stringResource(Res.string.pause_text),
                 if (hasTouch) null else stringResource(helpText(hud.agentKind, device)),
-                stringResource(
-                    if (hud.agentKind == AgentKind.ZERO) Res.string.help_more else Res.string.help_more_x,
-                    when (device) {
-                        InputDevice.TOUCH -> "RADIO"
-                        InputDevice.KEYBOARD -> "Q"
-                        InputDevice.GAMEPAD -> "Y"
-                    },
-                ),
+                moreHelpText(hud.agentKind, device),
             ).joinToString("\n\n"),
             if (hasTouch) stringResource(Res.string.tap_to_resume) else stringResource(Res.string.press_to_resume, confirmKey),
             options = {
                 if (model.loop.current.note != null) Option(stringResource(Res.string.note) + device.keyLabel("I", "X"), model::openNote)
-                Option(stringResource(Res.string.new_game) + device.keyLabel("R", "Y"), model::askNewGame)
+                Option(stringResource(Res.string.menu) + device.keyLabel("R", "Y"), model::openMenu)
             },
             onTap = model::confirm,
         )
@@ -450,36 +408,27 @@ private fun recordText(record: Int?, score: Int): String =
     if (record == null || score >= record) stringResource(Res.string.new_record) else stringResource(Res.string.record, record)
 
 @Composable
-private fun AgentChoice(model: GameViewModel) {
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        for (kind in AgentKind.entries) {
-            val name = if (kind == AgentKind.ZERO) Res.string.agent_zero else Res.string.agent_x
-            val color = if (kind == AgentKind.X && model.isXLocked) BunkerColors.Locked else BunkerColors.Light
-            Option(stringResource(name), onClick = { model.chooseAgent(kind) }, isSelected = kind == model.agentKind, color = color)
-        }
-    }
-}
-
-/** Come sbloccare X o che cosa si scopre con lei, oppure null. */
-@Composable
-private fun agentHint(model: GameViewModel): String? {
-    val isX = model.agentKind == AgentKind.X
-    return when {
-        // X si può scegliere anche bloccata solo nella versione di prova.
-        model.isLockHintVisible && isX -> stringResource(Res.string.agent_x_locked) + " " + stringResource(Res.string.agent_x_trial)
-        model.isLockHintVisible -> stringResource(Res.string.agent_x_locked)
-        isX && !model.hasFinishedWith(AgentKind.X) -> stringResource(Res.string.agent_x_goal)
-        else -> null
+private fun MenuPageScreen(model: GameViewModel, page: MenuPage) {
+    when (page) {
+        MenuPage.CARD -> model.story.cardOf(model.agentKind)?.let { CardScreen(it, model.device, onClose = model::closePage) }
+        MenuPage.DOSSIER -> DossierScreen(model)
+        MenuPage.CREDITS -> CreditsScreen(model.story.credits, model.device, onClose = model::closePage)
+        MenuPage.HELP -> MessageScreen(
+            stringResource(Res.string.help),
+            listOf(stringResource(Res.string.intro), stringResource(helpText(model.agentKind, model.device)), moreHelpText(model.agentKind, model.device)).joinToString("\n\n"),
+            continueText(model.device), titleColor = BunkerColors.Light, onTap = model::closePage,
+        )
     }
 }
 
 @Composable
-private fun LevelChoice(model: GameViewModel) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        for (level in 1..model.levelsOpen) {
-            Option(stringResource(Res.string.level, level), onClick = { model.level = level }, isSelected = level == model.level)
-        }
+private fun moreHelpText(agentKind: AgentKind, device: InputDevice): String {
+    val powerKey = when (device) {
+        InputDevice.TOUCH -> "RADIO"
+        InputDevice.KEYBOARD -> "Q"
+        InputDevice.GAMEPAD -> "Y"
     }
+    return stringResource(if (agentKind == AgentKind.ZERO) Res.string.help_more else Res.string.help_more_x, powerKey)
 }
 
 private fun helpText(agentKind: AgentKind, device: InputDevice): StringResource {

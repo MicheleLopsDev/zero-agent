@@ -20,8 +20,6 @@
     <string name="intro">Avril 1961. Déverrouille tous les terminaux d'une salle pour obtenir des fragments du chiffreur, puis résous-le dans l'ascenseur pour ouvrir la salle finale. Le temps ne suffit pas : cherches-en dans les meubles, d'abord là où un voyant est allumé.</string>
     <string name="help_touch">Fais glisser ton pouce à gauche de l'écran pour courir, vers le haut et le bas sur le monte-charge. Maintiens FOUILLE devant les meubles et les terminaux. Touche SAUT deux fois pour t'accrocher aux rebords. EMP éteint un robot.</string>
     <string name="help_keys">Flèches ou WASD pour courir et utiliser les monte-charges, Espace pour sauter, deux fois pour t'accrocher aux rebords. Maintiens E pour fouiller et déverrouiller les terminaux. Q éteint un robot. Échap met en pause, F11 passe en plein écran.</string>
-    <string name="tap_to_start">Touche pour commencer</string>
-    <string name="press_to_start">Appuie sur %1$s pour commencer</string>
     <string name="pause">Pause</string>
     <string name="pause_text">Le temps est arrêté.</string>
     <string name="tap_to_resume">Touche pour reprendre</string>
@@ -69,10 +67,16 @@
     <string name="rival_zero">L'Agent Zero</string>
     <string name="agent_zero">Agent Zero</string>
     <string name="agent_x">Agente X</string>
-    <string name="agent_x_locked">Terminez le jeu avec Zero pour découvrir tous les secrets de Langley, l’histoire du super espion du Kremlin et pour débloquer X.</string>
-    <string name="agent_x_trial">Ici, vous pouvez déjà la jouer : c’est la version d’essai.</string>
     <string name="agent_x_goal">Terminez le jeu avec X pour découvrir tous les secrets du Kremlin et l’histoire de la super espionne de Langley.</string>
-    <string name="new_game">Nouvelle partie</string>
+    <string name="agent_zero_goal">Terminez le jeu avec Zero pour découvrir tous les secrets de Langley et l’histoire du super espion du Kremlin.</string>
+    <string name="play">Jouer</string>
+    <string name="help">Comment jouer</string>
+    <string name="levels_done">Niveaux : %1$d/%2$d</string>
+    <string name="locked_hint">Encore verrouillé : terminez d’abord le niveau %1$d.</string>
+    <string name="dossier_locked">S’ouvre en terminant le niveau %1$d</string>
+    <string name="menu">Menu</string>
+    <string name="tap_to_menu">Touchez pour revenir au menu</string>
+    <string name="press_to_menu">Appuyez sur %1$s pour revenir au menu</string>
     <string name="button_hide">CACHE</string>
     <string name="notice_keep_still">Pour disparaître, reste immobile au sol</string>
     <string name="won_text">Mission accomplie. Score : %1$d</string>
@@ -95,7 +99,7 @@
     <string name="disk_unit">UNITÉ</string>
     <string name="disk_unit_text">Brigade 2506</string>
     <string name="notice_hint_used">Indice : %1$d s</string>
-    <string name="keep_game">Revenir à la partie en cours</string>
+    <string name="keep_game">Reprendre</string>
     <string name="room_sala_calcolatori">Salle des calculateurs</string>
     <string name="room_galleria_del_vento">Soufflerie</string>
     <string name="room_torre_radio">Tour radio</string>

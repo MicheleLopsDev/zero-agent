@@ -14,6 +14,8 @@
 
 ## 1. X si sblocca finendo il gioco con Zero
 
+> **Superato il 25 dicembre 2026:** i due agenti si scelgono da subito ([34](34-schermata-iniziale.md)). Restano i livelli e i record separati.
+
 Per conoscere tutta la storia servono due partite, una per agente. **Deciso dal maintainer**; supera la scelta di X dall'inizio, fatta con la rc6.
 
 - **Si vede subito, ma grigia.** Toccandola, o con destra e sinistra sulla tastiera, si legge solo come sbloccarla. La sua scheda non si apre.

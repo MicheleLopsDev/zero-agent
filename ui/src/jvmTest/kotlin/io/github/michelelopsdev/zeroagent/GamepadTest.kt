@@ -19,7 +19,7 @@ class GamepadTest {
     }
 
     private val file = File.createTempFile("zero", ".preferences_pb").also { it.delete() }
-    private val model = GameViewModel(PreferenceDataStoreFactory.create { file }, InputDevice.TOUCH, isTrial = true) { SilentPlayer }
+    private val model = GameViewModel(PreferenceDataStoreFactory.create { file }, InputDevice.TOUCH) { SilentPlayer }
     private val gamepad = Gamepad(model)
 
     @Test
@@ -30,6 +30,10 @@ class GamepadTest {
         // C'è solo se il gioco è compilato con la storia.
         if (model.reader != null) press(PadButton.B)
         assertNull(model.reader)
+        // La prima volta si leggono i comandi.
+        assertEquals(MenuPage.HELP, model.page)
+        press(PadButton.B)
+        assertNull(model.page)
         press(PadButton.Y)
         assertTrue(model.isCipherOpen)
         press(PadButton.B)
@@ -42,14 +46,15 @@ class GamepadTest {
 
     @Test
     fun `i crediti si aprono solo dalla schermata iniziale`() {
-        press(PadButton.Y)
-        assertTrue(model.areCreditsOpen)
+        press(PadButton.VIEW)
+        assertEquals(MenuPage.CREDITS, model.page)
         press(PadButton.B)
-        assertFalse(model.areCreditsOpen)
+        assertNull(model.page)
         assertTrue(model.isIntroVisible)
         press(PadButton.A)
-        model.openCredits()
-        assertFalse(model.areCreditsOpen)
+        model.closePage()
+        model.open(MenuPage.CREDITS)
+        assertNull(model.page)
     }
 
     @Test

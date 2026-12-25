@@ -33,29 +33,22 @@ android {
         }
     }
 
-    buildFeatures {
-        buildConfig = true
-    }
-
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("definitiva") ?: signingConfigs.getByName("debug")
             manifestPlaceholders["appName"] = "Zero Agent"
-            buildConfigField("boolean", "IS_TRIAL", "false")
         }
-        // La versione di prova: tutto aperto da subito. Si installa accanto a quella definitiva, con i suoi salvataggi.
+        // La versione di prova: lo stesso gioco, che si installa accanto a quello definitivo e ha i suoi salvataggi.
         create("prova") {
             initWith(getByName("release"))
             signingConfig = signingConfigs.getByName("debug")
             applicationIdSuffix = ".prova"
             versionNameSuffix = "-prova"
             manifestPlaceholders["appName"] = "Zero Agent (prova)"
-            buildConfigField("boolean", "IS_TRIAL", "true")
         }
         debug {
             applicationIdSuffix = ".debug"
             manifestPlaceholders["appName"] = "Zero Agent (debug)"
-            buildConfigField("boolean", "IS_TRIAL", "true")
         }
     }
 }

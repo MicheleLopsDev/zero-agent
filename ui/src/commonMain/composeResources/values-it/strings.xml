@@ -20,8 +20,6 @@
     <string name="intro">Aprile 1961. Sblocca tutti i terminali di una stanza per avere i frammenti del cifrario, poi risolvilo in ascensore per aprire la sala finale. Il tempo non basta: cercane altro nei mobili, prima dove c'è una spia accesa.</string>
     <string name="help_touch">Scorri il pollice a sinistra dello schermo per correre, in su e in giù sul montacarichi. Tieni premuto CERCA davanti a mobili e terminali. Con due tocchi su SALTA ti appendi ai bordi. EMP spegne un robot.</string>
     <string name="help_keys">Frecce o WASD per correre e usare i montacarichi, Spazio per saltare, due volte per appenderti ai bordi. E tenuto premuto cerca nei mobili e sblocca i terminali. Q spegne un robot. Esc è la pausa, F11 lo schermo intero.</string>
-    <string name="tap_to_start">Tocca per iniziare</string>
-    <string name="press_to_start">Premi %1$s per iniziare</string>
     <string name="pause">Pausa</string>
     <string name="pause_text">Il tempo è fermo.</string>
     <string name="tap_to_resume">Tocca per riprendere</string>
@@ -69,10 +67,16 @@
     <string name="rival_zero">L'Agente Zero</string>
     <string name="agent_zero">Agente Zero</string>
     <string name="agent_x">Agente X</string>
-    <string name="agent_x_locked">Finisci il gioco con Zero per scoprire tutti i segreti di Langley, la storia della super spia del Cremlino e per sbloccare X.</string>
-    <string name="agent_x_trial">Qui puoi già giocarla: è la versione di prova.</string>
     <string name="agent_x_goal">Finisci il gioco con X per scoprire tutti i segreti del Cremlino e la storia della super spia di Langley.</string>
-    <string name="new_game">Nuova partita</string>
+    <string name="agent_zero_goal">Finisci il gioco con Zero per scoprire tutti i segreti di Langley e la storia della super spia del Cremlino.</string>
+    <string name="play">Gioca</string>
+    <string name="help">Come si gioca</string>
+    <string name="levels_done">Livelli: %1$d/%2$d</string>
+    <string name="locked_hint">Ancora bloccato: prima finisci il livello %1$d.</string>
+    <string name="dossier_locked">Si apre finendo il livello %1$d</string>
+    <string name="menu">Menu</string>
+    <string name="tap_to_menu">Tocca per tornare al menu</string>
+    <string name="press_to_menu">Premi %1$s per tornare al menu</string>
     <string name="button_hide">SPARISCI</string>
     <string name="notice_keep_still">Per sparire resta a terra, senza muoverti</string>
     <string name="won_text">Missione compiuta. Punti: %1$d</string>
@@ -95,7 +99,7 @@
     <string name="disk_unit">UNITÀ</string>
     <string name="disk_unit_text">Brigata 2506</string>
     <string name="notice_hint_used">Suggerimento: %1$d s</string>
-    <string name="keep_game">Torna alla partita in corso</string>
+    <string name="keep_game">Riprendi</string>
     <string name="room_sala_calcolatori">Sala calcolatori</string>
     <string name="room_galleria_del_vento">Galleria del vento</string>
     <string name="room_torre_radio">Torre radio</string>

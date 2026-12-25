@@ -144,12 +144,14 @@ Come si crea e che cosa manca: [documento 30](30-uscita.md).
 
 | Scelta | Perché | Alternativa |
 | --- | --- | --- |
-| X è grigia e si sblocca finendo il gioco con Zero | **Deciso dal maintainer**: per conoscere tutta la storia servono due partite | |
+| Zero e X si scelgono da subito | **Deciso dal maintainer**: è un gioco veloce | |
+| Schermata iniziale con i due agenti in grande, cornice rossa o blu | **Deciso dal maintainer** | |
 | Ogni agente ha i suoi livelli da aprire: X parte dal livello 1 | Così la seconda partita è completa | Livelli in comune |
-| Nella versione di prova X è grigia ma si può giocare | Si vede come sarà, senza dover prima finire il gioco | |
-| Due versioni separate: definitiva e di prova | Si giudica tutto senza dover prima finire il gioco | Una sola, con un codice segreto |
+| La versione di prova si sblocca giocando, come la definitiva | **Deciso dal maintainer** | |
+| La prima volta con un agente si apre *Come si gioca* | Le istruzioni non sono più nella schermata iniziale | Solo il pulsante |
+| Due versioni separate: definitiva e di prova | Le prove non toccano le partite vere | Una sola, con un codice segreto |
 | Si installano una accanto all'altra, con salvataggi separati | Provare non rovina la partita vera | |
-| Numero di versione 1.0.0-rc8 | È una candidata; la 1.0.0 sarà quella pubblicata | |
+| Numero di versione 1.0.0-rc9 | È una candidata; la 1.0.0 sarà quella pubblicata | |
 | I file della storia escono insieme al gioco, in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica) | **Deciso dal maintainer** | |
 
 ## 8. Domande ancora senza risposta
