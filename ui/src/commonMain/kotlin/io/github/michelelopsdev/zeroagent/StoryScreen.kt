@@ -92,10 +92,13 @@ internal fun continueText(device: InputDevice): String = when (device) {
 @Composable
 internal fun rememberStoryImage(name: String): ImageBitmap? {
     val image by produceState<ImageBitmap?>(null, name) {
-        value = withContext(Dispatchers.Default) { StoryLibrary.image(name)?.decodeToImageBitmap() }
+        value = loadStoryImage(name)
     }
     return image
 }
+
+internal suspend fun loadStoryImage(name: String): ImageBitmap? =
+    withContext(Dispatchers.Default) { StoryLibrary.image(name)?.decodeToImageBitmap() }
 
 @Composable
 private fun PageImage(page: StoryPage, modifier: Modifier) {

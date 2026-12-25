@@ -39,7 +39,7 @@ class NoteTest {
         val file = File.createTempFile("zero", ".preferences_pb").also { it.delete() }
         val data = PreferenceDataStoreFactory.create { file }
         runBlocking { GameStore(data, rooms).save(start) }
-        val model = GameViewModel(data, InputDevice.KEYBOARD) { SilentPlayer }
+        val model = GameViewModel(data, InputDevice.KEYBOARD) { SilentPlayer }.apply { closeOpening() }
         waitUntil { !model.isIntroVisible }
         model.confirm()
         for (frame in 0L..600L) if (!model.isNoteOpen) model.loop.advanceTo(frame * 16_666_667L) { GameInput(search = true) }

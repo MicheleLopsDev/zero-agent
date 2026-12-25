@@ -14,6 +14,7 @@
 
 | Momento | Cosa compare |
 | --- | --- |
+| Avvio del gioco | L'[intro](36-intro-all-avvio.md): scene che vanno avanti da sole, poi il titolo |
 | Prima partita con ognuno dei due agenti | La sua [introduzione](06-ambientazione-e-missione.md#4-le-quattro-schermate-iniziali), poi *Come si gioca* |
 | Livello vinto | Una parte di dossier e una di storia, prima della schermata con i punti |
 | Tempo scaduto nel [percorso finale](29-percorso-finale.md) | Un capitolo diverso, prima di ritentare |
@@ -47,7 +48,7 @@ Solo le pagine con la storia vera, `HISTORY`, hanno un'etichetta, *Storia*: cos�
 | `en.json`, `it.json`, `es.json`, `fr.json`, `de.json` | Capitoli (l'introduzione, uno per livello, quello del percorso finale perso), schede, obiettivi e battute |
 | `nome.webp` | Le immagini: 1280x720, quelle delle schede 900x1200 |
 
-Ogni file contiene `chapters` (i capitoli), `cards` (le schede), `goals` (gli obiettivi), `meetings` (le battute nelle stanze), `runTalks` (quelle del percorso finale) `notes` (le righe personali dei biglietti) e `credits` (le parti dei crediti sulla storia). La struttura esatta è in `Story.kt`.
+Ogni file contiene `opening` (le scene dell'[intro](36-intro-all-avvio.md)), `chapters` (i capitoli), `cards` (le schede), `goals` (gli obiettivi), `meetings` (le battute nelle stanze), `runTalks` (quelle del percorso finale), `notes` (le righe personali dei biglietti) e `credits` (le parti dei crediti sulla storia). La struttura esatta è in `Story.kt`.
 
 I campi di una pagina:
 
@@ -71,6 +72,7 @@ Se una lingua manca si usa l'inglese. Un test controlla che tutte le lingue abbi
 | --- | --- |
 | `Story`, `StoryLibrary` in `:data` | Che cosa contiene la storia e come si legge |
 | `StoryReader` in `:ui` | A che pagina si è, righe scoperte, *I fatti* |
+| `OpeningScreen` in `:ui` | L'intro all'avvio |
 | `StoryScreen`, `ComicScreen` in `:ui` | Disegnano la pagina o la vignetta |
 | `TalkPlayer`, `TalkBubble` in `:ui` | I fumetti nelle stanze: quando e dove |
 | `CardScreen` in `:ui` | Il ritratto e la scheda |

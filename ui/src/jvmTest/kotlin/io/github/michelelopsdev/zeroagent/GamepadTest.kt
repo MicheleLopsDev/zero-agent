@@ -23,7 +23,18 @@ class GamepadTest {
     private val gamepad = Gamepad(model)
 
     @Test
+    fun `un tasto chiude l'intro e basta`() {
+        // C'è solo se il gioco è compilato con la storia.
+        if (!model.isOpeningVisible) return
+        assertTrue(model.canGoBack)
+        press(PadButton.A)
+        assertFalse(model.isOpeningVisible)
+        assertTrue(model.isIntroVisible)
+    }
+
+    @Test
     fun `si gioca dall'inizio alla mappa e al cifrario senza tastiera`() {
+        model.closeOpening()
         press(PadButton.A)
         assertFalse(model.isIntroVisible)
         assertEquals(InputDevice.GAMEPAD, model.device)
@@ -46,6 +57,7 @@ class GamepadTest {
 
     @Test
     fun `i crediti si aprono solo dalla schermata iniziale`() {
+        model.closeOpening()
         press(PadButton.VIEW)
         assertEquals(MenuPage.CREDITS, model.page)
         press(PadButton.B)
@@ -59,6 +71,7 @@ class GamepadTest {
 
     @Test
     fun `un tasto tenuto premuto resta premuto finché non si lascia`() {
+        model.closeOpening()
         press(PadButton.A)
         model.keys.read()
         gamepad.update(setOf(PadButton.RIGHT, PadButton.X))
