@@ -82,7 +82,7 @@ fun TalkBubble(line: Line, loop: GameLoop, viewport: RoomViewport, readFrame: ()
         Modifier.layout { measurable, constraints ->
             val bubble = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
             layout(constraints.maxWidth, constraints.maxHeight) {
-                readFrame()
+                val _ = readFrame()
                 val head = loop.headOf(line.agent) ?: lastPlace[0]
                 lastPlace[0] = head
                 val x = viewport.x(head.x) - bubble.width / 2f
