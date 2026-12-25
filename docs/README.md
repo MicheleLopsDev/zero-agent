@@ -38,6 +38,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 32. [Correzioni dopo la rc5](32-correzioni-dopo-la-rc5.md): aggrapparsi con tutti e due gli agenti, tempi più stretti.
 33. [Correzioni dopo la rc6](33-correzioni-dopo-la-rc6.md): livelli e record separati per agente, crediti.
 34. [Schermata iniziale](34-schermata-iniziale.md): scelta dell'agente, livelli e dossier che si aprono giocando.
+35. [Versione browser](35-versione-browser.md): prova fatta, peso, che cosa cambia nel progetto e passi per itch.io.
 
 ## Da dove vengono i contenuti
 

@@ -19,7 +19,7 @@
     <string name="notice_shocked">Stromschlag! %1$d s</string>
     <string name="intro">April 1961. Entsperre alle Terminals eines Raums, um Fragmente der Chiffre zu bekommen, und löse sie im Aufzug, um den letzten Raum zu öffnen. Die Zeit reicht nicht: Such in den Möbeln nach mehr, zuerst dort, wo ein Lämpchen leuchtet.</string>
     <string name="help_touch">Wische links auf dem Bildschirm, um zu laufen, auf dem Aufzug nach oben und unten. Halte SUCHEN vor Möbeln und Terminals gedrückt. Tippe zweimal auf SPRUNG, um dich an Kanten zu hängen. EMP schaltet einen Roboter ab.</string>
-    <string name="help_keys">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen, zweimal, um dich an Kanten zu hängen. E gedrückt halten durchsucht Möbel und entsperrt Terminals. Q schaltet einen Roboter ab. Esc pausiert, F11 ist Vollbild.</string>
+    <string name="help_keys">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen, zweimal, um dich an Kanten zu hängen. E gedrückt halten durchsucht Möbel und entsperrt Terminals. Q schaltet einen Roboter ab. Esc oder P pausiert, F11 ist Vollbild.</string>
     <string name="pause">Pause</string>
     <string name="pause_text">Die Zeit steht still.</string>
     <string name="tap_to_resume">Tippen zum Fortsetzen</string>
@@ -81,7 +81,7 @@
     <string name="notice_keep_still">Zum Tarnen still auf dem Boden stehen</string>
     <string name="won_text">Mission erfüllt. Punkte: %1$d</string>
     <string name="help_touch_x">Wische links auf dem Bildschirm, um zu laufen, auf dem Aufzug nach oben und unten. Halte SUCHEN vor Möbeln und Terminals gedrückt. Halte SPRUNG beim Laufen gedrückt, um durch die Luft zu schnellen. TARNEN macht dich unsichtbar, solange du still stehst.</string>
-    <string name="help_keys_x">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen: Halte sie beim Laufen gedrückt, um durch die Luft zu schnellen. E gedrückt halten durchsucht Möbel und entsperrt Terminals. Q macht dich unsichtbar, solange du still stehst. Esc pausiert, F11 ist Vollbild.</string>
+    <string name="help_keys_x">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen: Halte sie beim Laufen gedrückt, um durch die Luft zu schnellen. E gedrückt halten durchsucht Möbel und entsperrt Terminals. Q macht dich unsichtbar, solange du still stehst. Esc oder P pausiert, F11 ist Vollbild.</string>
     <string name="help_more_x">Der Luftsprint verbraucht eine halbe Batterieladung. Die Batterie lädt sich selbst auf, mit jeder gefundenen Batterie schneller. Roboter sehen dich nicht, solange du still stehst, aber die Batterie leert sich.\nEndet ein Sprung oder Luftsprint knapp an einer Kante, halte die Richtung zu ihr, um dich festzuhalten: nach oben zum Hochklettern, nach unten zum Loslassen.\nNach einer Weile kommt dein Rivale, um die Terminals zu sperren: Bleib davor stehen, dann gibt er auf.\nMit dem Störsender in der Hand hältst du %1$s gedrückt, um zur Tarnung zu wechseln.</string>
     <string name="cipher">Chiffre</string>
     <string name="cipher_back">Zurück</string>

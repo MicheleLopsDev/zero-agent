@@ -1,4 +1,4 @@
-// Tutto il gioco che si vede, comune ad Android e PC.
+// Tutto il gioco che si vede, comune ad Android, PC e browser.
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.multiplatform.library)
@@ -9,6 +9,7 @@ plugins {
 kotlin {
     jvmToolchain(21)
     jvm()
+    wasmJs { browser() }
     android {
         namespace = "io.github.michelelopsdev.zeroagent.ui"
         compileSdk {
@@ -42,3 +43,6 @@ kotlin {
 compose.resources {
     packageOfResClass = "io.github.michelelopsdev.zeroagent.resources"
 }
+
+// I test girano solo su Java: nel browser non ce ne sono, quindi il loro controllo non serve.
+tasks.matching { it.name == "checkComposeUiTestConfigurationForWasmJs" }.configureEach { enabled = false }

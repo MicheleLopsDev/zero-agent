@@ -57,6 +57,7 @@ Librerie incluse nel gioco. Le versioni sono in [libs.versions.toml](gradle/libs
 | Kotlin, kotlinx.coroutines, kotlinx.serialization | [JetBrains](https://github.com/JetBrains/kotlin) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | Compose Multiplatform | [JetBrains](https://github.com/JetBrains/compose-multiplatform) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | Jetpack: Activity, DataStore, Lifecycle | [Android Open Source Project](https://github.com/androidx/androidx) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| kotlinx-browser, solo nel browser | [JetBrains](https://github.com/Kotlin/kotlinx-browser) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | Jamepad, solo su PC | [libGDX](https://github.com/libgdx/Jamepad) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | SDL, dentro Jamepad | [libsdl.org](https://www.libsdl.org) | [zlib](https://www.libsdl.org/license.php) |
 | [JOrbis](https://github.com/ymnk/jorbis), JCraft, solo su PC: legge le musiche | [JCraft](https://github.com/ymnk/jorbis) | LGPL 2.1, compatibile con la GPL-3.0 del progetto |

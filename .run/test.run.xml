@@ -10,8 +10,8 @@
       </option>
       <option name="taskNames">
         <list>
-          <option value=":core:test" />
-          <option value=":data:test" />
+          <option value=":core:jvmTest" />
+          <option value=":data:jvmTest" />
           <option value=":ui:jvmTest" />
         </list>
       </option>

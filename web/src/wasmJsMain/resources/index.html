@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Zero Agent</title>
+    <style>
+        html, body, #game { margin: 0; height: 100%; overflow: hidden; background: #060d1a; color: #ffc857; font: 20px sans-serif; }
+        #message, #rotate { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10%; }
+        #message { animation: pulse 1.5s infinite alternate; }
+        #message.error { animation: none; }
+        @keyframes pulse { to { opacity: 0.4; } }
+        /* Il gioco è orizzontale: con il telefono in verticale si invita a girarlo. */
+        #rotate { display: none; z-index: 1; background: #060d1a; font-size: 96px; }
+        @media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; } }
+    </style>
+</head>
+<body>
+<div id="game"></div>
+<div id="message">Zero Agent</div>
+<div id="rotate">&#8635;</div>
+<script>
+    // Il gioco toglie il messaggio quando è pronto. Se non parte, di solito il browser è troppo vecchio.
+    function showError() {
+        const message = document.getElementById("message");
+        if (!message) return;
+        message.className = "error";
+        message.textContent = "This browser cannot run Zero Agent. Update it, or play the Windows or Android version.";
+    }
+    addEventListener("error", showError);
+    addEventListener("unhandledrejection", showError);
+</script>
+<script src="web.js"></script>
+</body>
+</html>

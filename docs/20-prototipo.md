@@ -130,7 +130,7 @@ La [storia](27-storia-nel-gioco.md) c'è, ma i suoi testi non sono nel repositor
 | `:app`, `:desktop` | `PadReader` | Legge il gamepad collegato |
 | `:desktop` | `Main`, `WindowStore` | Finestra del PC, con la misura ricordata |
 
-Per provare un salto più alto o un robot più lento si cambia un numero in `core/src/main/kotlin/io/github/michelelopsdev/zeroagent/core/Tuning.kt`.
+Per provare un salto più alto o un robot più lento si cambia un numero in `core/src/commonMain/kotlin/io/github/michelelopsdev/zeroagent/core/Tuning.kt`.
 
 ## 6. Verifiche
 

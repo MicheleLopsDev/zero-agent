@@ -11,10 +11,11 @@
 | `:ui` | Android e PC, Compose Multiplatform | Tutto ciò che si vede: disegno su `Canvas`, ascensore, comandi, testi, immagini | `:core`, `:data` |
 | `:app` | Android | Avvio, icona e manifest | `:ui` |
 | `:desktop` | PC | Finestra, tastiera e pacchetto per Windows | `:ui` |
+| `:web` | Browser, Kotlin/Wasm | Pagina, audio, gamepad e zip per itch.io ([35](35-versione-browser.md)) | `:ui`, `:data` |
 
 Pacchetto base proposto, come negli altri progetti: `io.github.michelelopsdev.zeroagent`.
 
-`:core` e `:data` sono Kotlin puro, senza Compose. In `:ui` il codice diverso tra Android e PC sta in un solo file, `Platform`.
+`:core` e `:data` sono Kotlin puro, senza Compose, e si compilano per Java (Android e PC) e per il browser. In `:data` cambia solo la lettura dei file, in `Files`. In `:ui` il codice diverso tra Android, PC e browser sta in un solo file, `Platform`.
 
 ## 2. Tecnologie
 

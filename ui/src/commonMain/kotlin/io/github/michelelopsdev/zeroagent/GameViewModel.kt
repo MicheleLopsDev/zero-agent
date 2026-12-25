@@ -371,7 +371,9 @@ class GameViewModel(
     fun roomIdOf(note: Note): String = currentRooms[note.roomIndex].plan.id
 
     /** Un tasto premuto o lasciato, sulla tastiera o sul [Gamepad]. */
-    fun onKey(key: Key, isDown: Boolean, from: InputDevice = InputDevice.KEYBOARD) {
+    fun onKey(typed: Key, isDown: Boolean, from: InputDevice = InputDevice.KEYBOARD) {
+        // Nel browser a schermo intero Esc arriva al browser, non al gioco.
+        val key = if (typed == Key.P) Key.Escape else typed
         if (isDown) device = from
         val isNewPress = keys.onKey(key, isDown)
         if (!isNewPress) return

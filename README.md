@@ -108,6 +108,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 32 | [Correzioni dopo la rc5](docs/32-correzioni-dopo-la-rc5.md) | Aggrapparsi con tutti e due gli agenti, tempi più stretti |
 | 33 | [Correzioni dopo la rc6](docs/33-correzioni-dopo-la-rc6.md) | Livelli e record separati per agente, crediti |
 | 34 | [Schermata iniziale](docs/34-schermata-iniziale.md) | Scelta dell'agente, livelli e dossier che si aprono giocando |
+| 35 | [Versione browser](docs/35-versione-browser.md) | Prova fatta, peso, modifiche al progetto e passi per itch.io |
 | | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 
 ## Compilare
@@ -122,7 +123,9 @@ Serve Android Studio Quail 4 (2026.1.4) o [più recente](https://developer.andro
 | **gioca su PC** | Avvia la versione PC di prova | `.\gradlew.bat :desktop:run -Pprova` |
 | **zip PC** | Crea lo zip definitivo per PC, in `desktop/build/zip` | `.\gradlew.bat :desktop:zipForPlayers` |
 | **zip PC prova** | Come sopra, con nome e salvataggi separati | `.\gradlew.bat :desktop:zipForPlayers -Pprova` |
-| **test** | Tutti i test, sul PC | `.\gradlew.bat :core:test :data:test :ui:jvmTest` |
+| **gioca nel browser** | Avvia un piccolo server e apre il gioco nel browser | `.\gradlew.bat :web:wasmJsBrowserProductionRun` |
+| **zip browser** | Crea lo zip per itch.io, in `web/build/zip` | `.\gradlew.bat :web:zipForPlayers` |
+| **test** | Tutti i test, sul PC | `.\gradlew.bat :core:jvmTest :data:jvmTest :ui:jvmTest` |
 | **lint** | Controllo automatico del codice | `.\gradlew.bat :app:lintDebug` |
 | **apk** | APK per lo sviluppo, in `app/build/outputs/apk/debug` | `.\gradlew.bat :app:assembleDebug` |
 | **apk prova** | APK veloce con nome e salvataggi separati, in `app/build/outputs/apk/prova` | `.\gradlew.bat :app:assembleProva` |
