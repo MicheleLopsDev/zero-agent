@@ -1,0 +1,1921 @@
+{
+  "chapters": [
+    [
+      {
+        "kind": "SCENE",
+        "title": "APRIL 1961",
+        "text": "Moscow, the Kremlin.\n\nSoviet intelligence intercepts preparations for an imminent invasion of Cuba.",
+        "image": "intro_map",
+        "agent": "ZERO"
+      },
+      {
+        "kind": "SCENE",
+        "title": "THE CALL",
+        "text": "In great secrecy, Khrushchev summons his best operative: Agent Zero.\n\nNo cover. No official support.\n\nHis real name is Nathan Volkov. To everyone else he is an airline pilot. Only one person ever called him Nat.",
+        "image": "intro_call",
+        "agent": "ZERO"
+      },
+      {
+        "kind": "SCENE",
+        "title": "THE TARGET",
+        "text": "Beneath a still empty building in Langley lies an archive that officially does not exist. Only robots guard it.\n\nGet in and recover every fragment of the invasion plan.",
+        "image": "intro_plan",
+        "agent": "ZERO"
+      },
+      {
+        "kind": "SCENE",
+        "title": "THE REASON",
+        "text": "They warn him: he may not come back. Nathan says yes before they finish the sentence.\n\nThree years ago, at a medical check before a flight, he met Doctor Vera Sokolova. After two years together, one morning she was gone. Not even a note.\n\nThe last trace leads to Langley.",
+        "image": "intro_reason",
+        "agent": "ZERO"
+      },
+      {
+        "kind": "SCENE",
+        "title": "THE CLOCK",
+        "text": "Rebuild the cipher before time runs out.\n\nThe fate of Cuba depends on you.",
+        "image": "intro_lift",
+        "agent": "ZERO"
+      },
+      {
+        "kind": "SCENE",
+        "title": "LANGLEY",
+        "text": "Langley, April 1961.\n\nTonight someone broke into the archive beneath the building, looking for the plans of the Cuba landing.\n\nBut there is something else down there. The secrets of Moscow.",
+        "image": "x_archive",
+        "agent": "X"
+      },
+      {
+        "kind": "SCENE",
+        "title": "THE MOSCOW FILES",
+        "text": "For two years Vera Sokolova, a doctor in Moscow, sent Soviet documents to Langley: microfilm hidden among the X-rays.\n\nShe came back. The X-rays keep arriving: someone over there still risks their life to send them.\n\nIt all ends up on one shelf in the archive. They call it the Moscow Files.",
+        "image": "x_moscow",
+        "agent": "X"
+      },
+      {
+        "kind": "SCENE",
+        "title": "THE LABORATORY",
+        "text": "Next to the archive there is a laboratory. It built guards that never sleep and never talk.\n\nThen the robots went mad. Now they attack anyone, even the people who made them.",
+        "image": "x_lab",
+        "agent": "X"
+      },
+      {
+        "kind": "SCENE",
+        "title": "THE ASSIGNMENT",
+        "text": "Agent X receives three orders.\n\n1. Recover the Moscow Files, sheet by sheet.\n2. Keep them from the intruder: those papers can lead Moscow to the people who sent them.\n3. In the end, destroy the hideout: archive, laboratory and robots.\n\nLeave no trace.",
+        "image": "x_mission",
+        "agent": "X"
+      },
+      {
+        "kind": "SCENE",
+        "title": "THE INTRUDER",
+        "text": "Last page of the file: a blurred photo. A man in a red hat.\n\nNo one at Langley knows who he is. Vera Sokolova does: two years together in Moscow, and one morning when she left without a word. But she does not say so.\n\n“I’ll go,” she answers. If she refuses, they will send someone else.",
+        "image": "x_intruder",
+        "agent": "X"
+      }
+    ],
+    [
+      {
+        "kind": "DOCUMENT",
+        "title": "MERIDIAN PLAN\nSheet 1 of 4: THE ORDER",
+        "text": "At the back of the landing file there is one extra sheet, unsigned.\n\n“If the landing fails, the objective stands. There is a second plan, to be prepared in silence. [[No office is to know all of it.]]\n\nThree sheets follow, kept [[in this very building]].”",
+        "image": "order",
+        "agent": "ZERO",
+        "facts": {
+          "kind": "HISTORY",
+          "title": "From the landing to Mongoose",
+          "text": "On 17 April 1961 some 1,400 Cuban exiles trained by the CIA landed at the Bay of Pigs. Within three days they were defeated.\n\nOn 30 November President Kennedy authorised a new secret project to overthrow the Cuban government: Operation Mongoose.",
+          "image": "photo_langley"
+        }
+      },
+      {
+        "kind": "DOCUMENT",
+        "title": "MOSCOW FILES\nSheet 1 of 4: THE PAD",
+        "text": "“24 October 1960. The new missile caught fire on the pad before launch. [[Marshal Nedelin was standing next to it.]]\n\nThe newspapers will be told: [[plane crash]]. The families are not to ask questions.”",
+        "image": "mosca1",
+        "agent": "X",
+        "facts": {
+          "kind": "HISTORY",
+          "title": "The hidden rocket",
+          "text": "On 24 October 1960, at Baikonur, an R-16 missile caught fire on the pad. The official toll was 90 dead, among them Marshal Nedelin, head of the missile forces. The newspapers spoke of a plane crash: in the USSR the truth only came out in 1989.\n\nIn September 1961 American intelligence estimated that Moscow had only 10 to 25 launchers able to strike the United States.",
+          "image": "photo_estimate"
+        },
+        "note": "I read “plane crash” and thought of Nat. A whole hour before I knew it wasn’t his."
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l1a",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "The note in the furniture. I would know this handwriting in the dark."
+          },
+          {
+            "agent": "ZERO",
+            "text": "Two years of notes in the kitchen. Then none. Until today."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l1b",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Vera! I’ve looked for you for a year, and you were here before me."
+          },
+          {
+            "agent": "X",
+            "text": "I work here, Nat. You’re the intruder."
+          },
+          {
+            "agent": "ZERO",
+            "text": "And you leave notes for intruders?"
+          },
+          {
+            "agent": "X",
+            "text": "Only the ones who never read the instructions."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l1c",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "Go back to flying, Nat. Nobody lands down here. They crash."
+          },
+          {
+            "agent": "ZERO",
+            "text": "At least tell me why you left."
+          },
+          {
+            "agent": "X",
+            "text": "No."
+          },
+          {
+            "agent": "ZERO",
+            "text": "Then I’ll see you on the next floor."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l1b",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Vera! I’ve been looking for you for a year!"
+          },
+          {
+            "agent": "X",
+            "text": "And meanwhile you leave me notes in the furniture."
+          },
+          {
+            "agent": "ZERO",
+            "text": "You left me one every morning. Except the last."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l1c",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Was it all fake? The kitchen, the notes?"
+          },
+          {
+            "agent": "X",
+            "text": "Go back to flying, Nat. Forget this place."
+          },
+          {
+            "agent": "ZERO",
+            "text": "You didn’t answer."
+          },
+          {
+            "agent": "X",
+            "text": "I know."
+          }
+        ],
+        "music": "CALM"
+      }
+    ],
+    [
+      {
+        "kind": "DOCUMENT",
+        "title": "MERIDIAN PLAN\nSheet 2 of 4: THE PRETEXT",
+        "text": "“No one will accept an intervention without a reason.\n\nIf there is no reason, one must be built: [[an incident without witnesses, a news story written before the event]].”",
+        "image": "pretext",
+        "agent": "ZERO",
+        "facts": {
+          "kind": "HISTORY",
+          "title": "Northwoods",
+          "text": "On 13 March 1962 the US military chiefs proposed to the Secretary of Defense a series of false pretexts to justify intervening in Cuba. The code name was Northwoods.\n\nThe plan was never carried out: three days later, at the White House, the use of American forces was not approved. The documents were made public from 1997 onwards.",
+          "image": "photo_northwoods"
+        }
+      },
+      {
+        "kind": "DOCUMENT",
+        "title": "MOSCOW FILES\nSheet 2 of 4: THE NAME",
+        "text": "“Name of the operation: Anadyr, like the northern river. The troops will be issued [[skis and felt boots]].\n\nNo one is to ask where they are going. Destination: [[Cuba]].”",
+        "image": "mosca2",
+        "agent": "X",
+        "facts": {
+          "kind": "HISTORY",
+          "title": "Operation Anadyr",
+          "text": "On 24 May 1962 the Soviet defence minister proposed to Khrushchev sending some 44,000 troops and 40 nuclear missile launchers to Cuba. The document, made in a single copy, gave the code name: Anadyr.\n\nIt was the name of a river in the far north. To suggest an exercise in the cold, many units were issued skis, felt boots and lined parkas.",
+          "image": "photo_barracks"
+        },
+        "note": "Skis in the Caribbean. Nat would laugh for a week. Not me: no one hides this well for a joke."
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l2a",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Your file. “Assignment began...”"
+          },
+          {
+            "agent": "ZERO",
+            "text": "Three days before my medical."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l2b",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "The new doctor, so kind. Were you there for me?"
+          },
+          {
+            "agent": "X",
+            "text": "You were the only pilot who ever came early."
+          },
+          {
+            "agent": "ZERO",
+            "text": "Answer me."
+          },
+          {
+            "agent": "X",
+            "text": "Yes. I was there for you."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l2c",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "And here? “Before dawn.” The rest is torn off."
+          },
+          {
+            "agent": "ZERO",
+            "text": "It was the order to leave me. And you obeyed."
+          },
+          {
+            "agent": "X",
+            "text": "If it makes you feel better, Nat, think that."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "x2a",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "My file. Name used in Moscow: my own."
+          },
+          {
+            "agent": "X",
+            "text": "I was supposed to make one up. He asked me, and I told the truth."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "x2b",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "“Before dawn.” Status: not carried out."
+          },
+          {
+            "agent": "X",
+            "text": "That night I watched him sleep. He must never read this line."
+          }
+        ],
+        "effect": "SHAKE",
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "x2c",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "What are you hiding?"
+          },
+          {
+            "agent": "X",
+            "text": "An old prescription."
+          },
+          {
+            "agent": "ZERO",
+            "text": "It says here you knew me three days before you met me."
+          },
+          {
+            "agent": "X",
+            "text": "You were an assignment, Nat. For three days."
+          }
+        ],
+        "music": "CALM"
+      }
+    ],
+    [
+      {
+        "kind": "DOCUMENT",
+        "title": "MERIDIAN PLAN\nSheet 3 of 4: THE VOICE",
+        "text": "“A radio will broadcast as if it were on the island. [[It will not be.]]\n\nBefore the appointed date, everyone must have heard it at least once.”",
+        "image": "voice",
+        "agent": "ZERO",
+        "facts": {
+          "kind": "HISTORY",
+          "title": "The phantom radios",
+          "text": "In May 1960 the CIA put Radio Swan on the air from a Caribbean island, passing it off as an ordinary commercial station.\n\nIn May 1962 the Mongoose schedule included a “Voice of Cuba”: it would pretend to broadcast from inside the country while sitting offshore.",
+          "image": "photo_swan"
+        }
+      },
+      {
+        "kind": "DOCUMENT",
+        "title": "MOSCOW FILES\nSheet 3 of 4: THE ENVELOPE",
+        "text": "“The captain will open the envelope on the high seas, before a security officer. Until then, no one knows the course.\n\nIf anyone asks: farm machinery. [[By day the soldiers stay in the hold.]]”",
+        "image": "mosca3",
+        "agent": "X",
+        "facts": {
+          "kind": "HISTORY",
+          "title": "Course unknown",
+          "text": "In the summer of 1962 Soviet captains set sail without knowing their destination: it was in an envelope to be opened at a point in the Atlantic, before a KGB officer.\n\nThe soldiers travelled below deck, in heat of 49 °C or more, and came up only at night, for a few minutes. On deck, tractors and harvesters were in plain sight. The first missiles reached Mariel on 8 September, aboard the Omsk.",
+          "image": "photo_crates"
+        },
+        "note": "I opened an envelope too, one night. I read it twice. Then I sealed it again and left."
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l3a",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "One line on the screen. And it’s not for the robots."
+          },
+          {
+            "agent": "ZERO",
+            "text": "“Stop looking for me, Nat. Every door I close is one less where they are waiting for you.”"
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l3b",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "I know you’re behind there."
+          },
+          {
+            "agent": "X",
+            "text": "No, you don’t."
+          },
+          {
+            "agent": "ZERO",
+            "text": "My coffee is still awful, in case you care."
+          },
+          {
+            "agent": "X",
+            "text": "You burn it. All you had to do was turn down the heat."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l3c",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "With that page I can stop a war."
+          },
+          {
+            "agent": "X",
+            "text": "If it reaches Moscow, the war begins."
+          },
+          {
+            "agent": "ZERO",
+            "text": "We want the same thing, Vera."
+          },
+          {
+            "agent": "X",
+            "text": "Yes. From two sides of the same door."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "x3a",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "Just one line. Then I’m done."
+          },
+          {
+            "agent": "X",
+            "text": "“Stop looking for me, Nat. I’m not the only one they’re waiting for down here.”"
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l3b",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Now you write to me? Two years late?"
+          },
+          {
+            "agent": "X",
+            "text": "The mail is slow."
+          },
+          {
+            "agent": "ZERO",
+            "text": "One word on the kitchen table. Just one."
+          },
+          {
+            "agent": "X",
+            "text": "I wrote them all. Then I burned them."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "l3c",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Open up. Come over to my side."
+          },
+          {
+            "agent": "X",
+            "text": "Your side would shoot me, Nat."
+          },
+          {
+            "agent": "ZERO",
+            "text": "Then let’s choose another one."
+          },
+          {
+            "agent": "X",
+            "text": "It’s not on any map."
+          }
+        ],
+        "music": "CALM"
+      }
+    ],
+    [
+      {
+        "kind": "DOCUMENT",
+        "title": "MERIDIAN PLAN\nSheet 4 of 4: THE DATE",
+        "text": "“Everything is ready. One line is missing, and only one person knows it.\n\nDate of execution: [[14]] October 1962.”",
+        "image": "date",
+        "agent": "ZERO",
+        "facts": {
+          "kind": "HISTORY",
+          "title": "October 1962",
+          "text": "The Mongoose programme of 20 February 1962 aimed for a revolt in Cuba in the first two weeks of October. These were targets, not orders, and the revolt never came.\n\nMeanwhile, Soviet ships were crossing the Atlantic.",
+          "image": "photo_kasimov"
+        }
+      },
+      {
+        "kind": "DOCUMENT",
+        "title": "MOSCOW FILES\nSheet 4 of 4: THE CARGO",
+        "text": "“Port of Mariel, 4 October 1962. The ship Indigirka unloaded by night.\n\nContents: [[90 nuclear warheads]]. The Americans [[do not know]].”",
+        "image": "mosca4",
+        "agent": "X",
+        "facts": {
+          "kind": "HISTORY",
+          "title": "Ninety warheads",
+          "text": "On 4 October 1962 the ship Indigirka reached Mariel with 90 nuclear warheads: 36 for R-12 missiles, 36 for cruise missiles, 12 for Luna rockets and 6 bombs.\n\nDuring the crisis American intelligence did not detect a single one. That Cuba also held nuclear weapons meant for use against a landing only became known in January 1992, at a conference in Havana.",
+          "image": "photo_warheads"
+        },
+        "note": "Nat has the landing plan. I know what a landing would find. Kept apart, our secrets make a war."
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "z01",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "Two and a half years, Nat. You could have given up."
+          },
+          {
+            "agent": "ZERO",
+            "text": "You could have left an address."
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "z02",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Not even a note, Vera!"
+          },
+          {
+            "agent": "X",
+            "text": "If I had written, you’d have found me."
+          },
+          {
+            "agent": "ZERO",
+            "text": "That was the whole idea!"
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "z03",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "They sent you three days before. Tell me it isn’t true."
+          },
+          {
+            "agent": "X",
+            "text": "It’s true. You were an assignment."
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "z04",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "And I was making you coffee!"
+          },
+          {
+            "agent": "X",
+            "text": "Burnt, Nat. For two years."
+          }
+        ],
+        "effect": "SHAKE",
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "z05",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "I drank it anyway."
+          }
+        ],
+        "effect": "ZOOM",
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "z06",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "They ordered you to leave me, and you obeyed!"
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s07",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "I did not obey!"
+          }
+        ],
+        "effect": "FLASH",
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s08",
+        "agent": "ZERO",
+        "lines": [],
+        "music": "SILENCE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s09",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "“Before dawn”..."
+          },
+          {
+            "agent": "X",
+            "text": "Don’t ask me."
+          },
+          {
+            "agent": "ZERO",
+            "text": "You weren’t asleep that night."
+          },
+          {
+            "agent": "X",
+            "text": "I was watching you."
+          }
+        ],
+        "music": "SILENCE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s10",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "I came all this way to hate you."
+          },
+          {
+            "agent": "X",
+            "text": "And how is that going?"
+          },
+          {
+            "agent": "ZERO",
+            "text": "Badly."
+          }
+        ],
+        "music": "SILENCE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s11",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "This is a terrible idea, Nat."
+          },
+          {
+            "agent": "ZERO",
+            "text": "Then tell me to stop."
+          },
+          {
+            "agent": "X",
+            "text": "..."
+          }
+        ],
+        "effect": "ZOOM",
+        "music": "SILENCE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s12",
+        "agent": "ZERO",
+        "lines": [],
+        "effect": "ZOOM",
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s13",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Is Vera your real name, at least?"
+          },
+          {
+            "agent": "X",
+            "text": "It’s the first true thing I told you."
+          },
+          {
+            "agent": "ZERO",
+            "text": "And the second?"
+          },
+          {
+            "agent": "X",
+            "text": "That your heart was racing. So was mine."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s14",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "“Once the mission is complete, the agent must not return.” Signed by the man who sent me."
+          },
+          {
+            "agent": "X",
+            "text": "Mine is the same. Only the language changes."
+          }
+        ],
+        "effect": "FLASH",
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "z15",
+        "agent": "ZERO",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "This time, disappear with me."
+          },
+          {
+            "agent": "X",
+            "text": "This time, yes, Nat."
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "x01",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "You never pulled that lever."
+          },
+          {
+            "agent": "ZERO",
+            "text": "My arm got tired."
+          },
+          {
+            "agent": "X",
+            "text": "You were always a terrible liar."
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "x02",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "You filled my corridor with robots!"
+          },
+          {
+            "agent": "ZERO",
+            "text": "You emptied my home."
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "x03",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Two years. For work!"
+          },
+          {
+            "agent": "X",
+            "text": "At first."
+          },
+          {
+            "agent": "ZERO",
+            "text": "How long did that last, “at first”?"
+          },
+          {
+            "agent": "X",
+            "text": "Three days. Then you made me that awful coffee."
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "x04",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Nice file. The last line is missing!"
+          }
+        ],
+        "effect": "SHAKE",
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "x05",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "It’s been torn off."
+          },
+          {
+            "agent": "X",
+            "text": "I tore it off."
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "x06",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "What did it say?"
+          },
+          {
+            "agent": "X",
+            "text": "Let it go, Nat."
+          },
+          {
+            "agent": "ZERO",
+            "text": "They told you to vanish, and you obeyed!"
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s07",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "It was the only way, Nathan!"
+          }
+        ],
+        "effect": "FLASH",
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s08",
+        "agent": "X",
+        "lines": [],
+        "music": "SILENCE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s09",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "How long have you carried this?"
+          },
+          {
+            "agent": "X",
+            "text": "Since that night."
+          },
+          {
+            "agent": "ZERO",
+            "text": "Vera... the only way to do what?"
+          },
+          {
+            "agent": "X",
+            "text": "Give it to me. It’s no use anymore."
+          }
+        ],
+        "music": "SILENCE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s10",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "I hated you every day."
+          },
+          {
+            "agent": "X",
+            "text": "Good. It kept you safe."
+          },
+          {
+            "agent": "ZERO",
+            "text": "I’ve forgotten how."
+          }
+        ],
+        "music": "SILENCE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s11",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Tell me you don’t love me."
+          },
+          {
+            "agent": "X",
+            "text": "I’m a good liar. Not that good."
+          }
+        ],
+        "effect": "ZOOM",
+        "music": "SILENCE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s12",
+        "agent": "X",
+        "lines": [],
+        "effect": "ZOOM",
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s13",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "That wasn’t in the assignment."
+          },
+          {
+            "agent": "ZERO",
+            "text": "You said my heart was fine."
+          },
+          {
+            "agent": "X",
+            "text": "I lied. It raced. So did mine."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "s14",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "I was to steal one secret. You were to bury another."
+          },
+          {
+            "agent": "X",
+            "text": "“The agent must not return.” It’s written on both orders."
+          }
+        ],
+        "effect": "FLASH",
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "x15",
+        "agent": "X",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "I know a way out, Nat. This time I’m taking you with me."
+          },
+          {
+            "agent": "ZERO",
+            "text": "Did you leave a note?"
+          },
+          {
+            "agent": "X",
+            "text": "I’ll read it to you on the way."
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "SCENE",
+        "title": "THE COUNTDOWN",
+        "text": "The lights turn red. The mission is over, and the bunker carries out its orders: erase everything, agents included.\n\nThe plan stays on the table. Neither of them turns back for it.",
+        "image": "countdown",
+        "agent": "ZERO"
+      },
+      {
+        "kind": "SCENE",
+        "title": "THE COUNTDOWN",
+        "text": "Vera has started the destruction of the hideout, as ordered. The lights turn red, and all the robots stop at once.\n\nWhat the orders did not say is that the doors would close with her inside.\n\nHis plan and her four sheets stay on the table. They burn together.",
+        "image": "countdown",
+        "agent": "X"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "e01",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Vera, look out!"
+          }
+        ],
+        "effect": "SHAKE",
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "e02",
+        "lines": [
+          {
+            "agent": "X",
+            "text": "Hold still. The leg isn’t broken, but it’s doing a good impression."
+          },
+          {
+            "agent": "ZERO",
+            "text": "I thought the doctor was just your cover."
+          },
+          {
+            "agent": "X",
+            "text": "The degree is real. Grit your teeth."
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "e03",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Go. You can make it alone."
+          },
+          {
+            "agent": "X",
+            "text": "I left you once already. It was the worst thing I ever did."
+          },
+          {
+            "agent": "X",
+            "text": "Arm over my shoulder. Now."
+          }
+        ],
+        "music": "TENSE"
+      },
+      {
+        "kind": "COMIC",
+        "title": "",
+        "text": "",
+        "image": "e04",
+        "lines": [
+          {
+            "agent": "ZERO",
+            "text": "Where are you taking me?"
+          },
+          {
+            "agent": "X",
+            "text": "To the pumping station. The couriers used it. It’s on no map."
+          },
+          {
+            "agent": "ZERO",
+            "text": "Why are you doing this?"
+          },
+          {
+            "agent": "X",
+            "text": "Because I love you, you stubborn fool. Walk."
+          },
+          {
+            "agent": "ZERO",
+            "text": "I love you too. But I’m making the coffee."
+          },
+          {
+            "agent": "X",
+            "text": "We’ll discuss that outside."
+          }
+        ],
+        "music": "CALM"
+      },
+      {
+        "kind": "SCENE",
+        "title": "NEITHER IS ALONE",
+        "text": "Behind them the bunker explodes. On the surface the windows shake: the official report blames a boiler fault.\n\nOctober 1962. Two agents are reported missing.\n\nNeither of them is alone.",
+        "image": "explosion"
+      },
+      {
+        "kind": "HISTORY",
+        "title": "14 October 1962",
+        "text": "On the day chosen by the Meridian Plan, no one lands.\n\nBut that morning, and this part is true, an American spy plane photographs Soviet missiles near San Cristóbal, Cuba. Two days later the missile crisis begins.\n\nOn 27 October Kennedy writes to Khrushchev: if the missiles are withdrawn under United Nations supervision, the United States will give assurances against an invasion of Cuba.",
+        "image": "photo_cristobal"
+      },
+      {
+        "kind": "SCENE",
+        "title": "ZERO MERIDIAN",
+        "text": "Weeks later, under a door, a note without a stamp. A symbol never seen before and two names. The real ones.\n\n“Neither East nor West. We are looking for two agents who no longer exist.”\n\n“Nathan and Vera,” she reads. “No code names.”\n“Who knows our names?”\n“Finish your coffee first. This time it isn’t burnt.”",
+        "image": "note",
+        "agent": "ZERO"
+      },
+      {
+        "kind": "SCENE",
+        "title": "ZERO MERIDIAN",
+        "text": "Weeks later, under a door, a note without a stamp. A symbol never seen before and two names. The real ones.\n\n“Neither East nor West. We are looking for two agents who no longer exist.”\n\n“Is this your handwriting?” he asks.\n“No. I leave mine on the kitchen table.”\n\nThere is one on the table. It just says: “Back soon.”",
+        "image": "note",
+        "agent": "X"
+      }
+    ],
+    [
+      {
+        "kind": "SCENE",
+        "title": "TOO LATE",
+        "text": "The counter reads zero. The order has gone out, and no one can call it back.\n\nThe security doors come down: she is on one side of the glass, he is on the other.\n\nShe says something, but the glass is thick. Nathan can read only one word: “Nat.” Then each runs for a separate exit.",
+        "image": "barrier",
+        "agent": "ZERO"
+      },
+      {
+        "kind": "SCENE",
+        "title": "TOO LATE",
+        "text": "The counter reads zero. The order has gone out, and no one can call it back.\n\nThe security doors come down: she is on one side of the glass, he is on the other.\n\nNathan pounds on the glass. Vera could explain everything in ten seconds. There are no ten seconds.",
+        "image": "barrier",
+        "agent": "X"
+      },
+      {
+        "kind": "DOCUMENT",
+        "title": "14 OCTOBER 1962",
+        "text": "“06:00. The pretext has been transmitted. The voice is on the air. The ships are off the coast.”\n\nCuba is invaded. No one on board knows that [[the missiles are already]] on the island.",
+        "image": "landing"
+      },
+      {
+        "kind": "SCENE",
+        "title": "TWO ENEMIES",
+        "text": "They both made it out.\n\nIn Moscow they give Nathan a medal and a new assignment: find her.\n\nHe never learned why there was no note that morning.",
+        "image": "enemies",
+        "agent": "ZERO"
+      },
+      {
+        "kind": "SCENE",
+        "title": "TWO ENEMIES",
+        "text": "They both made it out.\n\nAt Langley they read the Moscow Files when the landing has already begun. He will come looking for her, and she knows it.\n\nIn her pocket she still has the torn line and a bullet that was never fired. She will never tell him why.",
+        "image": "enemies",
+        "agent": "X"
+      },
+      {
+        "kind": "HISTORY",
+        "title": "It did not happen",
+        "text": "In October 1962 no one invaded Cuba. The missile crisis ended without a landing.\n\nBut the plans were real: on 16 November the military chiefs wrote to President Kennedy that they could launch an air strike within 12 hours and an invasion within 7 days of the order.",
+        "image": "photo_cristobal"
+      }
+    ]
+  ],
+  "cards": [
+    {
+      "agent": "ZERO",
+      "name": "Nathan Volkov",
+      "image": "card_nathan",
+      "rows": [
+        {
+          "label": "Mission",
+          "text": "Recover the secret plans against Cuba and bring them to Moscow."
+        },
+        {
+          "label": "Code name",
+          "text": "Agent Zero. Works for Moscow."
+        },
+        {
+          "label": "Cover",
+          "text": "Airline pilot. He lands anywhere, and nobody asks why. In his flight case there is a radio that is not on the inventory."
+        },
+        {
+          "label": "Born",
+          "text": "Chicago, 1929. American mother, Russian father. In Moscow since the age of three."
+        },
+        {
+          "label": "Character",
+          "text": "The best, and he knows it. Stubborn, ironic, improvises. A bad loser."
+        },
+        {
+          "label": "Habits",
+          "text": "Always early. Burns the coffee. Never reads the instructions."
+        },
+        {
+          "label": "Believes",
+          "text": "A plan exposed is one war less."
+        },
+        {
+          "label": "Personal reason",
+          "text": "Looking for a woman who vanished without leaving a note."
+        }
+      ]
+    },
+    {
+      "agent": "X",
+      "name": "Vera Sokolova",
+      "image": "card_vera",
+      "rows": [
+        {
+          "label": "Mission",
+          "text": "Recover Moscow’s secret documents, then destroy the hideout with its laboratory and mad robots."
+        },
+        {
+          "label": "Code name",
+          "text": "Agent X. Works for Langley."
+        },
+        {
+          "label": "Cover",
+          "text": "Clinic doctor, for two years [[in Moscow]]. The degree is real. Microfilm travelled among the X-rays."
+        },
+        {
+          "label": "Born",
+          "text": "New York, 1931, to Russian parents."
+        },
+        {
+          "label": "Character",
+          "text": "Precise, patient, always one step ahead. Says little, and never by accident."
+        },
+        {
+          "label": "Habits",
+          "text": "Writes everything by hand. Always reads the instructions."
+        },
+        {
+          "label": "Believes",
+          "text": "If you can read the other side’s cards, you don’t need to shoot."
+        },
+        {
+          "label": "Personal reason",
+          "text": "[[Redacted]]"
+        }
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "agent": "ZERO",
+      "level": 1,
+      "goal": "Find the landing plans",
+      "result": "The landing plans are yours. And there is one extra sheet."
+    },
+    {
+      "agent": "ZERO",
+      "level": 2,
+      "goal": "Recover sheet 2 of the Meridian Plan",
+      "result": "Sheet 2 recovered. Two to go."
+    },
+    {
+      "agent": "ZERO",
+      "level": 3,
+      "goal": "Recover sheet 3 of the Meridian Plan",
+      "result": "Sheet 3 recovered. One to go."
+    },
+    {
+      "agent": "ZERO",
+      "level": 4,
+      "goal": "Recover the last sheet",
+      "result": "No one needs the plan anymore."
+    },
+    {
+      "agent": "X",
+      "level": 1,
+      "goal": "Recover sheet 1 of the Moscow Files",
+      "result": "Sheet 1 recovered. Three to go."
+    },
+    {
+      "agent": "X",
+      "level": 2,
+      "goal": "Recover sheet 2 of the Moscow Files",
+      "result": "Sheet 2 recovered. Moscow is up to something."
+    },
+    {
+      "agent": "X",
+      "level": 3,
+      "goal": "Recover sheet 3 of the Moscow Files",
+      "result": "Sheet 3 recovered. One to go."
+    },
+    {
+      "agent": "X",
+      "level": 4,
+      "goal": "Recover the last sheet, then destroy the hideout and its robots",
+      "result": "The hideout is destroyed. Not a trace."
+    }
+  ],
+  "meetings": [
+    {
+      "level": 1,
+      "number": 1,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "...Vera?"
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "number": 2,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "Wait!"
+        },
+        {
+          "agent": "X",
+          "text": "Go home, Nat."
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "number": 3,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "What home?"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "number": 1,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "You owe me an explanation!"
+        },
+        {
+          "agent": "X",
+          "text": "Get in line."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "number": 2,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "X",
+          "text": "Mind the robot."
+        },
+        {
+          "agent": "ZERO",
+          "text": "Now you worry?"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "number": 3,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "I know there’s a file on you."
+        },
+        {
+          "agent": "X",
+          "text": "It’s a terrible photo of me."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "number": 1,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "Stop closing doors!"
+        },
+        {
+          "agent": "X",
+          "text": "Stop opening them!"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "number": 2,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "X",
+          "text": "They’re waiting for you down there."
+        },
+        {
+          "agent": "ZERO",
+          "text": "I’ve been waiting longer."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "number": 3,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "At least look at me."
+        },
+        {
+          "agent": "X",
+          "text": "..."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "number": 1,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "X",
+          "text": "Last warning, Nat."
+        },
+        {
+          "agent": "ZERO",
+          "text": "I’ve ignored quite a few."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "number": 2,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "X",
+          "text": "Why do you never give up?"
+        },
+        {
+          "agent": "ZERO",
+          "text": "You know why."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "number": 3,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "I’ll find you anyway."
+        },
+        {
+          "agent": "X",
+          "text": "That’s what I’m afraid of."
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "number": 1,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "...Vera?"
+        },
+        {
+          "agent": "X",
+          "text": "You didn’t see me, Nat."
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "number": 2,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "Stop!"
+        },
+        {
+          "agent": "X",
+          "text": "I don’t take orders from pilots."
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "number": 3,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "It’s been a year!"
+        },
+        {
+          "agent": "X",
+          "text": "I can count too."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "number": 1,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "Nice door. I’ll close it."
+        },
+        {
+          "agent": "X",
+          "text": "You used to bring me flowers."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "number": 2,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "X",
+          "text": "Get out, Nat. It’s dangerous."
+        },
+        {
+          "agent": "ZERO",
+          "text": "Leaving is your speciality."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "number": 3,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "That page can stop a war!"
+        },
+        {
+          "agent": "X",
+          "text": "In Moscow, it would start one."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "number": 1,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "X",
+          "text": "Stop closing doors!"
+        },
+        {
+          "agent": "ZERO",
+          "text": "Learn to stay!"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "number": 2,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "Where are you running this time?"
+        },
+        {
+          "agent": "X",
+          "text": "Away from you. For you."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "number": 3,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "At least look at me."
+        },
+        {
+          "agent": "X",
+          "text": "If I look at you, I’ll stay."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "number": 1,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "Last warning, Vera."
+        },
+        {
+          "agent": "X",
+          "text": "It sounds better when I say it."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "number": 2,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "Why do you never give up?"
+        },
+        {
+          "agent": "X",
+          "text": "Giving up once was enough."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "number": 3,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "X",
+          "text": "Don’t follow me."
+        },
+        {
+          "agent": "ZERO",
+          "text": "Too late. By two and a half years."
+        }
+      ]
+    }
+  ],
+  "runTalks": [
+    {
+      "level": 4,
+      "number": 1,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "X",
+          "text": "Turn back. Please."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "number": 2,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "X",
+          "text": "Why won’t you stop?!"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "number": 3,
+      "agent": "ZERO",
+      "lines": [
+        {
+          "agent": "X",
+          "text": "Nathan, there’s no way out of there!"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "number": 1,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "You’re good at running. Show me."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "number": 2,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "You still dance well, doctor."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "number": 3,
+      "agent": "X",
+      "lines": [
+        {
+          "agent": "ZERO",
+          "text": "Stop, Vera. I don’t want to do this."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "agent": "ZERO",
+      "level": 1,
+      "signature": "",
+      "text": "You shouldn’t be here. But if you must, trust someone who works here."
+    },
+    {
+      "agent": "ZERO",
+      "level": 2,
+      "signature": "V.",
+      "text": "I told you to go home. Since you never listen, at least be smart."
+    },
+    {
+      "agent": "ZERO",
+      "level": 3,
+      "signature": "V.",
+      "text": "This isn’t kindness. I just hate it when you get hurt."
+    },
+    {
+      "agent": "ZERO",
+      "level": 4,
+      "signature": "V.",
+      "text": "This is the last one, Nat. The next, if there is one, I’ll read to you myself."
+    },
+    {
+      "agent": "X",
+      "level": 1,
+      "signature": "N.",
+      "text": "I got here before you. I’m always early, remember?"
+    },
+    {
+      "agent": "X",
+      "level": 2,
+      "signature": "N.",
+      "text": "I’m still angry. But watch your step."
+    },
+    {
+      "agent": "X",
+      "level": 3,
+      "signature": "N.",
+      "text": "I could have left without a note. But that’s your style."
+    },
+    {
+      "agent": "X",
+      "level": 4,
+      "signature": "N.",
+      "text": "Stay alive, Vera. We haven’t finished arguing."
+    }
+  ],
+  "credits": [
+    {
+      "title": "THE TRUE FACTS IN THE DOSSIERS",
+      "text": "Only the pages labelled “History” tell true facts. Nathan, Vera, the Meridian Plan, the Moscow Files, the sheets, the orders and the bunker are invented.\n\nFrom the landing to Mongoose\nSources: JFK Library; FRUS 1961-1963, X, 278.\n\nThe hidden rocket\nSources: FRUS 1961-1963, VIII, 45; RussianSpaceWeb.\n\nNorthwoods\nSources: FRUS 1961-1963, X, 314.\n\nOperation Anadyr\nSources: Wilson Center, 113038; CIA, Studies in Intelligence 46-1.\n\nThe phantom radios\nSources: FRUS 1961-1963, X, 338.\n\nCourse unknown\nSources: CIA, Studies in Intelligence 46-1.\n\nOctober 1962\nSources: FRUS 1961-1963, X-XII, 279.\n\nNinety warheads\nSources: National Security Archive, 449.\n\n14 October 1962\nSources: Avalon Project, Yale: Kennedy, 27/10/1962; NARA 193926.\n\nIt did not happen\nSources: FRUS 1961-1963, XI, 186."
+    },
+    {
+      "title": "THE PERIOD PHOTOS",
+      "text": "All from the US National Archives, with unrestricted use; cropped and reduced to two colours.\n\nThe appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement.\n\nCIA headquarters under construction in Langley, 3 November 1959. National Park Service, US National Archives, NAID 563882616.\n\nThe secret American estimate of Soviet missiles, 21 September 1961. NIE 11-8/1-61, CIA, US National Archives, NAID 7327165.\n\nOriginal contents sheet of the Northwoods file, 1962. Joint Chiefs of Staff, US National Archives, NAID 305036.\n\nTents and barracks at San Cristóbal missile site no. 3, Cuba, 27 October 1962. US Department of Defense, US National Archives, NAID 193931.\n\nBrief history of Radio Swan, annex to the Taylor report, 1961. Kennedy Library, US National Archives, NAID 193240.\n\nCrates on the deck of the Soviet freighter Kasimov, bound for Cuba, 28 September 1962. Inside were aircraft. US Air Force, US National Archives, NAID 404793162.\n\nThe Soviet freighter Kasimov with crated aircraft, bound for Cuba, 28 September 1962. US Air Force, US National Archives, NAID 404793162.\n\nNuclear warhead bunker under construction in San Cristóbal, Cuba, October 1962. US Department of Defense, US National Archives, NAID 193930.\n\nSan Cristóbal launch site no. 1, 14 October 1962. US Department of Defense, US National Archives, NAID 193926."
+    }
+  ]
+}
