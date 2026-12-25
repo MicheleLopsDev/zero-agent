@@ -27,23 +27,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.michelelopsdev.zeroagent.data.AgentCard
-import io.github.michelelopsdev.zeroagent.resources.Res
-import io.github.michelelopsdev.zeroagent.resources.agent_card
-import org.jetbrains.compose.resources.stringResource
 
 /** Larghezza e altezza dei ritratti. */
 private const val PORTRAIT_RATIO = 3f / 4f
 private val LABEL_WIDTH = 100.dp
-
-/** Il ritratto dell'agente scelto, nella schermata iniziale: un tocco apre la scheda. */
-@Composable
-fun CardPortrait(card: AgentCard, device: InputDevice, onOpen: () -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.clickable(onClick = onOpen), Arrangement.spacedBy(8.dp)) {
-        Portrait(card, Modifier.weight(1f, fill = false))
-        GameText(card.name, color = BunkerColors.Light, size = 16.sp)
-        GameText(stringResource(Res.string.agent_card) + device.keyLabel("I", "X"), size = 12.sp)
-    }
-}
 
 /** La scheda completa; un tocco la chiude. */
 @Composable
@@ -71,7 +58,7 @@ fun CardScreen(card: AgentCard, device: InputDevice, onClose: () -> Unit) {
 }
 
 @Composable
-private fun Portrait(card: AgentCard, modifier: Modifier) {
+internal fun Portrait(card: AgentCard, modifier: Modifier) {
     val image = rememberStoryImage(card.image)
     Box(modifier.aspectRatio(PORTRAIT_RATIO, matchHeightConstraintsFirst = true).border(2.dp, BunkerColors.Steel)) {
         image?.let { Image(it, contentDescription = card.name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }

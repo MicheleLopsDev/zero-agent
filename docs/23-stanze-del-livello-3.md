@@ -238,7 +238,7 @@ D.==............R...........==.D
 
 ## 7. Tutti i livelli aperti, solo per provare
 
-Nella [versione di prova](30-uscita.md#1-le-due-versioni) la schermata iniziale lascia scegliere **qualsiasi livello**. In quella definitiva vale la regola del [livello 2](22-stanze-del-livello-2.md#6-passare-da-un-livello-allaltro): ogni livello finito apre il successivo.
+> **Superato il 25 dicembre 2026:** i livelli si aprono uno alla volta anche nella versione di prova. Vale la regola del [livello 2](22-stanze-del-livello-2.md#6-passare-da-un-livello-allaltro).
 
 ## 8. Cosa è stato controllato
 

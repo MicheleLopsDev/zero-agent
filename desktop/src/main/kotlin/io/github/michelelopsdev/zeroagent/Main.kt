@@ -40,7 +40,7 @@ fun main() {
 
 @Composable
 private fun ApplicationScope.GameWindow(data: DataStore<Preferences>, windowStore: WindowStore, state: WindowState) {
-    val model = remember { GameViewModel(data, InputDevice.KEYBOARD, isTrial, ::DesktopAudioPlayer) }
+    val model = remember { GameViewModel(data, InputDevice.KEYBOARD, ::DesktopAudioPlayer) }
     Window(
         onCloseRequest = {
             runBlocking {

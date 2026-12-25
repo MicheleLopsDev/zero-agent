@@ -7,11 +7,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -52,7 +50,6 @@ import org.jetbrains.compose.resources.stringResource
 private const val HIGH_ROWS = 6f
 
 /** Da quanto lo schermo è abbastanza largo per un ritratto accanto al testo. */
-private const val WIDE_RATIO = 1.3f
 
 /** La parte della partita scritta sullo schermo. Cambia di rado, così Compose lavora poco durante il gioco. */
 data class HudState(
@@ -154,7 +151,6 @@ fun NoticeText(notice: Notice, timeChange: Int, rival: AgentKind, modifier: Modi
 
 /**
  * Un messaggio a tutto schermo; un tocco fuori dalle [options] va avanti. Se non ci sta, scorre solo il testo: le scelte si vedono sempre.
- * [side] sta a sinistra, solo se lo schermo è largo.
  */
 @Composable
 fun MessageScreen(
@@ -163,35 +159,25 @@ fun MessageScreen(
     action: String,
     titleColor: Color = BunkerColors.Alarm,
     options: @Composable () -> Unit = {},
-    side: (@Composable (Modifier) -> Unit)? = null,
     onTap: () -> Unit,
 ) {
     val scroll = rememberScrollState()
-    BoxWithConstraints(Modifier.fillMaxSize().background(BunkerColors.Background.copy(alpha = 0.9f)).clickable(onClick = onTap)) {
-        val isWide = maxWidth > maxHeight * WIDE_RATIO
-        Row(
-            Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
-            Arrangement.spacedBy(20.dp), Alignment.CenterVertically,
-        ) {
-            if (isWide) side?.invoke(Modifier.widthIn(max = this@BoxWithConstraints.maxWidth * 0.3f))
-            Column(
-                Modifier.weight(1f).fillMaxHeight(),
-                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                GameText(title, color = titleColor, size = 28.sp, maxLines = 2)
-                GameText(
-                    text, Modifier.widthIn(max = 760.dp).weight(1f, fill = false).verticalScroll(scroll),
-                    size = 14.sp, maxLines = Int.MAX_VALUE,
-                )
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterHorizontally),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                    itemVerticalAlignment = Alignment.CenterVertically,
-                ) { options() }
-                GameText(action + scroll.moreMark, color = BunkerColors.Light, size = 16.sp, maxLines = 2)
-            }
-        }
+    Column(
+        Modifier.fillMaxSize().background(BunkerColors.Background.copy(alpha = 0.9f)).clickable(onClick = onTap).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        GameText(title, color = titleColor, size = 28.sp, maxLines = 2)
+        GameText(
+            text, Modifier.widthIn(max = 760.dp).weight(1f, fill = false).verticalScroll(scroll),
+            size = 14.sp, maxLines = Int.MAX_VALUE,
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) { options() }
+        GameText(action + scroll.moreMark, color = BunkerColors.Light, size = 16.sp, maxLines = 2)
     }
 }
 

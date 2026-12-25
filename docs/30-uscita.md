@@ -6,8 +6,8 @@
 
 ## In breve
 
-- La versione è la **1.0.0-rc8**, cioè l’ottava candidata.
-- Ce ne sono due: la **definitiva**, da pubblicare, e quella di **prova**, con tutto aperto per poter giudicare.
+- La versione è la **1.0.0-rc9**, cioè la nona candidata.
+- Ce ne sono due: la **definitiva**, da pubblicare, e quella di **prova**, lo stesso gioco con nome e salvataggi suoi.
 - Si installano una accanto all'altra e hanno salvataggi separati.
 - Manca la **chiave di firma definitiva**, che deve creare il maintainer.
 
@@ -15,13 +15,10 @@
 
 | | Definitiva | Di prova |
 | --- | --- | --- |
-| Livelli | Il primo; ogni livello finito apre il successivo | Tutti aperti |
-| Agente X | Grigia, si sblocca finendo il gioco con Zero | Grigia, ma si può giocare |
-| Dossier | Solo i capitoli già scoperti | Tutti |
 | Nome su Android | Zero Agent | Zero Agent (prova) |
 | Salvataggi su PC | `.zero-agent` | `.zero-agent-prova` |
 
-Tutte le altre regole sono identiche.
+Le regole sono identiche: i due agenti si scelgono da subito, livelli e dossier [si aprono giocando](34-schermata-iniziale.md). **Deciso dal maintainer il 25 dicembre 2026**; prima quella di prova era tutta aperta.
 
 ## 2. Come si creano
 

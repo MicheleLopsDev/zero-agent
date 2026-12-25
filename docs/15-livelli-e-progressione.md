@@ -31,7 +31,7 @@ L'**MVP è il livello 1**. Il [livello 2](22-stanze-del-livello-2.md), il [livel
 
 - **Il ciclo è sempre lo stesso:** ascensore, stanze, 12 frammenti, cifrario, stanza finale. Cambiano stanze, robot e numeri.
 - **Le stanze sono fisse per livello**; la loro posizione nel bunker e i contenuti cambiano a ogni tentativo. Non c'è più l'estrazione di 12 stanze su 22.
-- **Si comincia con Zero.** X si vede già, grigia, e si sblocca finendo tutti e quattro i livelli con lui ([33](33-correzioni-dopo-la-rc6.md#1-x-si-sblocca-finendo-il-gioco-con-zero)). Poi si può cambiare a ogni nuova partita. Zero è *normale*, l'altra *esperta*. **Deciso il 24 dicembre 2026**.
+- **L'agente si sceglie da subito** e si può cambiare a ogni nuova partita ([34](34-schermata-iniziale.md)). Zero è *normale*, l'altra *esperta*. **Deciso il 25 dicembre 2026**; supera lo sblocco di X a gioco finito.
 - **Ogni agente ha i suoi livelli:** X parte dal livello 1. Quelli finiti si possono rigiocare per il record.
 
 Durata totale: circa 80 minuti senza errori, da 2 a 3 ore con i tentativi falliti. È una stima.
@@ -101,7 +101,7 @@ Tre blocchi piccoli e separati, nello stesso DataStore ([Architettura](10-archit
 - Si salva da solo entrando e uscendo da ogni stanza, dopo una cattura, quando l'app va in secondo piano e chiudendo la finestra del PC. Riaprendo il gioco si riparte dalla pausa. Una partita finita si cancella.
 - I dati mancanti hanno un valore predefinito: un salvataggio dell'MVP si legge anche dopo.
 - A fine livello, progressi e chiusura del livello si scrivono **insieme**: se l'app si chiude in quel momento, la vittoria non si perde e non si conta due volte.
-- C'è **una sola avventura in corso**. Con *Nuova partita* si torna alla schermata iniziale, e quella in corso si perde solo quando si inizia l'altra.
+- C'è **una sola avventura in corso**. Con *Menu* si torna alla schermata iniziale, e quella in corso si perde solo quando si inizia l'altra.
 
 ## 8. La storia
 

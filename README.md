@@ -24,7 +24,7 @@ Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo 
 - **Ogni partita è diversa:** le piante delle stanze sono fisse, il percorso e i contenuti cambiano.
 - **Tre tasti:** salta, cerca, potere. La pistola a impulsi va a batteria; gli altri poteri si trovano e si usano una volta sola.
 - **Un cifrario da ruotare:** i frammenti sono anelli di quattro dischi, da girare finché le linee combaciano.
-- **Quattro livelli:** si comincia con Zero; finito il gioco con lui si sblocca l'Agente X. Si muovono e giocano in modo diverso.
+- **Quattro livelli:** si gioca con Zero o con l'Agente X, ognuno con i suoi livelli da aprire. Si muovono e giocano in modo diverso.
 - **Una rivale:** l'Agente X, che corre a richiudere i terminali che sblocchi.
 - **Storia vera alle spalle:** testi e immagini d'epoca. Il resto si scopre giocando.
 
@@ -106,7 +106,8 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 30 | [Uscita](docs/30-uscita.md) | Versione definitiva e di prova, chiave di firma, che cosa manca |
 | 31 | [Robot, pedane e batteria](docs/31-robot-e-pedane.md) | Le correzioni dopo la prima prova |
 | 32 | [Correzioni dopo la rc5](docs/32-correzioni-dopo-la-rc5.md) | Aggrapparsi con tutti e due gli agenti, tempi più stretti |
-| 33 | [Correzioni dopo la rc6](docs/33-correzioni-dopo-la-rc6.md) | X si sblocca finendo il gioco con Zero |
+| 33 | [Correzioni dopo la rc6](docs/33-correzioni-dopo-la-rc6.md) | Livelli e record separati per agente, crediti |
+| 34 | [Schermata iniziale](docs/34-schermata-iniziale.md) | Scelta dell'agente, livelli e dossier che si aprono giocando |
 | | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 
 ## Compilare
@@ -116,15 +117,15 @@ Serve Android Studio Quail 4 (2026.1.4) o [più recente](https://developer.andro
 | Configurazione | Cosa fa | Da terminale, su Windows |
 | --- | --- | --- |
 | **app** | Installa e avvia sul telefono; la crea Android Studio | |
-| **installa** | Installa la versione per lo sviluppo, con tutti i livelli aperti, senza avviarla | `.\gradlew.bat :app:installDebug` |
+| **installa** | Installa la versione per lo sviluppo, senza avviarla | `.\gradlew.bat :app:installDebug` |
 | **installa release** | Installa la versione release, senza debug: serve per misurare la fluidità | `.\gradlew.bat :app:installRelease` |
 | **gioca su PC** | Avvia la versione PC di prova | `.\gradlew.bat :desktop:run -Pprova` |
 | **zip PC** | Crea lo zip definitivo per PC, in `desktop/build/zip` | `.\gradlew.bat :desktop:zipForPlayers` |
-| **zip PC prova** | Come sopra, con tutti i livelli aperti | `.\gradlew.bat :desktop:zipForPlayers -Pprova` |
+| **zip PC prova** | Come sopra, con nome e salvataggi separati | `.\gradlew.bat :desktop:zipForPlayers -Pprova` |
 | **test** | Tutti i test, sul PC | `.\gradlew.bat :core:test :data:test :ui:jvmTest` |
 | **lint** | Controllo automatico del codice | `.\gradlew.bat :app:lintDebug` |
 | **apk** | APK per lo sviluppo, in `app/build/outputs/apk/debug` | `.\gradlew.bat :app:assembleDebug` |
-| **apk prova** | APK veloce con tutti i livelli aperti, in `app/build/outputs/apk/prova` | `.\gradlew.bat :app:assembleProva` |
+| **apk prova** | APK veloce con nome e salvataggi separati, in `app/build/outputs/apk/prova` | `.\gradlew.bat :app:assembleProva` |
 | **apk release** | APK definitivo, in `app/build/outputs/apk/release` | `.\gradlew.bat :app:assembleRelease` |
 | **build completo** | Compila tutto, con test e lint | `.\gradlew.bat build` |
 | **pulisci** | Cancella i file generati | `.\gradlew.bat clean` |

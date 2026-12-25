@@ -42,10 +42,10 @@ Qui le regole con i numeri del livello 1. Vincendolo si passa al **[livello 2](2
 
 ### Il secondo agente
 
-Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **Agente X**. Si può cominciare dall'uno o dall'altra. Per cambiare agente a metà partita: pausa, poi *Nuova partita*.
+Nella [schermata iniziale](34-schermata-iniziale.md) si sceglie tra **Agente Zero** e **Agente X**, e poi uno dei suoi livelli già aperti. Si può cominciare dall'uno o dall'altra. Per cambiare a metà partita: pausa, poi *Menu*.
 
 - Stanze, tempo, batteria e bonus sono gli stessi. A richiudere i terminali viene l'altro agente.
-- X non ha pistola né doppia capriola: si aggrappa ai bordi, ma arriva solo a quelli più bassi di un piano. Cosa sa fare lo dice la schermata iniziale.
+- X non ha pistola né doppia capriola: si aggrappa ai bordi, ma arriva solo a quelli più bassi di un piano. Cosa sa fare lo dice *Come si gioca*.
 
 ## 2. Comandi
 
@@ -58,7 +58,7 @@ Nella schermata iniziale, e a fine partita, si sceglie tra **Agente Zero** e **A
 | **SALTA** di nuovo, in aria | Doppia capriola, una casella più in alto, con mezza tacca di batteria. Appesi a un bordo, stacca dalla parete |
 | **EMP** | Sparare davanti a sé. Svuota la batteria anche se va a vuoto |
 | **RADIO**, **SCAN**, **LURE** o **KEY**, al posto di EMP con il Disturbo radio, lo Scanner, l'Esca o il Passe-partout in mano | Un tocco lo usa; tenuto premuto mezzo secondo si torna alla pistola |
-| **SPARISCI**, al posto di EMP con l'Agente X | Il suo potere, spiegato nella schermata iniziale |
+| **SPARISCI**, al posto di EMP con l'Agente X | Il suo potere, spiegato in *Come si gioca* |
 | **CERCA**, tenuto premuto da fermi | Cercare in un mobile, usare un terminale o la console. Per un'altra ricerca bisogna lasciarlo e premerlo di nuovo. Dove non c'è niente da cercare chiama il montacarichi: dal bordo del suo pozzo, o da tutto il piano con il Telecomando |
 | Pausa, in alto a destra, o il tasto Indietro | Fermare la partita |
 | Nota e altoparlante, in alto a destra nella schermata iniziale e in pausa | Accendere e spegnere la [musica e gli effetti](26-suoni-e-musica.md) |

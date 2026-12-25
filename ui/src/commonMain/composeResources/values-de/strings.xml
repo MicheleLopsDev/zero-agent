@@ -20,8 +20,6 @@
     <string name="intro">April 1961. Entsperre alle Terminals eines Raums, um Fragmente der Chiffre zu bekommen, und löse sie im Aufzug, um den letzten Raum zu öffnen. Die Zeit reicht nicht: Such in den Möbeln nach mehr, zuerst dort, wo ein Lämpchen leuchtet.</string>
     <string name="help_touch">Wische links auf dem Bildschirm, um zu laufen, auf dem Aufzug nach oben und unten. Halte SUCHEN vor Möbeln und Terminals gedrückt. Tippe zweimal auf SPRUNG, um dich an Kanten zu hängen. EMP schaltet einen Roboter ab.</string>
     <string name="help_keys">Pfeiltasten oder WASD zum Laufen und für die Aufzüge, Leertaste zum Springen, zweimal, um dich an Kanten zu hängen. E gedrückt halten durchsucht Möbel und entsperrt Terminals. Q schaltet einen Roboter ab. Esc pausiert, F11 ist Vollbild.</string>
-    <string name="tap_to_start">Tippen zum Starten</string>
-    <string name="press_to_start">%1$s zum Starten</string>
     <string name="pause">Pause</string>
     <string name="pause_text">Die Zeit steht still.</string>
     <string name="tap_to_resume">Tippen zum Fortsetzen</string>
@@ -69,10 +67,16 @@
     <string name="rival_zero">Agent Zero</string>
     <string name="agent_zero">Agent Zero</string>
     <string name="agent_x">Agentin X</string>
-    <string name="agent_x_locked">Schließe das Spiel mit Zero ab, um alle Geheimnisse von Langley und die Geschichte des Superspions des Kremls zu entdecken und X freizuschalten.</string>
-    <string name="agent_x_trial">Hier kannst du sie schon spielen: Das ist die Testversion.</string>
     <string name="agent_x_goal">Schließe das Spiel mit X ab, um alle Geheimnisse des Kremls und die Geschichte der Superspionin von Langley zu entdecken.</string>
-    <string name="new_game">Neues Spiel</string>
+    <string name="agent_zero_goal">Schließe das Spiel mit Zero ab, um alle Geheimnisse von Langley und die Geschichte des Superspions des Kremls zu entdecken.</string>
+    <string name="play">Spielen</string>
+    <string name="help">Spielanleitung</string>
+    <string name="levels_done">Level: %1$d/%2$d</string>
+    <string name="locked_hint">Noch gesperrt: Schließe zuerst Level %1$d ab.</string>
+    <string name="dossier_locked">Öffnet sich nach Level %1$d</string>
+    <string name="menu">Menü</string>
+    <string name="tap_to_menu">Tippen für das Menü</string>
+    <string name="press_to_menu">%1$s drücken für das Menü</string>
     <string name="button_hide">TARNEN</string>
     <string name="notice_keep_still">Zum Tarnen still auf dem Boden stehen</string>
     <string name="won_text">Mission erfüllt. Punkte: %1$d</string>
@@ -95,7 +99,7 @@
     <string name="disk_unit">EINHEIT</string>
     <string name="disk_unit_text">Brigade 2506</string>
     <string name="notice_hint_used">Hinweis: %1$d s</string>
-    <string name="keep_game">Zurück zum laufenden Spiel</string>
+    <string name="keep_game">Fortsetzen</string>
     <string name="room_sala_calcolatori">Rechnerraum</string>
     <string name="room_galleria_del_vento">Windkanal</string>
     <string name="room_torre_radio">Funkturm</string>

@@ -22,27 +22,18 @@ class UnlockTest {
     }
 
     /** Il gioco di chi ha già finito [levelsDone] livelli con Zero. */
-    private fun modelAfter(levelsDone: Int, isTrial: Boolean = false): GameViewModel {
+    private fun modelAfter(levelsDone: Int): GameViewModel {
         val file = File.createTempFile("zero", ".preferences_pb").also { it.delete() }
         val data = PreferenceDataStoreFactory.create { file }
         runBlocking { data.edit { it[intPreferencesKey("levels_done")] = levelsDone } }
-        return GameViewModel(data, InputDevice.KEYBOARD, isTrial) { SilentPlayer }
+        return GameViewModel(data, InputDevice.KEYBOARD) { SilentPlayer }
     }
 
     @Test
-    fun `X resta bloccata finché non si finisce il gioco con Zero`() {
+    fun `i due agenti si scelgono da subito e ognuno ha i suoi livelli`() {
         val model = modelAfter(levelsDone = 3)
+        assertEquals(4, model.level)
         model.onKey(Key.DirectionRight, isDown = true)
-        assertTrue(model.isXLocked)
-        assertTrue(model.isLockHintVisible)
-        assertEquals(AgentKind.ZERO, model.agentKind)
-    }
-
-    @Test
-    fun `X sbloccata parte dal suo primo livello`() {
-        val model = modelAfter(levelsDone = 4)
-        model.onKey(Key.DirectionRight, isDown = true)
-        assertFalse(model.isLockHintVisible)
         assertEquals(AgentKind.X, model.agentKind)
         assertEquals(1, model.level)
         assertEquals(1, model.levelsOpen)
@@ -51,22 +42,20 @@ class UnlockTest {
     }
 
     @Test
-    fun `nella versione di prova X è bloccata ma si può giocare`() {
-        val model = modelAfter(levelsDone = 0, isTrial = true)
-        model.onKey(Key.DirectionRight, isDown = true)
-        assertTrue(model.isXLocked)
-        assertTrue(model.isLockHintVisible)
-        assertEquals(AgentKind.X, model.agentKind)
-    }
-
-    @Test
     fun `ogni livello finito apre il successivo`() {
+        assertEquals(1, modelAfter(levelsDone = 0).levelsOpen)
         assertEquals(3, modelAfter(levelsDone = 2).levelsOpen)
         assertEquals(4, modelAfter(levelsDone = 4).levelsOpen)
     }
 
     @Test
-    fun `nella versione di prova i livelli sono tutti aperti`() {
-        assertEquals(4, modelAfter(levelsDone = 0, isTrial = true).levelsOpen)
+    fun `un livello bloccato non si sceglie e lo si dice`() {
+        val model = modelAfter(levelsDone = 1)
+        model.chooseLevel(3)
+        assertEquals(2, model.level)
+        assertTrue(model.isLockHintVisible)
+        model.chooseLevel(1)
+        assertEquals(1, model.level)
+        assertFalse(model.isLockHintVisible)
     }
 }

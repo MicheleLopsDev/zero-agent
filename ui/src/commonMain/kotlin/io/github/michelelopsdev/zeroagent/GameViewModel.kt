@@ -29,14 +29,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/**
- * Tiene la partita quando Android ricrea la schermata, per esempio al cambio di lingua.
- * Nella versione di prova, [isTrial], i livelli sono tutti aperti e X, anche se bloccata, si può giocare.
- */
+/** Le pagine che si aprono dalla schermata iniziale. */
+enum class MenuPage { CARD, DOSSIER, HELP, CREDITS }
+
+/** Tiene la partita quando Android ricrea la schermata, per esempio al cambio di lingua. */
 class GameViewModel(
     data: DataStore<Preferences>,
     startDevice: InputDevice,
-    private val isTrial: Boolean,
     loadAudio: () -> AudioPlayer,
 ) : ViewModel() {
     /** I livelli di ogni agente: cambia solo il percorso finale. */
@@ -52,10 +51,13 @@ class GameViewModel(
     private val chosenLevels = mutableStateMapOf<AgentKind, Int>()
     private val levelsDone = mutableStateMapOf<AgentKind, Int>()
 
+    val levelCount: Int
+        get() = levels.size
+
     /** Il livello della prossima partita, contato da 1. Ogni agente ha il suo. */
     var level: Int
         get() = chosenLevels[agentKind] ?: 1
-        set(value) {
+        private set(value) {
             chosenLevels[agentKind] = value
         }
     private var losses by mutableIntStateOf(0)
@@ -64,21 +66,17 @@ class GameViewModel(
     var record: Int? by mutableStateOf(null)
         private set
 
-    /** X si sblocca finendo tutto il gioco con Zero. */
-    val isXLocked: Boolean
-        get() = !hasFinishedWith(AgentKind.ZERO)
-
-    /** Vero dopo aver provato a scegliere X quando è bloccata. */
+    /** Vero dopo aver toccato un livello o un dossier ancora bloccato. */
     var isLockHintVisible by mutableStateOf(false)
         private set
 
     /** I livelli che si possono scegliere: quelli finiti e il successivo. */
     val levelsOpen: Int
-        get() = if (isTrial) levels.size else nextLevel(agentKind)
+        get() = nextLevel(agentKind)
 
-    /** Vero a livello vinto, se ce n'è un altro e non si è cambiato agente. */
+    /** Vero a livello vinto, se ce n'è un altro. */
     val hasNextLevel: Boolean
-        get() = loop.current.phase == Phase.WON && loop.current.level < levels.size && loop.current.agentKind == agentKind
+        get() = loop.current.phase == Phase.WON && loop.current.level < levels.size
 
     /** Vero dopo una sconfitta, se se ne sono già accumulate un po' di fila. */
     val canAskForTime: Boolean
@@ -102,11 +100,12 @@ class GameViewModel(
     val story: Story by derivedStateOf { StoryLibrary.load(language) }
     private var introsRead: Set<AgentKind> = emptySet()
 
-    /** Vero mentre si legge la scheda dell'agente scelto. */
-    var isCardOpen by mutableStateOf(false)
+    /** La pagina aperta sopra la schermata iniziale o, la prima volta con un agente, sopra l'ascensore. */
+    var page: MenuPage? by mutableStateOf(null)
         private set
 
-    var areCreditsOpen by mutableStateOf(false)
+    /** Il dossier evidenziato, contato da 1 come i livelli. */
+    var selectedDossier by mutableIntStateOf(1)
         private set
 
     /** Vero mentre si legge il biglietto del livello: il gioco è in pausa. */
@@ -141,18 +140,23 @@ class GameViewModel(
         viewModelScope.launch { snapshotFlow { Triple(isIntroVisible, agentKind, level) }.collect { loadRecord() } }
     }
 
-    private fun levelsDoneWith(kind: AgentKind) = levelsDone[kind] ?: 0
+    /** Quanti livelli sono stati finiti con quell'agente. */
+    fun levelsDoneWith(kind: AgentKind) = levelsDone[kind] ?: 0
 
     fun hasFinishedWith(kind: AgentKind) = levelsDoneWith(kind) == levels.size
 
     /** Il primo livello ancora da finire. */
     private fun nextLevel(kind: AgentKind) = (levelsDoneWith(kind) + 1).coerceAtMost(levels.size)
 
-    /** X bloccata si può scegliere solo nella versione di prova; altrimenti si legge come sbloccarla. */
+    /** Livelli e dossier si aprono giocando, separatamente per ogni agente. */
     fun chooseAgent(kind: AgentKind) {
-        val isLocked = kind == AgentKind.X && isXLocked
-        isLockHintVisible = isLocked
-        if (!isLocked || isTrial) agentKind = kind
+        agentKind = kind
+        isLockHintVisible = false
+    }
+
+    fun chooseLevel(chosen: Int) {
+        isLockHintVisible = chosen > levelsOpen
+        if (!isLockHintVisible) level = chosen
     }
 
     private suspend fun loadRecord() {
@@ -208,6 +212,8 @@ class GameViewModel(
     fun confirm() {
         when {
             loop.current.isRunLost && !isIntroVisible -> loop.retryRun()
+            // Finito l'ultimo livello si torna alla schermata iniziale.
+            !isIntroVisible && loop.current.phase == Phase.WON && !hasNextLevel -> openMenu()
             isIntroVisible || loop.current.phase.isOver -> startNewGame()
             else -> isPaused = false
         }
@@ -228,17 +234,20 @@ class GameViewModel(
         readIntro()
     }
 
-    /** Ogni agente ha la sua introduzione: si legge la prima volta che si gioca con lui. */
+    /** Introduzione e comandi di un agente si leggono la prima volta che si gioca con lui. */
     private fun readIntro() {
         val agent = agentKind
-        if (!hasStory || agent in introsRead) return
+        if (agent in introsRead) return
         introsRead += agent
         viewModelScope.launch { gameStore.saveIntroRead(agent) }
+        page = MenuPage.HELP
         read(story.chapters.take(1))
     }
 
+    private fun List<StoryPage>.ofAgent() = filter { it.agent == null || it.agent == agentKind }
+
     private fun read(chapters: List<List<StoryPage>>) {
-        val pages = chapters.flatten().filter { it.agent == null || it.agent == agentKind }
+        val pages = chapters.flatten().ofAgent()
         if (pages.isNotEmpty()) reader = StoryReader(pages)
     }
 
@@ -248,8 +257,17 @@ class GameViewModel(
     /** Come va a finire se il tempo scade nel percorso finale: è l'ultimo capitolo. */
     fun readLostEnding() = read(story.chapters.drop(levels.size + 1))
 
-    /** Tutto quello che si è già scoperto; finito il gioco, anche l'altro finale. */
-    fun readDossier() = read(if (isTrial || hasFinishedWith(agentKind)) story.chapters else story.chapters.take(levelsDoneWith(agentKind) + 1))
+    /** Il dossier di un livello finito. Nel primo c'è anche l'introduzione, nell'ultimo anche l'altro finale. */
+    fun readDossier(level: Int) {
+        selectedDossier = level
+        if (level > levelsDoneWith(agentKind)) return
+        val first = if (level == 1) 0 else level
+        val last = if (level == levels.size) level + 1 else level
+        read(story.chapters.subList(first, last + 1))
+    }
+
+    /** La pagina che dà nome e immagine al dossier di un livello. */
+    fun firstPageOf(level: Int): StoryPage? = story.chapters.getOrNull(level)?.ofAgent()?.firstOrNull()
 
     fun readNext() {
         reader?.next()
@@ -260,20 +278,25 @@ class GameViewModel(
         reader = null
     }
 
-    fun openCard() {
-        isCardOpen = isIntroVisible && story.cardOf(agentKind) != null
+    /** Dalla schermata iniziale. Il dossier si apre dopo il primo livello. */
+    fun open(chosen: MenuPage) {
+        if (!isIntroVisible) return
+        when (chosen) {
+            MenuPage.CARD -> if (story.cardOf(agentKind) != null) page = chosen
+            MenuPage.DOSSIER -> if (hasStory) openDossier()
+            else -> page = chosen
+        }
     }
 
-    fun closeCard() {
-        isCardOpen = false
+    private fun openDossier() {
+        isLockHintVisible = levelsDoneWith(agentKind) == 0
+        if (isLockHintVisible) return
+        selectedDossier = levelsDoneWith(agentKind)
+        page = MenuPage.DOSSIER
     }
 
-    fun openCredits() {
-        areCreditsOpen = isIntroVisible
-    }
-
-    fun closeCredits() {
-        areCreditsOpen = false
+    fun closePage() {
+        page = null
     }
 
     fun openNote() {
@@ -289,8 +312,10 @@ class GameViewModel(
         isPaused = wasPausedBeforeNote
     }
 
-    /** Dalla pausa o dopo il percorso finale perso: si torna alla schermata iniziale, dove si può cambiare agente. */
-    fun askNewGame() {
+    /** Si torna alla schermata iniziale, dove si cambiano agente e livello. */
+    fun openMenu() {
+        if (hasNextLevel) level = loop.current.level + 1
+        isLockHintVisible = false
         loop.retryRun()
         isPaused = true
         saveGame()
@@ -317,12 +342,15 @@ class GameViewModel(
         isCipherOpen = false
     }
 
+    /** Vero se il tasto Indietro di Android deve chiudere qualcosa, e non uscire dal gioco. */
+    val canGoBack: Boolean
+        get() = !isPaused || areControlsUnlocked || reader != null || page != null || isNoteOpen
+
     /** Il tasto Indietro o Esc durante la partita. */
     fun goBack() {
         when {
             reader != null -> closeStory()
-            isCardOpen -> closeCard()
-            areCreditsOpen -> closeCredits()
+            page != null -> closePage()
             isNoteOpen -> closeNote()
             isCipherOpen -> closeCipher()
             else -> pause()
@@ -348,27 +376,46 @@ class GameViewModel(
         val isNewPress = keys.onKey(key, isDown)
         if (!isNewPress) return
         if (reader != null) return onStoryKey(key)
-        if (isCardOpen) return if (key in CONFIRM_KEYS + Key.I + Key.Escape) closeCard() else Unit
-        if (areCreditsOpen) return if (key in CONFIRM_KEYS + Key.C + Key.Escape) closeCredits() else Unit
+        if (page == MenuPage.DOSSIER) return onDossierKey(key)
+        if (page != null) return if (key in CONFIRM_KEYS + Key.Escape) closePage() else Unit
         if (isNoteOpen) return if (key in CONFIRM_KEYS + Key.I + Key.Escape) closeNote() else Unit
-        val isChoosing = isIntroVisible || (loop.current.phase.isOver && !loop.current.isRunLost)
         when {
             key == Key.M -> audio.switchMusic()
             key == Key.N -> audio.switchSounds()
-            isChoosing && key in KeyControls.LEFT + KeyControls.RIGHT -> chooseAgent(agentKind.rival)
-            isIntroVisible && key in KeyControls.UP -> level = (level - 1).coerceAtLeast(1)
-            isIntroVisible && key in KeyControls.DOWN -> level = (level + 1).coerceAtMost(levelsOpen)
-            key == Key.I && isIntroVisible -> openCard()
-            key == Key.C && isIntroVisible -> openCredits()
+            isIntroVisible -> onMenuKey(key)
             key == Key.I && isPaused -> openNote()
-            key == Key.T && canAskForTime && !isIntroVisible -> retryWithMoreTime()
-            key == Key.Escape && canKeepGame -> keepGame()
-            key == Key.R && (isPaused || loop.current.isRunLost) && !isIntroVisible -> askNewGame()
-            isPaused || loop.current.phase.isOver -> if (key in CONFIRM_KEYS || (key == Key.Escape && !isIntroVisible)) confirm()
+            key == Key.T && canAskForTime -> retryWithMoreTime()
+            key == Key.R && (isPaused || loop.current.phase.isOver) -> openMenu()
+            key == Key.Escape && loop.current.phase.isOver -> openMenu()
+            isPaused || loop.current.phase.isOver -> if (key in CONFIRM_KEYS + Key.Escape) confirm()
             key == Key.Escape -> goBack()
             isCipherOpen -> onCipherKey(key)
             key == Key.C -> openCipher()
             loop.current.phase == Phase.IN_ELEVATOR -> onElevatorKey(key)
+        }
+    }
+
+    private fun onMenuKey(key: Key) {
+        when (key) {
+            in KeyControls.LEFT -> chooseAgent(AgentKind.ZERO)
+            in KeyControls.RIGHT -> chooseAgent(AgentKind.X)
+            in KeyControls.UP -> chooseLevel((level - 1).coerceAtLeast(1))
+            in KeyControls.DOWN -> chooseLevel((level + 1).coerceAtMost(levels.size))
+            in CONFIRM_KEYS -> confirm()
+            Key.I -> open(MenuPage.CARD)
+            Key.F -> open(MenuPage.DOSSIER)
+            Key.H -> open(MenuPage.HELP)
+            Key.C -> open(MenuPage.CREDITS)
+            Key.Escape -> if (canKeepGame) keepGame()
+        }
+    }
+
+    private fun onDossierKey(key: Key) {
+        when (key) {
+            in KeyControls.LEFT -> selectedDossier = (selectedDossier - 1).coerceAtLeast(1)
+            in KeyControls.RIGHT -> selectedDossier = (selectedDossier + 1).coerceAtMost(levels.size)
+            in CONFIRM_KEYS -> readDossier(selectedDossier)
+            Key.Escape -> closePage()
         }
     }
 

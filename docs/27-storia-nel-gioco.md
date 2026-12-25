@@ -14,11 +14,11 @@
 
 | Momento | Cosa compare |
 | --- | --- |
-| Prima partita con ognuno dei due agenti | La sua [introduzione](06-ambientazione-e-missione.md#4-le-quattro-schermate-iniziali) |
-| Livello vinto | Un capitolo, prima della schermata con i punti |
+| Prima partita con ognuno dei due agenti | La sua [introduzione](06-ambientazione-e-missione.md#4-le-quattro-schermate-iniziali), poi *Come si gioca* |
+| Livello vinto | Una parte di dossier e una di storia, prima della schermata con i punti |
 | Tempo scaduto nel [percorso finale](29-percorso-finale.md) | Un capitolo diverso, prima di ritentare |
-| Schermata iniziale, *Dossier* | Tutti i capitoli già scoperti |
-| Schermata iniziale, ritratto | La scheda dell'agente scelto; con la tastiera I, con il gamepad X |
+| Schermata iniziale, *Dossier* | Diviso in quattro livelli, separati per agente: ognuno [si apre finendo il suo](34-schermata-iniziale.md#3-il-dossier) |
+| Schermata iniziale, *Scheda* | La scheda dell'agente scelto; con la tastiera I, con il gamepad X |
 | Schermata iniziale, *Crediti* | Chi ha fatto il gioco, fatti veri e fonti, licenze |
 | Schermata iniziale, pausa, livello vinto | L'obiettivo del livello o il suo risultato |
 | Nel primo mobile aperto dalla seconda stanza in poi | Un biglietto scritto a mano: una riga personale e un [consiglio](20-prototipo.md) |
@@ -74,6 +74,7 @@ Se una lingua manca si usa l'inglese. Un test controlla che tutte le lingue abbi
 | `StoryScreen`, `ComicScreen` in `:ui` | Disegnano la pagina o la vignetta |
 | `TalkPlayer`, `TalkBubble` in `:ui` | I fumetti nelle stanze: quando e dove |
 | `CardScreen` in `:ui` | Il ritratto e la scheda |
+| `DossierScreen` in `:ui` | Il dossier diviso per livelli |
 | `CreditsScreen` in `:ui` | I crediti |
 
 ## 5. Come si pubblica
@@ -82,7 +83,7 @@ Se una lingua manca si usa l'inglese. Un test controlla che tutte le lingue abbi
 
 ## 6. I crediti
 
-Voce *Crediti* della schermata iniziale; con la tastiera C, con il gamepad Y. **Deciso dal maintainer**: i dossier raccontano, i crediti dicono che cosa è vero e da dove viene.
+Voce *Crediti* della schermata iniziale; con la tastiera C, con il gamepad View. **Deciso dal maintainer**: i dossier raccontano, i crediti dicono che cosa è vero e da dove viene.
 
 | Parte | Dove sono i testi |
 | --- | --- |

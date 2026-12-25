@@ -25,7 +25,7 @@ private val Context.savedData by preferencesDataStore("buttons")
 class MainActivity : ComponentActivity() {
     private val model: GameViewModel by viewModels {
         viewModelFactory {
-            initializer { GameViewModel(applicationContext.savedData, InputDevice.TOUCH, BuildConfig.IS_TRIAL) { AndroidAudioPlayer(applicationContext) } }
+            initializer { GameViewModel(applicationContext.savedData, InputDevice.TOUCH) { AndroidAudioPlayer(applicationContext) } }
         }
     }
 
@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
         // I tasti del volume regolano il gioco anche nei momenti di silenzio.
         volumeControlStream = AudioManager.STREAM_MUSIC
         setContent {
-            BackHandler(enabled = !model.isPaused || model.areControlsUnlocked || model.reader != null, onBack = model::goBack)
+            BackHandler(enabled = model.canGoBack, onBack = model::goBack)
             GameScreen(model)
         }
     }

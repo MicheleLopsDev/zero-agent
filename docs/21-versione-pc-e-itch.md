@@ -72,6 +72,7 @@ Senza schermata di configurazione. I nomi dei tasti del gamepad sono quelli Xbox
 | Musica ed effetti | M e N | |
 | Schermo intero | F11 | |
 | Scegliere agente e livello | Mouse, oppure frecce | Croce |
+| Scheda, dossier, istruzioni, crediti | I, F, H, C | X, Y, Start, View |
 | Scegliere la stanza in ascensore | Mouse, oppure frecce e Invio | Croce e A |
 
 **Gamepad, dal 24 dicembre 2026.** `Gamepad`, in `:ui`, traduce ogni tasto in quello della tastiera che in quel momento fa la stessa cosa: le regole restano scritte una volta sola. Su Android basta il sistema. Sul PC lo legge [Jamepad](https://github.com/libgdx/Jamepad), con licenza Apache 2.0, che contiene SDL e conosce già centinaia di modelli.
