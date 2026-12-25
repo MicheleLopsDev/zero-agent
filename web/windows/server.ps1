@@ -13,7 +13,10 @@ function Send-File($context) {
         if (-not $name) { $name = "index.html" }
         # Il percorso completo svela i ".." che uscirebbero dalla cartella del gioco.
         $file = [IO.Path]::GetFullPath((Join-Path $root $name))
-        if ($file.StartsWith($root, "OrdinalIgnoreCase") -and [IO.File]::Exists($file)) {
+        if (-not $context.Request.IsLocal) {
+            # Nessun altro dispositivo della rete può leggere il gioco da qui.
+            $response.StatusCode = 403
+        } elseif ($file.StartsWith($root, "OrdinalIgnoreCase") -and [IO.File]::Exists($file)) {
             $type = $types[[IO.Path]::GetExtension($file).ToLower()]
             $response.ContentType = if ($type) { $type } else { "application/octet-stream" }
             $response.Headers.Add("Cache-Control", "no-cache")
