@@ -78,7 +78,7 @@ Chi riceve il gioco deve poter avere anche il sorgente, storia compresa: è nel 
 
 ## 5. Le release su GitHub
 
-**La 1.0.0 esce senza APK**, decisione del maintainer del 25 dicembre 2026: per Android resta la rc14 di prova. Prima di pubblicarlo si rifà la chiave di firma, con il solo nome pubblico dell'autore.
+**Nella 1.0.0 l'APK è quello di prova**, `zero-agent-android-prova-1.0.0.apk`, decisione del maintainer del 25 dicembre 2026: si aggiorna sopra la rc14 e conserva le partite. Prima di pubblicare quello definitivo si rifà la chiave di firma, con il solo nome pubblico dell'autore.
 
 **Deciso dal maintainer il 25 dicembre 2026:** le versioni si pubblicano [nelle release](https://github.com/MicheleLopsDev/zero-agent/releases), con tre file. Ogni pubblicazione aspetta il suo via.
 

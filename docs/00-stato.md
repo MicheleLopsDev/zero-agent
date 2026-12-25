@@ -13,7 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android, PC e browser, ispira
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
-| 2026-12-25 | **Versione definitiva 1.0.0** per Windows e browser, con l'intro all'avvio e le correzioni per iPhone. L'APK definitivo è rimandato: per Android c'è la rc14 di prova. Poi il progetto va in pausa | [Uscita](30-uscita.md) |
+| 2026-12-25 | **Versione definitiva 1.0.0** per Windows e browser, di prova per Android, con l'intro all'avvio e le correzioni per iPhone. L'APK con la firma definitiva è rimandato. Poi il progetto va in pausa | [Uscita](30-uscita.md) |
 | 2026-12-25 | Intro animata all'avvio, circa 20 secondi, da saltare con un tocco o un tasto. Solo nel gioco con la storia | [Intro all'avvio](36-intro-all-avvio.md) |
 | 2026-12-25 | Versione candidata 1.0.0-rc14: il gioco nel browser funziona anche su iPhone con iOS 27.2 e il menu arriva prima, con la percentuale di caricamento | [Versione browser](35-versione-browser.md) |
 | 2026-12-25 | Versione candidata 1.0.0-rc13: la prima [su GitHub](https://github.com/MicheleLopsDev/zero-agent/releases), per Android, Windows e browser. È una pre-release, versione di prova | [Uscita](30-uscita.md#5-le-release-su-github) |
