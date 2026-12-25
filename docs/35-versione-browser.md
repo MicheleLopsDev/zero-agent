@@ -144,4 +144,12 @@ Differenze rispetto al piano:
 - **Causa:** un [difetto di Safari 27.2](https://bugs.webkit.org/show_bug.cgi?id=329421). Nelle chiamate da JavaScript a Skiko, il motore grafico, 0 e 1 diventano numeri non validi: le misure si rompono e non si disegna niente. Rifacendo apposta lo stesso errore in Chrome si ottiene la stessa pagina bianca.
 - **Correzione:** `web/webpack/skiko-safari.cjs` cambia la forma di quelle chiamate mentre si crea la pagina. Se un aggiornamento di Skiko cambia il testo da correggere, la compilazione si ferma e lo dice.
 - **Avviso:** compare solo per un errore vero, e ne mostra il testo.
-- **Provato** nel motore di Safari per Linux (WebKitGTK 2.52), che non ha il difetto, e in Chromium. **Da confermare su un iPhone con iOS 27.2.**
+- **Confermato** sullo stesso iPhone: il menu si vede e il gioco parte.
+
+### Caricamento e schermo intero sui telefoni
+
+*25 dicembre 2026, dopo la prova sull'iPhone.*
+
+- **Caricamento:** prima del menu arrivano circa 6 MB. I 46 disegni si scaricavano uno alla volta, e ognuno aspettava la risposta del sito: ora partono insieme. Con una rete 4G simulata (10 Mbit/s, 80 ms) il menu passa da 10,7 a 6,5 secondi, con un buon Wi-Fi da 4,9 a 2,6. Durante l'attesa si vede la percentuale.
+- **Schermo intero su iPhone:** [Safari lo concede ai giochi solo su iPad](https://developer.mozilla.org/en-US/docs/Web/API/Element/requestFullscreen#browser_compatibility), quindi il tasto di itch.io lì non può funzionare. Il codice del gioco non può rimediare.
+- **Rimedio:** nella pagina di itch.io, l'opzione [Mobile friendly](https://itch.io/docs/creators/html5). Sui telefoni il gioco si apre da solo in tutta la finestra del browser; la barra dell'indirizzo resta.

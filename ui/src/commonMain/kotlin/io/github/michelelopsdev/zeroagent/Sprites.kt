@@ -3,6 +3,9 @@ package io.github.michelelopsdev.zeroagent
 import androidx.compose.ui.graphics.ImageBitmap
 import io.github.michelelopsdev.zeroagent.core.AgentKind
 import io.github.michelelopsdev.zeroagent.resources.Res
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import org.jetbrains.compose.resources.decodeToImageBitmap
 
 /** Le pose che hanno tutti e due gli agenti. [wait] sono quelle di chi si annoia, [pad] quelle in ascensore. */
@@ -35,28 +38,42 @@ class Sprites(
         const val SIZE = 200f
         const val FEET = 192f
 
-        suspend fun load() = Sprites(
-            zero = agent("zero"),
-            x = agent("x"),
-            roll = image("zero_roll"),
-            shoot = image("zero_shoot"),
-            dash = image("x_dash"),
-            robot = image("robot"),
-            sentinel = image("sentinel"),
-            terminal = image("terminal"),
-            furniture = listOf("cabinet", "books", "safe", "tapes").map { image("furniture_$it") },
-        )
+        private val poses = listOf("idle", "jump", "hang", "climb") + numbered("run", 8) + numbered("search", 2) + numbered("wait", 2) + numbered("pad", 2)
+        private val furniture = listOf("cabinet", "books", "safe", "tapes").map { "furniture_$it" }
 
-        private suspend fun agent(name: String) = AgentSprites(
-            idle = image("${name}_idle"),
-            run = (1..8).map { image("${name}_run_$it") },
-            jump = image("${name}_jump"),
-            hang = image("${name}_hang"),
-            climb = image("${name}_climb"),
-            search = (1..2).map { image("${name}_search_$it") },
-            wait = (1..2).map { image("${name}_wait_$it") },
-            pad = (1..2).map { image("${name}_pad_$it") },
-        )
+        /** Tutti i disegni insieme: nel browser, uno alla volta, ognuno aspetterebbe la risposta del sito. */
+        suspend fun load(): Sprites = coroutineScope {
+            val names = listOf("zero", "x").flatMap { agent -> poses.map { "${agent}_$it" } } +
+                listOf("zero_roll", "zero_shoot", "x_dash", "robot", "sentinel", "terminal") + furniture
+            val images = names.map { async { it to image(it) } }.awaitAll().toMap()
+            Sprites(
+                zero = agent("zero", images),
+                x = agent("x", images),
+                roll = images.getValue("zero_roll"),
+                shoot = images.getValue("zero_shoot"),
+                dash = images.getValue("x_dash"),
+                robot = images.getValue("robot"),
+                sentinel = images.getValue("sentinel"),
+                terminal = images.getValue("terminal"),
+                furniture = furniture.map(images::getValue),
+            )
+        }
+
+        private fun agent(name: String, images: Map<String, ImageBitmap>): AgentSprites {
+            fun pose(pose: String) = images.getValue("${name}_$pose")
+            return AgentSprites(
+                idle = pose("idle"),
+                run = numbered("run", 8).map(::pose),
+                jump = pose("jump"),
+                hang = pose("hang"),
+                climb = pose("climb"),
+                search = numbered("search", 2).map(::pose),
+                wait = numbered("wait", 2).map(::pose),
+                pad = numbered("pad", 2).map(::pose),
+            )
+        }
+
+        private fun numbered(pose: String, count: Int) = (1..count).map { "${pose}_$it" }
 
         // I byte del file, e non `imageResource`: quella ridimensiona i disegni in base allo schermo.
         private suspend fun image(name: String): ImageBitmap =
