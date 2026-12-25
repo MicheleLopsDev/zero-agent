@@ -1,10 +1,10 @@
 # Zero Agent
 
-Gioco action-puzzle originale per **Android e PC**, gratuito e open source: un agente segreto, un bunker pieno di robot e un cifrario da ricomporre prima che scada il tempo. È ambientato nell'aprile 1961, nei giorni prima dello sbarco della Baia dei Porci.
+Gioco action-puzzle originale per **Android, PC e browser**, gratuito e open source: un agente segreto, un bunker pieno di robot e un cifrario da ricomporre prima che scada il tempo. È ambientato nell'aprile 1961, nei giorni prima dello sbarco della Baia dei Porci.
 
-*An original, free and open source action-puzzle game for Android and PC, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
+*An original, free and open source action-puzzle game for Android, PC and browser, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
 
-> **Stato del progetto:** c'è un [primo prototipo giocabile](docs/20-prototipo.md), con tutti e quattro i livelli, robot che inseguono, terminali da sbloccare e cifrario. Le stanze si raggiungono dall'ascensore, in posti diversi a ogni partita. Gira su Android e su PC. Manca la grafica definitiva; la [storia](docs/27-storia-nel-gioco.md) c'è, ma non è in questo repository per non rovinare la sorpresa. A che punto siamo: [Stato del progetto](docs/00-stato.md).
+> **Stato del progetto:** c'è un [primo prototipo giocabile](docs/20-prototipo.md), con tutti e quattro i livelli, robot che inseguono, terminali da sbloccare e cifrario. Le stanze si raggiungono dall'ascensore, in posti diversi a ogni partita. Gira su Android, su PC e nel browser: **si scarica [dalle release](https://github.com/MicheleLopsDev/zero-agent/releases)**. La [storia](docs/27-storia-nel-gioco.md) c'è, ma non è in questo ramo per non rovinare la sorpresa. A che punto siamo: [Stato del progetto](docs/00-stato.md).
 
 ![Bozza grafica: l'Agente Zero in rosso con contorno azzurro, l'Agente X in blu con contorno rosso, il robot e i mobili del bunker blu](docs/immagini/bozza-grafica.png)
 
@@ -45,15 +45,16 @@ Riportare su telefono la tensione dei giochi a stanze degli anni '80, come *Impo
 | Android | target API 37; minimo proposto Android 8.0 (API 26); sempre in orizzontale |
 | Lingue | Inglese, spagnolo, francese, tedesco, italiano |
 
-Versioni verificate il 23 dicembre 2026. Il progetto ha cinque moduli:
+Versioni verificate il 23 dicembre 2026. Il progetto ha sei moduli:
 
 | Modulo | Ruolo |
 | --- | --- |
 | `:core` | Regole del gioco in Kotlin puro, senza Android: si provano con test veloci |
 | `:data` | Stanze in JSON, salvataggi, record e impostazioni |
-| `:ui` | Tutto ciò che si vede, comune ad Android e PC: disegno, comandi, testi |
+| `:ui` | Tutto ciò che si vede, comune a tutte le versioni: disegno, comandi, testi |
 | `:app` | Versione Android: avvio, icona, manifest |
 | `:desktop` | Versione PC: finestra, tastiera, pacchetto |
+| `:web` | Versione browser: pagina, tastiera, audio, zip |
 
 L'obiettivo è tenere insieme codice semplice e 60 fotogrammi al secondo stabili. Dettagli in [Architettura](docs/10-architettura.md).
 
@@ -65,7 +66,7 @@ L'obiettivo è tenere insieme codice semplice e 60 fotogrammi al secondo stabili
 | 1-4 | **Prototipo giocabile:** movimento, robot, ricerca, ascensore con mappa, Agente X |
 | 5-6 | Livello 1 completo: pistola EMP, robot che inseguono, cifrario, salvataggio, storia |
 | 7 | Livelli 2, 3 e 4, con il secondo agente |
-| 8 | Pubblicazione su itch.io, per PC e Android; poi Google Play |
+| 8 | Pubblicazione su itch.io, per PC, Android e browser; poi Google Play |
 
 Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 

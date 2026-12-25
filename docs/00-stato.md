@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android, PC e browser, ispira
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-25 | Versione candidata 1.0.0-rc13: la prima [su GitHub](https://github.com/MicheleLopsDev/zero-agent/releases), per Android, Windows e browser. È una pre-release, versione di prova | [Uscita](30-uscita.md#5-le-release-su-github) |
 | 2026-12-25 | Versione candidata 1.0.0-rc12: nel browser la tastiera risponde anche dopo un clic, su PC niente errore all'avvio per i gamepad, M e N non coprono più il riquadro dell'Agente X. Non pubblicata | [Versione browser](35-versione-browser.md) |
 | 2026-12-25 | Versione candidata 1.0.0-rc11: si aggiunge la versione per il browser, P mette in pausa come Esc. Non pubblicata | [Versione browser](35-versione-browser.md) |
 | 2026-12-25 | Versione candidata 1.0.0-rc10: cornice dell'agente intera, scritta più chiara sui livelli bloccati. Non pubblicata | [Schermata iniziale](34-schermata-iniziale.md) |
