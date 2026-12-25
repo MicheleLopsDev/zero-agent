@@ -22,7 +22,7 @@ fun ReadGamepad(model: GameViewModel) {
 
 /**
  * Senza il gamepad si gioca lo stesso: se la libreria non parte su questo PC, si resta con la tastiera.
- * Avvisa che manca `gamecontrollerdb.txt`: è un elenco facoltativo di modelli rari, SDL ha già i più comuni.
+ * `gamecontrollerdb.txt`, nelle risorse, è vuoto: SDL conosce già i gamepad più comuni.
  */
 private fun startControllers(): ControllerManager? =
     runCatching { ControllerManager().apply { initSDLGamepad() } }.onFailure { it.printStackTrace() }.getOrNull()

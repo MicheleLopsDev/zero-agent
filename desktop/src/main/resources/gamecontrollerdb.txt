@@ -1,0 +1,1 @@
+# Vuoto apposta: bastano i gamepad che SDL conosce già. Senza questo file la libreria segnala un errore all'avvio.
