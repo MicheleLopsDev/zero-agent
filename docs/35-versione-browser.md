@@ -7,7 +7,7 @@
 - **Si può, con lo stesso codice Kotlin.** In una copia a parte ho compilato per il browser tutto il gioco, non una stanza sola: regole, schermate e disegno sono quelli di Android e PC.
 - **Cambia poco:** una riga nelle regole, la lettura dei file, e un modulo nuovo, `:web`, con circa 100 righe tra avvio, audio, gamepad e salvataggio.
 - **Pesa 12,3 MB** in uno zip, storia compresa. itch.io ne accetta fino a 500.
-- **Da verificare prima di pubblicare:** la fluidità su un PC e un telefono veri, e il comportamento su iPhone.
+- **Da verificare prima di pubblicare:** la fluidità nei livelli più carichi e su un telefono vero, e il comportamento su iPhone.
 
 ![Una stanza del livello 1 dentro Chromium](immagini/versione-browser.jpg)
 
@@ -111,7 +111,9 @@ Il passo 1 sposta le cartelle di `:core` e `:data`: conviene farlo in un momento
 
 ## 10. Che cosa c'è adesso
 
-*25 dicembre 2026, dopo il via del maintainer.* Fatti i passi 1 e 2 e quasi tutte le rifiniture; **manca la prova di fluidità su un PC vero**.
+*25 dicembre 2026, dopo il via del maintainer.* Fatti i passi 1, 2 e 3 e quasi tutte le rifiniture.
+
+**Fluidità:** sul PC del maintainer, con Edge, 60 fotogrammi al secondo senza salti, in finestra e ingrandito. La misura copre circa 8 secondi in una stanza e il resto in ascensore: **i livelli più carichi e i telefoni restano da provare**.
 
 | Modulo `:web` | Che cosa fa |
 | --- | --- |

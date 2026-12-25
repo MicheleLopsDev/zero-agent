@@ -43,3 +43,6 @@ kotlin {
 compose.resources {
     packageOfResClass = "io.github.michelelopsdev.zeroagent.resources"
 }
+
+// I test girano solo su Java: nel browser non ce ne sono, quindi il loro controllo non serve.
+tasks.matching { it.name == "checkComposeUiTestConfigurationForWasmJs" }.configureEach { enabled = false }
