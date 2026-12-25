@@ -98,6 +98,11 @@ class GameViewModel(
 
     /** Cambia solo con la lingua. */
     val story: Story by derivedStateOf { StoryLibrary.load(language) }
+    private var isOpeningOver by mutableStateOf(false)
+
+    /** L'intro si vede a ogni avvio, se c'è la storia. */
+    val isOpeningVisible: Boolean
+        get() = !isOpeningOver && story.opening.isNotEmpty()
     private var introsRead: Set<AgentKind> = emptySet()
 
     /** La pagina aperta sopra la schermata iniziale o, la prima volta con un agente, sopra l'ascensore. */
@@ -138,6 +143,10 @@ class GameViewModel(
         }
         // Si rilegge ogni volta che cambia la scelta.
         viewModelScope.launch { snapshotFlow { Triple(isIntroVisible, agentKind, level) }.collect { loadRecord() } }
+    }
+
+    fun closeOpening() {
+        isOpeningOver = true
     }
 
     /** Quanti livelli sono stati finiti con quell'agente. */
@@ -344,11 +353,12 @@ class GameViewModel(
 
     /** Vero se il tasto Indietro di Android deve chiudere qualcosa, e non uscire dal gioco. */
     val canGoBack: Boolean
-        get() = !isPaused || areControlsUnlocked || reader != null || page != null || isNoteOpen
+        get() = isOpeningVisible || !isPaused || areControlsUnlocked || reader != null || page != null || isNoteOpen
 
     /** Il tasto Indietro o Esc durante la partita. */
     fun goBack() {
         when {
+            isOpeningVisible -> closeOpening()
             reader != null -> closeStory()
             page != null -> closePage()
             isNoteOpen -> closeNote()
@@ -377,6 +387,7 @@ class GameViewModel(
         if (isDown) device = from
         val isNewPress = keys.onKey(key, isDown)
         if (!isNewPress) return
+        if (isOpeningVisible) return closeOpening()
         if (reader != null) return onStoryKey(key)
         if (page == MenuPage.DOSSIER) return onDossierKey(key)
         if (page != null) return if (key in CONFIRM_KEYS + Key.Escape) closePage() else Unit

@@ -26,7 +26,7 @@ class UnlockTest {
         val file = File.createTempFile("zero", ".preferences_pb").also { it.delete() }
         val data = PreferenceDataStoreFactory.create { file }
         runBlocking { data.edit { it[intPreferencesKey("levels_done")] = levelsDone } }
-        return GameViewModel(data, InputDevice.KEYBOARD) { SilentPlayer }
+        return GameViewModel(data, InputDevice.KEYBOARD) { SilentPlayer }.apply { closeOpening() }
     }
 
     @Test

@@ -116,6 +116,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 33 | [Correzioni dopo la rc6](docs/33-correzioni-dopo-la-rc6.md) | Livelli e record separati per agente, crediti |
 | 34 | [Schermata iniziale](docs/34-schermata-iniziale.md) | Scelta dell'agente, livelli e dossier che si aprono giocando |
 | 35 | [Versione browser](docs/35-versione-browser.md) | Prova fatta, peso, modifiche al progetto e passi per itch.io |
+| 36 | [Intro all'avvio](docs/36-intro-all-avvio.md) | Scene animate prima del menu: durata, quando compare, come si salta |
 | | [Crediti](CREDITI.md) | Origine e licenza di immagini, musiche, suoni e caratteri |
 
 ## Compilare
