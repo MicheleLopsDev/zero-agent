@@ -1,12 +1,12 @@
 # Versione candidata all'uscita
 
-*Scritto il 24 dicembre 2026.* Come si creano le versioni del gioco e che cosa manca per pubblicarlo. Niente è ancora pubblicato: decide il maintainer, dopo aver giocato.
+*Scritto il 24 dicembre 2026.* Come si creano le versioni del gioco e che cosa manca per pubblicarlo. Le candidate escono come pre-release [su GitHub](https://github.com/MicheleLopsDev/zero-agent/releases); su itch.io non è ancora uscito niente: decide il maintainer, dopo aver giocato.
 
 *Qui non ci sono anticipazioni sulla storia.*
 
 ## In breve
 
-- La versione è la **1.0.0-rc12**, cioè la dodicesima candidata.
+- La versione è la **1.0.0-rc13**, cioè la tredicesima candidata.
 - Ce ne sono due: la **definitiva**, da pubblicare, e quella di **prova**, lo stesso gioco con nome e salvataggi suoi.
 - Si installano una accanto all'altra e hanno salvataggi separati.
 - Manca la **chiave di firma definitiva**, che deve creare il maintainer.
@@ -31,7 +31,7 @@ Le regole sono identiche: i due agenti si scelgono da subito, livelli e dossier 
 
 - **Con la storia:** prima di compilare serve la cartella [`private/story`](27-storia-nel-gioco.md#3-la-cartella). Senza, il gioco funziona ma non la racconta.
 - **gioca su PC** avvia la versione di prova.
-- Il numero di versione è in `gradle/libs.versions.toml`. A ogni aggiornamento Android pubblicato va aumentato anche `versionCode`, in `app/build.gradle.kts`.
+- Il numero di versione è in `gradle/libs.versions.toml`. A ogni versione Android pubblicata va aumentato anche `versionCode`, in `app/build.gradle.kts`: per le candidate è il loro numero.
 
 ## 3. La chiave di firma
 
@@ -77,3 +77,19 @@ Per il Play Store la stessa chiave si può usare come [chiave di caricamento](12
 | Assistente, dopo il via | Versione `1.0.0`, pacchetti finali firmati, storia in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica) insieme al gioco |
 
 Chi riceve il gioco deve poter avere anche il sorgente, storia compresa: il giorno dell'uscita i due archivi si pubblicano insieme.
+
+## 5. Le release su GitHub
+
+**Deciso dal maintainer il 25 dicembre 2026:** ogni versione si pubblica [nelle release](https://github.com/MicheleLopsDev/zero-agent/releases), con tre file.
+
+| File | Per chi |
+| --- | --- |
+| `zero-agent-android-prova-<versione>.apk` | Android 8.0 o successivo |
+| `zero-agent-pc-prova-<versione>.zip` | Windows: si scompatta e si avvia `Zero Agent prova.exe` |
+| `zero-agent-browser-prova-<versione>.zip` | Browser, da PC |
+
+- **Sono pre-release, con la versione di prova.** L'APK è firmato con la chiave di debug del PC del maintainer. Avendo un nome suo, non dà fastidio alla versione definitiva, che si installerà accanto.
+- **L'APK si crea sempre su quel PC:** con un'altra chiave Android rifiuterebbe l'aggiornamento.
+- **Il tag sta sul ramo `storia`**, da cui si compilano i tre file: così il sorgente della release è completo, come chiede la GPL.
+- **Note senza anticipazioni** sulla storia.
+- **Con la chiave definitiva** si passa alla versione definitiva e a una release normale.

@@ -1,6 +1,6 @@
 # Le versioni più recenti compatibili tra loro (docs/19-sessione-1-scheletro.md, punto 3).
 [versions]
-app-version = "1.0.0-rc12"
+app-version = "1.0.0-rc13"
 
 kotlin = "2.5.0"
 # La più recente supportata da Kotlin 2.5.0. Lo stesso vale per Gradle 9.8.1, nel wrapper.
