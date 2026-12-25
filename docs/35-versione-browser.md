@@ -136,3 +136,12 @@ Differenze rispetto al piano:
 - **La tastiera ascolta la pagina intera**, come la finestra su PC: funziona senza il primo clic e anche alternandola al mouse. Fino alla rc11 un clic su *Gioca* la lasciava muta: il pulsante, sparendo, si portava via il fuoco.
 - **F11 resta nelle istruzioni:** nel browser fa la stessa cosa.
 - **Uscendo dallo schermo intero il gioco non va in pausa da solo:** dentro la pagina di itch.io non può accorgersene.
+
+### iPhone: pagina bianca con Safari 27.2
+
+*25 dicembre 2026, segnalato sulla rc13 con un iPhone 13 e iOS 27.2.1.* Compariva l'invito ad aggiornare il browser, poi la pagina diventava bianca con la musica accesa. Succedeva in Safari, Chrome ed Edge, perché su iPhone usano tutti il motore di Safari.
+
+- **Causa:** un [difetto di Safari 27.2](https://bugs.webkit.org/show_bug.cgi?id=329421). Nelle chiamate da JavaScript a Skiko, il motore grafico, 0 e 1 diventano numeri non validi: le misure si rompono e non si disegna niente. Rifacendo apposta lo stesso errore in Chrome si ottiene la stessa pagina bianca.
+- **Correzione:** `web/webpack/skiko-safari.cjs` cambia la forma di quelle chiamate mentre si crea la pagina. Se un aggiornamento di Skiko cambia il testo da correggere, la compilazione si ferma e lo dice.
+- **Avviso:** compare solo per un errore vero, e ne mostra il testo.
+- **Provato** nel motore di Safari per Linux (WebKitGTK 2.52), che non ha il difetto, e in Chromium. **Da confermare su un iPhone con iOS 27.2.**
