@@ -4,7 +4,7 @@ Gioco action-puzzle originale per **Android, PC e browser**, gratuito e open sou
 
 *An original, free and open source action-puzzle game for Android, PC and browser, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
 
-> **Stato del progetto:** la **1.0.0** è la prima versione definitiva, con quattro livelli, due agenti e cinque lingue. Gira su Android, su PC e nel browser: **si scarica [dalle release](https://github.com/MicheleLopsDev/zero-agent/releases)**. La [storia](docs/27-storia-nel-gioco.md) è nel gioco, ma non in questo ramo per non rovinare la sorpresa. A che punto siamo: [Stato del progetto](docs/00-stato.md).
+> **Stato del progetto:** la **1.0.0** è la prima versione definitiva, con quattro livelli, due agenti e cinque lingue. Gira su PC e nel browser; per Android c'è la versione di prova rc14: **si scarica [dalle release](https://github.com/MicheleLopsDev/zero-agent/releases)**. La [storia](docs/27-storia-nel-gioco.md) è nel gioco, ma non in questo ramo per non rovinare la sorpresa. A che punto siamo: [Stato del progetto](docs/00-stato.md).
 
 ![Bozza grafica: l'Agente Zero in rosso con contorno azzurro, l'Agente X in blu con contorno rosso, il robot e i mobili del bunker blu](docs/immagini/bozza-grafica.png)
 
