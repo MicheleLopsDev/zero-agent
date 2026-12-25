@@ -28,7 +28,7 @@ class WebAudioPlayer : AudioPlayer {
     private val wake: (Event) -> Unit = { context.resume() }
 
     init {
-        for (type in WAKE_EVENTS) window.addEventListener(type, wake)
+        for (type in WAKE_EVENTS) window.addEventListener(type, wake, true)
         for (sound in Sound.entries) scope.launch { load(sound.uri)?.let { effects[sound] = it } }
     }
 
@@ -46,7 +46,7 @@ class WebAudioPlayer : AudioPlayer {
     }
 
     override fun release() {
-        for (type in WAKE_EVENTS) window.removeEventListener(type, wake)
+        for (type in WAKE_EVENTS) window.removeEventListener(type, wake, true)
         scope.cancel()
         context.close()
     }
