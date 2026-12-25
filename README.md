@@ -4,7 +4,7 @@ Gioco action-puzzle originale per **Android, PC e browser**, gratuito e open sou
 
 *An original, free and open source action-puzzle game for Android, PC and browser, set in April 1961, days before the Bay of Pigs landing. Inspired by the mechanics of 1980s room-based classics.*
 
-> **Stato del progetto:** c'è un [primo prototipo giocabile](docs/20-prototipo.md), con tutti e quattro i livelli, robot che inseguono, terminali da sbloccare e cifrario. Le stanze si raggiungono dall'ascensore, in posti diversi a ogni partita. Gira su Android, su PC e nel browser: **si scarica [dalle release](https://github.com/MicheleLopsDev/zero-agent/releases)**. La [storia](docs/27-storia-nel-gioco.md) c'è, ma non è in questo ramo per non rovinare la sorpresa. A che punto siamo: [Stato del progetto](docs/00-stato.md).
+> **Stato del progetto:** la **1.0.0** è la prima versione definitiva, con quattro livelli, due agenti e cinque lingue. Gira su Android, su PC e nel browser: **si scarica [dalle release](https://github.com/MicheleLopsDev/zero-agent/releases)**. La [storia](docs/27-storia-nel-gioco.md) è nel gioco, ma non in questo ramo per non rovinare la sorpresa. A che punto siamo: [Stato del progetto](docs/00-stato.md).
 
 ![Bozza grafica: l'Agente Zero in rosso con contorno azzurro, l'Agente X in blu con contorno rosso, il robot e i mobili del bunker blu](docs/immagini/bozza-grafica.png)
 
@@ -34,7 +34,7 @@ Sei l'*Operatore Zero*, agente del KGB. Devi entrare in un archivio sotterraneo 
 - **Una rivale:** l'Agente X, che corre a richiudere i terminali che sblocchi.
 - **Storia vera alle spalle:** testi e immagini d'epoca. Il resto si scopre giocando.
 
-Il gioco completo avrà circa 22 stanze, più quella finale. Alcune regole sono ancora [da decidere](docs/01-decisioni.md#scelte-aperte).
+Il gioco ha 22 stanze, più quella finale. Alcune regole sono ancora [da decidere](docs/01-decisioni.md#scelte-aperte).
 
 ## Mission
 
@@ -110,7 +110,7 @@ Il piano completo è in [MVP e piano](docs/11-mvp-e-piano.md).
 | 27 | [La storia nel gioco](docs/27-storia-nel-gioco.md) | Come si legge e perché i testi non sono qui |
 | 28 | [Elettricità](docs/28-elettricita.md) | Robot elettrificati e trappole elettriche |
 | 29 | [Percorso finale](docs/29-percorso-finale.md) | Come si chiude il livello 4 |
-| 30 | [Uscita](docs/30-uscita.md) | Versione definitiva e di prova, chiave di firma, che cosa manca |
+| 30 | [Uscita](docs/30-uscita.md) | Versione definitiva e di prova, chiave di firma, release su GitHub |
 | 31 | [Robot, pedane e batteria](docs/31-robot-e-pedane.md) | Le correzioni dopo la prima prova |
 | 32 | [Correzioni dopo la rc5](docs/32-correzioni-dopo-la-rc5.md) | Aggrapparsi con tutti e due gli agenti, tempi più stretti |
 | 33 | [Correzioni dopo la rc6](docs/33-correzioni-dopo-la-rc6.md) | Livelli e record separati per agente, crediti |

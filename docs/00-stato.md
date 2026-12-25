@@ -7,12 +7,13 @@ Questo documento dice a che punto è il progetto e si aggiorna a ogni passo. I d
 
 ## In breve
 
-Zero Agent è un gioco action-puzzle originale per Android, PC e browser, ispirato alle meccaniche di Impossible Mission (Epyx, 1984) e ambientato nell'aprile 1961, prima dello sbarco della Baia dei Porci. Lo [studio di fattibilità](05-studio-di-fattibilita.md) conclude che si può fare. Le regole principali sono decise e c'è un primo prototipo da giocare.
+Zero Agent è un gioco action-puzzle originale per Android, PC e browser, ispirato alle meccaniche di Impossible Mission (Epyx, 1984) e ambientato nell'aprile 1961, prima dello sbarco della Baia dei Porci. Lo [studio di fattibilità](05-studio-di-fattibilita.md) conclude che si può fare. Il gioco è completo: la 1.0.0 è la prima versione definitiva.
 
 ## Fatto
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-25 | **Versione definitiva 1.0.0** per Android, Windows e browser, con l'intro all'avvio e le correzioni per iPhone. Poi il progetto va in pausa | [Uscita](30-uscita.md) |
 | 2026-12-25 | Intro animata all'avvio, circa 20 secondi, da saltare con un tocco o un tasto. Solo nel gioco con la storia | [Intro all'avvio](36-intro-all-avvio.md) |
 | 2026-12-25 | Versione candidata 1.0.0-rc14: il gioco nel browser funziona anche su iPhone con iOS 27.2 e il menu arriva prima, con la percentuale di caricamento | [Versione browser](35-versione-browser.md) |
 | 2026-12-25 | Versione candidata 1.0.0-rc13: la prima [su GitHub](https://github.com/MicheleLopsDev/zero-agent/releases), per Android, Windows e browser. È una pre-release, versione di prova | [Uscita](30-uscita.md#5-le-release-su-github) |
@@ -72,8 +73,12 @@ Zero Agent è un gioco action-puzzle originale per Android, PC e browser, ispira
 
 ## Prossimi passi
 
-1. Correzioni dopo la revisione.
+Il progetto è in pausa dopo la 1.0.0, **decisione del maintainer del 25 dicembre 2026**. Alla ripresa:
+
+1. Correzioni dopo le segnalazioni di chi gioca.
 2. Prova con un gamepad vero.
+3. Unione del ramo `storia` a `main`, se il maintainer lo decide.
+4. Google Play.
 
 Le [scelte ancora aperte](01-decisioni.md#scelte-aperte) non bloccano questi passi.
 
