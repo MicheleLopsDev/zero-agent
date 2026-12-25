@@ -20,15 +20,38 @@
 <div id="message">Zero Agent</div>
 <div id="rotate">&#8635;</div>
 <script>
-    // Il gioco toglie il messaggio quando è pronto. Se non parte, di solito il browser è troppo vecchio.
-    function showError() {
+    // Il gioco toglie il messaggio quando è pronto. Se non parte si mostra anche l'errore, per capire il motivo.
+    function showError(error) {
         const message = document.getElementById("message");
-        if (!message) return;
+        // Senza errore è un avviso del browser, per esempio sulle misure della pagina: il gioco continua.
+        if (!message || !error) return;
         message.className = "error";
-        message.textContent = "This browser cannot run Zero Agent. Update it, or play the Windows or Android version.";
+        message.textContent = `Zero Agent cannot start in this browser. Update it, or play the Windows or Android version. (${error})`;
     }
-    addEventListener("error", showError);
-    addEventListener("unhandledrejection", showError);
+    // Quanto è arrivato di ciò che serve al menu. Il totale è indicativo: motore, gioco, disegni ed effetti.
+    const TOTAL_BYTES = 12_700_000;
+    let loadedBytes = 0;
+    async function showProgress(response) {
+        for (const reader = response.body.getReader(); ;) {
+            const { done, value } = await reader.read();
+            if (done) return;
+            loadedBytes += value.length;
+            const message = document.getElementById("message");
+            const percent = Math.min(99, Math.floor(100 * loadedBytes / TOTAL_BYTES));
+            if (message && !message.className) message.textContent = `Zero Agent ${percent}%`;
+        }
+    }
+    const originalFetch = window.fetch;
+    window.fetch = async (...request) => {
+        const response = await originalFetch(...request);
+        if (!document.getElementById("message")) return response;
+        // La copia serve solo a contare: l'originale arriva intatto al gioco.
+        showProgress(response.clone()).catch(() => {});
+        return response;
+    };
+
+    addEventListener("error", event => showError(event.error));
+    addEventListener("unhandledrejection", event => showError(event.reason));
 </script>
 <script src="web.js"></script>
 </body>

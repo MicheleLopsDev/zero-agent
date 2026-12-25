@@ -6,7 +6,7 @@
 
 ## In breve
 
-- La versione è la **1.0.0-rc13**, cioè la tredicesima candidata.
+- La versione è la **1.0.0-rc14**, cioè la quattordicesima candidata.
 - Ce ne sono due: la **definitiva**, da pubblicare, e quella di **prova**, lo stesso gioco con nome e salvataggi suoi.
 - Si installano una accanto all'altra e hanno salvataggi separati.
 - Manca la **chiave di firma definitiva**, che deve creare il maintainer.
@@ -86,7 +86,7 @@ Chi riceve il gioco deve poter avere anche il sorgente, storia compresa: il gior
 | --- | --- |
 | `zero-agent-android-prova-<versione>.apk` | Android 8.0 o successivo |
 | `zero-agent-pc-prova-<versione>.zip` | Windows: si scompatta e si avvia `Zero Agent prova.exe` |
-| `zero-agent-browser-prova-<versione>.zip` | Browser, da PC |
+| `zero-agent-browser-windows-<versione>.zip` | Browser, da un PC con Windows: si scompatta e si apre `Gioca nel browser.bat` |
 
 - **Sono pre-release, con la versione di prova.** L'APK è firmato con la chiave di debug del PC del maintainer. Avendo un nome suo, non dà fastidio alla versione definitiva, che si installerà accanto.
 - **L'APK si crea sempre su quel PC:** con un'altra chiave Android rifiuterebbe l'aggiornamento.
