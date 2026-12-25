@@ -10,9 +10,15 @@ Gioco action-puzzle originale per **Android, PC e browser**, gratuito e open sou
 
 *Bozza grafica: Zero, la rivale Agente X, il robot e i mobili. Non è una schermata del gioco.*
 
-![Il prototipo: l'agente rosso cerca in uno schedario mentre due robot pattugliano](docs/immagini/prototipo.png)
+![Il gioco in movimento: Zero spegne un robot, X scatta sopra una trappola elettrica, un robot insegue Zero](docs/immagini/schermate/gioco.gif)
 
-*Il prototipo, in una schermata simulata al computer.*
+| | |
+| --- | --- |
+| ![La schermata iniziale, con la cornice rossa attorno a Zero](docs/immagini/schermate/08-scelta-zero.png) | ![Zero spegne un robot con la pistola a impulsi](docs/immagini/schermate/01-pistola-emp.png) |
+| ![L'Agente X richiude un terminale](docs/immagini/schermate/03-agente-rivale.png) | ![X scatta sopra un robot e una trappola elettrica](docs/immagini/schermate/04-trappola-elettrica.png) |
+| ![Il cifrario, con gli anelli da ruotare](docs/immagini/schermate/06-cifrario.png) | ![I comandi sul telefono](docs/immagini/schermate/07-android.png) |
+
+*Il gioco nella versione 1.0.0-rc13, con i testi in inglese e senza la storia. [Tutte le schermate](docs/immagini/schermate/).*
 
 ## Il gioco
 
