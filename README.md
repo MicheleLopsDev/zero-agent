@@ -126,6 +126,7 @@ Serve Android Studio Quail 4 (2026.1.4) o [più recente](https://developer.andro
 | **zip PC prova** | Come sopra, con nome e salvataggi separati | `.\gradlew.bat :desktop:zipForPlayers -Pprova` |
 | **gioca nel browser** | Avvia un piccolo server e apre il gioco nel browser | `.\gradlew.bat :web:wasmJsBrowserProductionRun` |
 | **zip browser** | Crea lo zip per itch.io, in `web/build/zip` | `.\gradlew.bat :web:zipForPlayers` |
+| **zip browser Windows** | Crea lo zip che si avvia con un doppio clic su *Gioca nel browser*, in `web/build/zip` | `.\gradlew.bat :web:zipForWindows` |
 | **test** | Tutti i test, sul PC | `.\gradlew.bat :core:jvmTest :data:jvmTest :ui:jvmTest` |
 | **lint** | Controllo automatico del codice | `.\gradlew.bat :app:lintDebug` |
 | **apk** | APK per lo sviluppo, in `app/build/outputs/apk/debug` | `.\gradlew.bat :app:assembleDebug` |
