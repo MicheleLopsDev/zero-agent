@@ -13,6 +13,7 @@ Zero Agent è un gioco action-puzzle originale per Android e PC, ispirato alle m
 
 | Data | Cosa | Documento |
 | --- | --- | --- |
+| 2026-12-25 | Versione candidata 1.0.0-rc10: cornice dell'agente intera, scritta più chiara sui livelli bloccati. Non pubblicata | [Schermata iniziale](34-schermata-iniziale.md) |
 | 2026-12-25 | Versione candidata 1.0.0-rc9: schermata iniziale nuova, i due agenti da subito, livelli e dossier che si aprono giocando. Non pubblicata | [Schermata iniziale](34-schermata-iniziale.md) |
 | 2026-12-25 | Versione candidata 1.0.0-rc8: toccando X le istruzioni restano leggibili. Non pubblicata | [Correzioni dopo la rc6](33-correzioni-dopo-la-rc6.md) |
 | 2026-12-24 | Versione candidata 1.0.0-rc7: X grigia finché non si finisce il gioco con Zero, testi della pausa più compatti. Non pubblicata | [Correzioni dopo la rc6](33-correzioni-dopo-la-rc6.md) |

@@ -1,6 +1,6 @@
 # La schermata iniziale
 
-*Scritto il 25 dicembre 2026.* Le richieste del maintainer dopo aver giocato la 1.0.0-rc8, tutte nella rc9.
+*Scritto il 25 dicembre 2026.* Le richieste del maintainer dopo aver giocato la 1.0.0-rc8, tutte nella rc9; la rc10 corregge la cornice, tagliata in un angolo, e la scritta sui livelli bloccati.
 
 *Qui non ci sono anticipazioni sulla storia.*
 

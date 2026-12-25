@@ -6,7 +6,7 @@
 
 ## In breve
 
-- La versione è la **1.0.0-rc9**, cioè la nona candidata.
+- La versione è la **1.0.0-rc10**, cioè la decima candidata.
 - Ce ne sono due: la **definitiva**, da pubblicare, e quella di **prova**, lo stesso gioco con nome e salvataggi suoi.
 - Si installano una accanto all'altra e hanno salvataggi separati.
 - Manca la **chiave di firma definitiva**, che deve creare il maintainer.
