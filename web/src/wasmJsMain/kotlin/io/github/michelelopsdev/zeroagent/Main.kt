@@ -45,7 +45,11 @@ private fun GamePage(data: DataStore<Preferences>) {
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     // I disegni sono l'ultima cosa che serve.
-    LaunchedEffect(model.sprites) { if (model.sprites != null) document.getElementById("message")?.remove() }
+    LaunchedEffect(model.sprites) {
+        if (model.sprites == null) return@LaunchedEffect
+        document.getElementById("message")?.remove()
+        focusCanvas()
+    }
     ReadGamepad(model)
     Box(Modifier.fillMaxSize().readKeys(model).noticeTouch(model).focusRequester(focus).focusable()) {
         ScaledToWindow { GameScreen(model) }
@@ -67,4 +71,9 @@ private fun Modifier.noticeTouch(model: GameViewModel) = pointerInput(model) {
             if (event.changes.any { it.type == PointerType.Touch }) model.useTouch()
         }
     }
+}
+
+/** Senza, la tastiera non funziona fino al primo clic: Compose non prende da solo il fuoco della pagina. */
+private fun focusCanvas() {
+    js("window.focus(); document.querySelector('compose-component > div')?.shadowRoot?.querySelector('canvas')?.focus()")
 }
