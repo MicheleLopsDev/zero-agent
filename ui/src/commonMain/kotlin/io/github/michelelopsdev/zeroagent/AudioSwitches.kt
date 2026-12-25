@@ -38,7 +38,7 @@ private fun AudioSwitch(icon: DrawableResource, name: StringResource, isOn: Bool
     // Il tasto sta nell'angolo dell'icona: sotto coprirebbe i riquadri della schermata iniziale.
     Box(Modifier.clickable(onClick = onClick).alpha(if (isOn) 1f else 0.5f), Alignment.BottomEnd) {
         Image(painterResource(icon), stringResource(name), Modifier.size(48.dp).padding(12.dp).crossedOut(!isOn))
-        if (key != null) GameText(key, color = BunkerColors.Label, size = 12.sp)
+        if (key != null) GameText(key, color = BunkerColors.Label, size = 12.sp, modifier = Modifier.padding(end = 4.dp, bottom = 6.dp))
     }
 }
 
