@@ -196,7 +196,7 @@ fun GameScreen(model: GameViewModel) {
             return@BoxWithConstraints
         }
         if (model.isIntroVisible) MenuScreen(model) else Messages(model, hud)
-        if (hasMessage) AudioSwitches(model.audio, model.device == InputDevice.KEYBOARD, Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.displayCutout).padding(8.dp).background(BunkerColors.Background))
+        if (hasMessage) AudioSwitches(model.audio, model.device == InputDevice.KEYBOARD, Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.displayCutout).padding(8.dp))
     }
 }
 
