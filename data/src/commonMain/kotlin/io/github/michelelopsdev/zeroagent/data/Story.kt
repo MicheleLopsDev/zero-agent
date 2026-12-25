@@ -6,6 +6,8 @@ import kotlinx.serialization.Serializable
 /** Tutto quello che il gioco racconta. Senza la cartella della storia è vuoto. */
 @Serializable
 data class Story(
+    /** Le scene che si vedono da sole all'avvio, prima del titolo. */
+    val opening: List<OpeningScene> = emptyList(),
     /** Il primo è l'introduzione, poi uno per ogni livello finito, infine quello del percorso finale perso. */
     val chapters: List<List<StoryPage>> = emptyList(),
     val cards: List<AgentCard> = emptyList(),
@@ -24,6 +26,10 @@ data class Story(
 
     fun goalOf(agent: AgentKind, level: Int): Goal? = goals.find { it.agent == agent && it.level == level }
 }
+
+/** Un disegno a tutto schermo con una frase. */
+@Serializable
+data class OpeningScene(val image: String, val text: String, val seconds: Float)
 
 /** I tipi di pagina. [HISTORY] ha un'etichetta, così ciò che è vero non si confonde con ciò che è inventato. */
 enum class PageKind { SCENE, DOCUMENT, HISTORY, COMIC }

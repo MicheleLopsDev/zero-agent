@@ -1,4 +1,26 @@
 {
+  "opening": [
+    {
+      "image": "intro_call",
+      "seconds": 4,
+      "text": "Moscou, avril 1961."
+    },
+    {
+      "image": "intro_plan",
+      "seconds": 4,
+      "text": "Langley.\nSous un bâtiment encore vide, des archives qui n’existent pas."
+    },
+    {
+      "image": "x_lab",
+      "seconds": 4,
+      "text": "Dans le bunker, des gardes qui ne dorment jamais."
+    },
+    {
+      "image": "enemies",
+      "seconds": 4,
+      "text": "Deux agents. Deux ordres opposés."
+    }
+  ],
   "chapters": [
     [
       {

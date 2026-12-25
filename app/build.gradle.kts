@@ -20,7 +20,7 @@ android {
         applicationId = "io.github.michelelopsdev.zeroagent"
         minSdk = 26
         targetSdk = 37
-        versionCode = 14
+        versionCode = 15
         versionName = libs.versions.app.version.get()
     }
 

@@ -26,7 +26,7 @@ class StoryLibraryTest {
     @Test
     fun `every page and card has its image`() = runTest {
         val pages = english.chapters.flatten().flatMap { listOfNotNull(it, it.facts) }
-        for (image in pages.map { it.image } + english.cards.map { it.image }) {
+        for (image in pages.map { it.image } + english.cards.map { it.image } + english.opening.map { it.image }) {
             assertNotNull(StoryLibrary.image(image), image)
         }
     }
@@ -46,6 +46,7 @@ class StoryLibraryTest {
 
     /** La struttura senza i testi: deve essere uguale in ogni lingua. */
     private fun Story.shape(): List<Any?> = listOf(
+        opening.map { it.image to it.seconds },
         chapters.map { chapter -> chapter.map { it.shape() } },
         cards.map { card -> listOf(card.agent, card.image, card.rows.size) },
         goals.map { it.agent to it.level },

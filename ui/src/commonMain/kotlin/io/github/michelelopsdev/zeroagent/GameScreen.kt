@@ -122,7 +122,11 @@ fun GameScreen(model: GameViewModel) {
         model.audio.sleep()
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.audio.wake() }
-    val pageMusic = if (model.page == MenuPage.CREDITS) PageMusic.CREDITS else model.reader?.music
+    val pageMusic = when {
+        model.isOpeningVisible -> PageMusic.CALM
+        model.page == MenuPage.CREDITS -> PageMusic.CREDITS
+        else -> model.reader?.music
+    }
     val music = musicFor(hud.agentKind, hud.level, hud.phase, hud.secondsLeft, model.isIntroVisible, model.isPaused, pageMusic)
     val talks = remember(loop, model.story) { TalkPlayer(model.story) }
     LaunchedEffect(music) { model.audio.playMusic(music) }
@@ -147,6 +151,10 @@ fun GameScreen(model: GameViewModel) {
         }
     }
 
+    if (model.isOpeningVisible) {
+        OpeningScreen(model.story.opening, model.sprites, model.device, onClose = model::closeOpening)
+        return
+    }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val viewport = RoomViewport.fit(constraints.maxWidth, constraints.maxHeight, if (hasTouch) buttonSpace(isWide = maxWidth > maxHeight) else 0)
         val isInElevator = hud.phase == Phase.IN_ELEVATOR
