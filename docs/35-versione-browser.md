@@ -132,6 +132,6 @@ Differenze rispetto al piano:
 - **Una libreria in più**, `kotlinx-browser` di JetBrains, licenza Apache 2.0: Compose la usa già, qui serve per scaricare i file con i tipi di Kotlin.
 - **Le musiche si scaricano una alla volta**, quando servono, e così le immagini della storia. Il menu aspetta solo motore, gioco, testi e disegni.
 - **P mette in pausa** come Esc, su tutte le versioni: è scritto nelle istruzioni, nelle cinque lingue.
-- **La tastiera funziona subito**, senza il primo clic sulla pagina.
+- **La tastiera ascolta la pagina intera**, come la finestra su PC: funziona senza il primo clic e anche alternandola al mouse. Fino alla rc11 un clic su *Gioca* la lasciava muta: il pulsante, sparendo, si portava via il fuoco.
 - **F11 resta nelle istruzioni:** nel browser fa la stessa cosa.
 - **Uscendo dallo schermo intero il gioco non va in pausa da solo:** dentro la pagina di itch.io non può accorgersene.
