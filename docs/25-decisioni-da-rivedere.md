@@ -149,7 +149,7 @@ Come si crea e che cosa manca: [documento 30](30-uscita.md).
 | Nella versione di prova X è grigia ma si può giocare | Si vede come sarà, senza dover prima finire il gioco | |
 | Due versioni separate: definitiva e di prova | Si giudica tutto senza dover prima finire il gioco | Una sola, con un codice segreto |
 | Si installano una accanto all'altra, con salvataggi separati | Provare non rovina la partita vera | |
-| Numero di versione 1.0.0-rc7 | È una candidata; la 1.0.0 sarà quella pubblicata | |
+| Numero di versione 1.0.0-rc8 | È una candidata; la 1.0.0 sarà quella pubblicata | |
 | I file della storia escono insieme al gioco, in un [archivio a parte](27-storia-nel-gioco.md#5-come-si-pubblica) | **Deciso dal maintainer** | |
 
 ## 8. Domande ancora senza risposta

@@ -374,6 +374,7 @@ private fun Messages(model: GameViewModel, hud: HudState) {
         model.isIntroVisible -> MessageScreen(
             stringResource(Res.string.app_name),
             listOfNotNull(
+                agentHint(model),
                 model.story.goalOf(model.agentKind, model.level)?.goal,
                 stringResource(Res.string.intro),
                 stringResource(helpText(model.agentKind, device)),
@@ -396,6 +397,7 @@ private fun Messages(model: GameViewModel, hud: HudState) {
             val next = if (hasTouch) stringResource(Res.string.tap_to_next, hud.level + 1) else stringResource(Res.string.press_to_next, confirmKey, hud.level + 1)
             MessageScreen(
                 stringResource(Res.string.won_title, hud.level), listOfNotNull(
+                    agentHint(model),
                     model.story.goalOf(hud.agentKind, hud.level)?.result, stringResource(Res.string.won_text, hud.score), recordText(model.record, hud.score),
                 ).joinToString("\n\n"),
                 if (model.hasNextLevel) next else restart,
@@ -409,7 +411,7 @@ private fun Messages(model: GameViewModel, hud: HudState) {
             onTap = model::confirm,
         )
         hud.phase == Phase.TIME_OVER -> MessageScreen(
-            stringResource(Res.string.lost_title), stringResource(Res.string.lost_text, hud.fragmentsFound), restart,
+            stringResource(Res.string.lost_title), listOfNotNull(agentHint(model), stringResource(Res.string.lost_text, hud.fragmentsFound)).joinToString("\n\n"), restart,
             options = {
                 agentChoice()
                 if (model.canAskForTime) {
@@ -456,14 +458,19 @@ private fun AgentChoice(model: GameViewModel) {
             Option(stringResource(name), onClick = { model.chooseAgent(kind) }, isSelected = kind == model.agentKind, color = color)
         }
     }
+}
+
+/** Come sbloccare X o che cosa si scopre con lei, oppure null. */
+@Composable
+private fun agentHint(model: GameViewModel): String? {
     val isX = model.agentKind == AgentKind.X
-    val hints = when {
+    return when {
         // X si può scegliere anche bloccata solo nella versione di prova.
-        model.isLockHintVisible -> listOfNotNull(Res.string.agent_x_locked, Res.string.agent_x_trial.takeIf { isX })
-        isX && !model.hasFinishedWith(AgentKind.X) -> listOf(Res.string.agent_x_goal)
-        else -> emptyList()
+        model.isLockHintVisible && isX -> stringResource(Res.string.agent_x_locked) + " " + stringResource(Res.string.agent_x_trial)
+        model.isLockHintVisible -> stringResource(Res.string.agent_x_locked)
+        isX && !model.hasFinishedWith(AgentKind.X) -> stringResource(Res.string.agent_x_goal)
+        else -> null
     }
-    for (hint in hints) GameText(stringResource(hint), maxLines = 3)
 }
 
 @Composable
