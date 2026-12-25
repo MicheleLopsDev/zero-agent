@@ -42,10 +42,10 @@ Android accetta un aggiornamento solo se è firmato con la stessa chiave della v
 1. Dal terminale di Android Studio, in una cartella **fuori dal progetto**:
 
    ```
-   keytool -genkeypair -v -keystore zero-agent.jks -alias zeroagent -keyalg RSA -keysize 4096 -validity 10000
+   keytool -genkeypair -v -keystore zero-agent.jks -alias zeroagent -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=MicheleLopsDev"
    ```
 
-   Chiede una password e alcuni dati. Il nome può essere quello pubblico dell'autore: resta scritto dentro la chiave e chiunque ha l'APK lo può leggere.
+   Chiede solo una password. Il nome dopo `CN=` resta scritto dentro la chiave e chiunque ha l'APK lo può leggere: per questo c'è solo quello pubblico dell'autore.
 
 2. Nella cartella principale del progetto, un file `keystore.properties`:
 
@@ -77,6 +77,8 @@ Per il Play Store la stessa chiave si può usare come [chiave di caricamento](12
 Chi riceve il gioco deve poter avere anche il sorgente, storia compresa: è nel tag della release, sul ramo `storia`.
 
 ## 5. Le release su GitHub
+
+**Nella 1.0.0 l'APK è quello di prova**, `zero-agent-android-prova-1.0.0.apk`, decisione del maintainer del 25 dicembre 2026: si aggiorna sopra la rc14 e conserva le partite. Prima di pubblicare quello definitivo si rifà la chiave di firma, con il solo nome pubblico dell'autore.
 
 **Deciso dal maintainer il 25 dicembre 2026:** le versioni si pubblicano [nelle release](https://github.com/MicheleLopsDev/zero-agent/releases), con tre file. Ogni pubblicazione aspetta il suo via.
 
